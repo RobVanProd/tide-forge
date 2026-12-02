@@ -1,0 +1,4 @@
+# Optional: standalone linear EXR denoising with Intel Open Image Denoise.
+-r requirements.txt
+OpenEXR>=3.3,<4
+

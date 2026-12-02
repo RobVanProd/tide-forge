@@ -1,0 +1,420 @@
+{
+  "config": {
+    "source_blend": "/workspace/scratch/c1b517de34f5/tide_engine/Tide_Engine.blend",
+    "source_sha256": "56945732e00707f728f90482213de3bc8648fc99e51c140c08765ba274c4c25e",
+    "renderer": "Blender Cycles",
+    "blender_version": "4.3.2",
+    "device": "CPU",
+    "samples": 6,
+    "max_bounces": 4,
+    "diffuse_bounces": 1,
+    "glossy_bounces": 2,
+    "caustics": false,
+    "width": 640,
+    "height": 480,
+    "frame_count": 48,
+    "fps": 12,
+    "duration_seconds": 4.0,
+    "orbit_degrees": 14.0,
+    "camera_base": [
+      18.0,
+      -36.0,
+      18.299999237060547
+    ],
+    "camera_target": [
+      0.699999988079071,
+      0.0,
+      6.5
+    ],
+    "lens_mm": 63.0,
+    "view_transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": 0.23000000417232513,
+    "source_animation_frames": [
+      1,
+      120
+    ],
+    "raw_directory": "/workspace/scratch/c1b517de34f5/tide_engine/renders/motion_raw",
+    "clean_directory": "/workspace/scratch/c1b517de34f5/tide_engine/renders/motion_clean"
+  },
+  "threads": 5,
+  "frame_timings": [
+    {
+      "frame": 1,
+      "seconds": 13.886251633000029,
+      "camera_angle_deg": -7.0,
+      "source_frame": 1.0,
+      "bytes": 711954
+    },
+    {
+      "frame": 2,
+      "seconds": 9.961896052999691,
+      "camera_angle_deg": -6.98125656164819,
+      "source_frame": 3.5319148936170213,
+      "bytes": 712004
+    },
+    {
+      "frame": 3,
+      "seconds": 9.534779798000272,
+      "camera_angle_deg": -6.926105005634589,
+      "source_frame": 6.0638297872340425,
+      "bytes": 711915
+    },
+    {
+      "frame": 4,
+      "seconds": 10.653026161000525,
+      "camera_angle_deg": -6.836163470521947,
+      "source_frame": 8.595744680851062,
+      "bytes": 711669
+    },
+    {
+      "frame": 5,
+      "seconds": 15.782808263999868,
+      "camera_angle_deg": -6.713050094873005,
+      "source_frame": 11.127659574468085,
+      "bytes": 711790
+    },
+    {
+      "frame": 6,
+      "seconds": 11.130637240999931,
+      "camera_angle_deg": -6.558383017250513,
+      "source_frame": 13.659574468085106,
+      "bytes": 711446
+    },
+    {
+      "frame": 7,
+      "seconds": 4.225825599000018,
+      "camera_angle_deg": -6.3737803762172165,
+      "source_frame": 16.191489361702125,
+      "bytes": 711708
+    },
+    {
+      "frame": 8,
+      "seconds": 4.207883359000334,
+      "camera_angle_deg": -6.160860310335861,
+      "source_frame": 18.72340425531915,
+      "bytes": 711556
+    },
+    {
+      "frame": 9,
+      "seconds": 4.763208971000495,
+      "camera_angle_deg": -5.921240958169192,
+      "source_frame": 21.25531914893617,
+      "bytes": 711221
+    },
+    {
+      "frame": 10,
+      "seconds": 4.850896300000386,
+      "camera_angle_deg": -5.656540458279958,
+      "source_frame": 23.78723404255319,
+      "bytes": 711312
+    },
+    {
+      "frame": 11,
+      "seconds": 3.7422063559997696,
+      "camera_angle_deg": -5.368376949230902,
+      "source_frame": 26.319148936170212,
+      "bytes": 710808
+    },
+    {
+      "frame": 12,
+      "seconds": 3.9521920709994447,
+      "camera_angle_deg": -5.058368569584775,
+      "source_frame": 28.851063829787236,
+      "bytes": 710851
+    },
+    {
+      "frame": 13,
+      "seconds": 4.164331097000286,
+      "camera_angle_deg": -4.7281334579043195,
+      "source_frame": 31.382978723404253,
+      "bytes": 710785
+    },
+    {
+      "frame": 14,
+      "seconds": 4.043829078999806,
+      "camera_angle_deg": -4.37928975275228,
+      "source_frame": 33.91489361702128,
+      "bytes": 710678
+    },
+    {
+      "frame": 15,
+      "seconds": 4.345654640000248,
+      "camera_angle_deg": -4.013455592691408,
+      "source_frame": 36.4468085106383,
+      "bytes": 710485
+    },
+    {
+      "frame": 16,
+      "seconds": 4.225204846999986,
+      "camera_angle_deg": -3.6322491162844446,
+      "source_frame": 38.97872340425532,
+      "bytes": 710298
+    },
+    {
+      "frame": 17,
+      "seconds": 3.4929017349995775,
+      "camera_angle_deg": -3.2372884620941416,
+      "source_frame": 41.51063829787234,
+      "bytes": 709768
+    },
+    {
+      "frame": 18,
+      "seconds": 3.9887046140001985,
+      "camera_angle_deg": -2.830191768683239,
+      "source_frame": 44.04255319148936,
+      "bytes": 709486
+    },
+    {
+      "frame": 19,
+      "seconds": 3.981867264000357,
+      "camera_angle_deg": -2.412577174614488,
+      "source_frame": 46.57446808510638,
+      "bytes": 709437
+    },
+    {
+      "frame": 20,
+      "seconds": 4.067635259000781,
+      "camera_angle_deg": -1.9860628184506333,
+      "source_frame": 49.1063829787234,
+      "bytes": 709350
+    },
+    {
+      "frame": 21,
+      "seconds": 4.109391809000044,
+      "camera_angle_deg": -1.552266838754419,
+      "source_frame": 51.638297872340424,
+      "bytes": 708925
+    },
+    {
+      "frame": 22,
+      "seconds": 4.174213954000152,
+      "camera_angle_deg": -1.1128073740885929,
+      "source_frame": 54.170212765957444,
+      "bytes": 708900
+    },
+    {
+      "frame": 23,
+      "seconds": 3.8296549919996323,
+      "camera_angle_deg": -0.6693025630159019,
+      "source_frame": 56.70212765957447,
+      "bytes": 708236
+    },
+    {
+      "frame": 24,
+      "seconds": 4.033861283999613,
+      "camera_angle_deg": -0.22337054409909174,
+      "source_frame": 59.234042553191486,
+      "bytes": 707616
+    },
+    {
+      "frame": 25,
+      "seconds": 3.692152810999687,
+      "camera_angle_deg": 0.223370544099091,
+      "source_frame": 61.76595744680851,
+      "bytes": 707240
+    },
+    {
+      "frame": 26,
+      "seconds": 3.891811086999951,
+      "camera_angle_deg": 0.6693025630159019,
+      "source_frame": 64.29787234042553,
+      "bytes": 706939
+    },
+    {
+      "frame": 27,
+      "seconds": 3.9647526999997353,
+      "camera_angle_deg": 1.1128073740885944,
+      "source_frame": 66.82978723404256,
+      "bytes": 706471
+    },
+    {
+      "frame": 28,
+      "seconds": 5.025896272999489,
+      "camera_angle_deg": 1.552266838754419,
+      "source_frame": 69.36170212765958,
+      "bytes": 706326
+    },
+    {
+      "frame": 29,
+      "seconds": 6.11607324599936,
+      "camera_angle_deg": 1.9860628184506315,
+      "source_frame": 71.8936170212766,
+      "bytes": 705599
+    },
+    {
+      "frame": 30,
+      "seconds": 4.630171224999685,
+      "camera_angle_deg": 2.412577174614488,
+      "source_frame": 74.42553191489361,
+      "bytes": 705243
+    },
+    {
+      "frame": 31,
+      "seconds": 4.11365308600034,
+      "camera_angle_deg": 2.8301917686832407,
+      "source_frame": 76.95744680851064,
+      "bytes": 705033
+    },
+    {
+      "frame": 32,
+      "seconds": 4.020901400999719,
+      "camera_angle_deg": 3.2372884620941402,
+      "source_frame": 79.48936170212765,
+      "bytes": 704537
+    },
+    {
+      "frame": 33,
+      "seconds": 4.089249159999781,
+      "camera_angle_deg": 3.6322491162844464,
+      "source_frame": 82.02127659574468,
+      "bytes": 704036
+    },
+    {
+      "frame": 34,
+      "seconds": 3.6955257459994755,
+      "camera_angle_deg": 4.013455592691408,
+      "source_frame": 84.55319148936171,
+      "bytes": 703983
+    },
+    {
+      "frame": 35,
+      "seconds": 4.417221561999213,
+      "camera_angle_deg": 4.379289752752282,
+      "source_frame": 87.08510638297872,
+      "bytes": 703688
+    },
+    {
+      "frame": 36,
+      "seconds": 4.712472078000246,
+      "camera_angle_deg": 4.728133457904318,
+      "source_frame": 89.61702127659574,
+      "bytes": 703166
+    },
+    {
+      "frame": 37,
+      "seconds": 5.6172186110006805,
+      "camera_angle_deg": 5.058368569584774,
+      "source_frame": 92.14893617021276,
+      "bytes": 702599
+    },
+    {
+      "frame": 38,
+      "seconds": 4.827297804999944,
+      "camera_angle_deg": 5.368376949230903,
+      "source_frame": 94.68085106382979,
+      "bytes": 702015
+    },
+    {
+      "frame": 39,
+      "seconds": 5.18810231200041,
+      "camera_angle_deg": 5.656540458279956,
+      "source_frame": 97.2127659574468,
+      "bytes": 701813
+    },
+    {
+      "frame": 40,
+      "seconds": 5.112321390000034,
+      "camera_angle_deg": 5.921240958169192,
+      "source_frame": 99.74468085106383,
+      "bytes": 701578
+    },
+    {
+      "frame": 41,
+      "seconds": 5.214838247999978,
+      "camera_angle_deg": 6.16086031033586,
+      "source_frame": 102.27659574468085,
+      "bytes": 701578
+    },
+    {
+      "frame": 42,
+      "seconds": 5.318544920000022,
+      "camera_angle_deg": 6.3737803762172165,
+      "source_frame": 104.80851063829788,
+      "bytes": 701424
+    },
+    {
+      "frame": 43,
+      "seconds": 5.5005945650000285,
+      "camera_angle_deg": 6.558383017250512,
+      "source_frame": 107.34042553191489,
+      "bytes": 700908
+    },
+    {
+      "frame": 44,
+      "seconds": 5.560653154999272,
+      "camera_angle_deg": 6.7130500948730045,
+      "source_frame": 109.87234042553192,
+      "bytes": 700748
+    },
+    {
+      "frame": 45,
+      "seconds": 5.100024843000028,
+      "camera_angle_deg": 6.836163470521946,
+      "source_frame": 112.40425531914894,
+      "bytes": 700554
+    },
+    {
+      "frame": 46,
+      "seconds": 5.199393580000105,
+      "camera_angle_deg": 6.92610500563459,
+      "source_frame": 114.93617021276596,
+      "bytes": 700336
+    },
+    {
+      "frame": 47,
+      "seconds": 4.798225395999907,
+      "camera_angle_deg": 6.98125656164819,
+      "source_frame": 117.46808510638297,
+      "bytes": 700417
+    },
+    {
+      "frame": 48,
+      "seconds": 4.701989544999378,
+      "camera_angle_deg": 7.0,
+      "source_frame": 120.0,
+      "bytes": 700363
+    }
+  ],
+  "thread_history": [
+    {
+      "first_frame": 1,
+      "threads": 4
+    },
+    {
+      "first_frame": 17,
+      "threads": 8
+    },
+    {
+      "first_frame": 37,
+      "threads": 5
+    }
+  ],
+  "status": "complete",
+  "output": "/workspace/scratch/c1b517de34f5/tide_engine/renders/tide_engine_motion.mp4",
+  "elapsed_seconds": 296.5883179709999,
+  "denoise_seconds": 35.55515741999989,
+  "denoiser": "Intel Open Image Denoise; explicit CPU device; sRGB LDR",
+  "encoder": {
+    "codec": "H.264/libx264",
+    "crf": 18,
+    "pixel_format": "yuv420p"
+  },
+  "output_bytes": 488701,
+  "verification": {
+    "decode": "all frames decoded without errors",
+    "codec": "H.264",
+    "width": 640,
+    "height": 480,
+    "frames": 48,
+    "fps": 12,
+    "duration_seconds": 4.0,
+    "sha256": "85e300d285ec7391a04d9ee32b83aa25a9561710990ba18b92791806087b508c"
+  },
+  "packaging": {
+    "scene": "Tide_Engine.blend",
+    "packaged_source_sha256": "8a3f3918ade1cc4d83031c8711cf55d7980477595392e39c83f3ff342b7f1d3a",
+    "decoded_scene_sha256": "ef98bf9f6cf573476717bac3521e00e166b83b2fab24882f6088ec9654446944",
+    "note": "The final scene was losslessly recompressed with Zstandard after rendering. Decoded Blender bytes are identical. The original render-source hash remains unchanged above."
+  }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tide Forge — CPU solid studio</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Tide Forge home"><span class="brandmark">◒</span><span>TIDE <b>FORGE</b><small>IMPLICIT SOLID STUDIO</small></span></a>
+  <div class="project-label"><span class="project-dot"></span><span id="project-name">Bore study</span><span class="local-tag">LOCAL PROJECT</span></div>
+  <div class="top-actions"><button id="open-btn" class="quiet">Open</button><button id="save-btn" class="quiet">Save JSON</button><button id="export-btn" class="outlined">Export mesh <span>↗</span></button></div>
+  <input id="open-file" type="file" accept=".json,application/json" hidden>
+</header>
+<main class="workspace">
+  <aside class="library-panel">
+    <div class="panel-head"><span class="eyebrow">YOUR WORKSPACE</span><span class="version">01</span></div>
+    <h1>Solid ideas.</h1><p class="intro">Build a shape. Change its rules.<br>Keep every step editable.</p>
+    <div class="section-label">STARTING POINTS <span>04</span></div>
+    <div id="presets" class="presets"></div>
+    <div class="section-label scene-label">SCENE TREE <button id="undo-btn" title="Undo last edit">↶</button></div>
+    <div id="tree" class="scene-tree"></div>
+    <div class="add-shape"><label for="shape-picker">ADD A PRIMITIVE</label><div><select id="shape-picker"><option value="sphere">Sphere</option><option value="rounded_box">Rounded box</option><option value="torus">Torus</option><option value="cylinder">Cylinder</option></select><button id="add-btn" title="Add selected shape">＋</button></div></div>
+    <div class="local-note"><span class="status-dot"></span><div><b>Runs on your CPU</b><p>Local Python. Editable solids.<br>No account or GPU required.</p></div></div>
+  </aside>
+  <section class="stage-panel" aria-label="3D model preview">
+    <div class="stage-toolbar"><div><span class="view-dot"></span><span>PERSPECTIVE</span><span class="toolbar-separator">/</span><span class="muted">Z UP</span></div><div class="camera-controls"><button id="front-btn" title="Front view">Front</button><button id="iso-btn" title="Three-quarter perspective view">3/4</button><button id="reset-btn" title="Reset camera">↺</button></div></div>
+    <div class="viewport" id="viewport"><canvas id="preview" aria-label="CPU-rendered solid, drag to orbit and scroll to zoom"></canvas><div class="view-title"><span class="eyebrow">MATERIAL STUDY</span><h2 id="view-title">Bore study</h2><p id="view-subtitle">Three cuts. One continuous solid.</p></div><div id="busy" class="busy"><span></span>Tracing on CPU</div><div class="axis-gizmo" aria-hidden="true"><b>Z</b><i>Y</i><em>X</em></div><div class="view-instructions"><span>↔ Drag to orbit</span><span>↕ Scroll to zoom</span></div><div id="error" class="error" role="alert" hidden></div></div>
+    <div class="render-strip"><div><span class="status-dot"></span><b id="render-status">Preparing scene</b><span id="render-details">320 × 240 · CPU preview</span></div><div><button id="render-btn" class="quiet">Render preview</button><button id="refine-btn" class="primary">Refine view <span>↗</span></button></div></div>
+    <div class="stage-foot"><span>CSG + SIGNED DISTANCE FIELDS</span><span>CPU ray marching · Shaded preview</span></div>
+  </section>
+  <aside class="inspector-panel">
+    <div class="tabbar"><button id="inspect-tab" class="active">Inspector</button><button id="json-tab">Scene JSON <span>{ }</span></button></div>
+    <section id="inspector"><div class="inspector-title"><span class="eyebrow">SELECTED NODE</span><h2 id="node-title">Difference</h2><p id="node-path">root</p></div><div id="node-fields"></div><div class="node-actions"><button id="duplicate-btn" class="outlined">Duplicate</button><button id="delete-btn" class="quiet danger">Remove</button></div><div class="tip"><span>↳</span><p><b>Geometry is a recipe.</b><br>Select a node to change its dimensions. Use Scene JSON for nested operations and named instances.</p></div></section>
+    <section id="json-panel" hidden><p class="json-help">The complete, portable scene. Edit any parameter, then apply it. Bounds define the visible and exported volume; expand them when shapes move beyond it.</p><textarea id="json-editor" spellcheck="false" aria-label="Editable scene JSON"></textarea><div class="json-actions"><button id="format-btn" class="quiet">Format</button><button id="apply-btn" class="primary">Apply changes</button></div><small>Ctrl / ⌘ + Enter to apply · Ctrl / ⌘ + S to save</small></section>
+    <div class="inspector-footer"><span class="tiny-mark">◒</span><span>TIDE FORGE <small>0.1 / LOCAL EDITION</small></span></div>
+  </aside>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

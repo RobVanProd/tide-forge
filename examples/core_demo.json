@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Tide Forge — pressure vessel study",
+  "bounds": [[-3.8, -3.0, -3.8], [3.8, 3.0, 3.8]],
+  "materials": [
+    {"name": "Ceramic", "color": [0.83, 0.84, 0.75]},
+    {"name": "Copper", "color": [0.72, 0.34, 0.16]},
+    {"name": "Teal", "color": [0.06, 0.57, 0.52]}
+  ],
+  "objects": {
+    "vessel": {
+      "type": "difference",
+      "cut_material": 1,
+      "children": [
+        {"type": "rounded_box", "size": [3.9, 2.7, 3.9], "radius": 0.5, "material": 0},
+        {"type": "cylinder", "radius": 1.30, "height": 4.0},
+        {"type": "cylinder", "radius": 0.58, "height": 5.0, "rotation": [0, 0, 90]}
+      ]
+    },
+    "stud": {"type": "cylinder", "radius": 0.14, "height": 0.28, "material": 2}
+  },
+  "root": {
+    "type": "union",
+    "children": [
+      {"type": "instance", "ref": "vessel"},
+      {"type": "torus", "major_radius": 1.48, "minor_radius": 0.12, "center": [0, -1.38, 0], "material": 1},
+      {"type": "array", "count": [4, 1, 2], "step": [1.0, 0, 3.2], "centered": true, "center": [0, -1.41, 0], "child": {"type": "instance", "ref": "stud"}},
+      {"type": "torus", "major_radius": 1.48, "minor_radius": 0.12, "center": [0, 1.38, 0], "material": 1}
+    ]
+  }
+}
