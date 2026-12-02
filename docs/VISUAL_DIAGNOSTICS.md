@@ -7,10 +7,12 @@ resolved camera rays against actual Blender triangles, and a separate agent
 trial connects a picked pixel to a guarded repair. Boundary ambiguity and
 full-context limits remain explicit in the [verification records](#recorded-mesh-comparison).
 
-The [v0.4 verification record](../artifacts/visual-diagnostics/verification.json)
-records 240 passing Python tests with warnings treated as errors, seven passing
-DOM tests, the recorded repair replay and both saved-scene comparisons. It
-explicitly sets `complete_visual_proof: false`.
+The [completion verification record](../artifacts/visual-diagnostics/completion/verification.json)
+records 241 passing Python tests with warnings treated as errors, seven passing
+DOM tests, the recorded repair replay and fresh Blender comparisons after the
+interior-origin verifier fix. It explicitly sets `complete_visual_proof: false`.
+The [original v0.4 record](../artifacts/visual-diagnostics/verification.json)
+and its source hashes remain unchanged as historical evidence.
 
 A render helps an agent judge composition, but its colors and shading do not identify the geometry that produced a pixel. Visual diagnostics expose part identity, surface depth, surface direction and evidence status from a repeatable camera. A saved frame then lets the agent select a specific visible surface without guessing its part ID.
 
@@ -240,8 +242,13 @@ tested resolved-ray subset.
 
 | View and report | Resolved rays tested | Unique surface hits | Ambiguous pixels | Triangle-reference mismatches |
 | --- | ---: | ---: | ---: | ---: |
-| [Access](../artifacts/visual-diagnostics/blender-access.json) | 49,072 | 8,989 | 80 | 0 |
-| [Rear](../artifacts/visual-diagnostics/blender-rear.json) | 49,079 | 8,836 | 73 | 0 |
+| [Access](../artifacts/visual-diagnostics/completion/blender-access.json) | 49,072 | 8,989 | 80 | 0 |
+| [Rear](../artifacts/visual-diagnostics/completion/blender-rear.json) | 49,079 | 8,836 | 73 | 0 |
+
+These fresh runs rebuild the repaired scene from the tracked historical Blender
+file. The evaluated geometry hash and numerical buffers reproduce the original
+records. Both cameras start outside the assembly, so the conservative
+interior-origin exclusion described below removes no rays from these results.
 
 The remaining tested rays are background. Maximum depth errors are
 `3.544e-6` scene units in the access view and `3.200e-6` in the rear view, below

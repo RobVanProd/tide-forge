@@ -154,7 +154,8 @@ The native access benchmark checks the real showcase assembly and a guarded bloc
 
 Further records:
 
-- [Version 0.4 software, diagnostic and repair verification](../artifacts/visual-diagnostics/verification.json)
+- [Completion checks, software tests and fresh Blender verification](../artifacts/visual-diagnostics/completion/verification.json)
+- [Original version 0.4 software, diagnostic and repair record](../artifacts/visual-diagnostics/verification.json)
 - [Actual-mesh comparison and pixel-to-repair evidence](VISUAL_DIAGNOSTICS.md#recorded-mesh-comparison)
 - [Agent verification](AGENT_VERIFICATION.md)
 - [Original kernel and export verification](VERIFICATION.md)

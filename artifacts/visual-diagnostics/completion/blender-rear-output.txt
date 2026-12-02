@@ -1,0 +1,3 @@
+Blender 4.3.2
+Read blend: "/workspace/scratch/3dedfc51faa6/mesh-verification/Tide_Engine_access.blend"
+TIDE_DIAGNOSTIC_PARITY={"status": "unknown", "report": "/workspace/scratch/3dedfc51faa6/mesh-verification/final/blender-rear.json", "ray_parity": "unknown", "context_occluded_native_pixels": 8439}

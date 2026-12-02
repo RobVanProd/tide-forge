@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "tested_at_utc": "2026-12-02T23:43:36.504797+00:00",
+  "source_sha256": {
+    "forge_core/core.py": "4cce5dad9e3b008f0897a58d01d7508d5d4f566dcc56399505ad4a0ea2be25ff",
+    "forge_core/spatial.py": "23f3a7e5f1cbb1ab00af69e2ed27de469d3f30d33a667130a6bd77e4318df947",
+    "forge_core/access.py": "3d0153bdb8a62e703b8e2082c36d48ba969e22a65a61ea55ec60118748fe3424",
+    "forge_core/agent.py": "3e25a8f6ab876bf89ef12812748220262eeeeb06b1e4b43e44c3abe942af3b3d",
+    "forge_core/showcase_access.py": "c8b4b2edae3cfc5a59c6967a20a160fc6147f63c33bde0fa62cc6667fd0ea484",
+    "forge_core/blender_assembly.py": "59ca119f06f41bbf009f98aba8dd92e9b482164161ddc2cd7656e8ee7da7fae5",
+    "build_scene.py": "3875908ffcd59412d13d4a7de60a6fcc96cf63d5469b47c8530f103491af91c5",
+    "scripts/showcase_access_blender.py": "4d379fa05a7be3e094a944d6f29bdd59b1e33b39d77d3a00b585eba2260a79ea",
+    "scripts/audit_access_context.py": "2033dea9a144ead78c1b63bd852e254b2e894b96a962cd68ff951e67d19737ea",
+    "scripts/showcase_access_benchmark.py": "93c2428a546dbf6924bd41ba6cdcac96f24093072b7adef67226bc0ca0536872"
+  },
+  "python_version": "3.12.16",
+  "scope": "Declared service route geometry, exact Blender box parity, surrounding evaluated mesh clearance and matched CPU renders",
+  "mode": "native_only",
+  "limitations": [
+    "Geometric design targets are not building-code or structural certification",
+    "The corridor is an upright width/headroom sweep, not an articulated human model",
+    "Legacy native round-member enclosures are diagnostic approximations; actual baseline meshes are audited separately",
+    "The chosen route covers the stair connection, not every possible route across the scene"
+  ],
+  "native": {
+    "status": "pass",
+    "legacy": {
+      "status": "fail",
+      "summary": {
+        "total": 99,
+        "pass": 56,
+        "fail": 30,
+        "unknown": 13
+      }
+    },
+    "repaired": {
+      "status": "pass",
+      "summary": {
+        "total": 223,
+        "pass": 223,
+        "fail": 0,
+        "unknown": 0
+      },
+      "spatial_summary": {
+        "total": 50,
+        "pass": 50,
+        "fail": 0,
+        "unknown": 0
+      },
+      "access_summary": {
+        "total": 173,
+        "pass": 173,
+        "fail": 0,
+        "unknown": 0
+      },
+      "revision": "11f2314984ae7e26e8446a0e1d512ece476e3ecd9f5ee9e092186aaacd80eb3f"
+    },
+    "rail_intervention": {
+      "blocked_summary": {
+        "total": 223,
+        "pass": 222,
+        "fail": 1,
+        "unknown": 0
+      },
+      "blocking_segments": [
+        "lower_to_intake/segment/40/clearance"
+      ],
+      "transaction_operations": 1,
+      "changed_parts": 1,
+      "unchanged_parts": 199,
+      "constraints_and_routes_preserved": true,
+      "repaired_revision": "11f2314984ae7e26e8446a0e1d512ece476e3ecd9f5ee9e092186aaacd80eb3f"
+    },
+    "parts": 200,
+    "stations": 43
+  }
+}

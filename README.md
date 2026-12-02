@@ -84,7 +84,7 @@ These checks establish specific geometric relationships. Contact does not prove 
 | [Actual-scene audit](docs/SHOWCASE_REVIEW.md) · [saved-scene results](artifacts/showcase-access/context-after.json) | Native box/mesh parity and declared route clearance in the audited scene |
 | [Visual verification](docs/VISUAL_DIAGNOSTICS.md#recorded-mesh-comparison) | Matching resolved rays in two views, with boundary ambiguity and context limits retained |
 | [Pixel-to-repair trial](artifacts/pixel-repair-trial/rationale.md) · [independent replay](artifacts/visual-diagnostics/pixel-repair-replay.json) | A fresh agent identified and repaired the blocking part through the public tools |
-| [Automated checks](https://github.com/RobVanProd/tide-forge/actions/workflows/ci.yml) · [v0.4 verification](artifacts/visual-diagnostics/verification.json) | 240 Python tests, 7 DOM tests, recorded repair replay and scoped mesh comparisons |
+| [Automated checks](https://github.com/RobVanProd/tide-forge/actions/workflows/ci.yml) · [Completion verification](artifacts/visual-diagnostics/completion/verification.json) | 241 Python tests, 7 DOM tests, recorded repair replay, complete diagnostic bundles and fresh scoped Blender comparisons |
 
 ```bash
 python -W error -m unittest discover -s tests -v
