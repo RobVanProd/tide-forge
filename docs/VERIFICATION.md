@@ -75,6 +75,8 @@ The mechanism adds 78 original mesh objects, 51,280 vertices and 49,614 faces, i
 
 The completed hero is 2400 × 1800 pixels, with up to 96 adaptive samples per pixel. CPU path tracing took 422.807 seconds using eight configured threads. Standalone CPU OIDN denoising of the scene-linear image took 6.004 seconds. AgX with Medium High Contrast and exposure +0.23 produced the display PNG.
 
+The intake detail is 1800 × 1200 pixels with up to 80 adaptive samples per pixel. CPU path tracing took 377.358 seconds using four configured threads; CPU denoising took 2.892 seconds. It uses the same AgX settings as the hero.
+
 The proof clip contains 48 separately CPU-rendered frames at 640 × 480, 12 fps and exactly 4.000 seconds. Rendering, CPU denoising and H.264 encoding took 296.6 seconds; median frame rendering took 4.52 seconds. FFprobe confirmed the frame count/format and FFmpeg decoded every frame without error. First, middle and final frames were inspected. The still is the higher-quality presentation image; the clip demonstrates consistent depth, camera parallax and rotor motion.
 
 The Blender scene was losslessly recompressed for repository delivery. The decoded 34,552,132 Blender bytes are identical before and after compression; the compressed size dropped from 12,732,215 to 12,209,199 bytes. The compact file reopened successfully with all 424 objects, the hero camera and CPU Cycles settings. Provenance records retain original render-source hashes and identify the packaged-source hash separately.

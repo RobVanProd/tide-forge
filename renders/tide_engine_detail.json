@@ -1,0 +1,100 @@
+{
+  "title": "The Tide Engine",
+  "renderer": "Blender Cycles",
+  "blender_version": "4.3.2",
+  "device": "CPU",
+  "denoiser": "none",
+  "threads": 4,
+  "resolution": [
+    1800,
+    1200
+  ],
+  "max_samples": 80,
+  "adaptive_threshold": 0.023000000044703484,
+  "objects": 424,
+  "mesh_vertices": 313872,
+  "mesh_polygons": 563498,
+  "camera": "detail",
+  "geometry_build_seconds": 12.392,
+  "mechanism": {
+    "objects": 78,
+    "vertices": 51280,
+    "faces": 49614,
+    "rotor_axes": [
+      "Rotor_Intake_Assembly",
+      "Rotor_Recirculation_Assembly"
+    ],
+    "intake_center": [
+      5.312637903880794,
+      0.34,
+      5.833703348743741
+    ],
+    "secondary_center": [
+      2.558847194706916,
+      0.29,
+      8.742830329563414
+    ],
+    "intake_radius": 1.6,
+    "vessel_locations": [
+      [
+        -0.5678466167066689,
+        1.0670426187329323,
+        2.684227483258345
+      ],
+      [
+        -4.127521715481956,
+        1.0268004674003175,
+        5.44225727428931
+      ],
+      [
+        -4.355946204697146,
+        0.9908316995159333,
+        9.45778637507279
+      ]
+    ],
+    "duct_endpoint": [
+      3.708221706743822,
+      0.32686997680347196,
+      5.928805210722006
+    ],
+    "spiral_center": [
+      0.0,
+      0.0,
+      8.4
+    ]
+  },
+  "external_art_assets": false,
+  "render_seconds": 377.358,
+  "image_bytes": 4173044,
+  "postprocess": {
+    "denoise": {
+      "input": "renders/tide_engine_detail_raw.exr",
+      "output": "renders/tide_engine_detail_clean.exr",
+      "device": "CPU",
+      "denoiser": "Intel Open Image Denoise 2.5.1",
+      "quality": "high",
+      "threads": 8,
+      "scene_linear": true,
+      "width": 1800,
+      "height": 1200,
+      "seconds": 2.8918668189999153,
+      "albedo": null,
+      "normal": null
+    },
+    "display_transform": {
+      "input": "renders/tide_engine_detail_clean.exr",
+      "output": "renders/tide_engine_detail.png",
+      "view_transform": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "exposure": 0.23000000417232513,
+      "image_colorspace": "Linear Rec.709",
+      "source_scene": "Tide_Engine.blend",
+      "bits": 8,
+      "operation": "CPU OpenColorIO display transform; no geometry re-render"
+    }
+  },
+  "final_image": "renders/tide_engine_detail.png",
+  "final_image_bytes": 2292257,
+  "final_image_sha256": "11e32e85681c6fd6b3a0253e1ff2496a065ca73816db8fd0b42e07da12cc41ac",
+  "packaged_scene_sha256": "8a3f3918ade1cc4d83031c8711cf55d7980477595392e39c83f3ff342b7f1d3a"
+}

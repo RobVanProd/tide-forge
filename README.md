@@ -89,7 +89,7 @@ blender -b --factory-startup -t 8 --python build_scene.py -- --preview
 blender -b --factory-startup -t 8 --python build_scene.py -- \
   --width 2400 --samples 96 --output renders/tide_engine_hero_raw.png
 blender -b --factory-startup -t 8 --python build_scene.py -- \
-  --camera detail --width 1920 --samples 96 --output renders/tide_engine_detail_raw.png
+  --camera detail --width 1800 --samples 80 --threads 4 --output renders/tide_engine_detail_raw.png
 ```
 
 The system Blender used here lacks an integrated denoiser. The finished stills use the official [Intel Open Image Denoise](https://www.openimagedenoise.org/) CPU tool on scene-linear EXR, followed by the saved Blender AgX display transform. This removes Monte Carlo noise; it does not synthesize a replacement image.
@@ -106,6 +106,16 @@ blender -b Tide_Engine.blend -t 1 -P tonemap_cpu.py -- \
 
 The OIDN binary is an optional external dependency and is not included. Download a suitable build from the [official releases](https://github.com/RenderKit/oidn/releases). Small JSON records beside the renders preserve the renderer, CPU device, settings and timing. The sculpture is fictional visual design, not a validated turbine or fluid simulation.
 
+The proof clip uses 48 real frames at 640 × 480, 12 fps, six samples per pixel and reduced bounce counts. It shows camera parallax and rotating turbine blades; the stills have substantially higher image quality. With FFmpeg and the optional OIDN tool installed:
+
+```bash
+blender -b Tide_Engine.blend -t 4 -P render_motion.py -- \
+  --frames 48 --fps 12 --width 640 --samples 6 --threads 4 \
+  --oidn /path/to/oidnDenoise --python /path/to/your/venv/bin/python
+```
+
+The final still and clip settings/timings are recorded in [hero metadata](renders/tide_engine_hero.json), [detail metadata](renders/tide_engine_detail.json) and [motion metadata](renders/tide_engine_motion.json).
+
 ## Tests
 
 ```bash
@@ -113,6 +123,8 @@ python -m unittest discover -s tests -v
 ```
 
 Tests cover shape values, sign conventions, transforms, nested composition, invalid scene graphs, material selection, mesh orientation and closure, a preserved through-hole, real exports, and local HTTP rendering and input limits. See [the verification record](docs/VERIFICATION.md) for the measurements from this build.
+
+The 40 Python tests and seven development-only frontend DOM tests passed. To run the latter, use `npm ci --ignore-scripts` and `npm run test:studio`. The cloud browser could not reach the local service, so no live browser layout/end-to-end pass is claimed.
 
 ## Project origin
 

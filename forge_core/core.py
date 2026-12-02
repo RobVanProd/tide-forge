@@ -2,7 +2,7 @@
 
 Coordinates are right handed. Cylinder/cone/torus axes are local Y. ``size``
 means full dimensions; rounded boxes preserve those outer dimensions. Rotations
-are intrinsic XYZ Euler angles in degrees (local-to-world Rz @ Ry @ Rx).
+are XYZ Euler angles in degrees (local-to-world Rz @ Ry @ Rx).
 
 Instances refer to named nodes in the scene's ``objects`` mapping. Arrays place
 copies at integer multiples of ``step``; ``centered: true`` centers the array.
