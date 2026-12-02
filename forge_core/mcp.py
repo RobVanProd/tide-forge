@@ -11,6 +11,7 @@ import sys
 
 from .agent import AgentError, call_tool, tool_definitions
 from .core import SceneError
+from . import __version__
 
 PROTOCOL_VERSION = "2025-06-18"
 MAX_MESSAGE_BYTES = 1024 * 1024
@@ -60,8 +61,8 @@ class Session:
                 return _error(request_id, -32602, "initialize requires protocolVersion, capabilities and clientInfo")
             self.initialized = True
             result = {"protocolVersion": PROTOCOL_VERSION, "capabilities": {"tools": {"listChanged": False}},
-                      "serverInfo": {"name": "tide-forge", "version": "0.2.0"},
-                      "instructions": "Inspect first. Declare assembly intent. Unknown checks are not passes. Edits return copies and require the inspected revision. Use the same camera for before/after previews."}
+                      "serverInfo": {"name": "tide-forge", "version": __version__},
+                      "instructions": "Inspect first. Declare assembly intent. Unknown checks are not passes. Edits return copies and require the inspected revision. Use tide_diagnostics and its saved frame with tide_pick to identify visible native parts; refresh diagnostics after edits. Use the same camera for before/after previews."}
         elif not self.ready:
             return _error(request_id, -32002, "Initialize and send notifications/initialized before using tools")
         elif method == "tools/list":

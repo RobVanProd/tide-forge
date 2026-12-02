@@ -1,0 +1,303 @@
+[
+  {
+    "sequence": 1,
+    "kind": "command",
+    "argv": [
+      "pwd"
+    ],
+    "exit_code": 0,
+    "stdout": "/workspace/scratch/037c3d2cfbd0/tide-forge\n",
+    "cwd": "/workspace/scratch/037c3d2cfbd0/tide-forge"
+  },
+  {
+    "sequence": 2,
+    "kind": "command",
+    "argv": [
+      "cat",
+      "docs/AGENT_TOOLS.md",
+      "docs/VISUAL_DIAGNOSTICS.md"
+    ],
+    "exit_code": 0,
+    "purpose": "Read allowed public tool contracts; full output was in the agent tool transcript.",
+    "cwd": "/workspace/scratch/037c3d2cfbd0/tide-forge"
+  },
+  {
+    "sequence": 3,
+    "kind": "command",
+    "argv": [
+      "python",
+      "-m",
+      "forge_core",
+      "pick",
+      "artifacts/showcase-access/blocked-entry.json",
+      "--frame",
+      "artifacts/visual-diagnostics/blocked-access.diagnostics.json",
+      "--pixel",
+      "98",
+      "28"
+    ],
+    "exit_code": 0,
+    "stdout_file": "input-pick.json",
+    "stderr": "",
+    "cwd": "/workspace/scratch/037c3d2cfbd0/tide-forge"
+  },
+  {
+    "sequence": 4,
+    "kind": "command",
+    "argv": [
+      "python",
+      "-m",
+      "forge_core",
+      "inspect",
+      "artifacts/showcase-access/blocked-entry.json"
+    ],
+    "exit_code": 0,
+    "stdout_file": "input-inspection.json",
+    "stderr": "",
+    "cwd": "/workspace/scratch/037c3d2cfbd0/tide-forge"
+  },
+  {
+    "sequence": 5,
+    "kind": "command",
+    "argv": [
+      "python",
+      "-m",
+      "forge_core",
+      "analyze",
+      "artifacts/showcase-access/blocked-entry.json"
+    ],
+    "exit_code": 1,
+    "stdout_file": "input-analysis.json",
+    "stderr": "",
+    "cwd": "/workspace/scratch/037c3d2cfbd0/tide-forge"
+  },
+  {
+    "sequence": 6,
+    "kind": "image_view",
+    "path": "artifacts/visual-diagnostics/blocked-access.parts.png",
+    "purpose": "Viewed supplied 256 x 192 parts diagnostic image."
+  },
+  {
+    "sequence": 7,
+    "kind": "evidence_read",
+    "files": [
+      "input-inspection.json",
+      "input-analysis.json"
+    ],
+    "queries": [
+      "nonpassing results",
+      "access routes",
+      "picked part and node",
+      "upper_deck parts"
+    ],
+    "purpose": "Derive repair from public tool geometry and declared intent."
+  },
+  {
+    "sequence": 8,
+    "kind": "copy",
+    "source": "artifacts/showcase-access/blocked-entry.json",
+    "destination": "artifacts/pixel-repair-trial/input-scene.json"
+  },
+  {
+    "sequence": 9,
+    "kind": "copy",
+    "source": "artifacts/visual-diagnostics/blocked-access.diagnostics.json",
+    "destination": "artifacts/pixel-repair-trial/input-frame.diagnostics.json"
+  },
+  {
+    "sequence": 10,
+    "kind": "copy",
+    "source": "artifacts/visual-diagnostics/blocked-access.parts.png",
+    "destination": "artifacts/pixel-repair-trial/input-frame.parts.png"
+  },
+  {
+    "sequence": 11,
+    "kind": "derive_transaction",
+    "inputs": [
+      "input-pick.json",
+      "input-inspection.json",
+      "input-analysis.json"
+    ],
+    "output": "proposed-transaction.json",
+    "evidence": "repair-derivation.json",
+    "candidate_number": 1,
+    "require_constraints": true
+  },
+  {
+    "sequence": 12,
+    "kind": "command",
+    "argv": [
+      "python",
+      "-m",
+      "forge_core",
+      "edit",
+      "artifacts/showcase-access/blocked-entry.json",
+      "artifacts/pixel-repair-trial/proposed-transaction.json",
+      "--output",
+      "artifacts/pixel-repair-trial/repaired-scene.json",
+      "--report",
+      "artifacts/pixel-repair-trial/transaction-result.json"
+    ],
+    "exit_code": 0,
+    "stdout_file": "edit.stdout.json",
+    "stderr": "",
+    "candidate_number": 1,
+    "cwd": "/workspace/scratch/037c3d2cfbd0/tide-forge"
+  },
+  {
+    "sequence": 13,
+    "kind": "command",
+    "argv": [
+      "python",
+      "-m",
+      "forge_core",
+      "inspect",
+      "artifacts/pixel-repair-trial/repaired-scene.json"
+    ],
+    "started_at": "2026-12-02T21:48:29.599493+00:00",
+    "finished_at": "2026-12-02T21:48:30.045832+00:00",
+    "exit_code": 0,
+    "stdout_file": "final-inspection.json",
+    "stderr_file": null,
+    "parallel_group": "post-edit-evidence",
+    "cwd": "/workspace/scratch/037c3d2cfbd0/tide-forge"
+  },
+  {
+    "sequence": 14,
+    "kind": "command",
+    "argv": [
+      "python",
+      "-m",
+      "forge_core",
+      "analyze",
+      "artifacts/pixel-repair-trial/repaired-scene.json"
+    ],
+    "started_at": "2026-12-02T21:48:29.599923+00:00",
+    "finished_at": "2026-12-02T21:48:30.114665+00:00",
+    "exit_code": 0,
+    "stdout_file": "final-analysis.json",
+    "stderr_file": null,
+    "parallel_group": "post-edit-evidence",
+    "cwd": "/workspace/scratch/037c3d2cfbd0/tide-forge"
+  },
+  {
+    "sequence": 15,
+    "kind": "command",
+    "argv": [
+      "python",
+      "-m",
+      "forge_core",
+      "diagnose",
+      "artifacts/showcase-access/blocked-entry.json",
+      "--output-prefix",
+      "artifacts/pixel-repair-trial/matched-before",
+      "--camera-json",
+      "artifacts/pixel-repair-trial/matched-camera.json",
+      "--width",
+      "256",
+      "--height",
+      "192"
+    ],
+    "started_at": "2026-12-02T21:48:29.600223+00:00",
+    "finished_at": "2026-12-02T21:48:32.669935+00:00",
+    "exit_code": 0,
+    "stdout_file": "matched-before-command.json",
+    "stderr_file": null,
+    "parallel_group": "post-edit-evidence",
+    "cwd": "/workspace/scratch/037c3d2cfbd0/tide-forge"
+  },
+  {
+    "sequence": 16,
+    "kind": "command",
+    "argv": [
+      "python",
+      "-m",
+      "forge_core",
+      "diagnose",
+      "artifacts/pixel-repair-trial/repaired-scene.json",
+      "--output-prefix",
+      "artifacts/pixel-repair-trial/matched-after",
+      "--camera-json",
+      "artifacts/pixel-repair-trial/matched-camera.json",
+      "--width",
+      "256",
+      "--height",
+      "192"
+    ],
+    "started_at": "2026-12-02T21:48:29.600454+00:00",
+    "finished_at": "2026-12-02T21:48:32.665655+00:00",
+    "exit_code": 0,
+    "stdout_file": "matched-after-command.json",
+    "stderr_file": null,
+    "parallel_group": "post-edit-evidence",
+    "cwd": "/workspace/scratch/037c3d2cfbd0/tide-forge"
+  },
+  {
+    "sequence": 17,
+    "kind": "command",
+    "argv": [
+      "python",
+      "-m",
+      "forge_core",
+      "pick",
+      "artifacts/pixel-repair-trial/repaired-scene.json",
+      "--frame",
+      "artifacts/visual-diagnostics/blocked-access.diagnostics.json",
+      "--pixel",
+      "98",
+      "28"
+    ],
+    "started_at": "2026-12-02T21:48:29.601358+00:00",
+    "finished_at": "2026-12-02T21:48:30.063316+00:00",
+    "exit_code": 2,
+    "stdout_file": "stale-frame-pick.stdout.txt",
+    "stderr_file": "stale-frame-pick.stderr.txt",
+    "parallel_group": "post-edit-evidence",
+    "cwd": "/workspace/scratch/037c3d2cfbd0/tide-forge"
+  },
+  {
+    "sequence": 18,
+    "kind": "command",
+    "argv": [
+      "python",
+      "-m",
+      "forge_core",
+      "pick",
+      "artifacts/pixel-repair-trial/repaired-scene.json",
+      "--frame",
+      "artifacts/pixel-repair-trial/matched-after.diagnostics.json",
+      "--pixel",
+      "98",
+      "28"
+    ],
+    "exit_code": 0,
+    "stdout_file": "fresh-frame-pick.json",
+    "stderr": "",
+    "cwd": "/workspace/scratch/037c3d2cfbd0/tide-forge"
+  },
+  {
+    "sequence": 19,
+    "kind": "image_view",
+    "path": "artifacts/pixel-repair-trial/matched-before.parts.png",
+    "purpose": "Visually compare matched baseline."
+  },
+  {
+    "sequence": 20,
+    "kind": "image_view",
+    "path": "artifacts/pixel-repair-trial/matched-after.parts.png",
+    "purpose": "Visually compare repaired entrance using unchanged camera."
+  },
+  {
+    "sequence": 21,
+    "kind": "verification",
+    "method": "Recursive JSON diff, per-part subtree equality, unchanged source SHA-256, frame equality, diagnostic bundle SHA-256 and byte-count checks, gate/recheck and stale-frame results.",
+    "output": "trial-summary.json",
+    "passed": true
+  },
+  {
+    "sequence": 22,
+    "kind": "write_rationale",
+    "output": "rationale.md",
+    "purpose": "Record independently inferred repair, evidence, first-candidate result, preservation and scope limits."
+  }
+]

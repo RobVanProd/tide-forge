@@ -1,4 +1,5 @@
 """Local HTTP integration checks for the CPU studio; no browser is needed."""
+import base64
 from io import BytesIO
 from http.client import HTTPConnection
 import json
@@ -54,7 +55,7 @@ class StudioHTTPTests(unittest.TestCase):
     def test_agent_schema_and_inspection(self):
         status,body,_=self.request('/api/tools')
         self.assertEqual(status,200)
-        self.assertEqual(len(json.loads(body)['tools']),5)
+        self.assertEqual(len(json.loads(body)['tools']),7)
         status,body,_=self.request('/api/inspect',{'scene':self.scene})
         self.assertEqual(status,200,body[:300])
         result=json.loads(body)
@@ -80,6 +81,27 @@ class StudioHTTPTests(unittest.TestCase):
         status,body,_=self.request('/api/analyze',{'scene':self.scene})
         self.assertEqual(status,200,body[:300])
         self.assertEqual(json.loads(body)['status'],'unconstrained')
+
+    def test_diagnostic_frame_pick_and_stale_conflict(self):
+        scene={'version':1,'bounds':[[-2,-2,-2],[2,2,2]],
+               'root':{'type':'box','size':[2,2,2]},
+               'assembly':{'parts':[{'id':'block','path':'/root'}]}}
+        status,body,_=self.request('/api/diagnostics',{'scene':scene,'view':'front','width':64,'height':64})
+        self.assertEqual(status,200,body[:300])
+        diagnostics=json.loads(body)
+        self.assertEqual(diagnostics['image']['mime_type'],'image/png')
+        with Image.open(BytesIO(base64.b64decode(diagnostics['image']['data']))) as image:
+            self.assertEqual(image.size,(64,64))
+        status,body,_=self.request('/api/pick',{'scene':scene,'frame':diagnostics['frame'],'pixel':[31,31]})
+        self.assertEqual(status,200,body[:300])
+        self.assertEqual(json.loads(body)['part_id'],'block')
+        scene['root']['center']=[.1,0,0]
+        status,body,_=self.request('/api/pick',{'scene':scene,'frame':diagnostics['frame'],'pixel':[31,31]})
+        self.assertEqual(status,409,body[:300])
+        self.assertEqual(json.loads(body)['error']['code'],'stale_revision')
+        status,body,_=self.request('/api/diagnostics',{'scene':scene,'output':'server-file.png'})
+        self.assertEqual(status,400,body[:300])
+        self.assertEqual(json.loads(body)['error']['code'],'invalid_request')
 
     def test_cpu_preview_png(self):
         status,body,headers=self.request('/api/render',

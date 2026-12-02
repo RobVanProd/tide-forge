@@ -1,6 +1,7 @@
 """Headless geometry, agent inspection, transactions and rendering tools."""
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -10,10 +11,10 @@ import tempfile
 from .core import Scene, SceneError, export_mesh, validate_scene
 
 
-def load_json(path):
+def load_json(path, *, max_bytes=1024 * 1024):
     source = Path(path)
-    if source.stat().st_size > 1024 * 1024:
-        raise SceneError("JSON inputs must be at most 1 MiB")
+    if source.stat().st_size > max_bytes:
+        raise SceneError(f"JSON input exceeds its {max_bytes // (1024 * 1024)} MiB size limit")
     try:
         return json.loads(source.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, UnicodeError) as error:
@@ -74,11 +75,23 @@ def main(argv=None):
     camera = preview.add_mutually_exclusive_group()
     camera.add_argument("--view", choices=("front", "right", "top", "iso"))
     camera.add_argument("--camera-json", help="Path to a JSON file containing the explicit world camera")
+    diagnose = sub.add_parser("diagnose", help="Save exact part/depth/normal buffers, display PNGs and a frame for picking")
+    diagnose.add_argument("scene")
+    diagnose.add_argument("--output-prefix", required=True, help="Prefix for .parts.png, .depth.png, .normals.png, .status.png, .buffers.npz and .diagnostics.json")
+    diagnose.add_argument("--width", type=int, default=320)
+    diagnose.add_argument("--height", type=int, default=240)
+    camera = diagnose.add_mutually_exclusive_group()
+    camera.add_argument("--view", choices=("front", "right", "top", "iso"))
+    camera.add_argument("--camera-json", help="Path to the explicit world camera object")
+    pick = sub.add_parser("pick", help="Resolve a pixel from a saved diagnostic frame to an exact part")
+    pick.add_argument("scene")
+    pick.add_argument("--frame", required=True, help="Diagnostics metadata JSON or its standalone frame object")
+    pick.add_argument("--pixel", type=int, nargs=2, metavar=("X", "Y"), required=True)
     sub.add_parser("schema", help="Print discoverable MCP tool input schemas")
     sub.add_parser("mcp", help="Run the stateless MCP tools over stdio")
     args = parser.parse_args(argv)
     from .agent import (AgentError, analyze_document, apply_transaction, inspect_document,
-                        preview_document, probe_document, tool_definitions)
+                        diagnostics_document, pick_document, preview_document, probe_document, tool_definitions)
     try:
         if args.command == "mcp":
             from .mcp import serve_stdio
@@ -119,6 +132,37 @@ def main(argv=None):
                 result["image"] = atomic_write(args.output, png)
                 result["metadata"] = str(metadata.resolve())
                 atomic_write(metadata, json_bytes(result))
+            elif args.command == "diagnose":
+                from .diagnostic_io import CHANNELS, buffers_npz, diagnostic_png
+                prefix = Path(args.output_prefix).expanduser().resolve()
+                destinations = {channel: Path(str(prefix) + f".{channel}.png") for channel in CHANNELS}
+                destinations["buffers"] = Path(str(prefix) + ".buffers.npz")
+                metadata = Path(str(prefix) + ".diagnostics.json")
+                inputs = {Path(args.scene).expanduser().resolve()}
+                if args.camera_json:
+                    inputs.add(Path(args.camera_json).expanduser().resolve())
+                if any(path.resolve() in inputs for path in [*destinations.values(), metadata]):
+                    raise SceneError("Diagnostic outputs must not overwrite scene or camera inputs")
+                camera_value = load_json(args.camera_json) if args.camera_json else None
+                buffers, result = diagnostics_document(scene, camera=camera_value, view=args.view,
+                                                        width=args.width, height=args.height)
+                contents = {channel: diagnostic_png(buffers, result, channel) for channel in CHANNELS}
+                contents["buffers"] = buffers_npz(buffers)
+                result["files"] = {key: {"path": path.name, "sha256": hashlib.sha256(contents[key]).hexdigest(),
+                                         "bytes": len(contents[key])} for key, path in destinations.items()}
+                # Each file is atomically replaced; publish the hash manifest last
+                # so a partial multi-file write is detectable by consumers.
+                for key, path in destinations.items():
+                    atomic_write(path, contents[key])
+                atomic_write(metadata, json_bytes(result))
+                result["metadata"] = str(metadata)
+            elif args.command == "pick":
+                # Component mappings can legitimately exceed the scene input
+                # limit even when the source and immutable frame are tiny.
+                saved = load_json(args.frame, max_bytes=8 * 1024 * 1024)
+                if isinstance(saved, dict) and "frame" in saved:
+                    saved = saved["frame"]
+                result = pick_document(scene, saved, args.pixel)
             else:
                 result = export_mesh(scene, args.output, args.resolution, allow_clipped=args.allow_clipped)
     except AgentError as error:

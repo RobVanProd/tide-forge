@@ -2,3 +2,4 @@
 artifacts/**/*.json linguist-generated=true
 artifacts/**/*.jsonl.gz linguist-generated=true
 artifacts/**/*.png binary
+artifacts/**/*.npz binary linguist-generated=true

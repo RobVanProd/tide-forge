@@ -1,0 +1,87 @@
+{
+  "api_version": 1,
+  "revision": "31dfa0dbbcf5a0e22bd51b9da4cbaa931ad774bc23a9aa1435758fb234ebc278",
+  "status": "hit",
+  "camera": {
+    "position": [
+      8.1,
+      -13.8,
+      8.0
+    ],
+    "target": [
+      4.15,
+      -1.45,
+      2.95
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "fov_y_degrees": 21.23931055231027,
+    "projection": "perspective"
+  },
+  "width": 256,
+  "height": 192,
+  "pixel": [
+    98,
+    28
+  ],
+  "part_id": "upper_deck_rail_front_0_high",
+  "part_index": 191,
+  "path": "/root/children/3",
+  "role": "guard_rail",
+  "component_id": 191,
+  "component_index": 0,
+  "material_index": 1,
+  "depth": 14.128160957877826,
+  "point": [
+    3.1591129668409366,
+    -0.9967999999999986,
+    4.642823040519927
+  ],
+  "normal": [
+    -0.0,
+    -1.0,
+    -0.0
+  ],
+  "candidates": [
+    {
+      "index": 191,
+      "part_index": 191,
+      "part_id": "upper_deck_rail_front_0_high",
+      "component_index": 0,
+      "material_index": 1,
+      "faces": [
+        {
+          "axis": 1,
+          "sign": -1,
+          "normal": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        }
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ]
+    }
+  ],
+  "reasons": [],
+  "ray": {
+    "origin": [
+      8.1,
+      -13.8,
+      8.0
+    ],
+    "direction": [
+      -0.3497190503342926,
+      0.9062184411808368,
+      -0.23762306852882506
+    ]
+  },
+  "frame_id": "f5c0c154d006b95926598aa84ca7e4a5ad8a7d3c185297566a5b3bde34596f1d"
+}

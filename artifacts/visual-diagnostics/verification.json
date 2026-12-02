@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-02T21:54:50.993371+00:00",
+  "version": "0.4.0",
+  "checked_behavior": "pass",
+  "complete_visual_proof": false,
+  "scope": "Software regressions, recorded pixel repair replay, and unambiguous native hits against actual Blender assembly triangles",
+  "python": {
+    "command": "python -W error -m unittest discover -s tests -v",
+    "version": "3.12.16",
+    "tests": 240,
+    "exit_code": 0,
+    "status": "pass",
+    "output_sha256": "0ce6455b36d8cf625e55804aff3b697ad3da709146c12f0194a38cf6cd030c49"
+  },
+  "studio": {
+    "commands": [
+      "npm ci --ignore-scripts",
+      "npm run test:studio"
+    ],
+    "tests": 7,
+    "exit_code": 0,
+    "status": "pass"
+  },
+  "canonical_access": {
+    "revision": "11f2314984ae7e26e8446a0e1d512ece476e3ecd9f5ee9e092186aaacd80eb3f",
+    "status": "pass",
+    "summary": {
+      "total": 223,
+      "pass": 223,
+      "fail": 0,
+      "unknown": 0
+    }
+  },
+  "recorded_pixel_repair": {
+    "report": "pixel-repair-replay.json",
+    "status": "pass",
+    "before": {
+      "total": 223,
+      "pass": 222,
+      "fail": 1,
+      "unknown": 0
+    },
+    "after": {
+      "total": 223,
+      "pass": 223,
+      "fail": 0,
+      "unknown": 0
+    },
+    "unchanged_parts": 199,
+    "stale_frame_rejected": true,
+    "refreshed_pixel_status": "background"
+  },
+  "actual_blender": {
+    "access": {
+      "report": "blender-access.json",
+      "status": "unknown",
+      "component_geometry_parity": "pass",
+      "ray_parity": {
+        "status": "unknown",
+        "tested_subset_status": "pass",
+        "coverage_status": "unknown",
+        "pixels": 49152,
+        "tested_pixels": 49072,
+        "tested_hit_pixels": 8989,
+        "ambiguous_pixels": 80,
+        "unknown_pixels": 0,
+        "mismatched_pixels": 0,
+        "mismatches_by_kind": {
+          "hit_or_background": 0,
+          "part_id": 0,
+          "component_id": 0,
+          "invalid_hit_data": 0,
+          "depth": 0,
+          "world_geometric_normal": 0
+        },
+        "maximum_depth_error": 3.543972162844966e-06,
+        "maximum_normal_l2_error": 5.174061275509637e-06,
+        "depth_absolute_tolerance": 2e-05,
+        "normal_l2_tolerance": 0.0002,
+        "mismatch_examples": [],
+        "examples_truncated": false
+      },
+      "context_occluded_native_pixels": 102,
+      "context_unverified_pixels": 81,
+      "context_numerical_reference": {
+        "method": "Float32 Blender BVH traversal; each returned triangle intersected again in float64",
+        "limitation": "Hit refinement cannot exclude a BVH boundary false miss or a wrongly ordered near-tied first hit; full-context visibility is not a float64 exhaustive certificate",
+        "unverified_hit_pixels": 1,
+        "exhaustive_world_aabb_ray_triangle_pairs": 18994303244,
+        "exhaustive_reference_budget": 25000000
+      }
+    },
+    "rear": {
+      "report": "blender-rear.json",
+      "status": "unknown",
+      "component_geometry_parity": "pass",
+      "ray_parity": {
+        "status": "unknown",
+        "tested_subset_status": "pass",
+        "coverage_status": "unknown",
+        "pixels": 49152,
+        "tested_pixels": 49079,
+        "tested_hit_pixels": 8836,
+        "ambiguous_pixels": 73,
+        "unknown_pixels": 0,
+        "mismatched_pixels": 0,
+        "mismatches_by_kind": {
+          "hit_or_background": 0,
+          "part_id": 0,
+          "component_id": 0,
+          "invalid_hit_data": 0,
+          "depth": 0,
+          "world_geometric_normal": 0
+        },
+        "maximum_depth_error": 3.1996280966950508e-06,
+        "maximum_normal_l2_error": 1.2422528136256097e-05,
+        "depth_absolute_tolerance": 2e-05,
+        "normal_l2_tolerance": 0.0002,
+        "mismatch_examples": [],
+        "examples_truncated": false
+      },
+      "context_occluded_native_pixels": 8439,
+      "context_unverified_pixels": 73,
+      "context_numerical_reference": {
+        "method": "Float32 Blender BVH traversal; each returned triangle intersected again in float64",
+        "limitation": "Hit refinement cannot exclude a BVH boundary false miss or a wrongly ordered near-tied first hit; full-context visibility is not a float64 exhaustive certificate",
+        "unverified_hit_pixels": 0,
+        "exhaustive_world_aabb_ray_triangle_pairs": 25191863176,
+        "exhaustive_reference_budget": 25000000
+      }
+    }
+  },
+  "source_sha256": {
+    ".github/workflows/ci.yml": "f07de804015abd7ab21d425a50506376ce03fcb5b21c7dd0efb8b05f06b4b6f3",
+    "agent_server.py": "ff04bcc84678e5daf0e542febcd4515cbbfd947ca90a91153150ee969a01b730",
+    "build_scene.py": "3875908ffcd59412d13d4a7de60a6fcc96cf63d5469b47c8530f103491af91c5",
+    "forge_core/__init__.py": "661f54124d5d09068c93cc418c96070c30f207ee6b30d15087600aacc7b3927a",
+    "forge_core/__main__.py": "739696786f8c295e4956ab1bfe762845178af5d9bb21369bc5be660f60276507",
+    "forge_core/access.py": "3d0153bdb8a62e703b8e2082c36d48ba969e22a65a61ea55ec60118748fe3424",
+    "forge_core/agent.py": "3e25a8f6ab876bf89ef12812748220262eeeeb06b1e4b43e44c3abe942af3b3d",
+    "forge_core/blender_assembly.py": "59ca119f06f41bbf009f98aba8dd92e9b482164161ddc2cd7656e8ee7da7fae5",
+    "forge_core/camera.py": "996d97d0dcc56dac9b38d4bb0131f4bfb96164bb1ad1a3916b6dd5de74b26804",
+    "forge_core/cli.py": "8a91febd05d3e003b5959f40ccec3f98981b181569c07fd6e18726166e27cc5c",
+    "forge_core/core.py": "4cce5dad9e3b008f0897a58d01d7508d5d4f566dcc56399505ad4a0ea2be25ff",
+    "forge_core/cycles_scene.py": "97804b9537cf9d30fa36ad4a85bb3c5aa59a2867e2a795aee18b851a62ea2e36",
+    "forge_core/diagnostic_io.py": "195b287d0a66f4931a3f32f257d4b0f097d5a68e242490e53e7e18f867875f85",
+    "forge_core/diagnostics.py": "a5b50fd6f46371744dbff53687ce29545ab9d809c205e719ec9ca7ac3d7632ec",
+    "forge_core/mcp.py": "8baf6e4ba887556640ad26ff430eb23642c2575ad6d72eb7ac84a5243749a408",
+    "forge_core/preview.py": "7767a07d992ff5d47eab77e87fff06d56daf8285027e2883c969d8b5108721d4",
+    "forge_core/showcase_access.py": "c8b4b2edae3cfc5a59c6967a20a160fc6147f63c33bde0fa62cc6667fd0ea484",
+    "forge_core/spatial.py": "23f3a7e5f1cbb1ab00af69e2ed27de469d3f30d33a667130a6bd77e4318df947",
+    "package-lock.json": "4020196c3d9d22bb413a1352369cb80d6b6d23fd6e37e6da62003c501027e61f",
+    "package.json": "c9f54ce3273b78608ed4dd05346d884b7962219535297fed643f5381ff655c9c",
+    "render_cpu.py": "6581531763e62458f96eb3226b6888d473bda6b796feb3cd506675bc1d2178d8",
+    "requirements.txt": "d08a5e22488814ec168fe7e19c7f6bb0334992e5fa64be343dcf59fbbbfca6d2",
+    "scripts/agent_benchmark.py": "896e6ebfd17576706796ad5bb15a1b2a56e5668fff677f739808a5fde160be33",
+    "scripts/audit_access_context.py": "2033dea9a144ead78c1b63bd852e254b2e894b96a962cd68ff951e67d19737ea",
+    "scripts/check_camera_parity.py": "68f8dd0c16956f46992176f7717e0d9a51f3c55b3336ee3a53a27761ad3d0f1a",
+    "scripts/check_diagnostic_parity.py": "de16e6afb72bbdebd347290ea73ed2c3715eb48c04525da597edd5dc12a788a0",
+    "scripts/make_diagnostic_gallery.py": "1fa564ce03fb5ad19dc41205c800de6c0c35b7349297e4fc1420e6b0261cc655",
+    "scripts/replay_agent_trial.py": "851d8830b528804941c7f11c6adef9e327d536b006392144e78175659de88f97",
+    "scripts/replay_pixel_repair_trial.py": "1240a1c0c6af0f0e6c6fff4c037585d78a047bbcb5f67f07053220b7a59a7577",
+    "scripts/showcase_access_benchmark.py": "93c2428a546dbf6924bd41ba6cdcac96f24093072b7adef67226bc0ca0536872",
+    "scripts/showcase_access_blender.py": "4d379fa05a7be3e094a944d6f29bdd59b1e33b39d77d3a00b585eba2260a79ea",
+    "serve.py": "fdbffa2831f7e9d4c34cd8afe3b62d390d4e95655308ffa838f6d7d8fee765a7",
+    "tests/studio_dom.test.cjs": "31d8271636da4927a84bf0c25ad6b4a4cb1180057690cd5d687bb424ad916e87",
+    "tests/test_access.py": "8aa455eee77854f0cdd84c8454a2db0ccf08949f1c861b17d7027bd93261502f",
+    "tests/test_access_context.py": "782a1d8e602c46bd80a748c7102d5b07e508c7ab2ba6b66032a6b7376c843544",
+    "tests/test_agent_benchmark.py": "c1eaddc105feb45615024dc7b9bf39805f6e58f004ecfc96b1e7917c74058b3f",
+    "tests/test_agent_tools.py": "947753fb37e4d4afdd141024d65cd12ae81ec1a665b0bedaff551ce65c3f1acb",
+    "tests/test_blender_assembly.py": "58f19839430f0295d13df645e595de8a5e2b283fbebe7b0d1ed1c14f7c20c62e",
+    "tests/test_camera.py": "53fc96fb6661bc907b498852922ac173757cc6917523c9552ca5f260fb2cddd5",
+    "tests/test_core.py": "805c301a207ec6a057501447f076a3d227e0faff7d047074eed9b2686b7929f7",
+    "tests/test_diagnostic_parity.py": "9498a6d8908ad2ae9ca816393bc5d40ffd74ab15c8b3b9ba19b8329c98db88a2",
+    "tests/test_diagnostic_tools.py": "e018858229ea27ac46e754f3a01ea10ef6df6983ee8a9b8c3d4cb73c7cfca7e0",
+    "tests/test_diagnostics.py": "8dbb3922c49915de3b2e96daec27b86c307ecd199ee4ca41ec68bff2788b71ff",
+    "tests/test_showcase_access.py": "605c597a7d11c404651fc9a7818177c7faf2f43cbc10b9e71da80848c2ed6826",
+    "tests/test_spatial.py": "8549f4ae4a52fdb966a9c20852bd36113f97fb2f16810f39da78cec9bcfeef8e",
+    "tests/test_studio.py": "b5d2c89d02554db3ad37097b5ab604222099698db8ff401626ee25c4368fc48e"
+  },
+  "limits": [
+    "Only complete named box assemblies receive exact native diagnostic coverage; unsupported or unnamed solids make coverage unknown.",
+    "153 tied native boundary pixels across two views remain ambiguous, not incorrect unique hits.",
+    "The full scene includes Blender-only geometry; its bounded BVH traversal and float64 hit refinement do not form an exhaustive visibility certificate.",
+    "Geometric relationships and ray accuracy do not certify strength, fabrication tolerances or physical accessibility.",
+    "One fresh recorded agent trial and its deterministic replay are not an LLM success-rate benchmark."
+  ]
+}

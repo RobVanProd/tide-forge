@@ -10,11 +10,15 @@ bespoke Blender construction path.
 
 1. Inspect node paths, assembly part IDs, bounds and the current revision.
 2. Read the declared intent before deciding whether an overlap is a mistake.
-3. Analyze. Keep `unknown` and `unconstrained` distinct from `pass`.
-4. Apply a small transaction with `expected_revision`. Use world-space
+3. When selecting from an image, use `tide_diagnostics` and pass its unchanged
+   frame to `tide_pick`. Pixel coordinates refer to the original image size.
+   Refresh diagnostics after any edit; never guess a unique part at an
+   ambiguous boundary or infer IDs from palette colors.
+4. Analyze. Keep `unknown` and `unconstrained` distinct from `pass`.
+5. Apply a small transaction with `expected_revision`. Use world-space
    translation when parent transforms would otherwise complicate placement.
-5. Recheck all intended relationships and inspect multiple matched camera views.
-6. Preserve the source scene, transaction, diagnostic evidence and camera when
+6. Recheck all intended relationships and inspect multiple matched camera views.
+7. Preserve the source scene, transaction, diagnostic evidence and camera when
    recording a render result.
 
 Access routes add foot-support, rise/going, continuous-strip support and swept
@@ -35,6 +39,10 @@ transactions, HTTP and real MCP subprocess tests. Run `npm ci --ignore-scripts`
 and `npm run test:studio` when changing editor behavior or its server contract.
 The DOM tests do not prove live browser layout.
 
+`python scripts/replay_pixel_repair_trial.py` replays the recorded pixel-guided
+rail repair through the public tools and verifies that stale frames reject.
+This checks a recorded decision; it does not rerun an LLM or measure a success rate.
+
 `python scripts/agent_benchmark.py` reproduces the deliberately broken stair
 assembly, repairs it through the public API, and saves matched diagnostic views.
 It is a scripted policy, not an LLM success-rate benchmark.
@@ -50,6 +58,13 @@ When changing shared camera math or the Blender camera bridge, run
 `python scripts/check_camera_parity.py --blender blender`. It renders and reopens
 real Blender scenes, compares world rays, and records a small report. Blender is
 optional for the ordinary test suite.
+
+When changing exact diagnostics or their mesh reference, run
+`scripts/check_diagnostic_parity.py` on the saved repaired Blender scene with
+both cameras in `artifacts/visual-diagnostics/`. It compares native rays against
+actual assembly triangles in float64. Keep Blender BVH precision findings and
+full-context traversal limits visible. Overall `unknown` exits 1 even when
+every unambiguous native pixel agrees; never erase ties to obtain a pass.
 
 Keep reports honest about the backend, CPU device, denoising availability,
 sampling resolution, resource budgets and limits of the checks. Keep large
