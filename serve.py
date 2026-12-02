@@ -8,6 +8,7 @@ service is used by the modeler. This preview is not a path-traced render.
 from __future__ import annotations
 
 import argparse
+import base64
 from collections import OrderedDict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import hashlib
@@ -19,9 +20,9 @@ from urllib.parse import urlsplit
 
 import numpy as np
 
-from forge_core import Scene, export_mesh
+from forge_core import Scene, export_mesh, __version__
 from forge_core.preview import render_cpu
-from forge_core.agent import AgentError, analyze_document, apply_transaction, inspect_document, probe_document, tool_definitions
+from forge_core.agent import AgentError, analyze_document, apply_transaction, call_tool, inspect_document, probe_document, tool_definitions
 
 
 HERE = Path(__file__).resolve().parent
@@ -136,7 +137,7 @@ def get_scene(data):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version='TideForge/0.3'
+    server_version=f'TideForge/{__version__}'
 
     def allowed_origin(self):
         host=self.headers.get('Host','')
@@ -213,6 +214,13 @@ class Handler(BaseHTTPRequestHandler):
                 with RENDER_LOCK:
                     result=apply_transaction(scene,payload.get('request'))
                     get_scene(result['scene'])
+                self.send(200,json.dumps(result,allow_nan=False).encode()); return
+            if path in ('/api/diagnostics', '/api/pick'):
+                with RENDER_LOCK:
+                    result,png=call_tool('tide_diagnostics' if path=='/api/diagnostics' else 'tide_pick',payload)
+                if png is not None:
+                    result={**result,'image':{'mime_type':'image/png','encoding':'base64',
+                                             'data':base64.b64encode(png).decode('ascii')}}
                 self.send(200,json.dumps(result,allow_nan=False).encode()); return
             if path=='/api/render':
                 width=int(payload.get('width',320)); height=int(payload.get('height',240))

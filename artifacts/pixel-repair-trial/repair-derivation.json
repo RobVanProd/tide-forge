@@ -1,0 +1,284 @@
+{
+  "selected_pixel": [
+    98,
+    28
+  ],
+  "picked_part": {
+    "id": "upper_deck_rail_front_0_high",
+    "path": "/root/children/3",
+    "role": "guard_rail",
+    "bounds": [
+      [
+        2.8,
+        -0.9968,
+        4.628000000000001
+      ],
+      [
+        3.5,
+        -0.9728,
+        4.652
+      ]
+    ],
+    "bounds_kind": "finite",
+    "exact_box": true
+  },
+  "original_node": {
+    "path": "/root/children/3",
+    "type": "box",
+    "parameters": {
+      "type": "box",
+      "center": [
+        3.15,
+        -0.9848,
+        4.640000000000001
+      ],
+      "size": [
+        0.7,
+        0.024,
+        0.024
+      ],
+      "material": 1,
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "name": "upper_deck_rail_front_0_high"
+    },
+    "editable_fields": [
+      "center",
+      "material",
+      "radius",
+      "rotation",
+      "scale",
+      "size",
+      "translate"
+    ]
+  },
+  "failed_results": [
+    {
+      "id": "lower_to_intake/segment/40/clearance",
+      "type": "route_clearance",
+      "status": "fail",
+      "evidence": {
+        "corridor": {
+          "id": "lower_to_intake/segment/40",
+          "kind": "segment",
+          "route": "lower_to_intake",
+          "index": 40,
+          "start": [
+            3.2,
+            -1.35,
+            4.2975
+          ],
+          "end": [
+            3.2,
+            -0.74,
+            4.2975
+          ],
+          "supports": [
+            "landing_top",
+            "upper_deck"
+          ],
+          "floor_epsilon": 1e-06,
+          "width": 0.3,
+          "headroom": 0.7,
+          "supported_surface_geometry_known": true,
+          "vertices": [
+            [
+              3.35,
+              -1.35,
+              4.2975010000000005
+            ],
+            [
+              3.35,
+              -1.35,
+              4.9975000000000005
+            ],
+            [
+              3.0500000000000003,
+              -1.35,
+              4.2975010000000005
+            ],
+            [
+              3.0500000000000003,
+              -1.35,
+              4.9975000000000005
+            ],
+            [
+              3.35,
+              -0.7399999999999999,
+              4.2975010000000005
+            ],
+            [
+              3.35,
+              -0.7399999999999999,
+              4.9975000000000005
+            ],
+            [
+              3.0500000000000003,
+              -0.7399999999999999,
+              4.2975010000000005
+            ],
+            [
+              3.0500000000000003,
+              -0.7399999999999999,
+              4.9975000000000005
+            ]
+          ],
+          "planes": [
+            {
+              "normal": [
+                -0.0,
+                -1.0,
+                -0.0
+              ],
+              "offset": 1.35
+            },
+            {
+              "normal": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "offset": -0.7399999999999999
+            },
+            {
+              "normal": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "offset": 3.35
+            },
+            {
+              "normal": [
+                -1.0,
+                -0.0,
+                -0.0
+              ],
+              "offset": -3.0500000000000003
+            },
+            {
+              "normal": [
+                -0.0,
+                -0.0,
+                -1.0
+              ],
+              "offset": -4.2975010000000005
+            },
+            {
+              "normal": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "offset": 4.9975000000000005
+            }
+          ]
+        },
+        "blockers": [
+          {
+            "part": "upper_deck_rail_front_0_high",
+            "component_index": 0,
+            "status": "fail",
+            "maximum_separating_axis_gap": -0.25680000000000014,
+            "axis": [
+              0.0,
+              1.0,
+              -0.0
+            ],
+            "roundoff_allowance": 1.4203749287844404e-13,
+            "tolerance": 1e-06
+          }
+        ],
+        "unresolved": [],
+        "method": "complete convex separating-axis test for transformed boxes"
+      },
+      "message": "A named part blocks the route or available geometry cannot settle clearance",
+      "domain": "access"
+    }
+  ],
+  "reference_short_mid_rail": {
+    "id": "upper_deck_rail_front_0_mid",
+    "path": "/root/children/2",
+    "role": "guard_rail",
+    "bounds": [
+      [
+        2.8,
+        -0.9968,
+        4.458000000000001
+      ],
+      [
+        2.8999999999999995,
+        -0.9728,
+        4.482
+      ]
+    ],
+    "bounds_kind": "finite",
+    "exact_box": true
+  },
+  "reference_posts": [
+    {
+      "id": "upper_deck_post_front_0_00",
+      "path": "/root/children/4",
+      "role": "guard_post",
+      "bounds": [
+        [
+          2.788,
+          -0.9968,
+          4.28
+        ],
+        [
+          2.812,
+          -0.9728,
+          4.64
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": true
+    },
+    {
+      "id": "upper_deck_post_front_0_01",
+      "path": "/root/children/5",
+      "role": "guard_post",
+      "bounds": [
+        [
+          2.888,
+          -0.9968,
+          4.28
+        ],
+        [
+          2.912,
+          -0.9728,
+          4.64
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": true
+    }
+  ],
+  "derivation": {
+    "method": "Match the high rail x span to the existing mid rail and the two post centers, preserving its other dimensions and coordinates. Values rounded to 12 decimal places, far below the declared 1e-6 tolerance.",
+    "new_x_bounds": [
+      2.8,
+      2.8999999999999995
+    ],
+    "new_center": [
+      2.85,
+      -0.9848,
+      4.640000000000001
+    ],
+    "new_size": [
+      0.1,
+      0.024,
+      0.024
+    ],
+    "route_x_bounds": [
+      3.05,
+      3.35
+    ],
+    "x_clearance_to_route": 0.15
+  },
+  "candidate_number": 1
+}

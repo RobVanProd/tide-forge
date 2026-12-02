@@ -1,10 +1,14 @@
 # Tide Forge agent tools
 
-Version 0.3 extends the public **inspect → analyze → edit → recheck → render** loop
-with walking-route checks and exact box geometry in the Tide Engine showcase.
-It exposes the same functions through Python, a JSON CLI, local HTTP, and a
-stdio MCP server. The browser editor remains usable; an agent does not need to
-click its controls or rewrite the whole scene to change one part.
+Version 0.4 adds part, depth, normal and status diagnostics plus revision-bound
+pixel picking to the **inspect → analyze → edit → recheck → render** loop.
+Seven tools are available through Python, a JSON CLI, local HTTP and a stdio
+MCP server. An agent can connect a visible surface to the named part it can edit,
+then recheck the existing spatial and walking-route constraints.
+
+Exact visual diagnostics cover fully declared native box assemblies. Unsupported
+or incomplete geometry remains unknown, and tied boundaries remain ambiguous.
+See [visual diagnostics](VISUAL_DIAGNOSTICS.md) for the scope and recorded evidence.
 
 ## Start here
 
@@ -32,6 +36,13 @@ The benchmark saves its repair, full evidence and matched images in
 | `tide_probe` | `probe_document(scene, points)` | World-space point samples, signed field values, inside flags and material IDs |
 | `tide_edit` | `apply_transaction(scene, request)` | New scene, new revision, changed parameter values and post-edit analysis; input remains unchanged |
 | `tide_preview` | `preview_document(scene, ...)` | Deterministic CPU PNG plus exact resolved camera, revision, hits, unresolved rays and timing |
+| `tide_diagnostics` | `diagnostic_preview_document(scene, ...)` | One part/depth/normal/status PNG plus ID mappings, coverage, camera and immutable frame metadata |
+| `tide_pick` | `pick_document(scene, frame, pixel)` | Finite JSON with exact part/component, surface point, ray depth and normal, or explicit background/ambiguous/unknown status |
+
+For numeric Python access, `diagnostics_document(scene, ...)` returns
+`(buffers, metadata)`. The buffers contain part IDs, component IDs, depth, normals,
+status and candidate counts. `diagnostic_preview_document` returns `(png, metadata)`;
+its `channel` is `parts` (default), `depth`, `normals` or `status`.
 
 Every call takes a complete scene value. Tools are stateless: there is no hidden
 active project, shared selection or background scene mutation. The MCP and HTTP
@@ -51,8 +62,8 @@ Configure an MCP client to launch that Python executable with the absolute
 dependencies are installed. The server implements MCP **2025-06-18** stdio,
 initialization, ping, `tools/list` and `tools/call`. It does not implement a
 Streamable HTTP MCP endpoint. Messages are newline-delimited JSON-RPC; stdout is
-reserved for protocol data. Preview replies include a real PNG image content
-block and JSON metadata. Ordinary tool results include both structured JSON
+reserved for protocol data. Preview and diagnostic replies include a real PNG
+image content block and JSON metadata. Ordinary tool results include both structured JSON
 and its text representation.
 
 The protocol follows the official [stdio transport](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports),
@@ -274,15 +285,63 @@ original camera. Preview shading and sampled mesh rendering still differ.
 `unresolved_rays` counts preview rays that exhausted the step budget; a preview
 image alone is not proof of complete geometry.
 
+## Connect an image pixel to an editable part
+
+```bash
+python -m forge_core diagnose examples/tide_access_repaired.json \
+  --output-prefix artifacts/local/access --view iso --width 256 --height 192
+python -m forge_core pick examples/tide_access_repaired.json \
+  --frame artifacts/local/access.diagnostics.json --pixel 128 96
+```
+
+`diagnose` writes four display PNGs, lossless numeric buffers and a JSON manifest.
+`pick` accepts that manifest or its standalone `frame` object. The example pixel
+is a coordinate, not a promised hit: inspect the returned status.
+The CLI permits up to 8 MiB for `pick --frame` because component mappings can
+make a manifest large; other CLI JSON inputs retain the 1 MiB file limit.
+Agent scene values still have the separate 512 KiB compact-JSON limit.
+
+Frames contain `version`, `revision`, `camera`, `width`, `height` and `id`.
+Use them unchanged. The ID hashes the other frame fields; a stale scene revision
+returns `stale_revision`, and a changed frame checksum returns `invalid_frame`.
+The tool recomputes the selected ray against the current geometry. It does not
+read colors from an image or trust cached buffer values.
+
+Pixels are integer `[x, y]` coordinates from the image's top-left corner; rays
+pass through `(x + 0.5, y + 0.5)`. A unique `hit` includes `part_id`, `path`,
+`component_id`, `point`, `depth` and `normal`. An `ambiguous` result retains
+candidate evidence but sets unique identity and normal fields to null.
+Unsupported or undeclared geometry makes coverage unknown for the whole frame.
+The [diagnostics guide](VISUAL_DIAGNOSTICS.md) defines buffer semantics and limits.
+
+The [recorded pixel-to-repair trial](../artifacts/pixel-repair-trial/rationale.md)
+uses these commands to identify a blocked-entry rail, derive one guarded edit
+and pass all 223 checks while preserving 199 unrelated parts. The
+[independent replay](../artifacts/visual-diagnostics/pixel-repair-replay.json)
+also verifies stale-frame rejection. This is one recorded agent decision, not
+a repair success-rate estimate.
+
 ## Local HTTP
 
 Start `python serve.py`. In addition to the existing routes, the loopback
-service exposes GET `/api/tools` and POST `/api/inspect`, `/api/analyze`,
-`/api/probe`, `/api/edit`. All POST bodies contain `scene`; analyze optionally
-accepts `resolution`, probe accepts `points`, and edit accepts `request`.
-The existing `/api/render` PNG route accepts the shared camera contract.
-A stale edit returns HTTP 409. The existing Host/Origin, body-size, CPU work
-and local-file protections remain in force.
+service exposes GET `/api/tools` and the following POST routes. Every POST body
+contains the complete `scene` value.
+
+| Route | Additional request fields | Response |
+| --- | --- | --- |
+| `/api/inspect` | None | Node and part inventory, intent and revision |
+| `/api/analyze` | Optional `resolution` | Spatial and access analysis |
+| `/api/probe` | `points` | Field samples |
+| `/api/edit` | `request` | New scene, revision and post-edit analysis |
+| `/api/diagnostics` | Optional `camera` or `view`, `width`, `height`, `channel` | Diagnostic metadata and a base64 PNG |
+| `/api/pick` | Unchanged `frame` and integer `pixel: [x, y]` | Finite JSON hit evidence |
+
+`/api/diagnostics` uses the same arguments as `tide_diagnostics`. Its `image`
+object contains `mime_type: "image/png"`, `encoding: "base64"` and `data`.
+The existing `/api/render` route returns a PNG directly and accepts the shared
+camera contract. Stale edits and picks return HTTP 409. Other tool validation
+failures return HTTP 400. Host/Origin, body-size, CPU work and local-file protections
+remain in force, including the studio's stricter graph limits.
 
 ## Budgets and next work
 
@@ -290,15 +349,24 @@ Scenes: 512 KiB compact JSON. Edits: 128 operations. Assembly: 256 named parts
 and 256 constraints. Spatial resolution: 8–64 cells per axis within each pair's
 overlap enclosure, at most 2 million sample positions and 32 million expanded
 primitive evaluations in a call. Agent preview: 480,000 pixels, 256 primitive
-evaluations per sample and 12 million pixel × primitive work. MCP transport:
+evaluations per sample and 12 million pixel × primitive work. Public diagnostic
+frames: width 64–960, height 64–720, at most 480,000 pixels. The diagnostic kernel
+also caps work at 4,096 box components and 67,108,864 ray-box tests; its direct
+low-level limit is 1,048,576 pixels, with each dimension between 1 and 2,048.
+MCP transport:
 1 MiB per input line. The interactive HTTP renderer retains its 128-primitive
 budget. Use a small agent preview, such as 256 × 192, for the 200-part showcase
 assembly. Access: eight routes, 512 total stations, 4,096 box components, and
 50,000 narrow-phase box-pair tests. Exhausted proof budgets stay unknown.
 The native kernel retains its own depth/expansion limits.
 
-Next useful extensions are broader exact shape support, independently named
-array occurrences, image-space part IDs and collision overlays, controlled
-lights/materials, and load-path checks. The Tide Engine service access now uses
-the shared representation; its shell and machinery still use the bespoke build.
-Run the explicit full-context gate when checking those surrounding Blender meshes.
+Part IDs, surface buffers and guarded pixel picking are implemented for complete
+native box assemblies. Next work includes broader exact shape support,
+independently editable array occurrences, collision/witness overlays, controlled
+lights/materials and load-path checks. Array components have diagnostic identity
+now; editing their shared prototype still changes the repeated geometry.
+
+The Tide Engine service access uses the shared representation; its shell and
+machinery still use the bespoke build. Run the explicit full-context gate when
+checking those surrounding Blender meshes. Native diagnostic coverage alone
+does not establish visibility through unregistered Blender geometry.

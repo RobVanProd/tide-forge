@@ -1,0 +1,4189 @@
+{
+  "api_version": 1,
+  "revision": "31dfa0dbbcf5a0e22bd51b9da4cbaa931ad774bc23a9aa1435758fb234ebc278",
+  "camera": {
+    "position": [
+      8.1,
+      -13.8,
+      8.0
+    ],
+    "target": [
+      4.15,
+      -1.45,
+      2.95
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "fov_y_degrees": 21.23931055231027,
+    "projection": "perspective"
+  },
+  "width": 256,
+  "height": 192,
+  "backend": "analytic_affine_box_union",
+  "geometry_status": "exact",
+  "coverage": {
+    "status": "complete",
+    "issues": []
+  },
+  "parts": [
+    {
+      "index": 1,
+      "id": "bottom_guard_front_high",
+      "path": "/root/children/161",
+      "role": "guard_rail",
+      "color": [
+        178,
+        108,
+        114
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 2,
+      "id": "bottom_guard_front_mid",
+      "path": "/root/children/160",
+      "role": "guard_rail",
+      "color": [
+        125,
+        100,
+        110
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 3,
+      "id": "bottom_guard_front_post_0",
+      "path": "/root/children/162",
+      "role": "guard_post",
+      "color": [
+        68,
+        146,
+        128
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 4,
+      "id": "bottom_guard_front_post_1",
+      "path": "/root/children/163",
+      "role": "guard_post",
+      "color": [
+        147,
+        224,
+        191
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 5,
+      "id": "bottom_guard_rear_high",
+      "path": "/root/children/165",
+      "role": "guard_rail",
+      "color": [
+        77,
+        214,
+        90
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 6,
+      "id": "bottom_guard_rear_mid",
+      "path": "/root/children/164",
+      "role": "guard_rail",
+      "color": [
+        127,
+        158,
+        94
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 7,
+      "id": "bottom_guard_rear_post_0",
+      "path": "/root/children/166",
+      "role": "guard_post",
+      "color": [
+        150,
+        166,
+        158
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 8,
+      "id": "bottom_guard_rear_post_1",
+      "path": "/root/children/167",
+      "role": "guard_post",
+      "color": [
+        141,
+        112,
+        151
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 9,
+      "id": "flight_01_handrail_front",
+      "path": "/root/children/107",
+      "role": "guard_rail",
+      "color": [
+        150,
+        74,
+        105
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 10,
+      "id": "flight_01_handrail_rear",
+      "path": "/root/children/116",
+      "role": "guard_rail",
+      "color": [
+        207,
+        110,
+        214
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 11,
+      "id": "flight_01_post_front_00",
+      "path": "/root/children/108",
+      "role": "guard_post",
+      "color": [
+        84,
+        166,
+        143
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 12,
+      "id": "flight_01_post_front_03",
+      "path": "/root/children/109",
+      "role": "guard_post",
+      "color": [
+        85,
+        182,
+        75
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 13,
+      "id": "flight_01_post_front_06",
+      "path": "/root/children/110",
+      "role": "guard_post",
+      "color": [
+        76,
+        141,
+        134
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 14,
+      "id": "flight_01_post_front_09",
+      "path": "/root/children/111",
+      "role": "guard_post",
+      "color": [
+        208,
+        102,
+        111
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 15,
+      "id": "flight_01_post_front_12",
+      "path": "/root/children/112",
+      "role": "guard_post",
+      "color": [
+        85,
+        127,
+        136
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 16,
+      "id": "flight_01_post_front_15",
+      "path": "/root/children/113",
+      "role": "guard_post",
+      "color": [
+        96,
+        116,
+        81
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 17,
+      "id": "flight_01_post_front_17",
+      "path": "/root/children/114",
+      "role": "guard_post",
+      "color": [
+        107,
+        92,
+        95
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 18,
+      "id": "flight_01_post_rear_00",
+      "path": "/root/children/117",
+      "role": "guard_post",
+      "color": [
+        132,
+        216,
+        112
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 19,
+      "id": "flight_01_post_rear_03",
+      "path": "/root/children/118",
+      "role": "guard_post",
+      "color": [
+        112,
+        130,
+        128
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 20,
+      "id": "flight_01_post_rear_06",
+      "path": "/root/children/119",
+      "role": "guard_post",
+      "color": [
+        110,
+        170,
+        238
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 21,
+      "id": "flight_01_post_rear_09",
+      "path": "/root/children/120",
+      "role": "guard_post",
+      "color": [
+        64,
+        209,
+        94
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 22,
+      "id": "flight_01_post_rear_12",
+      "path": "/root/children/121",
+      "role": "guard_post",
+      "color": [
+        170,
+        205,
+        125
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 23,
+      "id": "flight_01_post_rear_15",
+      "path": "/root/children/122",
+      "role": "guard_post",
+      "color": [
+        95,
+        128,
+        209
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 24,
+      "id": "flight_01_post_rear_17",
+      "path": "/root/children/123",
+      "role": "guard_post",
+      "color": [
+        84,
+        135,
+        164
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 25,
+      "id": "flight_01_stringer_front",
+      "path": "/root/children/106",
+      "role": "stair_stringer",
+      "color": [
+        186,
+        111,
+        101
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 26,
+      "id": "flight_01_stringer_rear",
+      "path": "/root/children/115",
+      "role": "stair_stringer",
+      "color": [
+        80,
+        158,
+        92
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 27,
+      "id": "flight_19_handrail_front",
+      "path": "/root/children/143",
+      "role": "guard_rail",
+      "color": [
+        191,
+        90,
+        186
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 28,
+      "id": "flight_19_handrail_rear",
+      "path": "/root/children/152",
+      "role": "guard_rail",
+      "color": [
+        64,
+        225,
+        142
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 29,
+      "id": "flight_19_post_front_00",
+      "path": "/root/children/144",
+      "role": "guard_post",
+      "color": [
+        116,
+        136,
+        142
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 30,
+      "id": "flight_19_post_front_03",
+      "path": "/root/children/145",
+      "role": "guard_post",
+      "color": [
+        172,
+        80,
+        222
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 31,
+      "id": "flight_19_post_front_06",
+      "path": "/root/children/146",
+      "role": "guard_post",
+      "color": [
+        224,
+        110,
+        167
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 32,
+      "id": "flight_19_post_front_09",
+      "path": "/root/children/147",
+      "role": "guard_post",
+      "color": [
+        160,
+        219,
+        121
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 33,
+      "id": "flight_19_post_front_12",
+      "path": "/root/children/148",
+      "role": "guard_post",
+      "color": [
+        101,
+        115,
+        143
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 34,
+      "id": "flight_19_post_front_15",
+      "path": "/root/children/149",
+      "role": "guard_post",
+      "color": [
+        130,
+        126,
+        231
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 35,
+      "id": "flight_19_post_front_17",
+      "path": "/root/children/150",
+      "role": "guard_post",
+      "color": [
+        98,
+        181,
+        166
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 36,
+      "id": "flight_19_post_rear_00",
+      "path": "/root/children/153",
+      "role": "guard_post",
+      "color": [
+        97,
+        228,
+        232
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 37,
+      "id": "flight_19_post_rear_03",
+      "path": "/root/children/154",
+      "role": "guard_post",
+      "color": [
+        96,
+        76,
+        160
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 38,
+      "id": "flight_19_post_rear_06",
+      "path": "/root/children/155",
+      "role": "guard_post",
+      "color": [
+        147,
+        139,
+        142
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 39,
+      "id": "flight_19_post_rear_09",
+      "path": "/root/children/156",
+      "role": "guard_post",
+      "color": [
+        124,
+        227,
+        226
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 40,
+      "id": "flight_19_post_rear_12",
+      "path": "/root/children/157",
+      "role": "guard_post",
+      "color": [
+        191,
+        199,
+        165
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 41,
+      "id": "flight_19_post_rear_15",
+      "path": "/root/children/158",
+      "role": "guard_post",
+      "color": [
+        68,
+        158,
+        127
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 42,
+      "id": "flight_19_post_rear_17",
+      "path": "/root/children/159",
+      "role": "guard_post",
+      "color": [
+        225,
+        82,
+        123
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 43,
+      "id": "flight_19_stringer_front",
+      "path": "/root/children/142",
+      "role": "stair_stringer",
+      "color": [
+        192,
+        96,
+        230
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 44,
+      "id": "flight_19_stringer_rear",
+      "path": "/root/children/151",
+      "role": "stair_stringer",
+      "color": [
+        90,
+        122,
+        114
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 45,
+      "id": "landing_bottom",
+      "path": "/root/children/73",
+      "role": "landing",
+      "color": [
+        103,
+        95,
+        97
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 46,
+      "id": "landing_bottom_support_0",
+      "path": "/root/children/74",
+      "role": "landing_support",
+      "color": [
+        113,
+        117,
+        130
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 47,
+      "id": "landing_bottom_support_1",
+      "path": "/root/children/75",
+      "role": "landing_support",
+      "color": [
+        120,
+        84,
+        144
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 48,
+      "id": "landing_bottom_support_2",
+      "path": "/root/children/76",
+      "role": "landing_support",
+      "color": [
+        98,
+        69,
+        231
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 49,
+      "id": "landing_bottom_support_3",
+      "path": "/root/children/77",
+      "role": "landing_support",
+      "color": [
+        77,
+        209,
+        72
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 50,
+      "id": "landing_mid",
+      "path": "/root/children/78",
+      "role": "landing",
+      "color": [
+        87,
+        204,
+        215
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 51,
+      "id": "landing_mid_support_0",
+      "path": "/root/children/79",
+      "role": "landing_support",
+      "color": [
+        180,
+        98,
+        131
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 52,
+      "id": "landing_mid_support_1",
+      "path": "/root/children/80",
+      "role": "landing_support",
+      "color": [
+        226,
+        177,
+        141
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 53,
+      "id": "landing_mid_support_2",
+      "path": "/root/children/81",
+      "role": "landing_support",
+      "color": [
+        73,
+        114,
+        118
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 54,
+      "id": "landing_mid_support_3",
+      "path": "/root/children/82",
+      "role": "landing_support",
+      "color": [
+        145,
+        109,
+        209
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 55,
+      "id": "landing_top",
+      "path": "/root/children/83",
+      "role": "landing",
+      "color": [
+        164,
+        93,
+        78
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 56,
+      "id": "landing_top_support_0",
+      "path": "/root/children/84",
+      "role": "landing_support",
+      "color": [
+        147,
+        138,
+        70
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 57,
+      "id": "landing_top_support_1",
+      "path": "/root/children/85",
+      "role": "landing_support",
+      "color": [
+        134,
+        147,
+        82
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 58,
+      "id": "landing_top_support_2",
+      "path": "/root/children/86",
+      "role": "landing_support",
+      "color": [
+        112,
+        79,
+        158
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 59,
+      "id": "landing_top_support_3",
+      "path": "/root/children/87",
+      "role": "landing_support",
+      "color": [
+        204,
+        175,
+        196
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 60,
+      "id": "lower_deck",
+      "path": "/root/children/32",
+      "role": "walking_deck",
+      "color": [
+        106,
+        66,
+        158
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 61,
+      "id": "lower_deck_edge_front",
+      "path": "/root/children/33",
+      "role": "edge_beam",
+      "color": [
+        228,
+        172,
+        115
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 62,
+      "id": "lower_deck_edge_rear",
+      "path": "/root/children/53",
+      "role": "edge_beam",
+      "color": [
+        179,
+        131,
+        148
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 63,
+      "id": "lower_deck_post_front_0_00",
+      "path": "/root/children/36",
+      "role": "guard_post",
+      "color": [
+        80,
+        235,
+        147
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 64,
+      "id": "lower_deck_post_front_0_01",
+      "path": "/root/children/37",
+      "role": "guard_post",
+      "color": [
+        151,
+        158,
+        74
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 65,
+      "id": "lower_deck_post_front_0_02",
+      "path": "/root/children/38",
+      "role": "guard_post",
+      "color": [
+        220,
+        111,
+        119
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 66,
+      "id": "lower_deck_post_front_0_03",
+      "path": "/root/children/39",
+      "role": "guard_post",
+      "color": [
+        164,
+        157,
+        80
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 67,
+      "id": "lower_deck_post_front_0_04",
+      "path": "/root/children/40",
+      "role": "guard_post",
+      "color": [
+        120,
+        106,
+        99
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 68,
+      "id": "lower_deck_post_front_0_05",
+      "path": "/root/children/41",
+      "role": "guard_post",
+      "color": [
+        83,
+        77,
+        177
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 69,
+      "id": "lower_deck_post_front_0_06",
+      "path": "/root/children/42",
+      "role": "guard_post",
+      "color": [
+        162,
+        182,
+        76
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 70,
+      "id": "lower_deck_post_front_0_07",
+      "path": "/root/children/43",
+      "role": "guard_post",
+      "color": [
+        169,
+        177,
+        197
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 71,
+      "id": "lower_deck_post_front_0_08",
+      "path": "/root/children/44",
+      "role": "guard_post",
+      "color": [
+        131,
+        179,
+        208
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 72,
+      "id": "lower_deck_post_front_0_09",
+      "path": "/root/children/45",
+      "role": "guard_post",
+      "color": [
+        175,
+        68,
+        125
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 73,
+      "id": "lower_deck_post_front_0_10",
+      "path": "/root/children/46",
+      "role": "guard_post",
+      "color": [
+        206,
+        225,
+        208
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 74,
+      "id": "lower_deck_post_front_0_11",
+      "path": "/root/children/47",
+      "role": "guard_post",
+      "color": [
+        92,
+        172,
+        84
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 75,
+      "id": "lower_deck_post_front_0_12",
+      "path": "/root/children/48",
+      "role": "guard_post",
+      "color": [
+        196,
+        118,
+        189
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 76,
+      "id": "lower_deck_post_front_0_13",
+      "path": "/root/children/49",
+      "role": "guard_post",
+      "color": [
+        174,
+        131,
+        108
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 77,
+      "id": "lower_deck_post_front_0_14",
+      "path": "/root/children/50",
+      "role": "guard_post",
+      "color": [
+        211,
+        223,
+        126
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 78,
+      "id": "lower_deck_post_front_0_15",
+      "path": "/root/children/51",
+      "role": "guard_post",
+      "color": [
+        106,
+        156,
+        114
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 79,
+      "id": "lower_deck_post_front_0_16",
+      "path": "/root/children/52",
+      "role": "guard_post",
+      "color": [
+        94,
+        146,
+        136
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 80,
+      "id": "lower_deck_post_rear_0_00",
+      "path": "/root/children/56",
+      "role": "guard_post",
+      "color": [
+        209,
+        147,
+        73
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 81,
+      "id": "lower_deck_post_rear_0_01",
+      "path": "/root/children/57",
+      "role": "guard_post",
+      "color": [
+        124,
+        90,
+        164
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 82,
+      "id": "lower_deck_post_rear_0_02",
+      "path": "/root/children/58",
+      "role": "guard_post",
+      "color": [
+        119,
+        161,
+        108
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 83,
+      "id": "lower_deck_post_rear_0_03",
+      "path": "/root/children/59",
+      "role": "guard_post",
+      "color": [
+        212,
+        215,
+        203
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 84,
+      "id": "lower_deck_post_rear_0_04",
+      "path": "/root/children/60",
+      "role": "guard_post",
+      "color": [
+        65,
+        185,
+        119
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 85,
+      "id": "lower_deck_post_rear_0_05",
+      "path": "/root/children/61",
+      "role": "guard_post",
+      "color": [
+        88,
+        64,
+        69
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 86,
+      "id": "lower_deck_post_rear_0_06",
+      "path": "/root/children/62",
+      "role": "guard_post",
+      "color": [
+        136,
+        66,
+        209
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 87,
+      "id": "lower_deck_post_rear_0_07",
+      "path": "/root/children/63",
+      "role": "guard_post",
+      "color": [
+        135,
+        172,
+        170
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 88,
+      "id": "lower_deck_post_rear_0_08",
+      "path": "/root/children/64",
+      "role": "guard_post",
+      "color": [
+        68,
+        133,
+        89
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 89,
+      "id": "lower_deck_post_rear_0_09",
+      "path": "/root/children/65",
+      "role": "guard_post",
+      "color": [
+        190,
+        81,
+        143
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 90,
+      "id": "lower_deck_post_rear_0_10",
+      "path": "/root/children/66",
+      "role": "guard_post",
+      "color": [
+        93,
+        70,
+        118
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 91,
+      "id": "lower_deck_post_rear_0_11",
+      "path": "/root/children/67",
+      "role": "guard_post",
+      "color": [
+        95,
+        83,
+        233
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 92,
+      "id": "lower_deck_post_rear_0_12",
+      "path": "/root/children/68",
+      "role": "guard_post",
+      "color": [
+        81,
+        164,
+        232
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 93,
+      "id": "lower_deck_post_rear_0_13",
+      "path": "/root/children/69",
+      "role": "guard_post",
+      "color": [
+        205,
+        98,
+        121
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 94,
+      "id": "lower_deck_post_rear_0_14",
+      "path": "/root/children/70",
+      "role": "guard_post",
+      "color": [
+        81,
+        77,
+        111
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 95,
+      "id": "lower_deck_post_rear_0_15",
+      "path": "/root/children/71",
+      "role": "guard_post",
+      "color": [
+        66,
+        181,
+        168
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 96,
+      "id": "lower_deck_post_rear_0_16",
+      "path": "/root/children/72",
+      "role": "guard_post",
+      "color": [
+        140,
+        73,
+        123
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 97,
+      "id": "lower_deck_rail_front_0_high",
+      "path": "/root/children/35",
+      "role": "guard_rail",
+      "color": [
+        103,
+        112,
+        153
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 98,
+      "id": "lower_deck_rail_front_0_mid",
+      "path": "/root/children/34",
+      "role": "guard_rail",
+      "color": [
+        64,
+        227,
+        85
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 99,
+      "id": "lower_deck_rail_rear_0_high",
+      "path": "/root/children/55",
+      "role": "guard_rail",
+      "color": [
+        164,
+        115,
+        124
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 100,
+      "id": "lower_deck_rail_rear_0_mid",
+      "path": "/root/children/54",
+      "role": "guard_rail",
+      "color": [
+        193,
+        131,
+        111
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 101,
+      "id": "mid_guard_front_high",
+      "path": "/root/children/169",
+      "role": "guard_rail",
+      "color": [
+        108,
+        72,
+        134
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 102,
+      "id": "mid_guard_front_mid",
+      "path": "/root/children/168",
+      "role": "guard_rail",
+      "color": [
+        118,
+        101,
+        120
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 103,
+      "id": "mid_guard_front_post_0",
+      "path": "/root/children/170",
+      "role": "guard_post",
+      "color": [
+        102,
+        73,
+        100
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 104,
+      "id": "mid_guard_front_post_1",
+      "path": "/root/children/171",
+      "role": "guard_post",
+      "color": [
+        236,
+        199,
+        176
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 105,
+      "id": "mid_guard_inner_high",
+      "path": "/root/children/181",
+      "role": "guard_rail",
+      "color": [
+        64,
+        130,
+        90
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 106,
+      "id": "mid_guard_inner_mid",
+      "path": "/root/children/180",
+      "role": "guard_rail",
+      "color": [
+        181,
+        137,
+        99
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 107,
+      "id": "mid_guard_inner_post_0",
+      "path": "/root/children/182",
+      "role": "guard_post",
+      "color": [
+        237,
+        68,
+        69
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 108,
+      "id": "mid_guard_inner_post_1",
+      "path": "/root/children/183",
+      "role": "guard_post",
+      "color": [
+        67,
+        115,
+        108
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 109,
+      "id": "mid_guard_outer_high",
+      "path": "/root/children/173",
+      "role": "guard_rail",
+      "color": [
+        150,
+        68,
+        224
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 110,
+      "id": "mid_guard_outer_mid",
+      "path": "/root/children/172",
+      "role": "guard_rail",
+      "color": [
+        117,
+        129,
+        90
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 111,
+      "id": "mid_guard_outer_post_0",
+      "path": "/root/children/174",
+      "role": "guard_post",
+      "color": [
+        135,
+        101,
+        199
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 112,
+      "id": "mid_guard_outer_post_1",
+      "path": "/root/children/175",
+      "role": "guard_post",
+      "color": [
+        126,
+        103,
+        159
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 113,
+      "id": "mid_guard_rear_high",
+      "path": "/root/children/177",
+      "role": "guard_rail",
+      "color": [
+        115,
+        86,
+        68
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 114,
+      "id": "mid_guard_rear_mid",
+      "path": "/root/children/176",
+      "role": "guard_rail",
+      "color": [
+        220,
+        102,
+        141
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 115,
+      "id": "mid_guard_rear_post_0",
+      "path": "/root/children/178",
+      "role": "guard_post",
+      "color": [
+        112,
+        130,
+        143
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 116,
+      "id": "mid_guard_rear_post_1",
+      "path": "/root/children/179",
+      "role": "guard_post",
+      "color": [
+        116,
+        164,
+        129
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 117,
+      "id": "top_guard_east_return_high",
+      "path": "/root/children/193",
+      "role": "guard_rail",
+      "color": [
+        156,
+        153,
+        133
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 118,
+      "id": "top_guard_east_return_mid",
+      "path": "/root/children/192",
+      "role": "guard_rail",
+      "color": [
+        131,
+        112,
+        70
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 119,
+      "id": "top_guard_east_return_post_0",
+      "path": "/root/children/194",
+      "role": "guard_post",
+      "color": [
+        70,
+        111,
+        168
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 120,
+      "id": "top_guard_east_return_post_1",
+      "path": "/root/children/195",
+      "role": "guard_post",
+      "color": [
+        145,
+        233,
+        150
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 121,
+      "id": "top_guard_south_high",
+      "path": "/root/children/189",
+      "role": "guard_rail",
+      "color": [
+        111,
+        107,
+        223
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 122,
+      "id": "top_guard_south_mid",
+      "path": "/root/children/188",
+      "role": "guard_rail",
+      "color": [
+        164,
+        218,
+        149
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 123,
+      "id": "top_guard_south_post_0",
+      "path": "/root/children/190",
+      "role": "guard_post",
+      "color": [
+        157,
+        143,
+        119
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 124,
+      "id": "top_guard_south_post_1",
+      "path": "/root/children/191",
+      "role": "guard_post",
+      "color": [
+        87,
+        178,
+        66
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 125,
+      "id": "top_guard_west_high",
+      "path": "/root/children/185",
+      "role": "guard_rail",
+      "color": [
+        88,
+        176,
+        167
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 126,
+      "id": "top_guard_west_mid",
+      "path": "/root/children/184",
+      "role": "guard_rail",
+      "color": [
+        98,
+        74,
+        79
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 127,
+      "id": "top_guard_west_post_0",
+      "path": "/root/children/186",
+      "role": "guard_post",
+      "color": [
+        239,
+        209,
+        114
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 128,
+      "id": "top_guard_west_post_1",
+      "path": "/root/children/187",
+      "role": "guard_post",
+      "color": [
+        111,
+        135,
+        72
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 129,
+      "id": "tread_01",
+      "path": "/root/children/88",
+      "role": "stair_tread",
+      "color": [
+        103,
+        88,
+        76
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 130,
+      "id": "tread_02",
+      "path": "/root/children/89",
+      "role": "stair_tread",
+      "color": [
+        110,
+        199,
+        193
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 131,
+      "id": "tread_03",
+      "path": "/root/children/90",
+      "role": "stair_tread",
+      "color": [
+        156,
+        94,
+        226
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 132,
+      "id": "tread_04",
+      "path": "/root/children/91",
+      "role": "stair_tread",
+      "color": [
+        100,
+        75,
+        111
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 133,
+      "id": "tread_05",
+      "path": "/root/children/92",
+      "role": "stair_tread",
+      "color": [
+        105,
+        137,
+        107
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 134,
+      "id": "tread_06",
+      "path": "/root/children/93",
+      "role": "stair_tread",
+      "color": [
+        77,
+        119,
+        193
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 135,
+      "id": "tread_07",
+      "path": "/root/children/94",
+      "role": "stair_tread",
+      "color": [
+        144,
+        162,
+        115
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 136,
+      "id": "tread_08",
+      "path": "/root/children/95",
+      "role": "stair_tread",
+      "color": [
+        138,
+        143,
+        111
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 137,
+      "id": "tread_09",
+      "path": "/root/children/96",
+      "role": "stair_tread",
+      "color": [
+        83,
+        94,
+        69
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 138,
+      "id": "tread_10",
+      "path": "/root/children/97",
+      "role": "stair_tread",
+      "color": [
+        209,
+        152,
+        132
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 139,
+      "id": "tread_11",
+      "path": "/root/children/98",
+      "role": "stair_tread",
+      "color": [
+        88,
+        66,
+        74
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 140,
+      "id": "tread_12",
+      "path": "/root/children/99",
+      "role": "stair_tread",
+      "color": [
+        155,
+        81,
+        158
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 141,
+      "id": "tread_13",
+      "path": "/root/children/100",
+      "role": "stair_tread",
+      "color": [
+        128,
+        165,
+        138
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 142,
+      "id": "tread_14",
+      "path": "/root/children/101",
+      "role": "stair_tread",
+      "color": [
+        159,
+        98,
+        78
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 143,
+      "id": "tread_15",
+      "path": "/root/children/102",
+      "role": "stair_tread",
+      "color": [
+        212,
+        99,
+        108
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 144,
+      "id": "tread_16",
+      "path": "/root/children/103",
+      "role": "stair_tread",
+      "color": [
+        95,
+        87,
+        82
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 145,
+      "id": "tread_17",
+      "path": "/root/children/104",
+      "role": "stair_tread",
+      "color": [
+        214,
+        121,
+        218
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 146,
+      "id": "tread_18",
+      "path": "/root/children/105",
+      "role": "stair_tread",
+      "color": [
+        125,
+        96,
+        136
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 147,
+      "id": "tread_19",
+      "path": "/root/children/124",
+      "role": "stair_tread",
+      "color": [
+        142,
+        90,
+        106
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 148,
+      "id": "tread_20",
+      "path": "/root/children/125",
+      "role": "stair_tread",
+      "color": [
+        157,
+        116,
+        237
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 149,
+      "id": "tread_21",
+      "path": "/root/children/126",
+      "role": "stair_tread",
+      "color": [
+        97,
+        98,
+        174
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 150,
+      "id": "tread_22",
+      "path": "/root/children/127",
+      "role": "stair_tread",
+      "color": [
+        221,
+        133,
+        102
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 151,
+      "id": "tread_23",
+      "path": "/root/children/128",
+      "role": "stair_tread",
+      "color": [
+        70,
+        104,
+        128
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 152,
+      "id": "tread_24",
+      "path": "/root/children/129",
+      "role": "stair_tread",
+      "color": [
+        114,
+        69,
+        196
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 153,
+      "id": "tread_25",
+      "path": "/root/children/130",
+      "role": "stair_tread",
+      "color": [
+        101,
+        103,
+        97
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 154,
+      "id": "tread_26",
+      "path": "/root/children/131",
+      "role": "stair_tread",
+      "color": [
+        90,
+        69,
+        103
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 155,
+      "id": "tread_27",
+      "path": "/root/children/132",
+      "role": "stair_tread",
+      "color": [
+        81,
+        88,
+        166
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 156,
+      "id": "tread_28",
+      "path": "/root/children/133",
+      "role": "stair_tread",
+      "color": [
+        143,
+        71,
+        106
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 157,
+      "id": "tread_29",
+      "path": "/root/children/134",
+      "role": "stair_tread",
+      "color": [
+        179,
+        103,
+        109
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 158,
+      "id": "tread_30",
+      "path": "/root/children/135",
+      "role": "stair_tread",
+      "color": [
+        119,
+        117,
+        107
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 159,
+      "id": "tread_31",
+      "path": "/root/children/136",
+      "role": "stair_tread",
+      "color": [
+        64,
+        216,
+        175
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 160,
+      "id": "tread_32",
+      "path": "/root/children/137",
+      "role": "stair_tread",
+      "color": [
+        116,
+        158,
+        199
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 161,
+      "id": "tread_33",
+      "path": "/root/children/138",
+      "role": "stair_tread",
+      "color": [
+        144,
+        237,
+        116
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 162,
+      "id": "tread_34",
+      "path": "/root/children/139",
+      "role": "stair_tread",
+      "color": [
+        99,
+        131,
+        223
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 163,
+      "id": "tread_35",
+      "path": "/root/children/140",
+      "role": "stair_tread",
+      "color": [
+        95,
+        136,
+        226
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 164,
+      "id": "tread_36",
+      "path": "/root/children/141",
+      "role": "stair_tread",
+      "color": [
+        142,
+        114,
+        110
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 165,
+      "id": "upper_deck",
+      "path": "/root/children/0",
+      "role": "walking_deck",
+      "color": [
+        188,
+        179,
+        137
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 166,
+      "id": "upper_deck_edge_front",
+      "path": "/root/children/1",
+      "role": "edge_beam",
+      "color": [
+        180,
+        104,
+        184
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 167,
+      "id": "upper_deck_edge_rear",
+      "path": "/root/children/18",
+      "role": "edge_beam",
+      "color": [
+        151,
+        135,
+        216
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 168,
+      "id": "upper_deck_post_front_0_00",
+      "path": "/root/children/4",
+      "role": "guard_post",
+      "color": [
+        219,
+        120,
+        82
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 169,
+      "id": "upper_deck_post_front_0_01",
+      "path": "/root/children/5",
+      "role": "guard_post",
+      "color": [
+        232,
+        107,
+        78
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 170,
+      "id": "upper_deck_post_front_1_00",
+      "path": "/root/children/8",
+      "role": "guard_post",
+      "color": [
+        152,
+        102,
+        143
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 171,
+      "id": "upper_deck_post_front_1_01",
+      "path": "/root/children/9",
+      "role": "guard_post",
+      "color": [
+        69,
+        119,
+        88
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 172,
+      "id": "upper_deck_post_front_1_02",
+      "path": "/root/children/10",
+      "role": "guard_post",
+      "color": [
+        78,
+        101,
+        201
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 173,
+      "id": "upper_deck_post_front_1_03",
+      "path": "/root/children/11",
+      "role": "guard_post",
+      "color": [
+        71,
+        230,
+        89
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 174,
+      "id": "upper_deck_post_front_1_04",
+      "path": "/root/children/12",
+      "role": "guard_post",
+      "color": [
+        182,
+        234,
+        213
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 175,
+      "id": "upper_deck_post_front_1_05",
+      "path": "/root/children/13",
+      "role": "guard_post",
+      "color": [
+        170,
+        153,
+        74
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 176,
+      "id": "upper_deck_post_front_1_06",
+      "path": "/root/children/14",
+      "role": "guard_post",
+      "color": [
+        115,
+        101,
+        101
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 177,
+      "id": "upper_deck_post_front_1_07",
+      "path": "/root/children/15",
+      "role": "guard_post",
+      "color": [
+        153,
+        134,
+        78
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 178,
+      "id": "upper_deck_post_front_1_08",
+      "path": "/root/children/16",
+      "role": "guard_post",
+      "color": [
+        199,
+        192,
+        95
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 179,
+      "id": "upper_deck_post_front_1_09",
+      "path": "/root/children/17",
+      "role": "guard_post",
+      "color": [
+        168,
+        206,
+        129
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 180,
+      "id": "upper_deck_post_rear_0_00",
+      "path": "/root/children/21",
+      "role": "guard_post",
+      "color": [
+        165,
+        70,
+        78
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 181,
+      "id": "upper_deck_post_rear_0_01",
+      "path": "/root/children/22",
+      "role": "guard_post",
+      "color": [
+        190,
+        65,
+        234
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 182,
+      "id": "upper_deck_post_rear_0_02",
+      "path": "/root/children/23",
+      "role": "guard_post",
+      "color": [
+        222,
+        83,
+        93
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 183,
+      "id": "upper_deck_post_rear_0_03",
+      "path": "/root/children/24",
+      "role": "guard_post",
+      "color": [
+        97,
+        198,
+        168
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 184,
+      "id": "upper_deck_post_rear_0_04",
+      "path": "/root/children/25",
+      "role": "guard_post",
+      "color": [
+        74,
+        66,
+        116
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 185,
+      "id": "upper_deck_post_rear_0_05",
+      "path": "/root/children/26",
+      "role": "guard_post",
+      "color": [
+        139,
+        117,
+        160
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 186,
+      "id": "upper_deck_post_rear_0_06",
+      "path": "/root/children/27",
+      "role": "guard_post",
+      "color": [
+        209,
+        86,
+        130
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 187,
+      "id": "upper_deck_post_rear_0_07",
+      "path": "/root/children/28",
+      "role": "guard_post",
+      "color": [
+        141,
+        133,
+        141
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 188,
+      "id": "upper_deck_post_rear_0_08",
+      "path": "/root/children/29",
+      "role": "guard_post",
+      "color": [
+        97,
+        149,
+        96
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 189,
+      "id": "upper_deck_post_rear_0_09",
+      "path": "/root/children/30",
+      "role": "guard_post",
+      "color": [
+        103,
+        74,
+        132
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 190,
+      "id": "upper_deck_post_rear_0_10",
+      "path": "/root/children/31",
+      "role": "guard_post",
+      "color": [
+        112,
+        190,
+        147
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 191,
+      "id": "upper_deck_rail_front_0_high",
+      "path": "/root/children/3",
+      "role": "guard_rail",
+      "color": [
+        130,
+        134,
+        118
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 192,
+      "id": "upper_deck_rail_front_0_mid",
+      "path": "/root/children/2",
+      "role": "guard_rail",
+      "color": [
+        119,
+        86,
+        122
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 193,
+      "id": "upper_deck_rail_front_1_high",
+      "path": "/root/children/7",
+      "role": "guard_rail",
+      "color": [
+        115,
+        97,
+        77
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 194,
+      "id": "upper_deck_rail_front_1_mid",
+      "path": "/root/children/6",
+      "role": "guard_rail",
+      "color": [
+        176,
+        137,
+        239
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 195,
+      "id": "upper_deck_rail_rear_0_high",
+      "path": "/root/children/20",
+      "role": "guard_rail",
+      "color": [
+        216,
+        139,
+        180
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 196,
+      "id": "upper_deck_rail_rear_0_mid",
+      "path": "/root/children/19",
+      "role": "guard_rail",
+      "color": [
+        203,
+        102,
+        185
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 197,
+      "id": "upper_entry_return_east_high",
+      "path": "/root/children/199",
+      "role": "guard_rail",
+      "color": [
+        102,
+        82,
+        193
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 198,
+      "id": "upper_entry_return_east_mid",
+      "path": "/root/children/198",
+      "role": "guard_rail",
+      "color": [
+        75,
+        164,
+        76
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 199,
+      "id": "upper_entry_return_west_high",
+      "path": "/root/children/197",
+      "role": "guard_rail",
+      "color": [
+        120,
+        103,
+        148
+      ],
+      "component_count": 1,
+      "exact": true
+    },
+    {
+      "index": 200,
+      "id": "upper_entry_return_west_mid",
+      "path": "/root/children/196",
+      "role": "guard_rail",
+      "color": [
+        79,
+        237,
+        67
+      ],
+      "component_count": 1,
+      "exact": true
+    }
+  ],
+  "components": [
+    {
+      "index": 1,
+      "part_index": 1,
+      "part_id": "bottom_guard_front_high",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 2,
+      "part_index": 2,
+      "part_id": "bottom_guard_front_mid",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 3,
+      "part_index": 3,
+      "part_id": "bottom_guard_front_post_0",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 4,
+      "part_index": 4,
+      "part_id": "bottom_guard_front_post_1",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 5,
+      "part_index": 5,
+      "part_id": "bottom_guard_rear_high",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 6,
+      "part_index": 6,
+      "part_id": "bottom_guard_rear_mid",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 7,
+      "part_index": 7,
+      "part_id": "bottom_guard_rear_post_0",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 8,
+      "part_index": 8,
+      "part_id": "bottom_guard_rear_post_1",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 9,
+      "part_index": 9,
+      "part_id": "flight_01_handrail_front",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 10,
+      "part_index": 10,
+      "part_id": "flight_01_handrail_rear",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 11,
+      "part_index": 11,
+      "part_id": "flight_01_post_front_00",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 12,
+      "part_index": 12,
+      "part_id": "flight_01_post_front_03",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 13,
+      "part_index": 13,
+      "part_id": "flight_01_post_front_06",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 14,
+      "part_index": 14,
+      "part_id": "flight_01_post_front_09",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 15,
+      "part_index": 15,
+      "part_id": "flight_01_post_front_12",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 16,
+      "part_index": 16,
+      "part_id": "flight_01_post_front_15",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 17,
+      "part_index": 17,
+      "part_id": "flight_01_post_front_17",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 18,
+      "part_index": 18,
+      "part_id": "flight_01_post_rear_00",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 19,
+      "part_index": 19,
+      "part_id": "flight_01_post_rear_03",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 20,
+      "part_index": 20,
+      "part_id": "flight_01_post_rear_06",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 21,
+      "part_index": 21,
+      "part_id": "flight_01_post_rear_09",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 22,
+      "part_index": 22,
+      "part_id": "flight_01_post_rear_12",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 23,
+      "part_index": 23,
+      "part_id": "flight_01_post_rear_15",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 24,
+      "part_index": 24,
+      "part_id": "flight_01_post_rear_17",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 25,
+      "part_index": 25,
+      "part_id": "flight_01_stringer_front",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 26,
+      "part_index": 26,
+      "part_id": "flight_01_stringer_rear",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 27,
+      "part_index": 27,
+      "part_id": "flight_19_handrail_front",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 28,
+      "part_index": 28,
+      "part_id": "flight_19_handrail_rear",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 29,
+      "part_index": 29,
+      "part_id": "flight_19_post_front_00",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 30,
+      "part_index": 30,
+      "part_id": "flight_19_post_front_03",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 31,
+      "part_index": 31,
+      "part_id": "flight_19_post_front_06",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 32,
+      "part_index": 32,
+      "part_id": "flight_19_post_front_09",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 33,
+      "part_index": 33,
+      "part_id": "flight_19_post_front_12",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 34,
+      "part_index": 34,
+      "part_id": "flight_19_post_front_15",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 35,
+      "part_index": 35,
+      "part_id": "flight_19_post_front_17",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 36,
+      "part_index": 36,
+      "part_id": "flight_19_post_rear_00",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 37,
+      "part_index": 37,
+      "part_id": "flight_19_post_rear_03",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 38,
+      "part_index": 38,
+      "part_id": "flight_19_post_rear_06",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 39,
+      "part_index": 39,
+      "part_id": "flight_19_post_rear_09",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 40,
+      "part_index": 40,
+      "part_id": "flight_19_post_rear_12",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 41,
+      "part_index": 41,
+      "part_id": "flight_19_post_rear_15",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 42,
+      "part_index": 42,
+      "part_id": "flight_19_post_rear_17",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 43,
+      "part_index": 43,
+      "part_id": "flight_19_stringer_front",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 44,
+      "part_index": 44,
+      "part_id": "flight_19_stringer_rear",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 45,
+      "part_index": 45,
+      "part_id": "landing_bottom",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 46,
+      "part_index": 46,
+      "part_id": "landing_bottom_support_0",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 47,
+      "part_index": 47,
+      "part_id": "landing_bottom_support_1",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 48,
+      "part_index": 48,
+      "part_id": "landing_bottom_support_2",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 49,
+      "part_index": 49,
+      "part_id": "landing_bottom_support_3",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 50,
+      "part_index": 50,
+      "part_id": "landing_mid",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 51,
+      "part_index": 51,
+      "part_id": "landing_mid_support_0",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 52,
+      "part_index": 52,
+      "part_id": "landing_mid_support_1",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 53,
+      "part_index": 53,
+      "part_id": "landing_mid_support_2",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 54,
+      "part_index": 54,
+      "part_id": "landing_mid_support_3",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 55,
+      "part_index": 55,
+      "part_id": "landing_top",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 56,
+      "part_index": 56,
+      "part_id": "landing_top_support_0",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 57,
+      "part_index": 57,
+      "part_id": "landing_top_support_1",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 58,
+      "part_index": 58,
+      "part_id": "landing_top_support_2",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 59,
+      "part_index": 59,
+      "part_id": "landing_top_support_3",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 60,
+      "part_index": 60,
+      "part_id": "lower_deck",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 61,
+      "part_index": 61,
+      "part_id": "lower_deck_edge_front",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 62,
+      "part_index": 62,
+      "part_id": "lower_deck_edge_rear",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 63,
+      "part_index": 63,
+      "part_id": "lower_deck_post_front_0_00",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 64,
+      "part_index": 64,
+      "part_id": "lower_deck_post_front_0_01",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 65,
+      "part_index": 65,
+      "part_id": "lower_deck_post_front_0_02",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 66,
+      "part_index": 66,
+      "part_id": "lower_deck_post_front_0_03",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 67,
+      "part_index": 67,
+      "part_id": "lower_deck_post_front_0_04",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 68,
+      "part_index": 68,
+      "part_id": "lower_deck_post_front_0_05",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 69,
+      "part_index": 69,
+      "part_id": "lower_deck_post_front_0_06",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 70,
+      "part_index": 70,
+      "part_id": "lower_deck_post_front_0_07",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 71,
+      "part_index": 71,
+      "part_id": "lower_deck_post_front_0_08",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 72,
+      "part_index": 72,
+      "part_id": "lower_deck_post_front_0_09",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 73,
+      "part_index": 73,
+      "part_id": "lower_deck_post_front_0_10",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 74,
+      "part_index": 74,
+      "part_id": "lower_deck_post_front_0_11",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 75,
+      "part_index": 75,
+      "part_id": "lower_deck_post_front_0_12",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 76,
+      "part_index": 76,
+      "part_id": "lower_deck_post_front_0_13",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 77,
+      "part_index": 77,
+      "part_id": "lower_deck_post_front_0_14",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 78,
+      "part_index": 78,
+      "part_id": "lower_deck_post_front_0_15",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 79,
+      "part_index": 79,
+      "part_id": "lower_deck_post_front_0_16",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 80,
+      "part_index": 80,
+      "part_id": "lower_deck_post_rear_0_00",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 81,
+      "part_index": 81,
+      "part_id": "lower_deck_post_rear_0_01",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 82,
+      "part_index": 82,
+      "part_id": "lower_deck_post_rear_0_02",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 83,
+      "part_index": 83,
+      "part_id": "lower_deck_post_rear_0_03",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 84,
+      "part_index": 84,
+      "part_id": "lower_deck_post_rear_0_04",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 85,
+      "part_index": 85,
+      "part_id": "lower_deck_post_rear_0_05",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 86,
+      "part_index": 86,
+      "part_id": "lower_deck_post_rear_0_06",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 87,
+      "part_index": 87,
+      "part_id": "lower_deck_post_rear_0_07",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 88,
+      "part_index": 88,
+      "part_id": "lower_deck_post_rear_0_08",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 89,
+      "part_index": 89,
+      "part_id": "lower_deck_post_rear_0_09",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 90,
+      "part_index": 90,
+      "part_id": "lower_deck_post_rear_0_10",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 91,
+      "part_index": 91,
+      "part_id": "lower_deck_post_rear_0_11",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 92,
+      "part_index": 92,
+      "part_id": "lower_deck_post_rear_0_12",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 93,
+      "part_index": 93,
+      "part_id": "lower_deck_post_rear_0_13",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 94,
+      "part_index": 94,
+      "part_id": "lower_deck_post_rear_0_14",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 95,
+      "part_index": 95,
+      "part_id": "lower_deck_post_rear_0_15",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 96,
+      "part_index": 96,
+      "part_id": "lower_deck_post_rear_0_16",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 97,
+      "part_index": 97,
+      "part_id": "lower_deck_rail_front_0_high",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 98,
+      "part_index": 98,
+      "part_id": "lower_deck_rail_front_0_mid",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 99,
+      "part_index": 99,
+      "part_id": "lower_deck_rail_rear_0_high",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 100,
+      "part_index": 100,
+      "part_id": "lower_deck_rail_rear_0_mid",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 101,
+      "part_index": 101,
+      "part_id": "mid_guard_front_high",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 102,
+      "part_index": 102,
+      "part_id": "mid_guard_front_mid",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 103,
+      "part_index": 103,
+      "part_id": "mid_guard_front_post_0",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 104,
+      "part_index": 104,
+      "part_id": "mid_guard_front_post_1",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 105,
+      "part_index": 105,
+      "part_id": "mid_guard_inner_high",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 106,
+      "part_index": 106,
+      "part_id": "mid_guard_inner_mid",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 107,
+      "part_index": 107,
+      "part_id": "mid_guard_inner_post_0",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 108,
+      "part_index": 108,
+      "part_id": "mid_guard_inner_post_1",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 109,
+      "part_index": 109,
+      "part_id": "mid_guard_outer_high",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 110,
+      "part_index": 110,
+      "part_id": "mid_guard_outer_mid",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 111,
+      "part_index": 111,
+      "part_id": "mid_guard_outer_post_0",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 112,
+      "part_index": 112,
+      "part_id": "mid_guard_outer_post_1",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 113,
+      "part_index": 113,
+      "part_id": "mid_guard_rear_high",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 114,
+      "part_index": 114,
+      "part_id": "mid_guard_rear_mid",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 115,
+      "part_index": 115,
+      "part_id": "mid_guard_rear_post_0",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 116,
+      "part_index": 116,
+      "part_id": "mid_guard_rear_post_1",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 117,
+      "part_index": 117,
+      "part_id": "top_guard_east_return_high",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 118,
+      "part_index": 118,
+      "part_id": "top_guard_east_return_mid",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 119,
+      "part_index": 119,
+      "part_id": "top_guard_east_return_post_0",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 120,
+      "part_index": 120,
+      "part_id": "top_guard_east_return_post_1",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 121,
+      "part_index": 121,
+      "part_id": "top_guard_south_high",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 122,
+      "part_index": 122,
+      "part_id": "top_guard_south_mid",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 123,
+      "part_index": 123,
+      "part_id": "top_guard_south_post_0",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 124,
+      "part_index": 124,
+      "part_id": "top_guard_south_post_1",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 125,
+      "part_index": 125,
+      "part_id": "top_guard_west_high",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 126,
+      "part_index": 126,
+      "part_id": "top_guard_west_mid",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 127,
+      "part_index": 127,
+      "part_id": "top_guard_west_post_0",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 128,
+      "part_index": 128,
+      "part_id": "top_guard_west_post_1",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 129,
+      "part_index": 129,
+      "part_id": "tread_01",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 130,
+      "part_index": 130,
+      "part_id": "tread_02",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 131,
+      "part_index": 131,
+      "part_id": "tread_03",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 132,
+      "part_index": 132,
+      "part_id": "tread_04",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 133,
+      "part_index": 133,
+      "part_id": "tread_05",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 134,
+      "part_index": 134,
+      "part_id": "tread_06",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 135,
+      "part_index": 135,
+      "part_id": "tread_07",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 136,
+      "part_index": 136,
+      "part_id": "tread_08",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 137,
+      "part_index": 137,
+      "part_id": "tread_09",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 138,
+      "part_index": 138,
+      "part_id": "tread_10",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 139,
+      "part_index": 139,
+      "part_id": "tread_11",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 140,
+      "part_index": 140,
+      "part_id": "tread_12",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 141,
+      "part_index": 141,
+      "part_id": "tread_13",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 142,
+      "part_index": 142,
+      "part_id": "tread_14",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 143,
+      "part_index": 143,
+      "part_id": "tread_15",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 144,
+      "part_index": 144,
+      "part_id": "tread_16",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 145,
+      "part_index": 145,
+      "part_id": "tread_17",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 146,
+      "part_index": 146,
+      "part_id": "tread_18",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 147,
+      "part_index": 147,
+      "part_id": "tread_19",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 148,
+      "part_index": 148,
+      "part_id": "tread_20",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 149,
+      "part_index": 149,
+      "part_id": "tread_21",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 150,
+      "part_index": 150,
+      "part_id": "tread_22",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 151,
+      "part_index": 151,
+      "part_id": "tread_23",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 152,
+      "part_index": 152,
+      "part_id": "tread_24",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 153,
+      "part_index": 153,
+      "part_id": "tread_25",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 154,
+      "part_index": 154,
+      "part_id": "tread_26",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 155,
+      "part_index": 155,
+      "part_id": "tread_27",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 156,
+      "part_index": 156,
+      "part_id": "tread_28",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 157,
+      "part_index": 157,
+      "part_id": "tread_29",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 158,
+      "part_index": 158,
+      "part_id": "tread_30",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 159,
+      "part_index": 159,
+      "part_id": "tread_31",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 160,
+      "part_index": 160,
+      "part_id": "tread_32",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 161,
+      "part_index": 161,
+      "part_id": "tread_33",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 162,
+      "part_index": 162,
+      "part_id": "tread_34",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 163,
+      "part_index": 163,
+      "part_id": "tread_35",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 164,
+      "part_index": 164,
+      "part_id": "tread_36",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 165,
+      "part_index": 165,
+      "part_id": "upper_deck",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 166,
+      "part_index": 166,
+      "part_id": "upper_deck_edge_front",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 167,
+      "part_index": 167,
+      "part_id": "upper_deck_edge_rear",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 168,
+      "part_index": 168,
+      "part_id": "upper_deck_post_front_0_00",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 169,
+      "part_index": 169,
+      "part_id": "upper_deck_post_front_0_01",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 170,
+      "part_index": 170,
+      "part_id": "upper_deck_post_front_1_00",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 171,
+      "part_index": 171,
+      "part_id": "upper_deck_post_front_1_01",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 172,
+      "part_index": 172,
+      "part_id": "upper_deck_post_front_1_02",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 173,
+      "part_index": 173,
+      "part_id": "upper_deck_post_front_1_03",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 174,
+      "part_index": 174,
+      "part_id": "upper_deck_post_front_1_04",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 175,
+      "part_index": 175,
+      "part_id": "upper_deck_post_front_1_05",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 176,
+      "part_index": 176,
+      "part_id": "upper_deck_post_front_1_06",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 177,
+      "part_index": 177,
+      "part_id": "upper_deck_post_front_1_07",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 178,
+      "part_index": 178,
+      "part_id": "upper_deck_post_front_1_08",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 179,
+      "part_index": 179,
+      "part_id": "upper_deck_post_front_1_09",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 180,
+      "part_index": 180,
+      "part_id": "upper_deck_post_rear_0_00",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 181,
+      "part_index": 181,
+      "part_id": "upper_deck_post_rear_0_01",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 182,
+      "part_index": 182,
+      "part_id": "upper_deck_post_rear_0_02",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 183,
+      "part_index": 183,
+      "part_id": "upper_deck_post_rear_0_03",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 184,
+      "part_index": 184,
+      "part_id": "upper_deck_post_rear_0_04",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 185,
+      "part_index": 185,
+      "part_id": "upper_deck_post_rear_0_05",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 186,
+      "part_index": 186,
+      "part_id": "upper_deck_post_rear_0_06",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 187,
+      "part_index": 187,
+      "part_id": "upper_deck_post_rear_0_07",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 188,
+      "part_index": 188,
+      "part_id": "upper_deck_post_rear_0_08",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 189,
+      "part_index": 189,
+      "part_id": "upper_deck_post_rear_0_09",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 190,
+      "part_index": 190,
+      "part_id": "upper_deck_post_rear_0_10",
+      "component_index": 0,
+      "material_index": 0
+    },
+    {
+      "index": 191,
+      "part_index": 191,
+      "part_id": "upper_deck_rail_front_0_high",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 192,
+      "part_index": 192,
+      "part_id": "upper_deck_rail_front_0_mid",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 193,
+      "part_index": 193,
+      "part_id": "upper_deck_rail_front_1_high",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 194,
+      "part_index": 194,
+      "part_id": "upper_deck_rail_front_1_mid",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 195,
+      "part_index": 195,
+      "part_id": "upper_deck_rail_rear_0_high",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 196,
+      "part_index": 196,
+      "part_id": "upper_deck_rail_rear_0_mid",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 197,
+      "part_index": 197,
+      "part_id": "upper_entry_return_east_high",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 198,
+      "part_index": 198,
+      "part_id": "upper_entry_return_east_mid",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 199,
+      "part_index": 199,
+      "part_id": "upper_entry_return_west_high",
+      "component_index": 0,
+      "material_index": 1
+    },
+    {
+      "index": 200,
+      "part_index": 200,
+      "part_id": "upper_entry_return_west_mid",
+      "component_index": 0,
+      "material_index": 1
+    }
+  ],
+  "status_codes": {
+    "background": 0,
+    "hit": 1,
+    "ambiguous": 2,
+    "unknown": 3
+  },
+  "semantics": {
+    "layout": "top-left origin; row-major [y,x]; rays pass through pixel centres (x+0.5,y+0.5)",
+    "depth": "world distance along a normalized camera ray, not camera Z; NaN when absent",
+    "normal": "outward unit world-space surface normal; NaN unless the hit is unique",
+    "ids": "one-based sorted part IDs and component order; zero means no assigned component",
+    "ambiguous": "IDs select the first tied component deterministically; they do not assert a unique hit",
+    "candidate_count": "number of tied components, not number of tied faces; pick returns full candidates",
+    "inside": "first exposed union exit; internal box faces are suppressed",
+    "surface_origin": "an origin on a component boundary is ambiguous at distance zero",
+    "scope": "complete declared native box union only; no Blender-only context, ground, lighting or antialiasing",
+    "numeric": "float64 closed-form intersections; scale-aware roundoff ties remain ambiguous"
+  },
+  "limits": {
+    "max_pixels": 1048576,
+    "max_components": 4096,
+    "max_ray_box_tests": 67108864
+  },
+  "work": {
+    "rays": 49152,
+    "components": 200,
+    "ray_box_tests": 9830400
+  },
+  "status_counts": {
+    "background": 40068,
+    "hit": 9002,
+    "ambiguous": 82,
+    "unknown": 0
+  },
+  "candidate_counts": {
+    "0": 40068,
+    "1": 9002,
+    "2": 77,
+    "3": 5
+  },
+  "frame": {
+    "version": 1,
+    "revision": "31dfa0dbbcf5a0e22bd51b9da4cbaa931ad774bc23a9aa1435758fb234ebc278",
+    "camera": {
+      "position": [
+        8.1,
+        -13.8,
+        8.0
+      ],
+      "target": [
+        4.15,
+        -1.45,
+        2.95
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "fov_y_degrees": 21.23931055231027,
+      "projection": "perspective"
+    },
+    "width": 256,
+    "height": 192,
+    "id": "f5c0c154d006b95926598aa84ca7e4a5ad8a7d3c185297566a5b3bde34596f1d"
+  },
+  "display": {
+    "channels": [
+      "parts",
+      "depth",
+      "normals",
+      "status"
+    ],
+    "status_legend": [
+      {
+        "value": 0,
+        "name": "background",
+        "color": [
+          12,
+          20,
+          28
+        ]
+      },
+      {
+        "value": 1,
+        "name": "hit",
+        "color": [
+          45,
+          212,
+          157
+        ]
+      },
+      {
+        "value": 2,
+        "name": "ambiguous",
+        "color": [
+          244,
+          94,
+          198
+        ]
+      },
+      {
+        "value": 3,
+        "name": "unknown",
+        "color": [
+          242,
+          174,
+          57
+        ]
+      }
+    ],
+    "depth": {
+      "units": "scene units along a normalized world ray",
+      "valid_range": [
+        12.599410557527607,
+        15.608102990482514
+      ],
+      "display": "linear grayscale: nearest 255, farthest 48; exact values are in buffers.npz"
+    },
+    "normals": {
+      "space": "world",
+      "kind": "outward geometric surface normal",
+      "display": "RGB = round(255 * (XYZ + 1) / 2); exact values are in buffers.npz"
+    },
+    "parts": "Palette colors are display-only; use numeric part_id and the parts mapping, or tide_pick",
+    "invalid_values": "depth is NaN for background/unknown and may be finite for ambiguous boundaries; normal is NaN unless status is hit. Status is authoritative"
+  },
+  "files": {
+    "parts": {
+      "path": "matched-before.parts.png",
+      "sha256": "4807df64ebe78372665ca75c247ad63e642ca4e6baed328971f1bc8afa3622c7",
+      "bytes": 8708
+    },
+    "depth": {
+      "path": "matched-before.depth.png",
+      "sha256": "cbaf2d96f39b0dea9b314c940cd8884494943cca4b3a208ea73af2c0feec41df",
+      "bytes": 12616
+    },
+    "normals": {
+      "path": "matched-before.normals.png",
+      "sha256": "3d7346b31d8746f11a68824b68204b2437eb995012ff2d4d79015a2a8409bf56",
+      "bytes": 6452
+    },
+    "status": {
+      "path": "matched-before.status.png",
+      "sha256": "7ea9a73e583cf4625f168c514ffa6553bac43d0c8480d9d5e32bc7d3fb1534d9",
+      "bytes": 3823
+    },
+    "buffers": {
+      "path": "matched-before.buffers.npz",
+      "sha256": "6f00e1130af76227901380275671f46ed9e7e63a3187d503117c9674b70d62d5",
+      "bytes": 93788
+    }
+  }
+}

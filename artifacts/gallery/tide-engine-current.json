@@ -1,0 +1,70 @@
+{
+  "renderer": "Blender Cycles",
+  "blender_version": "4.3.2",
+  "device": "CPU",
+  "denoiser": "none",
+  "samples": 192,
+  "adaptive_sampling": false,
+  "seed": 67,
+  "threads": 8,
+  "resolution": [
+    1600,
+    1200
+  ],
+  "camera": {
+    "name": "hero",
+    "position": [
+      18,
+      -36,
+      18.3
+    ],
+    "target": [
+      0.7,
+      0,
+      6.5
+    ],
+    "lens": 63,
+    "sensor_fit": "HORIZONTAL",
+    "matrix_world": [
+      [
+        0.9013276100158691,
+        -0.12272051721811295,
+        0.41538918018341064,
+        18.0
+      ],
+      [
+        0.433137983083725,
+        0.2553722858428955,
+        -0.8643937110900879,
+        -36.0
+      ],
+      [
+        -3.583057406331136e-08,
+        0.9590227603912354,
+        0.2833290100097656,
+        18.299999237060547
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "view_transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "exposure": 0.23000000417232513,
+  "blend_sha256": "357b45e818c21f90c981fcb20d70439496bf47dc718403f5eae077764a5551af",
+  "native_revision": "11f2314984ae7e26e8446a0e1d512ece476e3ecd9f5ee9e092186aaacd80eb3f",
+  "image": "tide-engine-current.png",
+  "render_seconds": 282.722,
+  "image_sha256": "a5a58e8db39cf3564db5339fd0d00628e8de20fb6eac95cbb91cdb204ff8fc1e",
+  "source_files_sha256": {
+    "scripts/showcase_access_blender.py": "4d379fa05a7be3e094a944d6f29bdd59b1e33b39d77d3a00b585eba2260a79ea",
+    "forge_core/blender_assembly.py": "59ca119f06f41bbf009f98aba8dd92e9b482164161ddc2cd7656e8ee7da7fae5",
+    "build_scene.py": "3875908ffcd59412d13d4a7de60a6fcc96cf63d5469b47c8530f103491af91c5",
+    "examples/tide_access_repaired.json": "698efc9cd7ebd44c0593521bb69e0632d46343c63bd9898305ec308da6729fe4"
+  },
+  "source_commit": "ee7a4da31020ff579d4876d2093ee20d0bbd6427"
+}

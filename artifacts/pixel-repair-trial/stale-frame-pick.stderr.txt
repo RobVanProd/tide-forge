@@ -1,0 +1,1 @@
+{"error": {"code": "stale_revision", "message": "Diagnostic frame belongs to a different scene revision; regenerate diagnostics", "details": {"actual_revision": "8a8912fc1f6daf572e900aa223c7372954de8d6df365812c0ad320d95ea7943d", "frame_revision": "31dfa0dbbcf5a0e22bd51b9da4cbaa931ad774bc23a9aa1435758fb234ebc278"}}}

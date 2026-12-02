@@ -1,0 +1,239 @@
+{
+  "status": "pass",
+  "diagnostic_manifests": [
+    {
+      "manifest": "artifacts/pixel-repair-trial/input-frame.diagnostics.json",
+      "status": "pass",
+      "files": [
+        {
+          "kind": "parts",
+          "path": "artifacts/pixel-repair-trial/blocked-access.parts.png",
+          "bytes": 8708,
+          "sha256": "4807df64ebe78372665ca75c247ad63e642ca4e6baed328971f1bc8afa3622c7"
+        },
+        {
+          "kind": "depth",
+          "path": "artifacts/pixel-repair-trial/blocked-access.depth.png",
+          "bytes": 12616,
+          "sha256": "cbaf2d96f39b0dea9b314c940cd8884494943cca4b3a208ea73af2c0feec41df"
+        },
+        {
+          "kind": "normals",
+          "path": "artifacts/pixel-repair-trial/blocked-access.normals.png",
+          "bytes": 6452,
+          "sha256": "3d7346b31d8746f11a68824b68204b2437eb995012ff2d4d79015a2a8409bf56"
+        },
+        {
+          "kind": "status",
+          "path": "artifacts/pixel-repair-trial/blocked-access.status.png",
+          "bytes": 3823,
+          "sha256": "7ea9a73e583cf4625f168c514ffa6553bac43d0c8480d9d5e32bc7d3fb1534d9"
+        },
+        {
+          "kind": "buffers",
+          "path": "artifacts/pixel-repair-trial/blocked-access.buffers.npz",
+          "bytes": 93788,
+          "sha256": "6f00e1130af76227901380275671f46ed9e7e63a3187d503117c9674b70d62d5"
+        }
+      ]
+    },
+    {
+      "manifest": "artifacts/pixel-repair-trial/matched-after.diagnostics.json",
+      "status": "pass",
+      "files": [
+        {
+          "kind": "parts",
+          "path": "artifacts/pixel-repair-trial/matched-after.parts.png",
+          "bytes": 8689,
+          "sha256": "f0507476a1661b1f47ff8de24ed8520d9c46139264e4c8bd2ad6b72301db7517"
+        },
+        {
+          "kind": "depth",
+          "path": "artifacts/pixel-repair-trial/matched-after.depth.png",
+          "bytes": 12626,
+          "sha256": "b9017c1ceb7e0f116fe51fcfa4fa5178a7146dd61edebc04b64fd78eefb6ccc2"
+        },
+        {
+          "kind": "normals",
+          "path": "artifacts/pixel-repair-trial/matched-after.normals.png",
+          "bytes": 6435,
+          "sha256": "a00e34ec91258bf60c1adb6069840b78db8f2c830a043b0440dff407933385f3"
+        },
+        {
+          "kind": "status",
+          "path": "artifacts/pixel-repair-trial/matched-after.status.png",
+          "bytes": 3820,
+          "sha256": "a627ebbe275c84646770cacb94a11c2f23dd65aa8f9b0d857ef2f3fd0b7af69f"
+        },
+        {
+          "kind": "buffers",
+          "path": "artifacts/pixel-repair-trial/matched-after.buffers.npz",
+          "bytes": 93654,
+          "sha256": "3177aaff58a8a54db78b0b8b766fb2548fc05637dd79800e31435926715de718"
+        }
+      ]
+    },
+    {
+      "manifest": "artifacts/pixel-repair-trial/matched-before.diagnostics.json",
+      "status": "pass",
+      "files": [
+        {
+          "kind": "parts",
+          "path": "artifacts/pixel-repair-trial/matched-before.parts.png",
+          "bytes": 8708,
+          "sha256": "4807df64ebe78372665ca75c247ad63e642ca4e6baed328971f1bc8afa3622c7"
+        },
+        {
+          "kind": "depth",
+          "path": "artifacts/pixel-repair-trial/matched-before.depth.png",
+          "bytes": 12616,
+          "sha256": "cbaf2d96f39b0dea9b314c940cd8884494943cca4b3a208ea73af2c0feec41df"
+        },
+        {
+          "kind": "normals",
+          "path": "artifacts/pixel-repair-trial/matched-before.normals.png",
+          "bytes": 6452,
+          "sha256": "3d7346b31d8746f11a68824b68204b2437eb995012ff2d4d79015a2a8409bf56"
+        },
+        {
+          "kind": "status",
+          "path": "artifacts/pixel-repair-trial/matched-before.status.png",
+          "bytes": 3823,
+          "sha256": "7ea9a73e583cf4625f168c514ffa6553bac43d0c8480d9d5e32bc7d3fb1534d9"
+        },
+        {
+          "kind": "buffers",
+          "path": "artifacts/pixel-repair-trial/matched-before.buffers.npz",
+          "bytes": 93788,
+          "sha256": "6f00e1130af76227901380275671f46ed9e7e63a3187d503117c9674b70d62d5"
+        }
+      ]
+    },
+    {
+      "manifest": "artifacts/visual-diagnostics/access.diagnostics.json",
+      "status": "pass",
+      "files": [
+        {
+          "kind": "parts",
+          "path": "artifacts/visual-diagnostics/access.parts.png",
+          "bytes": 8689,
+          "sha256": "f0507476a1661b1f47ff8de24ed8520d9c46139264e4c8bd2ad6b72301db7517"
+        },
+        {
+          "kind": "depth",
+          "path": "artifacts/visual-diagnostics/access.depth.png",
+          "bytes": 12626,
+          "sha256": "b9017c1ceb7e0f116fe51fcfa4fa5178a7146dd61edebc04b64fd78eefb6ccc2"
+        },
+        {
+          "kind": "normals",
+          "path": "artifacts/visual-diagnostics/access.normals.png",
+          "bytes": 6435,
+          "sha256": "a00e34ec91258bf60c1adb6069840b78db8f2c830a043b0440dff407933385f3"
+        },
+        {
+          "kind": "status",
+          "path": "artifacts/visual-diagnostics/access.status.png",
+          "bytes": 3820,
+          "sha256": "a627ebbe275c84646770cacb94a11c2f23dd65aa8f9b0d857ef2f3fd0b7af69f"
+        },
+        {
+          "kind": "buffers",
+          "path": "artifacts/visual-diagnostics/access.buffers.npz",
+          "bytes": 93654,
+          "sha256": "3177aaff58a8a54db78b0b8b766fb2548fc05637dd79800e31435926715de718"
+        }
+      ]
+    },
+    {
+      "manifest": "artifacts/visual-diagnostics/blocked-access.diagnostics.json",
+      "status": "pass",
+      "files": [
+        {
+          "kind": "parts",
+          "path": "artifacts/visual-diagnostics/blocked-access.parts.png",
+          "bytes": 8708,
+          "sha256": "4807df64ebe78372665ca75c247ad63e642ca4e6baed328971f1bc8afa3622c7"
+        },
+        {
+          "kind": "depth",
+          "path": "artifacts/visual-diagnostics/blocked-access.depth.png",
+          "bytes": 12616,
+          "sha256": "cbaf2d96f39b0dea9b314c940cd8884494943cca4b3a208ea73af2c0feec41df"
+        },
+        {
+          "kind": "normals",
+          "path": "artifacts/visual-diagnostics/blocked-access.normals.png",
+          "bytes": 6452,
+          "sha256": "3d7346b31d8746f11a68824b68204b2437eb995012ff2d4d79015a2a8409bf56"
+        },
+        {
+          "kind": "status",
+          "path": "artifacts/visual-diagnostics/blocked-access.status.png",
+          "bytes": 3823,
+          "sha256": "7ea9a73e583cf4625f168c514ffa6553bac43d0c8480d9d5e32bc7d3fb1534d9"
+        },
+        {
+          "kind": "buffers",
+          "path": "artifacts/visual-diagnostics/blocked-access.buffers.npz",
+          "bytes": 93788,
+          "sha256": "6f00e1130af76227901380275671f46ed9e7e63a3187d503117c9674b70d62d5"
+        }
+      ]
+    },
+    {
+      "manifest": "artifacts/visual-diagnostics/native-iso.diagnostics.json",
+      "status": "pass",
+      "files": [
+        {
+          "kind": "parts",
+          "path": "artifacts/visual-diagnostics/native-iso.parts.png",
+          "bytes": 5412,
+          "sha256": "96efc1aac5993262b09f565ef755b00e6b9d3bae2f17726d77fcba8b21a3527a"
+        },
+        {
+          "kind": "depth",
+          "path": "artifacts/visual-diagnostics/native-iso.depth.png",
+          "bytes": 6716,
+          "sha256": "f7eaf61f915f6efb7d5af020ebc7c87eda4839df15a5620821df15b67a4a29ab"
+        },
+        {
+          "kind": "normals",
+          "path": "artifacts/visual-diagnostics/native-iso.normals.png",
+          "bytes": 4266,
+          "sha256": "8d9f0949ba34c79c193196d42538ecc2e54074f579015e9968cf915766230f32"
+        },
+        {
+          "kind": "status",
+          "path": "artifacts/visual-diagnostics/native-iso.status.png",
+          "bytes": 2819,
+          "sha256": "0fd36f4d99afe901deba7615ea7bf44a524bdddaad9bfaddeb1b06c6e8604efd"
+        },
+        {
+          "kind": "buffers",
+          "path": "artifacts/visual-diagnostics/native-iso.buffers.npz",
+          "bytes": 32685,
+          "sha256": "c75d9d8bdcaf5a4ba46d4f7b44f642c1311b63598dc96acbc7b83064d1a8bca5"
+        }
+      ]
+    }
+  ],
+  "bundle_file_count": 30,
+  "blender_recorded_output_hashes_checked": 8,
+  "manifest_provenance_preserved": {
+    "path": "artifacts/pixel-repair-trial/input-frame.diagnostics.json",
+    "sha256": "a98bbb831e404ef00fdf0ba7ccbbc4582542d4d63bca2729972b8bdc8e497864"
+  },
+  "other_checks": {
+    "markdown_local_file_links": 114,
+    "verification_source_hashes": 46,
+    "gallery_hashes": 10
+  },
+  "pixel_replay": "pixel-replay.json",
+  "native_showcase": "showcase/report.json",
+  "notes": [
+    "Recorded Blender artifact paths remain original absolute execution paths; committed siblings are present and hash-identical.",
+    "Recorded trial manifest bytes and hashes were preserved; missing file references are now satisfied with byte-for-byte copies.",
+    "Documentation now correctly states seven public agent tools."
+  ]
+}

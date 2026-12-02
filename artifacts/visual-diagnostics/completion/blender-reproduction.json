@@ -1,0 +1,185 @@
+{
+  "status": "reproduced",
+  "complete_visual_proof": false,
+  "scope": "Final actual-Blender verification of two saved cameras; overall unknown is retained",
+  "views": {
+    "access": {
+      "report": "/workspace/scratch/3dedfc51faa6/mesh-verification/final/blender-access.json",
+      "report_sha256": "408da252d27538b93f826d2badb315d213c48412def6b7c709ddae6a8001ece3",
+      "status": "unknown",
+      "read_only_verified": true,
+      "component_geometry_parity": "pass",
+      "proven_components": 200,
+      "ray_parity": {
+        "status": "unknown",
+        "tested_subset_status": "pass",
+        "coverage_status": "unknown",
+        "pixels": 49152,
+        "tested_pixels": 49072,
+        "tested_hit_pixels": 8989,
+        "ambiguous_pixels": 80,
+        "unknown_pixels": 0,
+        "mismatched_pixels": 0,
+        "mismatches_by_kind": {
+          "hit_or_background": 0,
+          "part_id": 0,
+          "component_id": 0,
+          "invalid_hit_data": 0,
+          "depth": 0,
+          "world_geometric_normal": 0
+        },
+        "maximum_depth_error": 3.543972162844966e-06,
+        "maximum_normal_l2_error": 5.174061275509637e-06,
+        "depth_absolute_tolerance": 2e-05,
+        "normal_l2_tolerance": 0.0002,
+        "mismatch_examples": [],
+        "examples_truncated": false
+      },
+      "component_interior_origin_pixels": 0,
+      "context_occluded_native_pixels": 102,
+      "context_unverified_pixels": 81,
+      "evaluated_geometry_sha256": "0d19e57b73148c916a113d390adcf113aa65387ba90bfd8f6803bf1118c66d62",
+      "previous_record_equality": {
+        "ray_parity": true,
+        "component_geometry_parity": true,
+        "full_scene_visibility": true,
+        "triangle_reference": true
+      },
+      "artifact_bytes_match_original": {
+        "buffers": true,
+        "parts": true,
+        "depth": true,
+        "normals": true
+      },
+      "artifact_hashes": {
+        "buffers": "75fc7c53d06a9f85d4331d8ea8e79e2402e0453b24f44904c023aca99089b5f1",
+        "parts": "b5afcc1f5a51106566eadf2c32ae25f1bd4bc2eb2f43ed47c1a530bfbe0aa4fd",
+        "depth": "f67cea92086407ceeb2a790abc6aad21437c77d1f3052c22b4c22a9f17f492fb",
+        "normals": "767233fb2af759b32511f6f69a5e56b6c69377acbcd08928e04d08ec078785cc"
+      },
+      "source_sha256": {
+        "scripts/check_diagnostic_parity.py": "78d2eac153b5cf2f3adadbfde4409dfde36b2e8c54e8a748324fadda58ee707e",
+        "scripts/audit_access_context.py": "2033dea9a144ead78c1b63bd852e254b2e894b96a962cd68ff951e67d19737ea",
+        "forge_core/diagnostics.py": "a5b50fd6f46371744dbff53687ce29545ab9d809c205e719ec9ca7ac3d7632ec",
+        "forge_core/camera.py": "996d97d0dcc56dac9b38d4bb0131f4bfb96164bb1ad1a3916b6dd5de74b26804",
+        "forge_core/core.py": "4cce5dad9e3b008f0897a58d01d7508d5d4f566dcc56399505ad4a0ea2be25ff",
+        "forge_core/access.py": "3d0153bdb8a62e703b8e2082c36d48ba969e22a65a61ea55ec60118748fe3424",
+        "forge_core/spatial.py": "23f3a7e5f1cbb1ab00af69e2ed27de469d3f30d33a667130a6bd77e4318df947",
+        "forge_core/agent.py": "3e25a8f6ab876bf89ef12812748220262eeeeb06b1e4b43e44c3abe942af3b3d"
+      }
+    },
+    "rear": {
+      "report": "/workspace/scratch/3dedfc51faa6/mesh-verification/final/blender-rear.json",
+      "report_sha256": "79047f0df8c7c9ee0c9404f7d2e153d481d6a9a6fedab4b0ee8e5a04ac2b86f9",
+      "status": "unknown",
+      "read_only_verified": true,
+      "component_geometry_parity": "pass",
+      "proven_components": 200,
+      "ray_parity": {
+        "status": "unknown",
+        "tested_subset_status": "pass",
+        "coverage_status": "unknown",
+        "pixels": 49152,
+        "tested_pixels": 49079,
+        "tested_hit_pixels": 8836,
+        "ambiguous_pixels": 73,
+        "unknown_pixels": 0,
+        "mismatched_pixels": 0,
+        "mismatches_by_kind": {
+          "hit_or_background": 0,
+          "part_id": 0,
+          "component_id": 0,
+          "invalid_hit_data": 0,
+          "depth": 0,
+          "world_geometric_normal": 0
+        },
+        "maximum_depth_error": 3.1996280966950508e-06,
+        "maximum_normal_l2_error": 1.2422528136256097e-05,
+        "depth_absolute_tolerance": 2e-05,
+        "normal_l2_tolerance": 0.0002,
+        "mismatch_examples": [],
+        "examples_truncated": false
+      },
+      "component_interior_origin_pixels": 0,
+      "context_occluded_native_pixels": 8439,
+      "context_unverified_pixels": 73,
+      "evaluated_geometry_sha256": "0d19e57b73148c916a113d390adcf113aa65387ba90bfd8f6803bf1118c66d62",
+      "previous_record_equality": {
+        "ray_parity": true,
+        "component_geometry_parity": true,
+        "full_scene_visibility": true,
+        "triangle_reference": true
+      },
+      "artifact_bytes_match_original": {
+        "buffers": true,
+        "parts": true,
+        "depth": true,
+        "normals": true
+      },
+      "artifact_hashes": {
+        "buffers": "1ece3bd2d58e8a349a91fa61c56a1b87c8c2d4f1df19e5162d06b3a18af6593d",
+        "parts": "5b7d8f812c31f85ae746482b9be504b73992184195cdbd4c451316996789075d",
+        "depth": "9821e2027debe83e57f4e6d0a277186a2d7e3cc922ffcd3624ce775bd545c828",
+        "normals": "21942e287898d590950adbbd3ea9cf0f3cc6c4b8ba8d543482b72a52824e41b3"
+      },
+      "source_sha256": {
+        "scripts/check_diagnostic_parity.py": "78d2eac153b5cf2f3adadbfde4409dfde36b2e8c54e8a748324fadda58ee707e",
+        "scripts/audit_access_context.py": "2033dea9a144ead78c1b63bd852e254b2e894b96a962cd68ff951e67d19737ea",
+        "forge_core/diagnostics.py": "a5b50fd6f46371744dbff53687ce29545ab9d809c205e719ec9ca7ac3d7632ec",
+        "forge_core/camera.py": "996d97d0dcc56dac9b38d4bb0131f4bfb96164bb1ad1a3916b6dd5de74b26804",
+        "forge_core/core.py": "4cce5dad9e3b008f0897a58d01d7508d5d4f566dcc56399505ad4a0ea2be25ff",
+        "forge_core/access.py": "3d0153bdb8a62e703b8e2082c36d48ba969e22a65a61ea55ec60118748fe3424",
+        "forge_core/spatial.py": "23f3a7e5f1cbb1ab00af69e2ed27de469d3f30d33a667130a6bd77e4318df947",
+        "forge_core/agent.py": "3e25a8f6ab876bf89ef12812748220262eeeeb06b1e4b43e44c3abe942af3b3d"
+      }
+    }
+  },
+  "commands": [
+    {
+      "view": "access",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "scripts/check_diagnostic_parity.py",
+        "--blender",
+        "blender",
+        "--blend",
+        "/workspace/scratch/3dedfc51faa6/mesh-verification/Tide_Engine_access.blend",
+        "--scene",
+        "examples/tide_access_repaired.json",
+        "--camera-json",
+        "artifacts/visual-diagnostics/access.camera.json",
+        "--width",
+        "256",
+        "--height",
+        "192",
+        "--output",
+        "/workspace/scratch/3dedfc51faa6/mesh-verification/final/blender-access.json"
+      ],
+      "exit_code": 1
+    },
+    {
+      "view": "rear",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "scripts/check_diagnostic_parity.py",
+        "--blender",
+        "blender",
+        "--blend",
+        "/workspace/scratch/3dedfc51faa6/mesh-verification/Tide_Engine_access.blend",
+        "--scene",
+        "examples/tide_access_repaired.json",
+        "--camera-json",
+        "artifacts/visual-diagnostics/rear.camera.json",
+        "--width",
+        "256",
+        "--height",
+        "192",
+        "--output",
+        "/workspace/scratch/3dedfc51faa6/mesh-verification/final/blender-rear.json"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "replacement_report": "/workspace/scratch/3dedfc51faa6/mesh-verification/access-replacement.json",
+  "replacement_report_sha256": "aac63a2e56df6aac6dedf872ef312610431d0e77464f9a2ae8a5b98646c0a7a3"
+}

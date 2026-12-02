@@ -1,0 +1,2364 @@
+{
+  "status": "pass",
+  "source_blend": "/workspace/scratch/3dedfc51faa6/tide-forge/Tide_Engine.blend",
+  "source_blend_sha256": "8a3f3918ade1cc4d83031c8711cf55d7980477595392e39c83f3ff342b7f1d3a",
+  "output_blend_sha256": "9de52a753caaf963918725ea43a0a815fa200a40dde70d4591f62a7a0dc113c6",
+  "native_revision": "11f2314984ae7e26e8446a0e1d512ece476e3ecd9f5ee9e092186aaacd80eb3f",
+  "removed_legacy_objects": [
+    "Access stair tread",
+    "Access stair tread.001",
+    "Access stair tread.002",
+    "Access stair tread.003",
+    "Access stair tread.004",
+    "Access stair tread.005",
+    "Access stair tread.006",
+    "Access stair tread.007",
+    "Access stair tread.008",
+    "Access stair tread.009",
+    "Access stair tread.010",
+    "Access stair tread.011",
+    "Access stair tread.012",
+    "Access stair tread.013",
+    "Access stair tread.014",
+    "Access stair tread.015",
+    "Access stair tread.016",
+    "Access stair tread.017",
+    "Access stair tread.018",
+    "Access stair tread.019",
+    "Access stair tread.020",
+    "Access stair tread.021",
+    "Intake maintenance bridge baluster",
+    "Intake maintenance bridge baluster.001",
+    "Intake maintenance bridge baluster.002",
+    "Intake maintenance bridge baluster.003",
+    "Intake maintenance bridge baluster.004",
+    "Intake maintenance bridge baluster.005",
+    "Intake maintenance bridge baluster.006",
+    "Intake maintenance bridge baluster.007",
+    "Intake maintenance bridge baluster.008",
+    "Intake maintenance bridge baluster.009",
+    "Intake maintenance bridge baluster.010",
+    "Intake maintenance bridge baluster.011",
+    "Intake maintenance bridge baluster.012",
+    "Intake maintenance bridge baluster.013",
+    "Intake maintenance bridge baluster.014",
+    "Intake maintenance bridge baluster.015",
+    "Intake maintenance bridge baluster.016",
+    "Intake maintenance bridge baluster.017",
+    "Intake maintenance bridge baluster.018",
+    "Intake maintenance bridge baluster.019",
+    "Intake maintenance bridge baluster.020",
+    "Intake maintenance bridge baluster.021",
+    "Intake maintenance bridge edge beam",
+    "Intake maintenance bridge edge beam.001",
+    "Intake maintenance bridge grate",
+    "Intake maintenance bridge grate.001",
+    "Intake maintenance bridge grate.002",
+    "Intake maintenance bridge grate.003",
+    "Intake maintenance bridge grate.004",
+    "Intake maintenance bridge grate.005",
+    "Intake maintenance bridge grate.006",
+    "Intake maintenance bridge grate.007",
+    "Intake maintenance bridge grate.008",
+    "Intake maintenance bridge grate.009",
+    "Intake maintenance bridge grate.010",
+    "Intake maintenance bridge grate.011",
+    "Intake maintenance bridge grate.012",
+    "Intake maintenance bridge grate.013",
+    "Intake maintenance bridge grate.014",
+    "Intake maintenance bridge grate.015",
+    "Intake maintenance bridge grate.016",
+    "Intake maintenance bridge grate.017",
+    "Intake maintenance bridge grate.018",
+    "Intake maintenance bridge grate.019",
+    "Intake maintenance bridge grate.020",
+    "Intake maintenance bridge grate.021",
+    "Intake maintenance bridge grate.022",
+    "Intake maintenance bridge grate.023",
+    "Intake maintenance bridge grate.024",
+    "Intake maintenance bridge grate.025",
+    "Intake maintenance bridge grate.026",
+    "Intake maintenance bridge grate.027",
+    "Intake maintenance bridge grate.028",
+    "Intake maintenance bridge grate.029",
+    "Intake maintenance bridge grate.030",
+    "Intake maintenance bridge grate.031",
+    "Intake maintenance bridge grate.032",
+    "Intake maintenance bridge grate.033",
+    "Intake maintenance bridge grate.034",
+    "Intake maintenance bridge grate.035",
+    "Intake maintenance bridge grate.036",
+    "Intake maintenance bridge grate.037",
+    "Intake maintenance bridge grate.038",
+    "Intake maintenance bridge grate.039",
+    "Intake maintenance bridge marker",
+    "Intake maintenance bridge marker.001",
+    "Intake maintenance bridge marker.002",
+    "Intake maintenance bridge marker.003",
+    "Intake maintenance bridge marker.004",
+    "Intake maintenance bridge rail",
+    "Intake maintenance bridge rail.001",
+    "Intake maintenance bridge rail.002",
+    "Intake maintenance bridge rail.003",
+    "Lower service promenade baluster",
+    "Lower service promenade baluster.001",
+    "Lower service promenade baluster.002",
+    "Lower service promenade baluster.003",
+    "Lower service promenade baluster.004",
+    "Lower service promenade baluster.005",
+    "Lower service promenade baluster.006",
+    "Lower service promenade baluster.007",
+    "Lower service promenade baluster.008",
+    "Lower service promenade baluster.009",
+    "Lower service promenade baluster.010",
+    "Lower service promenade baluster.011",
+    "Lower service promenade baluster.012",
+    "Lower service promenade baluster.013",
+    "Lower service promenade baluster.014",
+    "Lower service promenade baluster.015",
+    "Lower service promenade baluster.016",
+    "Lower service promenade baluster.017",
+    "Lower service promenade baluster.018",
+    "Lower service promenade baluster.019",
+    "Lower service promenade baluster.020",
+    "Lower service promenade baluster.021",
+    "Lower service promenade baluster.022",
+    "Lower service promenade baluster.023",
+    "Lower service promenade baluster.024",
+    "Lower service promenade baluster.025",
+    "Lower service promenade baluster.026",
+    "Lower service promenade baluster.027",
+    "Lower service promenade baluster.028",
+    "Lower service promenade baluster.029",
+    "Lower service promenade baluster.030",
+    "Lower service promenade baluster.031",
+    "Lower service promenade baluster.032",
+    "Lower service promenade baluster.033",
+    "Lower service promenade edge beam",
+    "Lower service promenade edge beam.001",
+    "Lower service promenade grate",
+    "Lower service promenade grate.001",
+    "Lower service promenade grate.002",
+    "Lower service promenade grate.003",
+    "Lower service promenade grate.004",
+    "Lower service promenade grate.005",
+    "Lower service promenade grate.006",
+    "Lower service promenade grate.007",
+    "Lower service promenade grate.008",
+    "Lower service promenade grate.009",
+    "Lower service promenade grate.010",
+    "Lower service promenade grate.011",
+    "Lower service promenade grate.012",
+    "Lower service promenade grate.013",
+    "Lower service promenade grate.014",
+    "Lower service promenade grate.015",
+    "Lower service promenade grate.016",
+    "Lower service promenade grate.017",
+    "Lower service promenade grate.018",
+    "Lower service promenade grate.019",
+    "Lower service promenade grate.020",
+    "Lower service promenade grate.021",
+    "Lower service promenade grate.022",
+    "Lower service promenade grate.023",
+    "Lower service promenade grate.024",
+    "Lower service promenade grate.025",
+    "Lower service promenade grate.026",
+    "Lower service promenade grate.027",
+    "Lower service promenade grate.028",
+    "Lower service promenade grate.029",
+    "Lower service promenade grate.030",
+    "Lower service promenade grate.031",
+    "Lower service promenade grate.032",
+    "Lower service promenade grate.033",
+    "Lower service promenade grate.034",
+    "Lower service promenade grate.035",
+    "Lower service promenade grate.036",
+    "Lower service promenade grate.037",
+    "Lower service promenade grate.038",
+    "Lower service promenade grate.039",
+    "Lower service promenade grate.040",
+    "Lower service promenade grate.041",
+    "Lower service promenade grate.042",
+    "Lower service promenade grate.043",
+    "Lower service promenade grate.044",
+    "Lower service promenade grate.045",
+    "Lower service promenade grate.046",
+    "Lower service promenade grate.047",
+    "Lower service promenade grate.048",
+    "Lower service promenade grate.049",
+    "Lower service promenade grate.050",
+    "Lower service promenade grate.051",
+    "Lower service promenade grate.052",
+    "Lower service promenade grate.053",
+    "Lower service promenade grate.054",
+    "Lower service promenade grate.055",
+    "Lower service promenade grate.056",
+    "Lower service promenade grate.057",
+    "Lower service promenade grate.058",
+    "Lower service promenade grate.059",
+    "Lower service promenade grate.060",
+    "Lower service promenade grate.061",
+    "Lower service promenade grate.062",
+    "Lower service promenade grate.063",
+    "Lower service promenade grate.064",
+    "Lower service promenade grate.065",
+    "Lower service promenade marker",
+    "Lower service promenade marker.001",
+    "Lower service promenade marker.002",
+    "Lower service promenade marker.003",
+    "Lower service promenade marker.004",
+    "Lower service promenade rail",
+    "Lower service promenade rail.001",
+    "Lower service promenade rail.002",
+    "Lower service promenade rail.003",
+    "Stair handrail",
+    "Stair handrail.001",
+    "Stair load bearing stringer",
+    "Stair load bearing stringer.001",
+    "Stair post",
+    "Stair post.001",
+    "Stair post.002",
+    "Stair post.003",
+    "Stair post.004",
+    "Stair post.005",
+    "Stair post.006",
+    "Stair post.007",
+    "Stair post.008",
+    "Stair post.009",
+    "Stair post.010",
+    "Stair post.011",
+    "Stair post.012",
+    "Stair post.013"
+  ],
+  "assembly": {
+    "revision": "11f2314984ae7e26e8446a0e1d512ece476e3ecd9f5ee9e092186aaacd80eb3f",
+    "parts": 200,
+    "objects": 200,
+    "object_names": [
+      "Tide access | upper_deck",
+      "Tide access | upper_deck_edge_front",
+      "Tide access | upper_deck_rail_front_0_mid",
+      "Tide access | upper_deck_rail_front_0_high",
+      "Tide access | upper_deck_post_front_0_00",
+      "Tide access | upper_deck_post_front_0_01",
+      "Tide access | upper_deck_rail_front_1_mid",
+      "Tide access | upper_deck_rail_front_1_high",
+      "Tide access | upper_deck_post_front_1_00",
+      "Tide access | upper_deck_post_front_1_01",
+      "Tide access | upper_deck_post_front_1_02",
+      "Tide access | upper_deck_post_front_1_03",
+      "Tide access | upper_deck_post_front_1_04",
+      "Tide access | upper_deck_post_front_1_05",
+      "Tide access | upper_deck_post_front_1_06",
+      "Tide access | upper_deck_post_front_1_07",
+      "Tide access | upper_deck_post_front_1_08",
+      "Tide access | upper_deck_post_front_1_09",
+      "Tide access | upper_deck_edge_rear",
+      "Tide access | upper_deck_rail_rear_0_mid",
+      "Tide access | upper_deck_rail_rear_0_high",
+      "Tide access | upper_deck_post_rear_0_00",
+      "Tide access | upper_deck_post_rear_0_01",
+      "Tide access | upper_deck_post_rear_0_02",
+      "Tide access | upper_deck_post_rear_0_03",
+      "Tide access | upper_deck_post_rear_0_04",
+      "Tide access | upper_deck_post_rear_0_05",
+      "Tide access | upper_deck_post_rear_0_06",
+      "Tide access | upper_deck_post_rear_0_07",
+      "Tide access | upper_deck_post_rear_0_08",
+      "Tide access | upper_deck_post_rear_0_09",
+      "Tide access | upper_deck_post_rear_0_10",
+      "Tide access | lower_deck",
+      "Tide access | lower_deck_edge_front",
+      "Tide access | lower_deck_rail_front_0_mid",
+      "Tide access | lower_deck_rail_front_0_high",
+      "Tide access | lower_deck_post_front_0_00",
+      "Tide access | lower_deck_post_front_0_01",
+      "Tide access | lower_deck_post_front_0_02",
+      "Tide access | lower_deck_post_front_0_03",
+      "Tide access | lower_deck_post_front_0_04",
+      "Tide access | lower_deck_post_front_0_05",
+      "Tide access | lower_deck_post_front_0_06",
+      "Tide access | lower_deck_post_front_0_07",
+      "Tide access | lower_deck_post_front_0_08",
+      "Tide access | lower_deck_post_front_0_09",
+      "Tide access | lower_deck_post_front_0_10",
+      "Tide access | lower_deck_post_front_0_11",
+      "Tide access | lower_deck_post_front_0_12",
+      "Tide access | lower_deck_post_front_0_13",
+      "Tide access | lower_deck_post_front_0_14",
+      "Tide access | lower_deck_post_front_0_15",
+      "Tide access | lower_deck_post_front_0_16",
+      "Tide access | lower_deck_edge_rear",
+      "Tide access | lower_deck_rail_rear_0_mid",
+      "Tide access | lower_deck_rail_rear_0_high",
+      "Tide access | lower_deck_post_rear_0_00",
+      "Tide access | lower_deck_post_rear_0_01",
+      "Tide access | lower_deck_post_rear_0_02",
+      "Tide access | lower_deck_post_rear_0_03",
+      "Tide access | lower_deck_post_rear_0_04",
+      "Tide access | lower_deck_post_rear_0_05",
+      "Tide access | lower_deck_post_rear_0_06",
+      "Tide access | lower_deck_post_rear_0_07",
+      "Tide access | lower_deck_post_rear_0_08",
+      "Tide access | lower_deck_post_rear_0_09",
+      "Tide access | lower_deck_post_rear_0_10",
+      "Tide access | lower_deck_post_rear_0_11",
+      "Tide access | lower_deck_post_rear_0_12",
+      "Tide access | lower_deck_post_rear_0_13",
+      "Tide access | lower_deck_post_rear_0_14",
+      "Tide access | lower_deck_post_rear_0_15",
+      "Tide access | lower_deck_post_rear_0_16",
+      "Tide access | landing_bottom",
+      "Tide access | landing_bottom_support_0",
+      "Tide access | landing_bottom_support_1",
+      "Tide access | landing_bottom_support_2",
+      "Tide access | landing_bottom_support_3",
+      "Tide access | landing_mid",
+      "Tide access | landing_mid_support_0",
+      "Tide access | landing_mid_support_1",
+      "Tide access | landing_mid_support_2",
+      "Tide access | landing_mid_support_3",
+      "Tide access | landing_top",
+      "Tide access | landing_top_support_0",
+      "Tide access | landing_top_support_1",
+      "Tide access | landing_top_support_2",
+      "Tide access | landing_top_support_3",
+      "Tide access | tread_01",
+      "Tide access | tread_02",
+      "Tide access | tread_03",
+      "Tide access | tread_04",
+      "Tide access | tread_05",
+      "Tide access | tread_06",
+      "Tide access | tread_07",
+      "Tide access | tread_08",
+      "Tide access | tread_09",
+      "Tide access | tread_10",
+      "Tide access | tread_11",
+      "Tide access | tread_12",
+      "Tide access | tread_13",
+      "Tide access | tread_14",
+      "Tide access | tread_15",
+      "Tide access | tread_16",
+      "Tide access | tread_17",
+      "Tide access | tread_18",
+      "Tide access | flight_01_stringer_front",
+      "Tide access | flight_01_handrail_front",
+      "Tide access | flight_01_post_front_00",
+      "Tide access | flight_01_post_front_03",
+      "Tide access | flight_01_post_front_06",
+      "Tide access | flight_01_post_front_09",
+      "Tide access | flight_01_post_front_12",
+      "Tide access | flight_01_post_front_15",
+      "Tide access | flight_01_post_front_17",
+      "Tide access | flight_01_stringer_rear",
+      "Tide access | flight_01_handrail_rear",
+      "Tide access | flight_01_post_rear_00",
+      "Tide access | flight_01_post_rear_03",
+      "Tide access | flight_01_post_rear_06",
+      "Tide access | flight_01_post_rear_09",
+      "Tide access | flight_01_post_rear_12",
+      "Tide access | flight_01_post_rear_15",
+      "Tide access | flight_01_post_rear_17",
+      "Tide access | tread_19",
+      "Tide access | tread_20",
+      "Tide access | tread_21",
+      "Tide access | tread_22",
+      "Tide access | tread_23",
+      "Tide access | tread_24",
+      "Tide access | tread_25",
+      "Tide access | tread_26",
+      "Tide access | tread_27",
+      "Tide access | tread_28",
+      "Tide access | tread_29",
+      "Tide access | tread_30",
+      "Tide access | tread_31",
+      "Tide access | tread_32",
+      "Tide access | tread_33",
+      "Tide access | tread_34",
+      "Tide access | tread_35",
+      "Tide access | tread_36",
+      "Tide access | flight_19_stringer_front",
+      "Tide access | flight_19_handrail_front",
+      "Tide access | flight_19_post_front_00",
+      "Tide access | flight_19_post_front_03",
+      "Tide access | flight_19_post_front_06",
+      "Tide access | flight_19_post_front_09",
+      "Tide access | flight_19_post_front_12",
+      "Tide access | flight_19_post_front_15",
+      "Tide access | flight_19_post_front_17",
+      "Tide access | flight_19_stringer_rear",
+      "Tide access | flight_19_handrail_rear",
+      "Tide access | flight_19_post_rear_00",
+      "Tide access | flight_19_post_rear_03",
+      "Tide access | flight_19_post_rear_06",
+      "Tide access | flight_19_post_rear_09",
+      "Tide access | flight_19_post_rear_12",
+      "Tide access | flight_19_post_rear_15",
+      "Tide access | flight_19_post_rear_17",
+      "Tide access | bottom_guard_front_mid",
+      "Tide access | bottom_guard_front_high",
+      "Tide access | bottom_guard_front_post_0",
+      "Tide access | bottom_guard_front_post_1",
+      "Tide access | bottom_guard_rear_mid",
+      "Tide access | bottom_guard_rear_high",
+      "Tide access | bottom_guard_rear_post_0",
+      "Tide access | bottom_guard_rear_post_1",
+      "Tide access | mid_guard_front_mid",
+      "Tide access | mid_guard_front_high",
+      "Tide access | mid_guard_front_post_0",
+      "Tide access | mid_guard_front_post_1",
+      "Tide access | mid_guard_outer_mid",
+      "Tide access | mid_guard_outer_high",
+      "Tide access | mid_guard_outer_post_0",
+      "Tide access | mid_guard_outer_post_1",
+      "Tide access | mid_guard_rear_mid",
+      "Tide access | mid_guard_rear_high",
+      "Tide access | mid_guard_rear_post_0",
+      "Tide access | mid_guard_rear_post_1",
+      "Tide access | mid_guard_inner_mid",
+      "Tide access | mid_guard_inner_high",
+      "Tide access | mid_guard_inner_post_0",
+      "Tide access | mid_guard_inner_post_1",
+      "Tide access | top_guard_west_mid",
+      "Tide access | top_guard_west_high",
+      "Tide access | top_guard_west_post_0",
+      "Tide access | top_guard_west_post_1",
+      "Tide access | top_guard_south_mid",
+      "Tide access | top_guard_south_high",
+      "Tide access | top_guard_south_post_0",
+      "Tide access | top_guard_south_post_1",
+      "Tide access | top_guard_east_return_mid",
+      "Tide access | top_guard_east_return_high",
+      "Tide access | top_guard_east_return_post_0",
+      "Tide access | top_guard_east_return_post_1",
+      "Tide access | upper_entry_return_west_mid",
+      "Tide access | upper_entry_return_west_high",
+      "Tide access | upper_entry_return_east_mid",
+      "Tide access | upper_entry_return_east_high"
+    ],
+    "geometry": "Exact native box boundaries; no geometric modifiers"
+  },
+  "context_preservation": {
+    "status": "pass",
+    "retained_objects": 200,
+    "changed_objects": [],
+    "objects": {
+      "Accumulator back band 00": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "73852b04500c7398e5997b143e0db2c432368ffa768689ec24f653d8d113909b"
+      },
+      "Accumulator back band 01": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "ffa5a26607e50218f22d4b2727c02d40668fb680b63119ea79c7e299a8d53edb"
+      },
+      "Accumulator back band 02": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "1af565bf829a7eaa609f4b546c0b68d224af42477bc470139a02d9b503621ddb"
+      },
+      "Accumulator instrument 00": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Turquoise channel guide"
+        ],
+        "geometry_sha256": "12581c67d99ed79039d8c1a5c646681356637fa5b9f1e66bad86daf2ced81b98"
+      },
+      "Accumulator instrument 01": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Turquoise channel guide"
+        ],
+        "geometry_sha256": "1862eeab657c6dba0908fcfd2a585b634f071d4112321145ead1299cd3f5ec1d"
+      },
+      "Accumulator instrument 02": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Turquoise channel guide"
+        ],
+        "geometry_sha256": "6c8016ccdcfbe08cafe242b343a56384e17e0ea4bea9d8079fdcd7a7bfcd5737"
+      },
+      "Accumulator rim 00": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "ea216b7e250757ed13ff1153de48b387a713be598c907ea6f5a82742c111438f"
+      },
+      "Accumulator rim 01": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "8d9be138c256e17a7b26d24b16ad7a8694239e4558c0c4914354beb5955ff39c"
+      },
+      "Accumulator rim 02": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "ef5ee2a795e55a6c7d0326f43f7d00cc3e4fc54188015e04d8901d434198b4b4"
+      },
+      "Bridge diagonal brace": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "f51503e3d2c1417823fcae3eec7576ae4eb10a3e9dcdb2a1672fad3d37741213"
+      },
+      "Bridge diagonal brace.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "f4b910458f60a1eb9be3f3feacbd2510d357dbacf9ce9585384b84bfd4ec34ed"
+      },
+      "Bronze plinth reveal": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "1a69b010af14e37fadc8421073e1e44ae8714178f388540510fc45995105abba"
+      },
+      "Cast mounting saddle": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "5d6365698dbe757c7df81655eb3b307c05843a44f21b7683536d2884c146d19d"
+      },
+      "Cast mounting saddle.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "db4ad305f2ee3aa3d28c063d2d196c7a585f27955f298547d9821dd98afe15da"
+      },
+      "Cast mounting saddle.002": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "5e5f63edc93251b5a46ef7d723f23794420046e1a6cf4adb4d987f94a8bc04d9"
+      },
+      "Cast mounting saddle.003": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "45ad16b13541d29c55d9e8111f69356ce38af1ccf40352daeb188c3e55fce428"
+      },
+      "Continuous spiral pressure conduit": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "7d6d9c1b6a46d0e96052be55079a2f95fcb8e3ede023c3196b67e038191685df"
+      },
+      "Curved copper septum 00": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "78ec09fae1d473403cdaff8c879f255785bc276dc92afeab4891bb89a6995cad"
+      },
+      "Curved copper septum 01": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "3e8f977745267e196745bbcead4610f65823f4c6083b4b9e35b1f728be0916da"
+      },
+      "Curved copper septum 02": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "68a086cba5d461f9bfdf783f6b63ddc74e7bff54a3de7b44d73588a6e4706f1e"
+      },
+      "Curved copper septum 03": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "15d9d1ff45ecf2e49f511d77d73140fc89491b459d13fa023fb0fb8972dccd8f"
+      },
+      "Curved copper septum 04": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "9d923f85a5a56f9f374555c7e0c2402bdd36e11ace311b9c096e22e4fd4095d8"
+      },
+      "Curved copper septum 05": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "4a30925aee28b24daa896116333bc4988933e97e81f7f88af7308d1323f4cb28"
+      },
+      "Curved copper septum 06": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "dde9409781c31a3ce91ed09dd524ac201bb37581097f94dc62509958f2077386"
+      },
+      "Curved copper septum 07": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "219c40828a2a334a1d58116789a1f0226ef614ae481bd5f1dbd6f2b303747494"
+      },
+      "Curved copper septum 08": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "85d48a44b502e0b12c66745e3e6467b739e7d0c287ec9c988bc2fdb5b01ba2a2"
+      },
+      "Curved copper septum 09": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "ec4f3c163c83e2b8bab2422d0cc762a60204133c59bfb7dcd3c852fb8af553d1"
+      },
+      "Curved copper septum 10": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "9e456cc9af752645e3077f3dfa64e2568b04d8a4494c302f4a9d846ac3a8a691"
+      },
+      "Curved copper septum 11": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "097f57db2e1a82c89ab708499c17eb2005ef3e519486f097be2a998cad60e70d"
+      },
+      "Curved copper septum 12": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "bebc423ffa550d522b8ad6b948becfef23149543e18cb55b663a26c0b9edd624"
+      },
+      "Curved copper septum 13": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "6a50db7d805408fdb77e972aa1e92041bb8e90b8e276e8443619a94ecfcdcfbf"
+      },
+      "Curved copper septum 14": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "f41d109789200375d002bc2a8f8bc42451cb47cf313376d0b2363c86eff66f52"
+      },
+      "Curved copper septum 15": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "ecc0cb86bbb219ea64d42bb25a68632cd6020f90db60c10a5e89d9e3bb1be918"
+      },
+      "Curved copper septum 16": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "fc51100112d416aae09bd05bb56683162ca27afa5aebd557e3df25f5280fdff9"
+      },
+      "Curved copper septum 17": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "9a69f7b05035f141f0053c648727026a4222e8a48bfddbac4ce2a1cacf4c8922"
+      },
+      "Curved copper septum 18": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "7c9fc16fe08f7476fab72cd01bd4f13caebc8bf7fc4d7f3a95ed2491d0f9bf3a"
+      },
+      "Curved copper septum 19": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "d43515098e7cbc736b156cf6b57c4664a9e65260b75f1845b89fa22a4b628ec0"
+      },
+      "Curved copper septum 20": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "9cb25d159fe3d1657b4aaab890682ef984096f48490ddb73f5f138c742efd6e2"
+      },
+      "Curved copper septum 21": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "d4f23a7155a132499c35e5feb4b1ec339921a5da61e6f4baeb21e5e4e3aa9c16"
+      },
+      "Curved copper septum 22": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "4c81f3ac57d551ea0fd9df501f70f5b2bb6c1b6bdaf242c2b0f3f38acc3ce248"
+      },
+      "Curved copper septum 23": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "27ea0d594c917e63dd15a0f8c065091a0bd82c3db4fe62ff4b3d5dcf57087f7d"
+      },
+      "Endless reflecting tidal pool": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Black tidal pool"
+        ],
+        "geometry_sha256": "747bfb27d0ca2ef8e567bad1617f2005ccbd73eb2c96e19d282031eb5f07fc23"
+      },
+      "Engineer A boot": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "ae6afd4223b0b4edf498befc8a428c8738b66f606fc37afa8cca89f34582e93e"
+      },
+      "Engineer A boot.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "17dab21a80b027e8b4f3beead7861d755065631b6eb7fb7fd814e6fc16547903"
+      },
+      "Engineer A collar": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "db747cc57b3255e082dd7b637835bd06f8495081131f30cae171f1d0dda91cf0"
+      },
+      "Engineer A cuff": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "25f3dcf8145ad0a1cf20b74f18d55bc1e0b28c7684cbd535df35f9708abe8240"
+      },
+      "Engineer A cuff.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "5cb14d8c2d4da1c6e1c425a03cf34bafc5af2644a1da77d0c9871792433a927b"
+      },
+      "Engineer A glove": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "a4a31b102b52bf5d5345eb7cc3db4d3a305d7cceb2be2fb7fe14c6cbf192479a"
+      },
+      "Engineer A glove.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "71a63322de2d1d137d592c63e4fd5d0780227c0fecf6046fed228dc72c9bacde"
+      },
+      "Engineer A helmet": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Fresh pale section edge"
+        ],
+        "geometry_sha256": "c64305b98d7f2de28f27b409aedaebe4694f33429940bb85fbf1a91e92f4162e"
+      },
+      "Engineer A shin": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "c0abc1a432e5ccc48da9688d4373a906fc828e183dd997589c8f56bebe490fe6"
+      },
+      "Engineer A shin.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "e57352a292eb281d56e38d7777405d36e18d3db9fff20d1c7d4ef3d1963acc63"
+      },
+      "Engineer A thigh": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "589b702be12b7258f25de514c2b6f14822834a4a46bd1b6e0fa3fe96b67a77ec"
+      },
+      "Engineer A thigh.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "5a616ecd8a9449e02af60403b1fe24b3c0e3e5093ffb660678400dd627e91c7e"
+      },
+      "Engineer A upper sleeve": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "89f400b80b918515ee7e03383b4e54477ceb8a2a3fff6699e21256d5b812ba76"
+      },
+      "Engineer A upper sleeve.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "9d7c2b84cacbdaf64db9f63147c8ba91e760e453cf1c1d9354bcdaabd329b582"
+      },
+      "Engineer A vest reflective stripe": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Fresh pale section edge"
+        ],
+        "geometry_sha256": "47acc092ec1ac7df927dfb5ccb7aa1d5daa9f5a9807c5d6f874a3a1bd9d259ff"
+      },
+      "Engineer A visor": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Dark polished visor"
+        ],
+        "geometry_sha256": "b36cc965da81a243995e4587859c161752aad3fb99d3c1e7a61e57657ede653f"
+      },
+      "Engineer A work coat": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "88924d6e77e6a4510bfb8883d2d7a3ba6ae7cd78f614da8e95dd336a0c41b1d4"
+      },
+      "Engineer B boot": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "7060e1718c977da6a039b76783d5bc9e8edbb6042d00d9b9c8bee45102f36bb7"
+      },
+      "Engineer B boot.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "87661e88255a22694d2364fc026a0cd016c45356f7494e37971a1d992b917ace"
+      },
+      "Engineer B collar": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "2b29dff5cac8f3ac8cbb5f7b6d51f3cc11557eee8be542a6a0b4cf19c727349f"
+      },
+      "Engineer B cuff": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "109231de0a66f6556ceb61ad78e035a784d8a19e38d430b940d42e379a54244c"
+      },
+      "Engineer B cuff.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "dca22611af6ca00efab038d6aa6ac4ae4c7704da9ad1aca67976e9581063b413"
+      },
+      "Engineer B glove": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "641b8a26b280dcf44566b110fd2adf4cb218faac4d4a6510fbd8cac7ecf103ab"
+      },
+      "Engineer B glove.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "0904f03ddbdd839baf23c66cd07222f2e3bd338c22f1b5303185d5e0b1645456"
+      },
+      "Engineer B helmet": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Fresh pale section edge"
+        ],
+        "geometry_sha256": "6ffa1b98988e74d0c7dcdcb2cdf694a917c9bb8df6653e9521d750e5ba00c3dc"
+      },
+      "Engineer B shin": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "1d54eab281c6494c946889c0b03aa87e50d06b5f8cb669acbedc206478d1c3c0"
+      },
+      "Engineer B shin.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "f13ec7387a91d424c314c05821463ab179d8e3bc54a9992046e8072fe84a3bc9"
+      },
+      "Engineer B thigh": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "c1bdc78dfb5a7c1f138297159cf113ed6df0fd7ec352f89e7d5b8cccdfd96a5a"
+      },
+      "Engineer B thigh.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "ae00e093b1819b5f2f578e3c41fd5d3f50cbe41c3beadd5dc187752663f0736b"
+      },
+      "Engineer B upper sleeve": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "56d919dad7d91e0c50049c1d27f5819ac9eddc78853eecd67f7283b72175447b"
+      },
+      "Engineer B upper sleeve.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "c67bcdce917a4f2b57afffa480a016d5a07c6ff7381eca31abfd8a18070a7e70"
+      },
+      "Engineer B vest reflective stripe": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Fresh pale section edge"
+        ],
+        "geometry_sha256": "5a34effc45188b1996520de9328aa4fa4dcb1f0013037e282ab20e0f6a446b68"
+      },
+      "Engineer B visor": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Dark polished visor"
+        ],
+        "geometry_sha256": "f0a60ed7d8fe5eea54439e919e603f3cc8596afdec51bd05f5f8b401bb3c8011"
+      },
+      "Engineer B work coat": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "72c9aff7ee19a88924f0d0e8b7f89df0296731030f77dd4c2d31d42e528df106"
+      },
+      "Engineer C boot": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "76c439ad6ad149da0528af1978ac87be9094e6cbdcd7e69fe949217fbeeab496"
+      },
+      "Engineer C boot.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "edf8b18f9d2bfbd1882aa4e04351e5a20564b9d41a323d830ba919ae154f50ce"
+      },
+      "Engineer C collar": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "c41058801aa251331432abc8a661c2be95006352b07e6d78f71b33b419c2ed3b"
+      },
+      "Engineer C cuff": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "2ca854bd1dc44269b93201590b163a7d1802ba58660f3847f210ef0b4807dfbc"
+      },
+      "Engineer C cuff.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "17c509bb460867a2c1897874effc273d5afa9ef61ebc734342dbc8b2af01a393"
+      },
+      "Engineer C glove": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "eba832d426112cdb9d2cfdab1465a0acd42c3aaf90c84a6644329656404ebb9d"
+      },
+      "Engineer C glove.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "d70c97ffd4fa7feeb29b6e36e2e43e728f12e70d1a655b0b87960da8f7fa56aa"
+      },
+      "Engineer C helmet": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Fresh pale section edge"
+        ],
+        "geometry_sha256": "c4898f98a312e4e1cffa97dfc57e09bb9f0d3b3a750507bebbfa5feb784847d2"
+      },
+      "Engineer C shin": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "42205988c7b21407236a495a177a42264ec02265da9511ee5afe421980f3b261"
+      },
+      "Engineer C shin.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "0def798a94be978d1ea53a4dcc015a100eac9be01cdd410da1ddac675b76ac96"
+      },
+      "Engineer C thigh": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "986f1c2d6c4da1af3d704f6aebc167a276df53471319ac05749cd16a7416a145"
+      },
+      "Engineer C thigh.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "849ffc80f37a28d681e9ebe92d874c0357db94c85dccb8f103e626dd7476bffd"
+      },
+      "Engineer C upper sleeve": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "0f2599bf48b6ef220a45483d15ff09b64dc71e8a6cb5e0e9922b4bc2e12b63bb"
+      },
+      "Engineer C upper sleeve.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "0fa5faf052a9ef26fa88e99e91d30f4515d999c66ddac49439426cafe2f87055"
+      },
+      "Engineer C vest reflective stripe": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Fresh pale section edge"
+        ],
+        "geometry_sha256": "fb085bd5d502c5c7e87be4fb2530f0b8b9db9ca5f02f11ba3b66e13105e64a73"
+      },
+      "Engineer C visor": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Dark polished visor"
+        ],
+        "geometry_sha256": "3bd725e4f03037aabfb579a3c058a6c8565e982ed287e1fea2011608671acd9a"
+      },
+      "Engineer C work coat": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Maintenance orange"
+        ],
+        "geometry_sha256": "82913ec159ecddf7e8e6343c3e898ba0a7e21b58c37975a6c36f8e1927540ef1"
+      },
+      "Fine concrete shutter seam": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Graphite basalt"
+        ],
+        "geometry_sha256": "dfbed49962b5e544aae1c84b8ee3ef3f418370b7c721f8ba81ee131bd7ffc877"
+      },
+      "Fine concrete shutter seam.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Graphite basalt"
+        ],
+        "geometry_sha256": "3c415d854e8f07102dccd68a24c52ff7c4d6558edffaf256757f07bdda630a2e"
+      },
+      "Fine concrete shutter seam.002": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Graphite basalt"
+        ],
+        "geometry_sha256": "4808710d0ec3a1af7f3d6b47393230c424f1f942f904a655e442f2bac726edbf"
+      },
+      "Fine concrete shutter seam.003": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Graphite basalt"
+        ],
+        "geometry_sha256": "d305c2758a3c3f7307e6736d2ee1cd742ce45b92249458514bb4b9b89d36131e"
+      },
+      "Fine concrete shutter seam.004": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Graphite basalt"
+        ],
+        "geometry_sha256": "c20563be30b5572fa9e678a33f1e1a356fe84b2cbb35615d09cf802a164159a8"
+      },
+      "Fine concrete shutter seam.005": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Graphite basalt"
+        ],
+        "geometry_sha256": "035fdf849fbeba56814f70d7bc82424b3d7513f534933c935438809284b63461"
+      },
+      "Flooded basalt foundation": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Graphite basalt"
+        ],
+        "geometry_sha256": "6317b0cffff77987b6e1b36226a646161471a2ac24cd52b685fced3d16de3e5e"
+      },
+      "Foundation bolt": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "b7aa0c97f7c098cb9125d218f287e1a98acdeae7576f9cd6f1494aebe5d46db3"
+      },
+      "Foundation bolt.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "4df44fb5730a8c311e43888f33aa38d5a12cb948d3ddb9cd3733d9c512365242"
+      },
+      "Foundation bolt.002": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "e5c98b3e393bef218985c19fe0d6174c69b6deb4406e78360808743c62aa69ea"
+      },
+      "Foundation bolt.003": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "456f1001fbd569004d3df9e75d8a87895f13922990138a1d79933b1147c2b959"
+      },
+      "Foundation bolt.004": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "fb9c7790585a77e114c528b8465f9f46a9aa55f3e6e521765cf7f80eec2e6d47"
+      },
+      "Foundation bolt.005": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "249a68174a6d3e7a5222c070a85fbcdf795493a648e2eba79d88b4b40dbcbae4"
+      },
+      "Foundation bolt.006": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "fb44bfdf314c1ca8c818185ba3559ceb0288cb5e1a216b8f9af5fb39d1da80ce"
+      },
+      "Foundation bolt.007": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "c639be366d9795d43bbfa29780a36c9f7f7ee2eb3838809e2ecfee48052f8367"
+      },
+      "Foundation bolt.008": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "c53b0a9aa7b087142322fefcfa7705254af93d2cfe3f435c5d50121cd469858a"
+      },
+      "Foundation bolt.009": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "596c9755086260c3b94ef55849a90fcc25871764fca0ee7d460b7a67e852b4c1"
+      },
+      "Foundation bolt.010": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "132b65596b3f6327d1b5b4d720b41929bfc5d8b06b2e00ea0d27a436ebb3f00f"
+      },
+      "Foundation bolt.011": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "0d9a84576f05586eab62b7a928a0ebb761ce30a681e9102e6a5c0aa970914844"
+      },
+      "Foundation bolt.012": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "8627ccbea42552168a717847b894919b2ec9e625dc9042fab14209d6817ed0be"
+      },
+      "Foundation bolt.013": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "2b5c5ef8d2df52a98f8d95bcf82d2f345ae91306e43bd43fd56ca28b22a99ebc"
+      },
+      "Foundation bolt.014": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "0aa0185a053c002a6c0ff12e89d6cb01b9074b1a70abaa776df7173d84a4fc7d"
+      },
+      "Foundation bolt.015": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "80c9ef6a5cac4629bea72ce7f999b984e839a2ada8208d98a443fc53e3603803"
+      },
+      "Foundation bolt.016": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "56a68a119001cf5903a9b8677c37ee5fe6ac7498b07dcd64c211230e905d7858"
+      },
+      "Foundation bolt.017": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "e1b17a019c2191857bce7a41f0f824c70c3bcb0ff78e2075d5340508c9790cbb"
+      },
+      "Foundation bolt.018": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "80df1285bdcdba87066186fc4198efb742e5358c16404f892e8246414bcfa429"
+      },
+      "Foundation bolt.019": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "a8475174ebf3c96fe549d10de5b9d69756ecf18814119f06b472606c18712baf"
+      },
+      "Foundation low guide light": {
+        "type": "CURVE",
+        "error": null,
+        "materials": [
+          "Turquoise channel guide"
+        ],
+        "geometry_sha256": "aab47460f5060c011c85d2d177ec56f425e1a230a26e947ca99f6c669ea66e14"
+      },
+      "Intake auxiliary core 0": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "20d2510d7cf6ffbd3f6e350e413470407f1a95fba1c68134d2ec6ddcf4b6d23f"
+      },
+      "Intake auxiliary core 1": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "0c7e8906b06329c63e75bb87c03e2a01b180f51f4c9b107391ac683b5a27e98f"
+      },
+      "Intake auxiliary flange 0": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "2008da5e800e39499ec0bc1d964b0209b915d0e79bd15e20135132018a1e24b3"
+      },
+      "Intake auxiliary flange 1": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "96ada374c7a7a9ca79457a7121751950a61f165709be4f34f4c1975375db13b9"
+      },
+      "Intake axis cap": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "03d8a764e966ba23d9f3bf40e89d61d76f441e7130f2e33bbc855b326b1a5c9a"
+      },
+      "Intake bearing collar": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "bbc0f582e3736827d1aa43811a8717a1a20ebd3abf58d28a99fe6721d738c3a3"
+      },
+      "Intake bearing inlay": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Turquoise channel guide"
+        ],
+        "geometry_sha256": "89747c233fd942879593c248080b170c796d1461de2628f51c66189ab7f03223"
+      },
+      "Intake central bearing dome": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "1763b8b42b92fcb8d2f5d33d4f5af6aac031be9cf1f9bf3b0251eea0f0518368"
+      },
+      "Intake control pedestal": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "450d1f7e6efd7a564d0c92c75d2507d14a776fa5d7891b4d050cc519e32930bc"
+      },
+      "Intake copper front flange": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "c765c86810b81549e2ccbe2f5d124132758a7e196c80f60263cfd7a6985399ef"
+      },
+      "Intake flange fasteners": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "d7057f2ee903634bb0c4e99931b49c8b60fb43eb41a11e67c4f3e0c6597e8cc4"
+      },
+      "Intake inner rolled lip": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "06a9219360146428e28080acb62a6f6378814f3bae325a98f39b2ebae4ce38fa"
+      },
+      "Intake inspection markers": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Warm inspection light"
+        ],
+        "geometry_sha256": "d1121cbd0005c4cf6690d471cb488cb355eb4ffa5124ad1016857227d836a1ec"
+      },
+      "Intake outer rolled lip": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "ca44840da0f62394137c9c42fbf84d8fd0738d8237d1adc216ae16d3edd03ba9"
+      },
+      "Intake rear pressure ring": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "c272e262b87d637af1841ba113be079bacacd9e54c5a356534d15fd91cec335e"
+      },
+      "Intake rear stay 00": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "52caaab47a10b69ba9e0a9f44537ffe6e512cccb11fe9a743ba8bc1f9ec8fe2d"
+      },
+      "Intake rear stay 01": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "03dbafb38e58e5b8759a11885dea55286f9e9bcd6b78eff9d5fd840f57bf1366"
+      },
+      "Intake rear stay 02": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "f3559edb50c1888ae4f65ed5adead3ceb7da3ee7ad2464d15065241adeb65aa1"
+      },
+      "Intake rear stay 03": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "dc7f9de2ad8963aff8421ecee6c3dfecf77bf99d82e58d087d38c8aebdacc7e4"
+      },
+      "Intake rear stay 04": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "6cff488394f2d752708803ec4b239d3c647bc18b8e35628a52ac1432778c386b"
+      },
+      "Intake structural casing": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "6ecaac36793b3fb40f75d83f00eff60946d6b9f09283d15a0910b64ebd999b90"
+      },
+      "Intake swept turbine blades": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "672c5fa0d8023dad5021ade152afb687112fa02db23f9a572c4f4bc6234a98d1"
+      },
+      "Monolithic rear wall": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Deep charcoal exhibition concrete"
+        ],
+        "geometry_sha256": "0d9991d6dec6467162a3a4f5a11a39f7ee7808d79fac11bd52306b5ea7c5e8ae"
+      },
+      "Nautilus | subtracted swept implicit shell": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Warm ivory | sintered ceramic",
+          "Bronze lined pressure cavity",
+          "Fresh pale section edge"
+        ],
+        "geometry_sha256": "4bbcb65339b4c9d7a89defe8398e92e667e6fb65d3dfce48b6095771caeb2a1a"
+      },
+      "Perimeter anchoring pad": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "a4ffaa6cbe5c77382c4151587426da042a451594e7f27a0c6ed38547d28dc80a"
+      },
+      "Perimeter anchoring pad.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "63b708320a25ee803c62a9e650bd71a392db7aab47525a82c00727d7f35d515f"
+      },
+      "Perimeter anchoring pad.002": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "165fca34c9f32ec2773df396e08d0928aa697c83a03ff23d3c81856356727ede"
+      },
+      "Perimeter anchoring pad.003": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "62cd00f54272a8d24a4c2c0e2a14208d08e01d1285438eadb2ca57bf47ffb72b"
+      },
+      "Perimeter anchoring pad.004": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "2e9cac362e695ee6008503d23d43273a5ab01d19a4af36ccf8c8c1f7815a8f8c"
+      },
+      "Perimeter anchoring pad.005": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "223263b3098f1137fb2e036ad11f1958a507c42dea828a9e147dfce6426ccc2c"
+      },
+      "Perimeter anchoring pad.006": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "88ad303e04ed4fa15ebd55003d64e13cc2c9d43301fced42d39a5b7abac1bbd6"
+      },
+      "Perimeter anchoring pad.007": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "2252257dcb6e04b8aee1430d83a2ecc20cbd0bac191e6703965c450a85af9663"
+      },
+      "Perimeter anchoring pad.008": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "2b0888c57a1ba400d06e5698d0830379c0689678e2f5c39615f62441608d1ff8"
+      },
+      "Perimeter anchoring pad.009": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "e9bf02660ebb4475288214d0a6d4b326c31f638c290f294df75a8985998fd3c4"
+      },
+      "Readout scan line": {
+        "type": "CURVE",
+        "error": null,
+        "materials": [
+          "Fresh pale section edge"
+        ],
+        "geometry_sha256": "64687e2d6de437da07b5d0a605ff5cf48aa092409d0b79e5714cb2e806181da5"
+      },
+      "Readout scan line.001": {
+        "type": "CURVE",
+        "error": null,
+        "materials": [
+          "Fresh pale section edge"
+        ],
+        "geometry_sha256": "5436ae562338fbdcc5aec3cd3b5cdfca4ebc422e57db0df68c9c2f360a4b244a"
+      },
+      "Readout scan line.002": {
+        "type": "CURVE",
+        "error": null,
+        "materials": [
+          "Fresh pale section edge"
+        ],
+        "geometry_sha256": "a4c190801c16622c761eeca0a440a435f2aa52abb7003edf5129f42c7aa62c3a"
+      },
+      "Recessed accumulator 00": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "f0b7f2056ac68b7d30d848f28ad8128ae1f2e37820e8692b506f8563c9080c74"
+      },
+      "Recessed accumulator 01": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "9e274494e0054f5ee58b2b33b16cd0d6814bb4c6dd11dc6735d55c4f5c88cec8"
+      },
+      "Recessed accumulator 02": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "0a32f9da9683c97a45054efe1e0e09d7994ba696ef49311340f97192898f6e33"
+      },
+      "Recirculation axis cap": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "8cc5ec93b43a49397de82d1b6344414f6984b685fb8bab135abd5b4939a1cf7d"
+      },
+      "Recirculation bearing collar": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "bcbc0e17ea7947e780b4d02afcfa9f5b38ae407806daab53160dbae7170046cf"
+      },
+      "Recirculation bearing inlay": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Turquoise channel guide"
+        ],
+        "geometry_sha256": "9e9844a0cb294ac7ae0a67fdb412a4a976247c70054f554d5ba05fe1885bd93d"
+      },
+      "Recirculation central bearing dome": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "299b74f54acd6cb8028dd292e327fab56e9fd7da69b6eb6ca307f079d9609195"
+      },
+      "Recirculation copper front flange": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "ec4c960a5538f168f77e53819146709d4a2509c9abcf0004f31308eedb633dc1"
+      },
+      "Recirculation flange fasteners": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "a8ba15efe88c47a9f3e1c12e4161a942f74021dd44700b1ea9ba9c8c22004ea0"
+      },
+      "Recirculation inner rolled lip": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "542902c4743b4d1ad1ba6006cbc834820ea01c5a1b70f58eb31a59cecd96a7fe"
+      },
+      "Recirculation inspection markers": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Warm inspection light"
+        ],
+        "geometry_sha256": "e562ca407b5c927463d52c54cf890c65a3be226b566c73a10ef314280356a112"
+      },
+      "Recirculation outer rolled lip": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "dafe7ebe36bb98a04bc26b627bffdf2413dac5797d0108512fea3bbb1a26ecc4"
+      },
+      "Recirculation rear pressure ring": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "36c30944d9488e21d02dc6f9c575470fd452f82659f02adda7b2c79e9756cdf9"
+      },
+      "Recirculation rear stay 00": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "20ab8c9c996e369ccdba92c96400dc420f1f9090c70efd81f9d05ffc1e1c973e"
+      },
+      "Recirculation rear stay 01": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "6f2fab2548f093d491843e2d013f749a24c1b95e380e3a83c1ca20774543f7f8"
+      },
+      "Recirculation rear stay 02": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "54fcf52c02c52043e0af397b19532ea3f76edbee91e38a148dfcc2a1c887d6a6"
+      },
+      "Recirculation rear stay 03": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "ad1a4126026f3dcfccac594151c4120f0e18ba064cc7db6e2419fa1420f052bd"
+      },
+      "Recirculation rear stay 04": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "0744ace188808dd32c0a939a83fdfc2edae03d9c7e388e242ac9ad366ca28a07"
+      },
+      "Recirculation structural casing": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "6c988e369fe6d2d5fd9d7ea119941c2fb9426eeda9de6418e686a8d5eaf3145a"
+      },
+      "Recirculation swept turbine blades": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Satin aged copper"
+        ],
+        "geometry_sha256": "75aba2d993f221961321bded730bf788072bc5021c5a1dc19b74a00eea44a699"
+      },
+      "Saddle bearing pad": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "fb59a80ce059e054e33f788e2df1c6d1e1afae58c3580be9e257cfa8d5996291"
+      },
+      "Saddle bearing pad.001": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "d8a105d0504597b9fcc9f3c607ab36e524aa12ca3ed4feece44a661a51abdb75"
+      },
+      "Saddle bearing pad.002": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "612034eb1ec34914501df77ad3bb32e44c6b26adae890c205cb54044a310aaa8"
+      },
+      "Saddle bearing pad.003": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "e609bf7566e099e027ec8bc98df051f57d52695df755dd2d7124b95ce5c8fb06"
+      },
+      "Septum anchor pins": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "130107285b5720d73f7bf98f7e56ffd5c9292c208aaa57d134dc0a24883afc26"
+      },
+      "Septum anchor shoes": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "58630f1de98506e96fc0166451e623a2a0c87e38663e3611b390b687176405aa"
+      },
+      "Small status display": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Turquoise channel guide"
+        ],
+        "geometry_sha256": "6f4c2a1bb0fb31989dd570c6f75577d99fda1f1aa9a5aa94f0566061f6afa994"
+      },
+      "Station identifier plate": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Blue black steel"
+        ],
+        "geometry_sha256": "474a14e419b56e8085703911ad49250f726763744411018c653d75d9eb1cec92"
+      },
+      "T I D E  /  0 1": {
+        "type": "FONT",
+        "error": null,
+        "materials": [
+          "Machined champagne bronze"
+        ],
+        "geometry_sha256": "46389038124574ac845506ff1aa4a5f1f718995f8ff7fdef0aa3ddb4fbce9374"
+      },
+      "Turquoise conduit witness seam": {
+        "type": "MESH",
+        "error": null,
+        "materials": [
+          "Turquoise channel guide"
+        ],
+        "geometry_sha256": "2ada0558689b4c42c5c24d0acbdc6b9450ffc26efb8d26e6a0769933c78e8c7e"
+      },
+      "Broad front fill": {
+        "type": "LIGHT",
+        "matrix_world": [
+          [
+            0.986393928527832,
+            -0.05134958773851395,
+            0.15617376565933228,
+            3.0
+          ],
+          [
+            0.16439898312091827,
+            0.3080976605415344,
+            -0.9370425939559937,
+            -12.0
+          ],
+          [
+            -2.3954234151801757e-08,
+            0.9499679207801819,
+            0.3123474717140198,
+            11.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "hide_render": false,
+        "energy": 1700.0,
+        "color": [
+          0.6200000047683716,
+          0.8299999833106995,
+          1.0
+        ],
+        "light_type": "AREA"
+      },
+      "Camera | HERO": {
+        "type": "CAMERA",
+        "matrix_world": [
+          [
+            0.9013276100158691,
+            -0.12272051721811295,
+            0.41538918018341064,
+            18.0
+          ],
+          [
+            0.433137983083725,
+            0.2553722858428955,
+            -0.8643937110900879,
+            -36.0
+          ],
+          [
+            -3.583057406331136e-08,
+            0.9590227603912354,
+            0.2833290100097656,
+            18.299999237060547
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "hide_render": false
+      },
+      "Camera | INTAKE": {
+        "type": "CAMERA",
+        "matrix_world": [
+          [
+            0.8882176280021667,
+            -0.06954573839902878,
+            0.4541286528110504,
+            11.5
+          ],
+          [
+            0.4594229459762573,
+            0.13445506989955902,
+            -0.8779820203781128,
+            -14.5
+          ],
+          [
+            6.555616494097194e-09,
+            0.9884762167930603,
+            0.15137627720832825,
+            9.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "hide_render": false
+      },
+      "Camera | REVERSE": {
+        "type": "CAMERA",
+        "matrix_world": [
+          [
+            -0.8320504426956177,
+            0.17516832053661346,
+            -0.5263156294822693,
+            -20.0
+          ],
+          [
+            -0.5547000169754028,
+            -0.2627527713775635,
+            0.789473831653595,
+            30.0
+          ],
+          [
+            -8.725999123271322e-08,
+            0.9488292932510376,
+            0.31578943133354187,
+            18.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "hide_render": false
+      },
+      "Chamber turquoise bounce": {
+        "type": "LIGHT",
+        "matrix_world": [
+          [
+            0.9789804220199585,
+            -0.03284350782632828,
+            0.20129245519638062,
+            0.5
+          ],
+          [
+            0.20395427942276,
+            0.15764878690242767,
+            -0.9662036895751953,
+            -1.5
+          ],
+          [
+            7.495588150163712e-09,
+            0.9869489073753357,
+            0.16103364527225494,
+            8.899999618530273
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "hide_render": false,
+        "energy": 80.0,
+        "color": [
+          0.11999999731779099,
+          1.0,
+          0.8500000238418579
+        ],
+        "light_type": "AREA"
+      },
+      "Copper glancing light": {
+        "type": "LIGHT",
+        "matrix_world": [
+          [
+            0.31622758507728577,
+            -0.3685769736766815,
+            0.8741573691368103,
+            12.0
+          ],
+          [
+            0.9486833810806274,
+            0.12285890430212021,
+            -0.29138562083244324,
+            -3.0
+          ],
+          [
+            9.64819335536049e-09,
+            0.9214427471160889,
+            0.3885142207145691,
+            11.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "hide_render": false,
+        "energy": 1900.0,
+        "color": [
+          1.0,
+          0.5,
+          0.20000000298023224
+        ],
+        "light_type": "AREA"
+      },
+      "High rim strip": {
+        "type": "LIGHT",
+        "matrix_world": [
+          [
+            -0.9284766912460327,
+            -0.32699131965637207,
+            0.17609018087387085,
+            2.0
+          ],
+          [
+            0.3713907301425934,
+            -0.8174781203269958,
+            0.4402254521846771,
+            5.0
+          ],
+          [
+            -2.8292602038959558e-08,
+            0.4741373062133789,
+            0.8804509043693542,
+            18.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "hide_render": false,
+        "energy": 6500.0,
+        "color": [
+          0.7699999809265137,
+          0.8899999856948853,
+          1.0
+        ],
+        "light_type": "AREA"
+      },
+      "Intake work light": {
+        "type": "LIGHT",
+        "matrix_world": [
+          [
+            0.9987523555755615,
+            0.02231055684387684,
+            -0.04467688500881195,
+            5.199999809265137
+          ],
+          [
+            -0.049937810748815536,
+            0.4462094306945801,
+            -0.8935341835021973,
+            -1.2999999523162842
+          ],
+          [
+            2.3499235890511727e-09,
+            0.894650399684906,
+            0.44676685333251953,
+            6.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "hide_render": false,
+        "energy": 45.0,
+        "color": [
+          0.25,
+          1.0,
+          0.8500000238418579
+        ],
+        "light_type": "AREA"
+      },
+      "Large warm softbox": {
+        "type": "LIGHT",
+        "matrix_world": [
+          [
+            0.7808687686920166,
+            0.43634849786758423,
+            -0.44703903794288635,
+            -8.0
+          ],
+          [
+            -0.6246950626373291,
+            0.5454356074333191,
+            -0.5587987303733826,
+            -10.0
+          ],
+          [
+            3.2671408689566306e-08,
+            0.7156115770339966,
+            0.6984984278678894,
+            19.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "hide_render": false,
+        "energy": 4800.0,
+        "color": [
+          1.0,
+          0.8100000023841858,
+          0.6100000143051147
+        ],
+        "light_type": "AREA"
+      },
+      "Rotor_Intake_Assembly": {
+        "type": "EMPTY",
+        "matrix_world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            5.312637805938721
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.3400000035762787
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            5.833703517913818
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "hide_render": false
+      },
+      "Rotor_Recirculation_Assembly": {
+        "type": "EMPTY",
+        "matrix_world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            2.558847188949585
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.28999999165534973
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            8.742830276489258
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "hide_render": false
+      },
+      "Violet lower edge": {
+        "type": "LIGHT",
+        "matrix_world": [
+          [
+            -0.21693061292171478,
+            0.1052648052573204,
+            -0.9704949259757996,
+            -9.0
+          ],
+          [
+            -0.9761870503425598,
+            -0.023392094299197197,
+            0.21566571295261383,
+            2.0
+          ],
+          [
+            9.919548205061801e-08,
+            0.9941690564155579,
+            0.10783259570598602,
+            7.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "hide_render": false,
+        "energy": 1100.0,
+        "color": [
+          0.3199999928474426,
+          0.30000001192092896,
+          1.0
+        ],
+        "light_type": "AREA"
+      }
+    }
+  },
+  "baseline_unchanged": true
+}

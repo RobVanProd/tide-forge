@@ -159,7 +159,7 @@ class MCPSubprocessTests(unittest.TestCase):
             {"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "tide_preview", "arguments": {"scene": document, "view": "top", "width": 96, "height": 96}}},
         ])
         self.assertEqual([r["id"] for r in replies], [1, 2, 3, 4, 5])
-        self.assertEqual(len(replies[1]["result"]["tools"]), 5)
+        self.assertEqual(len(replies[1]["result"]["tools"]), 7)
         self.assertEqual(replies[2]["result"]["structuredContent"]["revision"], scene_revision(document))
         self.assertTrue(replies[3]["result"]["structuredContent"]["applied"])
         preview = replies[4]["result"]

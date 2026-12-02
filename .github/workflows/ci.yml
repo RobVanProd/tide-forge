@@ -25,6 +25,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run test:studio
       - run: python scripts/replay_agent_trial.py
+      - name: Replay pixel-guided repair and stale-frame rejection
+        run: python scripts/replay_pixel_repair_trial.py --output artifacts/ci-pixel-repair-trial.json
       - name: Check showcase access and guarded rail repair
         run: python scripts/showcase_access_benchmark.py --native-only --output artifacts/ci-showcase-access
       - name: Reproduce placement evidence
@@ -35,4 +37,5 @@ jobs:
           path: |
             artifacts/ci-agent-benchmark
             artifacts/ci-showcase-access
+            artifacts/ci-pixel-repair-trial.json
           retention-days: 14

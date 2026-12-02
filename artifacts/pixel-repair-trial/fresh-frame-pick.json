@@ -1,0 +1,55 @@
+{
+  "api_version": 1,
+  "revision": "8a8912fc1f6daf572e900aa223c7372954de8d6df365812c0ad320d95ea7943d",
+  "status": "background",
+  "camera": {
+    "position": [
+      8.1,
+      -13.8,
+      8.0
+    ],
+    "target": [
+      4.15,
+      -1.45,
+      2.95
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "fov_y_degrees": 21.23931055231027,
+    "projection": "perspective"
+  },
+  "width": 256,
+  "height": 192,
+  "pixel": [
+    98,
+    28
+  ],
+  "part_id": null,
+  "part_index": null,
+  "path": null,
+  "role": null,
+  "component_id": null,
+  "component_index": null,
+  "material_index": null,
+  "depth": null,
+  "point": null,
+  "normal": null,
+  "candidates": [],
+  "reasons": [],
+  "ray": {
+    "origin": [
+      8.1,
+      -13.8,
+      8.0
+    ],
+    "direction": [
+      -0.3497190503342926,
+      0.9062184411808368,
+      -0.23762306852882506
+    ]
+  },
+  "frame_id": "6eb95544da50f3388d03a0ea07530c41063edb95aa2ad7f165ac1aa8dc4d53f0"
+}

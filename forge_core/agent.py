@@ -304,6 +304,62 @@ def preview_document(document, camera=None, view=None, width=320, height=240, re
     return png, _envelope(scene, {"renderer": "NumPy CPU ray marcher", "gpu": False, **stats})
 
 
+def diagnostics_document(document, camera=None, view=None, width=320, height=240):
+    """Exact native geometry buffers and a frame bound to scene/camera/pixels."""
+    from .diagnostics import render_diagnostics
+    from .diagnostic_io import display_metadata
+    scene = _scene(document)
+    width, height = _integer(width, "width", 64, 960), _integer(height, "height", 64, 720)
+    if width * height > 480_000:
+        raise AgentError("diagnostic_budget", "Diagnostics are limited to 480,000 pixels")
+    buffers, result = render_diagnostics(scene, camera=camera, view=view, width=width, height=height)
+    revision = scene_revision(scene)
+    frame = {"version": 1, "revision": revision, "camera": copy.deepcopy(result["camera"]),
+             "width": width, "height": height}
+    frame["id"] = hashlib.sha256(_json_bytes(frame)).hexdigest()
+    return buffers, _envelope(scene, {**result, "frame": frame,
+                                     "display": display_metadata(buffers)})
+
+
+def diagnostic_preview_document(document, camera=None, view=None, width=320, height=240, channel="parts"):
+    from .diagnostic_io import CHANNELS, diagnostic_png
+    if not isinstance(channel, str) or channel not in CHANNELS:
+        raise AgentError("invalid_channel", f"channel must be one of {', '.join(CHANNELS)}")
+    buffers, result = diagnostics_document(document, camera=camera, view=view, width=width, height=height)
+    return diagnostic_png(buffers, result, channel), {**result, "channel": channel}
+
+
+def pick_document(document, frame, pixel):
+    """Resolve a saved diagnostic pixel without silently changing its frame.
+
+    The checksum detects accidental frame edits; it is not an authentication
+    token. The scene is recompiled and the ray is recomputed at every call.
+    """
+    from .diagnostics import pick_pixel
+    scene = _scene(document)
+    keys = {"version", "revision", "camera", "width", "height", "id"}
+    _check_keys(frame, keys, "frame")
+    if set(frame) != keys or type(frame.get("version")) is not int or frame["version"] != 1:
+        raise AgentError("invalid_frame", "Use the complete version-1 frame returned by tide_diagnostics")
+    if frame["revision"] != scene_revision(scene):
+        raise AgentError("stale_revision", "Diagnostic frame belongs to a different scene revision; regenerate diagnostics",
+                         {"actual_revision": scene_revision(scene), "frame_revision": frame["revision"]})
+    expected = hashlib.sha256(_json_bytes({key: value for key, value in frame.items() if key != "id"})).hexdigest()
+    if not isinstance(frame["id"], str) or frame["id"] != expected:
+        raise AgentError("invalid_frame", "Diagnostic frame checksum changed; regenerate diagnostics")
+    width = _integer(frame["width"], "frame width", 64, 960)
+    height = _integer(frame["height"], "frame height", 64, 720)
+    if width * height > 480_000:
+        raise AgentError("diagnostic_budget", "Diagnostic frame exceeds 480,000 pixels")
+    if not isinstance(pixel, list) or len(pixel) != 2 or any(type(v) is not int for v in pixel):
+        raise AgentError("invalid_pixel", "pixel must contain two integer coordinates [x, y]")
+    x, y = pixel
+    if not 0 <= x < width or not 0 <= y < height:
+        raise AgentError("invalid_pixel", "Pixel is outside the saved diagnostic frame")
+    result = pick_pixel(scene, x=x, y=y, camera=frame["camera"], width=width, height=height)
+    return _envelope(scene, {**result, "frame_id": frame["id"], "pixel": pixel})
+
+
 def tool_definitions() -> list[dict]:
     """Discoverable MCP tool schemas; same data is exposed by CLI schema."""
     scene = {"type": "object", "description": "Complete native version-1 Tide Forge scene JSON"}
@@ -335,6 +391,22 @@ def tool_definitions() -> list[dict]:
           "width": {"type": "integer", "minimum": 64, "maximum": 960, "default": 320},
           "height": {"type": "integer", "minimum": 64, "maximum": 720, "default": 240},
           "refined": {"type": "boolean", "default": False}}, []),
+        ("tide_diagnostics", "Return exact native box part IDs, depth or normals as a display PNG and a saved frame. Unsupported scene coverage remains unknown; palette colors are not IDs.",
+         {"camera": {"type": "object"}, "view": {"enum": ["front", "right", "top", "iso"]},
+          "width": {"type": "integer", "minimum": 64, "maximum": 960, "default": 320},
+          "height": {"type": "integer", "minimum": 64, "maximum": 720, "default": 240},
+          "channel": {"enum": ["parts", "depth", "normals", "status"], "default": "parts"}}, []),
+        ("tide_pick", "Resolve an integer [x,y] pixel from a tide_diagnostics frame to exact part/component, world position, depth and normal. Stale frames reject; ambiguous/unknown pixels are never guessed.",
+         {"frame": {"type": "object", "description": "Unmodified frame object from tide_diagnostics",
+                    "additionalProperties": False,
+                    "properties": {"version": {"const": 1}, "revision": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                                   "id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                                   "camera": {"type": "object"},
+                                   "width": {"type": "integer", "minimum": 64, "maximum": 960},
+                                   "height": {"type": "integer", "minimum": 64, "maximum": 720}},
+                    "required": ["version", "revision", "id", "camera", "width", "height"]},
+          "pixel": {"type": "array", "items": {"type": "integer", "minimum": 0},
+                    "minItems": 2, "maxItems": 2}}, ["frame", "pixel"]),
     ]
     return [{"name": name, "description": description,
              "inputSchema": {"type": "object", "properties": {"scene": scene, **props},
@@ -357,12 +429,17 @@ def call_tool(name, arguments):
     if name == "tide_preview":
         image, result = preview_document(arguments["scene"], **{k: v for k, v in arguments.items() if k != "scene"})
         return result, image
+    if name == "tide_diagnostics":
+        image, result = diagnostic_preview_document(arguments["scene"], **{k: v for k, v in arguments.items() if k != "scene"})
+        return result, image
     if name == "tide_inspect":
         result = inspect_document(arguments["scene"])
     elif name == "tide_analyze":
         result = analyze_document(arguments["scene"], arguments.get("resolution", 24))
     elif name == "tide_probe":
         result = probe_document(arguments["scene"], arguments["points"])
+    elif name == "tide_pick":
+        result = pick_document(arguments["scene"], arguments["frame"], arguments["pixel"])
     else:
         result = apply_transaction(arguments["scene"], arguments["request"])
     return result, None

@@ -1,8 +1,9 @@
 # Tide Forge: implemented features and engineering roadmap
 
 Tide Forge is an original, early CPU solid modeler. It has an editable scene
-graph, a local browser editor, CPU field previews, mesh export, and a bridge to
-Blender Cycles for offline CPU path tracing. It does not reproduce the full
+graph, a local browser editor, CPU field previews, exact box diagnostics and pixel
+picking, mesh export, and a bridge to Blender Cycles for offline CPU path tracing.
+It does not reproduce the full
 MagicaCSG beta feature set.
 
 The comparison below uses the feature names on the [official MagicaCSG
@@ -21,6 +22,14 @@ repository does not provide its modeling/rendering engine source.
   can remain unknown. See [the tool contract](AGENT_TOOLS.md) and
   [verification](AGENT_VERIFICATION.md). Explicit access routes add exact box
   foot support, rise/going, continuous strip coverage and swept clearance.
+- **Visual diagnostics:** part IDs, world-ray depth, geometric normals, evidence
+  status and component mappings for fully declared box assemblies, including
+  supported transforms, references and arrays. Revision-bound pixel picking
+  connects a visible surface to its editable part. Tied boundaries remain
+  ambiguous; unsupported or unnamed geometry makes coverage unknown. Python,
+  CLI, HTTP and MCP interfaces are implemented. Two actual-Blender triangle
+  comparisons match their tested resolved-ray subsets while retaining all
+  boundary ambiguity; see [scope and recorded evidence](VISUAL_DIAGNOSTICS.md).
 - **Showcase access:** 200 native, editable service-access parts feed an exact
   Blender box adapter. A separate saved-scene audit checks actual mesh parity
   and the complete render-visible context, with matched CPU renders. See
@@ -55,7 +64,7 @@ generic pressure-vessel scene demonstrates the complete native JSON → CPU mesh
 
 ## Feature-by-feature comparison
 
-| MagicaCSG feature | Tide Forge 0.1 status | Exact scope and remaining work |
+| MagicaCSG feature | Current Tide Forge status | Exact scope and remaining work |
 | --- | --- | --- |
 | Personal licence / downloads | Separate project | Original source is published for review and development; no license has been selected for this initial release. No MagicaCSG executable, paid assets or engine code is included. |
 | Interactive SDF based path tracer | **Not implemented** | The local viewport is a CPU ray-marched shaded preview. High-quality path tracing uses a separate Blender Cycles process after mesh extraction; it is not direct SDF path tracing. |
@@ -116,15 +125,19 @@ port or shared implementation.
 
 ## Agent-first next milestone
 
-The control loop now operates the original showcase's stairs, catwalks and rail
+The control loop operates the original showcase's stairs, catwalks and rail
 openings through native metadata. Access proofs cover horizontal box supports
 and transformed box obstacles; the surrounding Blender scene has an explicit
-evaluated-mesh gate. Next, strengthen proofs for curved geometry and load paths.
-Image-space part masks and witness overlays
-would let an agent connect a visible defect to the same ID it can edit. Scene
-light/material controls and render jobs should use the same revision/camera
-provenance. The current analytical tests certify only their declared geometric
-relationships; they do not certify that a scene is physically plausible.
+evaluated-mesh gate. Part/depth/normal diagnostics and saved-frame pixel picking
+now connect supported visible surfaces to the same IDs an agent can edit.
+Their exact scope is the complete declared box assembly; unsupported scene
+coverage cannot produce an apparently verified hit or background pixel.
+
+Next, extend those proofs to curved geometry, add collision/witness overlays,
+and establish load-path checks. Scene light/material controls and render jobs
+should use the same revision/camera provenance. The current analytical tests
+establish only their declared geometric relationships; they do not establish
+that a scene is physically plausible.
 
 ## Roadmap ordered by engineering risk
 

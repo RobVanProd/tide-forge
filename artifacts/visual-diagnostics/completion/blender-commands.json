@@ -1,0 +1,46 @@
+[
+  {
+    "view": "access",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "scripts/check_diagnostic_parity.py",
+      "--blender",
+      "blender",
+      "--blend",
+      "/workspace/scratch/3dedfc51faa6/mesh-verification/Tide_Engine_access.blend",
+      "--scene",
+      "examples/tide_access_repaired.json",
+      "--camera-json",
+      "artifacts/visual-diagnostics/access.camera.json",
+      "--width",
+      "256",
+      "--height",
+      "192",
+      "--output",
+      "/workspace/scratch/3dedfc51faa6/mesh-verification/final/blender-access.json"
+    ],
+    "exit_code": 1
+  },
+  {
+    "view": "rear",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "scripts/check_diagnostic_parity.py",
+      "--blender",
+      "blender",
+      "--blend",
+      "/workspace/scratch/3dedfc51faa6/mesh-verification/Tide_Engine_access.blend",
+      "--scene",
+      "examples/tide_access_repaired.json",
+      "--camera-json",
+      "artifacts/visual-diagnostics/rear.camera.json",
+      "--width",
+      "256",
+      "--height",
+      "192",
+      "--output",
+      "/workspace/scratch/3dedfc51faa6/mesh-verification/final/blender-rear.json"
+    ],
+    "exit_code": 1
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "status": "pass",
+  "scope": "Replay of one recorded agent decision, not a new model trial or success-rate estimate",
+  "input_revision": "31dfa0dbbcf5a0e22bd51b9da4cbaa931ad774bc23a9aa1435758fb234ebc278",
+  "output_revision": "8a8912fc1f6daf572e900aa223c7372954de8d6df365812c0ad320d95ea7943d",
+  "pixel": [
+    98,
+    28
+  ],
+  "picked_part": "upper_deck_rail_front_0_high",
+  "before": {
+    "total": 223,
+    "pass": 222,
+    "fail": 1,
+    "unknown": 0
+  },
+  "after": {
+    "total": 223,
+    "pass": 223,
+    "fail": 0,
+    "unknown": 0
+  },
+  "unchanged_parts": 199,
+  "constraints_and_other_scene_data_preserved": true,
+  "stale_frame_rejected": true,
+  "refreshed_pixel_status": "background",
+  "diagnostic_status_counts": {
+    "before": {
+      "background": 40068,
+      "hit": 9002,
+      "ambiguous": 82,
+      "unknown": 0
+    },
+    "after": {
+      "background": 40083,
+      "hit": 8989,
+      "ambiguous": 80,
+      "unknown": 0
+    }
+  },
+  "limits": "Ambiguous boundary pixels remain ambiguous; this native replay does not audit Blender context",
+  "recorded_inputs_sha256": {
+    "input-scene.json": "1148bf902d504ff1882d177995ae65e13f9b03b7d3dddd43a5ce43b994c1139c",
+    "input-frame.diagnostics.json": "a98bbb831e404ef00fdf0ba7ccbbc4582542d4d63bca2729972b8bdc8e497864",
+    "input-pick.json": "040b4a64c707b9e69fa6f7ab08515d7b253e19477190846e3320889a1ab48c64",
+    "proposed-transaction.json": "5698a9f2b9711a28bb71c4e3f0dabe2d10b1faa454c4ab2aafbe3ea90fc4d425",
+    "repaired-scene.json": "311036ea68e8b744c2ea55a46275c3e0c31b8b273060147f801667928a7d5c52"
+  }
+}

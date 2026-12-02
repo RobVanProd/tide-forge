@@ -1,0 +1,39 @@
+{
+  "image": "visual-diagnostics.png",
+  "sha256": "b201d9c2321cffb2c301cd74cff01df93146f318703e1a0a8dc379fe7d9eb9c5",
+  "kind": "Labeled comparison sheet; diagnostic panels use nearest-neighbor enlargement",
+  "native_revision": "11f2314984ae7e26e8446a0e1d512ece476e3ecd9f5ee9e092186aaacd80eb3f",
+  "frame": {
+    "version": 1,
+    "revision": "11f2314984ae7e26e8446a0e1d512ece476e3ecd9f5ee9e092186aaacd80eb3f",
+    "camera": {
+      "position": [
+        8.1,
+        -13.8,
+        8.0
+      ],
+      "target": [
+        4.15,
+        -1.45,
+        2.95
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "fov_y_degrees": 21.23931055231027,
+      "projection": "perspective"
+    },
+    "width": 256,
+    "height": 192,
+    "id": "ab0c153f2913fe0a4346f08d097676ecad6051578693d2a43df7428aa3371a52"
+  },
+  "inputs_sha256": {
+    "artifacts/showcase-access/access-after.png": "a936ecd3effd7456f6d5908117e956cbccc39e57c654454b7551cd05b0ec9264",
+    "artifacts/visual-diagnostics/access.parts.png": "f0507476a1661b1f47ff8de24ed8520d9c46139264e4c8bd2ad6b72301db7517",
+    "artifacts/visual-diagnostics/access.depth.png": "b9017c1ceb7e0f116fe51fcfa4fa5178a7146dd61edebc04b64fd78eefb6ccc2",
+    "artifacts/visual-diagnostics/access.normals.png": "a00e34ec91258bf60c1adb6069840b78db8f2c830a043b0440dff407933385f3"
+  },
+  "scope": "Full-scene beauty reference and native-only diagnostic views; image shading is not part identification"
+}
