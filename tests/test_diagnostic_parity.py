@@ -16,9 +16,11 @@ from unittest.mock import patch
 
 import numpy as np
 
+from forge_core.access import part_box_geometry
+from forge_core.diagnostics import render_diagnostics
 from scripts.check_diagnostic_parity import (
-    combine_surfaces, compare_buffers, empty_surface, intersect_triangles,
-    main, overlapping_interior_origins, trace_triangle_meshes,
+    _pick_evidence, combine_surfaces, compare_buffers, component_interior_origins,
+    empty_surface, intersect_triangles, main, trace_triangle_meshes,
 )
 
 
@@ -313,11 +315,65 @@ class FullContextVisibilityTests(unittest.TestCase):
         self.assertEqual(report["status"], "unknown")
         self.assertTrue((visibility == 4).all())
 
-    def test_two_overlapping_interiors_are_excluded_but_one_is_supported(self):
+    def test_any_component_interior_is_excluded_but_exterior_and_boundary_are_not(self):
         origins = np.array([[0, 0, 0], [0.75, 0, 0], [3, 0, 0], [1, 1, 1]])
-        self.assertFalse(overlapping_interior_origins(origins, [_box()]).any())
-        mask = overlapping_interior_origins(origins, [_box(), _box(center=(1, 0, 0))])
-        self.assertEqual(mask.tolist(), [False, True, False, False])
+        single = component_interior_origins(origins, [_box()])
+        self.assertEqual(single.tolist(), [True, True, False, False])
+        overlapping = component_interior_origins(origins, [_box(), _box(center=(1, 0, 0))])
+        self.assertEqual(overlapping.tolist(), [True, True, False, False])
+
+    def test_inside_one_box_then_enter_overlap_is_unknown_not_false_geometry_failure(self):
+        scene = {"root": {"type": "union", "children": [
+            {"type": "box", "size": [2, 2, 2]},
+            {"type": "box", "size": [2, 2, 2], "center": [0, 1.5, 0]}]},
+            "assembly": {"parts": [{"id": "a", "path": "/root/children/0"},
+                                     {"id": "b", "path": "/root/children/1"}]}}
+        origins = np.array([[0., 0., 0.], [0., -3., 0.]])
+        directions = np.array([[0., 1., 0.], [0., 1., 0.]])
+        renders = [render_diagnostics(scene, camera={
+            "position": origin.tolist(), "target": (origin + direction).tolist(),
+            "projection": "orthographic", "ortho_scale": 1}, width=1, height=1)
+            for origin, direction in zip(origins, directions)]
+        maps = [buffers for buffers, metadata in renders]
+        native = {key: np.concatenate([values[key] for values in maps], axis=1)
+                  for key in maps[0]}
+        boxes = [part_box_geometry(scene, part)["boxes"][0] for part in ("a", "b")]
+        meshes = [{"id": part, "vertices": np.array(box["vertices"]),
+                   "triangles": np.array([triangle for face in box["faces"] for triangle in
+                                          ((face[0], face[1], face[2]),
+                                           (face[0], face[2], face[3]))])}
+                  for part, box in zip(("a", "b"), boxes)]
+        indices = {"a": 1, "b": 2}
+        actual, evidence = trace_triangle_meshes(meshes, indices, indices, indices,
+                                                 origins, directions, (1, 2))
+        self.assertEqual(evidence["status"], "pass")
+        # The first ray starts inside A alone. B's entry at 0.5 is internal to
+        # the union, whose first exposed exit is at 2.5. The exterior ray agrees.
+        self.assertEqual(native["depth"].tolist(), [[2.5, 2.]])
+        self.assertEqual(actual["depth"].tolist(), [[0.5, 2.]])
+        self.assertEqual(compare_buffers(native, actual)["mismatched_pixels"], 1)
+        mask = component_interior_origins(origins, boxes).reshape(1, 2)
+        self.assertEqual(mask.tolist(), [[True, False]])
+        comparison = compare_buffers(native, actual, unverified=mask)
+        self.assertEqual(comparison["status"], "unknown")
+        self.assertEqual(comparison["tested_subset_status"], "pass")
+        self.assertEqual(comparison["unknown_pixels"], 1)
+        self.assertEqual(comparison["tested_hit_pixels"], 1)
+        self.assertEqual(comparison["mismatched_pixels"], 0)
+        _, visibility, context = combine_surfaces(actual, empty_surface((1, 2)),
+                                                  native["status"], unverified=mask)
+        self.assertEqual(context["status"], "unknown")
+        self.assertEqual(visibility.tolist(), [[4, 1]])
+        # The report's representative picks must preserve the same exclusion;
+        # they must not turn the known semantic difference back into a failure.
+        interior_mesh = {key: values[:, :1] for key, values in actual.items()}
+        picks = _pick_evidence(scene, maps[0], interior_mesh, interior_mesh,
+                               visibility[:, :1], renders[0][1], origins[:1], directions[:1])
+        self.assertEqual(picks["status"], "unknown")
+        self.assertEqual(picks["failed_examples"], 0)
+        self.assertEqual(picks["unknown_examples"], len(picks["examples"]))
+        self.assertTrue(picks["examples"])
+        self.assertTrue(all(record["status"] == "unknown" for record in picks["examples"]))
 
 
 if __name__ == "__main__":

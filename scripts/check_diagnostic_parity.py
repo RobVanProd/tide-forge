@@ -189,20 +189,24 @@ def combine_surfaces(assembly, context, native_status, *, unverified=None,
     return full, visibility, report
 
 
-def overlapping_interior_origins(origins, boxes):
+def component_interior_origins(origins, boxes):
     """Separate-box interior surfaces and a native solid union can disagree.
 
-    Rays starting strictly inside multiple boxes remain unverified instead of
-    making a false parity claim about those different surface semantics.
+    Conservatively exclude every origin strictly inside any component. Even an
+    origin inside only one box can enter another overlapping box before leaving
+    the union: the separate-triangle reference then sees an internal entry while
+    the native diagnostic correctly returns the exposed union exit. Some
+    interior rays would agree, but proving that requires a ray-specific union
+    reference. Boundary origins retain the native diagnostic's ambiguity.
     """
     origins = np.asarray(origins, np.float64)
     unique, inverse = np.unique(origins, axis=0, return_inverse=True)
-    counts = np.zeros(len(unique), np.int32)
+    inside = np.zeros(len(unique), bool)
     for box in boxes:
         normals = np.asarray([p["normal"] for p in box["planes"]], np.float64)
         offsets = np.asarray([p["offset"] for p in box["planes"]], np.float64)
-        counts += np.all(unique @ normals.T < offsets, axis=1)
-    return (counts > 1)[inverse]
+        inside |= np.all(unique @ normals.T < offsets, axis=1)
+    return inside[inverse]
 
 
 def intersect_triangles(origins, directions, triangles):
@@ -503,7 +507,7 @@ def _worker(config):
     context_bvh, context, context_validation = _trace_meshes(context_meshes, object_indices,
                                                             {}, {}, origins, directions, (height, width))
     boxes = [box for geometry in expected.values() for box in geometry.get("boxes", [])]
-    interior = overlapping_interior_origins(origins, boxes).reshape(height, width)
+    interior = component_interior_origins(origins, boxes).reshape(height, width)
     unverified = interior.copy()
     if unresolved or parity["status"] != "pass" or reference["status"] != "pass":
         unverified[:] = True
@@ -563,12 +567,12 @@ def _worker(config):
             "clipping": "Forward rays only; native camera has no near/far clipping planes",
             "context_ties": "An assembly/context depth tie is unresolved; context-object ties may select either context triangle",
             "excluded_image_effects": ["antialiasing", "transparency", "reflections", "refraction", "lighting", "bump normals"],
-            "unsupported_interior": "Origins strictly inside multiple native box components are unverified: union exits differ from separate opaque box surfaces",
+            "unsupported_interior": "Origins strictly inside any native box component are conservatively unverified: a ray can encounter an internal overlapping-component entry before the exposed union exit, even when it starts inside only one component",
         },
         "coverage": {"pixels": width * height, "render_visible_meshes": len(meshes),
                      "registered_components": len(proven), "context_meshes": len(supported) - len(proven),
                      "unsupported_objects": [{"id": m["id"], "reason": m["error"]} for m in unresolved],
-                     "overlapping_interior_origin_pixels": int(interior.sum()), "excluded_objects": excluded},
+                     "component_interior_origin_pixels": int(interior.sum()), "excluded_objects": excluded},
         "component_geometry_parity": parity, "triangle_reference": reference, "ray_parity": comparison,
         "blender_bvh_crosscheck": {"precision_status": bvh_precision_status, "comparison": bvh_comparison,
                                    "assembly_hit_refinement": {k: v for k, v in assembly_validation.items() if k != "unknown_mask"},

@@ -63,7 +63,7 @@ python -m forge_core.cli preview examples/agent_stairs.json \
 
 The broken example intentionally fails analysis. The analyze command exits with code 1 for failed or unknown checks, 0 for passed or unconstrained scenes, and 2 for invalid input. An unconstrained scene has no declared relationships to prove.
 
-An agent should inspect the scene and its intent, analyze it, apply a small revision-guarded transaction, then recheck every relationship and inspect matched views. The [agent guide](AGENT_TOOLS.md) defines the five tools, transaction contract and evidence states.
+An agent should inspect the scene and its intent, analyze it, apply a small revision-guarded transaction, then recheck every relationship and inspect matched views. The [agent guide](AGENT_TOOLS.md) defines the seven tools, transaction contract and evidence states.
 
 To start the stdio MCP server:
 

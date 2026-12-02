@@ -276,9 +276,16 @@ results remain `unknown`.
 Hit refinement cannot prove that BVH traversal found every possible surface or
 ordered near ties correctly. An exhaustive full-context triangle reference would
 exceed the declared 25-million ray-triangle work budget in these scenes, so the
-reports explicitly do not claim one. Origins inside overlapping components also
-need care: a native union exit can differ from the first surface of separate
-opaque meshes.
+reports explicitly do not claim one. The mesh verifier conservatively marks
+origins strictly inside **any** native component as unverified. A ray that starts
+inside just one box can enter an overlapping second box before leaving the
+union: the separate opaque meshes expose that internal entry, while native
+diagnostics correctly return the union's outer exit. Some interior rays would
+agree, but the verifier does not claim that additional coverage. Boundary origins
+retain their native ambiguity, and exterior-camera comparisons are unchanged.
+New reports count these exclusions in
+`coverage.component_interior_origin_pixels`; the NPZ mask remains
+`interior_union_semantics_unverified`.
 
 ### Recorded pixel-to-repair trial
 
