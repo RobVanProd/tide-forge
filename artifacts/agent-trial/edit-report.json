@@ -1,0 +1,3376 @@
+{
+  "api_version": 1,
+  "revision": "9f23f1c2151d2b77cc7dbfc9763406f083de932b07d786a81a7e6dc1234a7abb",
+  "applied": true,
+  "input_revision": "d89578af0d02b6469c90b0e092ba6f796ff241b216b6bc359617a152c085ecb1",
+  "scene": {
+    "version": 1,
+    "name": "Agent trial: rotated maintenance stair",
+    "units": "metres",
+    "description": "Eight 0.18 m rises with 0.30 m runs; landing and base contact checks. This is a geometry benchmark, not a load-rated stair design.",
+    "bounds": [
+      [
+        8.219999999999999,
+        -8.725,
+        3.46
+      ],
+      [
+        12.54,
+        -5.275,
+        7.42
+      ]
+    ],
+    "materials": [
+      {
+        "name": "Warm porcelain",
+        "color": [
+          0.86,
+          0.84,
+          0.77
+        ],
+        "roughness": 0.31,
+        "metallic": 0.04
+      },
+      {
+        "name": "Lagoon landing",
+        "color": [
+          0.08,
+          0.53,
+          0.49
+        ],
+        "roughness": 0.28,
+        "metallic": 0.12
+      },
+      {
+        "name": "Copper guard",
+        "color": [
+          0.75,
+          0.4,
+          0.21
+        ],
+        "roughness": 0.3,
+        "metallic": 0.75
+      },
+      {
+        "name": "Slate base",
+        "color": [
+          0.2,
+          0.26,
+          0.3
+        ],
+        "roughness": 0.48,
+        "metallic": 0.08
+      }
+    ],
+    "root": {
+      "type": "union",
+      "children": [
+        {
+          "type": "box",
+          "name": "base",
+          "size": [
+            2.2,
+            4.0,
+            0.2
+          ],
+          "center": [
+            0,
+            1.75,
+            -0.1
+          ],
+          "material": 3
+        },
+        {
+          "type": "box",
+          "name": "step_01",
+          "size": [
+            1.4,
+            0.3,
+            0.18
+          ],
+          "center": [
+            0,
+            0.15,
+            0.09
+          ],
+          "material": 0
+        },
+        {
+          "type": "box",
+          "name": "step_02",
+          "size": [
+            1.4,
+            0.3,
+            0.36
+          ],
+          "material": 0,
+          "translate": [
+            0.0,
+            0.4499999999999986,
+            0.18
+          ]
+        },
+        {
+          "type": "box",
+          "name": "step_03",
+          "size": [
+            1.4,
+            0.3,
+            0.54
+          ],
+          "center": [
+            0,
+            0.75,
+            0.27
+          ],
+          "material": 0
+        },
+        {
+          "type": "box",
+          "name": "step_04",
+          "size": [
+            1.4,
+            0.3,
+            0.72
+          ],
+          "center": [
+            0,
+            1.05,
+            0.36
+          ],
+          "material": 0
+        },
+        {
+          "type": "box",
+          "name": "step_05",
+          "size": [
+            1.4,
+            0.3,
+            0.9
+          ],
+          "center": [
+            0,
+            1.35,
+            0.45
+          ],
+          "material": 0
+        },
+        {
+          "type": "box",
+          "name": "step_06",
+          "size": [
+            1.4,
+            0.3,
+            1.08
+          ],
+          "material": 0,
+          "translate": [
+            0.0,
+            1.649999999999999,
+            0.54
+          ]
+        },
+        {
+          "type": "box",
+          "name": "step_07",
+          "size": [
+            1.4,
+            0.3,
+            1.26
+          ],
+          "center": [
+            0,
+            1.95,
+            0.63
+          ],
+          "material": 0
+        },
+        {
+          "type": "box",
+          "name": "step_08",
+          "size": [
+            1.4,
+            0.3,
+            1.44
+          ],
+          "center": [
+            0,
+            2.25,
+            0.72
+          ],
+          "material": 0
+        },
+        {
+          "type": "box",
+          "name": "landing",
+          "size": [
+            1.9,
+            1.0,
+            0.18
+          ],
+          "material": 1,
+          "translate": [
+            0.0,
+            2.900000000000001,
+            1.35
+          ]
+        },
+        {
+          "type": "box",
+          "name": "post_left_near",
+          "size": [
+            0.16,
+            0.2,
+            1.26
+          ],
+          "center": [
+            -0.68,
+            2.55,
+            0.63
+          ],
+          "material": 2
+        },
+        {
+          "type": "box",
+          "name": "post_left_far",
+          "size": [
+            0.16,
+            0.2,
+            1.26
+          ],
+          "center": [
+            -0.68,
+            3.22,
+            0.63
+          ],
+          "material": 2
+        },
+        {
+          "type": "box",
+          "name": "post_right_near",
+          "size": [
+            0.16,
+            0.2,
+            1.26
+          ],
+          "center": [
+            0.68,
+            2.55,
+            0.63
+          ],
+          "material": 2
+        },
+        {
+          "type": "box",
+          "name": "post_right_far",
+          "size": [
+            0.16,
+            0.2,
+            1.26
+          ],
+          "center": [
+            0.68,
+            3.22,
+            0.63
+          ],
+          "material": 2
+        },
+        {
+          "type": "box",
+          "name": "guard_left_near",
+          "size": [
+            0.07,
+            0.07,
+            0.9
+          ],
+          "center": [
+            -0.84,
+            2.51,
+            1.89
+          ],
+          "material": 2
+        },
+        {
+          "type": "box",
+          "name": "guard_left_far",
+          "size": [
+            0.07,
+            0.07,
+            0.9
+          ],
+          "center": [
+            -0.84,
+            3.29,
+            1.89
+          ],
+          "material": 2
+        },
+        {
+          "type": "box",
+          "name": "guard_left_rail",
+          "size": [
+            0.09,
+            0.95,
+            0.09
+          ],
+          "center": [
+            -0.84,
+            2.9,
+            2.34
+          ],
+          "material": 2
+        },
+        {
+          "type": "box",
+          "name": "guard_right_near",
+          "size": [
+            0.07,
+            0.07,
+            0.9
+          ],
+          "center": [
+            0.84,
+            2.51,
+            1.89
+          ],
+          "material": 2
+        },
+        {
+          "type": "box",
+          "name": "guard_right_far",
+          "size": [
+            0.07,
+            0.07,
+            0.9
+          ],
+          "center": [
+            0.84,
+            3.29,
+            1.89
+          ],
+          "material": 2
+        },
+        {
+          "type": "box",
+          "name": "guard_right_rail",
+          "size": [
+            0.09,
+            0.95,
+            0.09
+          ],
+          "center": [
+            0.84,
+            2.9,
+            2.34
+          ],
+          "material": 2
+        },
+        {
+          "type": "box",
+          "name": "guard_rear_rail",
+          "size": [
+            1.77,
+            0.09,
+            0.09
+          ],
+          "center": [
+            0,
+            3.29,
+            2.34
+          ],
+          "material": 2
+        }
+      ],
+      "rotation": [
+        0,
+        0,
+        90
+      ],
+      "scale": [
+        1.15,
+        0.9,
+        1.2
+      ],
+      "translate": [
+        12,
+        -7,
+        4
+      ]
+    },
+    "assembly": {
+      "parts": [
+        {
+          "id": "base",
+          "path": "/root/children/0",
+          "role": "base slab"
+        },
+        {
+          "id": "step_01",
+          "path": "/root/children/1",
+          "role": "stair block"
+        },
+        {
+          "id": "step_02",
+          "path": "/root/children/2",
+          "role": "stair block"
+        },
+        {
+          "id": "step_03",
+          "path": "/root/children/3",
+          "role": "stair block"
+        },
+        {
+          "id": "step_04",
+          "path": "/root/children/4",
+          "role": "stair block"
+        },
+        {
+          "id": "step_05",
+          "path": "/root/children/5",
+          "role": "stair block"
+        },
+        {
+          "id": "step_06",
+          "path": "/root/children/6",
+          "role": "stair block"
+        },
+        {
+          "id": "step_07",
+          "path": "/root/children/7",
+          "role": "stair block"
+        },
+        {
+          "id": "step_08",
+          "path": "/root/children/8",
+          "role": "stair block"
+        },
+        {
+          "id": "landing",
+          "path": "/root/children/9",
+          "role": "landing slab"
+        },
+        {
+          "id": "post_left_near",
+          "path": "/root/children/10",
+          "role": "landing post"
+        },
+        {
+          "id": "post_left_far",
+          "path": "/root/children/11",
+          "role": "landing post"
+        },
+        {
+          "id": "post_right_near",
+          "path": "/root/children/12",
+          "role": "landing post"
+        },
+        {
+          "id": "post_right_far",
+          "path": "/root/children/13",
+          "role": "landing post"
+        },
+        {
+          "id": "guard_left_near",
+          "path": "/root/children/14",
+          "role": "decorative guard upright"
+        },
+        {
+          "id": "guard_left_far",
+          "path": "/root/children/15",
+          "role": "decorative guard upright"
+        },
+        {
+          "id": "guard_left_rail",
+          "path": "/root/children/16",
+          "role": "decorative guard rail"
+        },
+        {
+          "id": "guard_right_near",
+          "path": "/root/children/17",
+          "role": "decorative guard upright"
+        },
+        {
+          "id": "guard_right_far",
+          "path": "/root/children/18",
+          "role": "decorative guard upright"
+        },
+        {
+          "id": "guard_right_rail",
+          "path": "/root/children/19",
+          "role": "decorative guard rail"
+        },
+        {
+          "id": "guard_rear_rail",
+          "path": "/root/children/20",
+          "role": "decorative guard rail"
+        }
+      ],
+      "constraints": [
+        {
+          "id": "step_01_base_contact",
+          "type": "contact",
+          "a": "step_01",
+          "b": "base",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_02_base_contact",
+          "type": "contact",
+          "a": "step_02",
+          "b": "base",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_01_step_02_non_overlap",
+          "type": "non_overlap",
+          "a": "step_01",
+          "b": "step_02",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_01_step_02_contact",
+          "type": "contact",
+          "a": "step_01",
+          "b": "step_02",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_03_base_contact",
+          "type": "contact",
+          "a": "step_03",
+          "b": "base",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_02_step_03_non_overlap",
+          "type": "non_overlap",
+          "a": "step_02",
+          "b": "step_03",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_02_step_03_contact",
+          "type": "contact",
+          "a": "step_02",
+          "b": "step_03",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_04_base_contact",
+          "type": "contact",
+          "a": "step_04",
+          "b": "base",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_03_step_04_non_overlap",
+          "type": "non_overlap",
+          "a": "step_03",
+          "b": "step_04",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_03_step_04_contact",
+          "type": "contact",
+          "a": "step_03",
+          "b": "step_04",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_05_base_contact",
+          "type": "contact",
+          "a": "step_05",
+          "b": "base",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_04_step_05_non_overlap",
+          "type": "non_overlap",
+          "a": "step_04",
+          "b": "step_05",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_04_step_05_contact",
+          "type": "contact",
+          "a": "step_04",
+          "b": "step_05",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_06_base_contact",
+          "type": "contact",
+          "a": "step_06",
+          "b": "base",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_05_step_06_non_overlap",
+          "type": "non_overlap",
+          "a": "step_05",
+          "b": "step_06",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_05_step_06_contact",
+          "type": "contact",
+          "a": "step_05",
+          "b": "step_06",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_07_base_contact",
+          "type": "contact",
+          "a": "step_07",
+          "b": "base",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_06_step_07_non_overlap",
+          "type": "non_overlap",
+          "a": "step_06",
+          "b": "step_07",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_06_step_07_contact",
+          "type": "contact",
+          "a": "step_06",
+          "b": "step_07",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_08_base_contact",
+          "type": "contact",
+          "a": "step_08",
+          "b": "base",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_07_step_08_non_overlap",
+          "type": "non_overlap",
+          "a": "step_07",
+          "b": "step_08",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "step_07_step_08_contact",
+          "type": "contact",
+          "a": "step_07",
+          "b": "step_08",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "top_step_landing_non_overlap",
+          "type": "non_overlap",
+          "a": "step_08",
+          "b": "landing",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "top_step_landing_contact",
+          "type": "contact",
+          "a": "step_08",
+          "b": "landing",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "post_left_near_base_contact",
+          "type": "contact",
+          "a": "post_left_near",
+          "b": "base",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "landing_post_left_near_contact",
+          "type": "contact",
+          "a": "landing",
+          "b": "post_left_near",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "stair_post_left_near_clearance",
+          "type": "clearance",
+          "a": "step_08",
+          "b": "post_left_near",
+          "minimum": 0.04
+        },
+        {
+          "id": "post_left_far_base_contact",
+          "type": "contact",
+          "a": "post_left_far",
+          "b": "base",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "landing_post_left_far_contact",
+          "type": "contact",
+          "a": "landing",
+          "b": "post_left_far",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "post_right_near_base_contact",
+          "type": "contact",
+          "a": "post_right_near",
+          "b": "base",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "landing_post_right_near_contact",
+          "type": "contact",
+          "a": "landing",
+          "b": "post_right_near",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "stair_post_right_near_clearance",
+          "type": "clearance",
+          "a": "step_08",
+          "b": "post_right_near",
+          "minimum": 0.04
+        },
+        {
+          "id": "post_right_far_base_contact",
+          "type": "contact",
+          "a": "post_right_far",
+          "b": "base",
+          "tolerance": 1e-06
+        },
+        {
+          "id": "landing_post_right_far_contact",
+          "type": "contact",
+          "a": "landing",
+          "b": "post_right_far",
+          "tolerance": 1e-06
+        }
+      ]
+    }
+  },
+  "changes": [
+    {
+      "index": 0,
+      "part": "step_02",
+      "path": "/root/children/2",
+      "before": {
+        "type": "box",
+        "name": "step_02",
+        "size": [
+          1.4,
+          0.3,
+          0.36
+        ],
+        "center": [
+          0,
+          0.54,
+          0.18
+        ],
+        "material": 0
+      },
+      "after": {
+        "type": "box",
+        "name": "step_02",
+        "size": [
+          1.4,
+          0.3,
+          0.36
+        ],
+        "material": 0,
+        "translate": [
+          0.0,
+          0.4499999999999986,
+          0.18
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "part": "step_06",
+      "path": "/root/children/6",
+      "before": {
+        "type": "box",
+        "name": "step_06",
+        "size": [
+          1.4,
+          0.3,
+          1.08
+        ],
+        "center": [
+          0,
+          1.52,
+          0.54
+        ],
+        "material": 0
+      },
+      "after": {
+        "type": "box",
+        "name": "step_06",
+        "size": [
+          1.4,
+          0.3,
+          1.08
+        ],
+        "material": 0,
+        "translate": [
+          0.0,
+          1.649999999999999,
+          0.54
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "part": "landing",
+      "path": "/root/children/9",
+      "before": {
+        "type": "box",
+        "name": "landing",
+        "size": [
+          1.9,
+          1.0,
+          0.18
+        ],
+        "center": [
+          0,
+          3.1799999999999997,
+          1.35
+        ],
+        "material": 1
+      },
+      "after": {
+        "type": "box",
+        "name": "landing",
+        "size": [
+          1.9,
+          1.0,
+          0.18
+        ],
+        "material": 1,
+        "translate": [
+          0.0,
+          2.900000000000001,
+          1.35
+        ]
+      }
+    }
+  ],
+  "analysis": {
+    "api_version": 1,
+    "revision": "9f23f1c2151d2b77cc7dbfc9763406f083de932b07d786a81a7e6dc1234a7abb",
+    "parts": [
+      {
+        "id": "base",
+        "path": "/root/children/0",
+        "role": "base slab",
+        "bounds": [
+          [
+            8.625,
+            -8.265,
+            3.76
+          ],
+          [
+            12.225,
+            -5.735,
+            4.0
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "step_01",
+        "path": "/root/children/1",
+        "role": "stair block",
+        "bounds": [
+          [
+            11.73,
+            -7.805,
+            4.0
+          ],
+          [
+            12.0,
+            -6.195,
+            4.216
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "step_02",
+        "path": "/root/children/2",
+        "role": "stair block",
+        "bounds": [
+          [
+            11.46,
+            -7.805,
+            4.0
+          ],
+          [
+            11.73,
+            -6.195,
+            4.432
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "step_03",
+        "path": "/root/children/3",
+        "role": "stair block",
+        "bounds": [
+          [
+            11.19,
+            -7.805,
+            4.0
+          ],
+          [
+            11.46,
+            -6.195,
+            4.648
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "step_04",
+        "path": "/root/children/4",
+        "role": "stair block",
+        "bounds": [
+          [
+            10.92,
+            -7.805,
+            4.0
+          ],
+          [
+            11.19,
+            -6.195,
+            4.864
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "step_05",
+        "path": "/root/children/5",
+        "role": "stair block",
+        "bounds": [
+          [
+            10.65,
+            -7.805,
+            4.0
+          ],
+          [
+            10.92,
+            -6.195,
+            5.08
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "step_06",
+        "path": "/root/children/6",
+        "role": "stair block",
+        "bounds": [
+          [
+            10.38,
+            -7.805,
+            4.0
+          ],
+          [
+            10.65,
+            -6.195,
+            5.296
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "step_07",
+        "path": "/root/children/7",
+        "role": "stair block",
+        "bounds": [
+          [
+            10.11,
+            -7.805,
+            4.0
+          ],
+          [
+            10.379999999999999,
+            -6.195,
+            5.5120000000000005
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "step_08",
+        "path": "/root/children/8",
+        "role": "stair block",
+        "bounds": [
+          [
+            9.84,
+            -7.805,
+            4.0
+          ],
+          [
+            10.11,
+            -6.195,
+            5.728
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "landing",
+        "path": "/root/children/9",
+        "role": "landing slab",
+        "bounds": [
+          [
+            8.94,
+            -8.0925,
+            5.5120000000000005
+          ],
+          [
+            9.84,
+            -5.907500000000001,
+            5.728
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "post_left_near",
+        "path": "/root/children/10",
+        "role": "landing post",
+        "bounds": [
+          [
+            9.615,
+            -7.874,
+            4.0
+          ],
+          [
+            9.795,
+            -7.69,
+            5.5120000000000005
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "post_left_far",
+        "path": "/root/children/11",
+        "role": "landing post",
+        "bounds": [
+          [
+            9.012,
+            -7.874,
+            4.0
+          ],
+          [
+            9.192,
+            -7.69,
+            5.5120000000000005
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "post_right_near",
+        "path": "/root/children/12",
+        "role": "landing post",
+        "bounds": [
+          [
+            9.615,
+            -6.31,
+            4.0
+          ],
+          [
+            9.795,
+            -6.126,
+            5.5120000000000005
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "post_right_far",
+        "path": "/root/children/13",
+        "role": "landing post",
+        "bounds": [
+          [
+            9.012,
+            -6.31,
+            4.0
+          ],
+          [
+            9.192,
+            -6.126,
+            5.5120000000000005
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "guard_left_near",
+        "path": "/root/children/14",
+        "role": "decorative guard upright",
+        "bounds": [
+          [
+            9.7095,
+            -8.00625,
+            5.728
+          ],
+          [
+            9.7725,
+            -7.92575,
+            6.808
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "guard_left_far",
+        "path": "/root/children/15",
+        "role": "decorative guard upright",
+        "bounds": [
+          [
+            9.0075,
+            -8.00625,
+            5.728
+          ],
+          [
+            9.0705,
+            -7.92575,
+            6.808
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "guard_left_rail",
+        "path": "/root/children/16",
+        "role": "decorative guard rail",
+        "bounds": [
+          [
+            8.9625,
+            -8.01775,
+            6.754
+          ],
+          [
+            9.817499999999999,
+            -7.91425,
+            6.862
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "guard_right_near",
+        "path": "/root/children/17",
+        "role": "decorative guard upright",
+        "bounds": [
+          [
+            9.7095,
+            -6.07425,
+            5.728
+          ],
+          [
+            9.7725,
+            -5.99375,
+            6.808
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "guard_right_far",
+        "path": "/root/children/18",
+        "role": "decorative guard upright",
+        "bounds": [
+          [
+            9.0075,
+            -6.07425,
+            5.728
+          ],
+          [
+            9.0705,
+            -5.99375,
+            6.808
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "guard_right_rail",
+        "path": "/root/children/19",
+        "role": "decorative guard rail",
+        "bounds": [
+          [
+            8.9625,
+            -6.08575,
+            6.754
+          ],
+          [
+            9.817499999999999,
+            -5.9822500000000005,
+            6.862
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      },
+      {
+        "id": "guard_rear_rail",
+        "path": "/root/children/20",
+        "role": "decorative guard rail",
+        "bounds": [
+          [
+            8.9985,
+            -8.01775,
+            6.754
+          ],
+          [
+            9.0795,
+            -5.9822500000000005,
+            6.862
+          ]
+        ],
+        "bounds_kind": "finite",
+        "exact_box": true
+      }
+    ],
+    "constraints": [
+      {
+        "id": "step_01_base_contact",
+        "type": "contact",
+        "a": "step_01",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_02_base_contact",
+        "type": "contact",
+        "a": "step_02",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_01_step_02_non_overlap",
+        "type": "non_overlap",
+        "a": "step_01",
+        "b": "step_02",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_01_step_02_contact",
+        "type": "contact",
+        "a": "step_01",
+        "b": "step_02",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_03_base_contact",
+        "type": "contact",
+        "a": "step_03",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_02_step_03_non_overlap",
+        "type": "non_overlap",
+        "a": "step_02",
+        "b": "step_03",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_02_step_03_contact",
+        "type": "contact",
+        "a": "step_02",
+        "b": "step_03",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_04_base_contact",
+        "type": "contact",
+        "a": "step_04",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_03_step_04_non_overlap",
+        "type": "non_overlap",
+        "a": "step_03",
+        "b": "step_04",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_03_step_04_contact",
+        "type": "contact",
+        "a": "step_03",
+        "b": "step_04",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_05_base_contact",
+        "type": "contact",
+        "a": "step_05",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_04_step_05_non_overlap",
+        "type": "non_overlap",
+        "a": "step_04",
+        "b": "step_05",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_04_step_05_contact",
+        "type": "contact",
+        "a": "step_04",
+        "b": "step_05",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_06_base_contact",
+        "type": "contact",
+        "a": "step_06",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_05_step_06_non_overlap",
+        "type": "non_overlap",
+        "a": "step_05",
+        "b": "step_06",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_05_step_06_contact",
+        "type": "contact",
+        "a": "step_05",
+        "b": "step_06",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_07_base_contact",
+        "type": "contact",
+        "a": "step_07",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_06_step_07_non_overlap",
+        "type": "non_overlap",
+        "a": "step_06",
+        "b": "step_07",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_06_step_07_contact",
+        "type": "contact",
+        "a": "step_06",
+        "b": "step_07",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_08_base_contact",
+        "type": "contact",
+        "a": "step_08",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_07_step_08_non_overlap",
+        "type": "non_overlap",
+        "a": "step_07",
+        "b": "step_08",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_07_step_08_contact",
+        "type": "contact",
+        "a": "step_07",
+        "b": "step_08",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "top_step_landing_non_overlap",
+        "type": "non_overlap",
+        "a": "step_08",
+        "b": "landing",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "top_step_landing_contact",
+        "type": "contact",
+        "a": "step_08",
+        "b": "landing",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "post_left_near_base_contact",
+        "type": "contact",
+        "a": "post_left_near",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_post_left_near_contact",
+        "type": "contact",
+        "a": "landing",
+        "b": "post_left_near",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "stair_post_left_near_clearance",
+        "type": "clearance",
+        "a": "step_08",
+        "b": "post_left_near",
+        "minimum": 0.04
+      },
+      {
+        "id": "post_left_far_base_contact",
+        "type": "contact",
+        "a": "post_left_far",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_post_left_far_contact",
+        "type": "contact",
+        "a": "landing",
+        "b": "post_left_far",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "post_right_near_base_contact",
+        "type": "contact",
+        "a": "post_right_near",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_post_right_near_contact",
+        "type": "contact",
+        "a": "landing",
+        "b": "post_right_near",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "stair_post_right_near_clearance",
+        "type": "clearance",
+        "a": "step_08",
+        "b": "post_right_near",
+        "minimum": 0.04
+      },
+      {
+        "id": "post_right_far_base_contact",
+        "type": "contact",
+        "a": "post_right_far",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_post_right_far_contact",
+        "type": "contact",
+        "a": "landing",
+        "b": "post_right_far",
+        "tolerance": 1e-06
+      }
+    ],
+    "warnings": [],
+    "results": [
+      {
+        "id": "step_01_base_contact",
+        "type": "contact",
+        "a": "step_01",
+        "b": "base",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              11.73,
+              -7.805,
+              4.0
+            ],
+            [
+              12.0,
+              -6.195,
+              4.216
+            ]
+          ],
+          "bounds_b": [
+            [
+              8.625,
+              -8.265,
+              3.76
+            ],
+            [
+              12.225,
+              -5.735,
+              4.0
+            ]
+          ],
+          "axis_gaps": [
+            -0.4949999999999992,
+            -2.0699999999999994,
+            0.0
+          ],
+          "axis_overlap": [
+            0.2699999999999996,
+            1.6099999999999994,
+            0.0
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "step_02_base_contact",
+        "type": "contact",
+        "a": "step_02",
+        "b": "base",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              11.46,
+              -7.805,
+              4.0
+            ],
+            [
+              11.73,
+              -6.195,
+              4.432
+            ]
+          ],
+          "bounds_b": [
+            [
+              8.625,
+              -8.265,
+              3.76
+            ],
+            [
+              12.225,
+              -5.735,
+              4.0
+            ]
+          ],
+          "axis_gaps": [
+            -0.7649999999999988,
+            -2.0699999999999994,
+            0.0
+          ],
+          "axis_overlap": [
+            0.2699999999999996,
+            1.6099999999999994,
+            0.0
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "step_01_step_02_non_overlap",
+        "type": "non_overlap",
+        "a": "step_01",
+        "b": "step_02",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              11.73,
+              -7.805,
+              4.0
+            ],
+            [
+              12.0,
+              -6.195,
+              4.216
+            ]
+          ],
+          "bounds_b": [
+            [
+              11.46,
+              -7.805,
+              4.0
+            ],
+            [
+              11.73,
+              -6.195,
+              4.432
+            ]
+          ],
+          "axis_gaps": [
+            0.0,
+            -1.6099999999999994,
+            -0.2160000000000002
+          ],
+          "axis_overlap": [
+            0.0,
+            1.6099999999999994,
+            0.2160000000000002
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "message": "Minimum separating translation is within the allowed penetration tolerance"
+      },
+      {
+        "id": "step_01_step_02_contact",
+        "type": "contact",
+        "a": "step_01",
+        "b": "step_02",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              11.73,
+              -7.805,
+              4.0
+            ],
+            [
+              12.0,
+              -6.195,
+              4.216
+            ]
+          ],
+          "bounds_b": [
+            [
+              11.46,
+              -7.805,
+              4.0
+            ],
+            [
+              11.73,
+              -6.195,
+              4.432
+            ]
+          ],
+          "axis_gaps": [
+            0.0,
+            -1.6099999999999994,
+            -0.2160000000000002
+          ],
+          "axis_overlap": [
+            0.0,
+            1.6099999999999994,
+            0.2160000000000002
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "step_03_base_contact",
+        "type": "contact",
+        "a": "step_03",
+        "b": "base",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              11.19,
+              -7.805,
+              4.0
+            ],
+            [
+              11.46,
+              -6.195,
+              4.648
+            ]
+          ],
+          "bounds_b": [
+            [
+              8.625,
+              -8.265,
+              3.76
+            ],
+            [
+              12.225,
+              -5.735,
+              4.0
+            ]
+          ],
+          "axis_gaps": [
+            -1.0350000000000001,
+            -2.0699999999999994,
+            0.0
+          ],
+          "axis_overlap": [
+            0.27000000000000135,
+            1.6099999999999994,
+            0.0
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "step_02_step_03_non_overlap",
+        "type": "non_overlap",
+        "a": "step_02",
+        "b": "step_03",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              11.46,
+              -7.805,
+              4.0
+            ],
+            [
+              11.73,
+              -6.195,
+              4.432
+            ]
+          ],
+          "bounds_b": [
+            [
+              11.19,
+              -7.805,
+              4.0
+            ],
+            [
+              11.46,
+              -6.195,
+              4.648
+            ]
+          ],
+          "axis_gaps": [
+            0.0,
+            -1.6099999999999994,
+            -0.4320000000000004
+          ],
+          "axis_overlap": [
+            0.0,
+            1.6099999999999994,
+            0.4320000000000004
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "message": "Minimum separating translation is within the allowed penetration tolerance"
+      },
+      {
+        "id": "step_02_step_03_contact",
+        "type": "contact",
+        "a": "step_02",
+        "b": "step_03",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              11.46,
+              -7.805,
+              4.0
+            ],
+            [
+              11.73,
+              -6.195,
+              4.432
+            ]
+          ],
+          "bounds_b": [
+            [
+              11.19,
+              -7.805,
+              4.0
+            ],
+            [
+              11.46,
+              -6.195,
+              4.648
+            ]
+          ],
+          "axis_gaps": [
+            0.0,
+            -1.6099999999999994,
+            -0.4320000000000004
+          ],
+          "axis_overlap": [
+            0.0,
+            1.6099999999999994,
+            0.4320000000000004
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "step_04_base_contact",
+        "type": "contact",
+        "a": "step_04",
+        "b": "base",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              10.92,
+              -7.805,
+              4.0
+            ],
+            [
+              11.19,
+              -6.195,
+              4.864
+            ]
+          ],
+          "bounds_b": [
+            [
+              8.625,
+              -8.265,
+              3.76
+            ],
+            [
+              12.225,
+              -5.735,
+              4.0
+            ]
+          ],
+          "axis_gaps": [
+            -1.3049999999999997,
+            -2.0699999999999994,
+            0.0
+          ],
+          "axis_overlap": [
+            0.2699999999999996,
+            1.6099999999999994,
+            0.0
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "step_03_step_04_non_overlap",
+        "type": "non_overlap",
+        "a": "step_03",
+        "b": "step_04",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              11.19,
+              -7.805,
+              4.0
+            ],
+            [
+              11.46,
+              -6.195,
+              4.648
+            ]
+          ],
+          "bounds_b": [
+            [
+              10.92,
+              -7.805,
+              4.0
+            ],
+            [
+              11.19,
+              -6.195,
+              4.864
+            ]
+          ],
+          "axis_gaps": [
+            0.0,
+            -1.6099999999999994,
+            -0.6479999999999997
+          ],
+          "axis_overlap": [
+            0.0,
+            1.6099999999999994,
+            0.6479999999999997
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "message": "Minimum separating translation is within the allowed penetration tolerance"
+      },
+      {
+        "id": "step_03_step_04_contact",
+        "type": "contact",
+        "a": "step_03",
+        "b": "step_04",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              11.19,
+              -7.805,
+              4.0
+            ],
+            [
+              11.46,
+              -6.195,
+              4.648
+            ]
+          ],
+          "bounds_b": [
+            [
+              10.92,
+              -7.805,
+              4.0
+            ],
+            [
+              11.19,
+              -6.195,
+              4.864
+            ]
+          ],
+          "axis_gaps": [
+            0.0,
+            -1.6099999999999994,
+            -0.6479999999999997
+          ],
+          "axis_overlap": [
+            0.0,
+            1.6099999999999994,
+            0.6479999999999997
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "step_05_base_contact",
+        "type": "contact",
+        "a": "step_05",
+        "b": "base",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              10.65,
+              -7.805,
+              4.0
+            ],
+            [
+              10.92,
+              -6.195,
+              5.08
+            ]
+          ],
+          "bounds_b": [
+            [
+              8.625,
+              -8.265,
+              3.76
+            ],
+            [
+              12.225,
+              -5.735,
+              4.0
+            ]
+          ],
+          "axis_gaps": [
+            -1.5749999999999993,
+            -2.0699999999999994,
+            0.0
+          ],
+          "axis_overlap": [
+            0.2699999999999996,
+            1.6099999999999994,
+            0.0
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "step_04_step_05_non_overlap",
+        "type": "non_overlap",
+        "a": "step_04",
+        "b": "step_05",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              10.92,
+              -7.805,
+              4.0
+            ],
+            [
+              11.19,
+              -6.195,
+              4.864
+            ]
+          ],
+          "bounds_b": [
+            [
+              10.65,
+              -7.805,
+              4.0
+            ],
+            [
+              10.92,
+              -6.195,
+              5.08
+            ]
+          ],
+          "axis_gaps": [
+            0.0,
+            -1.6099999999999994,
+            -0.8639999999999999
+          ],
+          "axis_overlap": [
+            0.0,
+            1.6099999999999994,
+            0.8639999999999999
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "message": "Minimum separating translation is within the allowed penetration tolerance"
+      },
+      {
+        "id": "step_04_step_05_contact",
+        "type": "contact",
+        "a": "step_04",
+        "b": "step_05",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              10.92,
+              -7.805,
+              4.0
+            ],
+            [
+              11.19,
+              -6.195,
+              4.864
+            ]
+          ],
+          "bounds_b": [
+            [
+              10.65,
+              -7.805,
+              4.0
+            ],
+            [
+              10.92,
+              -6.195,
+              5.08
+            ]
+          ],
+          "axis_gaps": [
+            0.0,
+            -1.6099999999999994,
+            -0.8639999999999999
+          ],
+          "axis_overlap": [
+            0.0,
+            1.6099999999999994,
+            0.8639999999999999
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "step_06_base_contact",
+        "type": "contact",
+        "a": "step_06",
+        "b": "base",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              10.38,
+              -7.805,
+              4.0
+            ],
+            [
+              10.65,
+              -6.195,
+              5.296
+            ]
+          ],
+          "bounds_b": [
+            [
+              8.625,
+              -8.265,
+              3.76
+            ],
+            [
+              12.225,
+              -5.735,
+              4.0
+            ]
+          ],
+          "axis_gaps": [
+            -1.8449999999999989,
+            -2.0699999999999994,
+            0.0
+          ],
+          "axis_overlap": [
+            0.2699999999999996,
+            1.6099999999999994,
+            0.0
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "step_05_step_06_non_overlap",
+        "type": "non_overlap",
+        "a": "step_05",
+        "b": "step_06",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              10.65,
+              -7.805,
+              4.0
+            ],
+            [
+              10.92,
+              -6.195,
+              5.08
+            ]
+          ],
+          "bounds_b": [
+            [
+              10.38,
+              -7.805,
+              4.0
+            ],
+            [
+              10.65,
+              -6.195,
+              5.296
+            ]
+          ],
+          "axis_gaps": [
+            0.0,
+            -1.6099999999999994,
+            -1.08
+          ],
+          "axis_overlap": [
+            0.0,
+            1.6099999999999994,
+            1.08
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "message": "Minimum separating translation is within the allowed penetration tolerance"
+      },
+      {
+        "id": "step_05_step_06_contact",
+        "type": "contact",
+        "a": "step_05",
+        "b": "step_06",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              10.65,
+              -7.805,
+              4.0
+            ],
+            [
+              10.92,
+              -6.195,
+              5.08
+            ]
+          ],
+          "bounds_b": [
+            [
+              10.38,
+              -7.805,
+              4.0
+            ],
+            [
+              10.65,
+              -6.195,
+              5.296
+            ]
+          ],
+          "axis_gaps": [
+            0.0,
+            -1.6099999999999994,
+            -1.08
+          ],
+          "axis_overlap": [
+            0.0,
+            1.6099999999999994,
+            1.08
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "step_07_base_contact",
+        "type": "contact",
+        "a": "step_07",
+        "b": "base",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              10.11,
+              -7.805,
+              4.0
+            ],
+            [
+              10.379999999999999,
+              -6.195,
+              5.5120000000000005
+            ]
+          ],
+          "bounds_b": [
+            [
+              8.625,
+              -8.265,
+              3.76
+            ],
+            [
+              12.225,
+              -5.735,
+              4.0
+            ]
+          ],
+          "axis_gaps": [
+            -1.754999999999999,
+            -2.0699999999999994,
+            0.0
+          ],
+          "axis_overlap": [
+            0.2699999999999996,
+            1.6099999999999994,
+            0.0
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "step_06_step_07_non_overlap",
+        "type": "non_overlap",
+        "a": "step_06",
+        "b": "step_07",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              10.38,
+              -7.805,
+              4.0
+            ],
+            [
+              10.65,
+              -6.195,
+              5.296
+            ]
+          ],
+          "bounds_b": [
+            [
+              10.11,
+              -7.805,
+              4.0
+            ],
+            [
+              10.379999999999999,
+              -6.195,
+              5.5120000000000005
+            ]
+          ],
+          "axis_gaps": [
+            1.7763568394002505e-15,
+            -1.6099999999999994,
+            -1.2960000000000003
+          ],
+          "axis_overlap": [
+            0.0,
+            1.6099999999999994,
+            1.2960000000000003
+          ],
+          "signed_gap": 1.7763568394002505e-15,
+          "separation": 1.7763568394002505e-15,
+          "translation_b_to_touch": [
+            1.7763568394002505e-15,
+            0.0,
+            0.0
+          ]
+        },
+        "message": "Minimum separating translation is within the allowed penetration tolerance"
+      },
+      {
+        "id": "step_06_step_07_contact",
+        "type": "contact",
+        "a": "step_06",
+        "b": "step_07",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              10.38,
+              -7.805,
+              4.0
+            ],
+            [
+              10.65,
+              -6.195,
+              5.296
+            ]
+          ],
+          "bounds_b": [
+            [
+              10.11,
+              -7.805,
+              4.0
+            ],
+            [
+              10.379999999999999,
+              -6.195,
+              5.5120000000000005
+            ]
+          ],
+          "axis_gaps": [
+            1.7763568394002505e-15,
+            -1.6099999999999994,
+            -1.2960000000000003
+          ],
+          "axis_overlap": [
+            0.0,
+            1.6099999999999994,
+            1.2960000000000003
+          ],
+          "signed_gap": 1.7763568394002505e-15,
+          "separation": 1.7763568394002505e-15,
+          "translation_b_to_touch": [
+            1.7763568394002505e-15,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "step_08_base_contact",
+        "type": "contact",
+        "a": "step_08",
+        "b": "base",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              9.84,
+              -7.805,
+              4.0
+            ],
+            [
+              10.11,
+              -6.195,
+              5.728
+            ]
+          ],
+          "bounds_b": [
+            [
+              8.625,
+              -8.265,
+              3.76
+            ],
+            [
+              12.225,
+              -5.735,
+              4.0
+            ]
+          ],
+          "axis_gaps": [
+            -1.4849999999999994,
+            -2.0699999999999994,
+            0.0
+          ],
+          "axis_overlap": [
+            0.2699999999999996,
+            1.6099999999999994,
+            0.0
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "step_07_step_08_non_overlap",
+        "type": "non_overlap",
+        "a": "step_07",
+        "b": "step_08",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              10.11,
+              -7.805,
+              4.0
+            ],
+            [
+              10.379999999999999,
+              -6.195,
+              5.5120000000000005
+            ]
+          ],
+          "bounds_b": [
+            [
+              9.84,
+              -7.805,
+              4.0
+            ],
+            [
+              10.11,
+              -6.195,
+              5.728
+            ]
+          ],
+          "axis_gaps": [
+            0.0,
+            -1.6099999999999994,
+            -1.5120000000000005
+          ],
+          "axis_overlap": [
+            0.0,
+            1.6099999999999994,
+            1.5120000000000005
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "message": "Minimum separating translation is within the allowed penetration tolerance"
+      },
+      {
+        "id": "step_07_step_08_contact",
+        "type": "contact",
+        "a": "step_07",
+        "b": "step_08",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              10.11,
+              -7.805,
+              4.0
+            ],
+            [
+              10.379999999999999,
+              -6.195,
+              5.5120000000000005
+            ]
+          ],
+          "bounds_b": [
+            [
+              9.84,
+              -7.805,
+              4.0
+            ],
+            [
+              10.11,
+              -6.195,
+              5.728
+            ]
+          ],
+          "axis_gaps": [
+            0.0,
+            -1.6099999999999994,
+            -1.5120000000000005
+          ],
+          "axis_overlap": [
+            0.0,
+            1.6099999999999994,
+            1.5120000000000005
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "top_step_landing_non_overlap",
+        "type": "non_overlap",
+        "a": "step_08",
+        "b": "landing",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              9.84,
+              -7.805,
+              4.0
+            ],
+            [
+              10.11,
+              -6.195,
+              5.728
+            ]
+          ],
+          "bounds_b": [
+            [
+              8.94,
+              -8.0925,
+              5.5120000000000005
+            ],
+            [
+              9.84,
+              -5.907500000000001,
+              5.728
+            ]
+          ],
+          "axis_gaps": [
+            0.0,
+            -1.897499999999999,
+            -0.2159999999999993
+          ],
+          "axis_overlap": [
+            0.0,
+            1.6099999999999994,
+            0.2159999999999993
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "message": "Minimum separating translation is within the allowed penetration tolerance"
+      },
+      {
+        "id": "top_step_landing_contact",
+        "type": "contact",
+        "a": "step_08",
+        "b": "landing",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              9.84,
+              -7.805,
+              4.0
+            ],
+            [
+              10.11,
+              -6.195,
+              5.728
+            ]
+          ],
+          "bounds_b": [
+            [
+              8.94,
+              -8.0925,
+              5.5120000000000005
+            ],
+            [
+              9.84,
+              -5.907500000000001,
+              5.728
+            ]
+          ],
+          "axis_gaps": [
+            0.0,
+            -1.897499999999999,
+            -0.2159999999999993
+          ],
+          "axis_overlap": [
+            0.0,
+            1.6099999999999994,
+            0.2159999999999993
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "post_left_near_base_contact",
+        "type": "contact",
+        "a": "post_left_near",
+        "b": "base",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              9.615,
+              -7.874,
+              4.0
+            ],
+            [
+              9.795,
+              -7.69,
+              5.5120000000000005
+            ]
+          ],
+          "bounds_b": [
+            [
+              8.625,
+              -8.265,
+              3.76
+            ],
+            [
+              12.225,
+              -5.735,
+              4.0
+            ]
+          ],
+          "axis_gaps": [
+            -1.17,
+            -0.5750000000000002,
+            0.0
+          ],
+          "axis_overlap": [
+            0.17999999999999972,
+            0.18399999999999928,
+            0.0
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "landing_post_left_near_contact",
+        "type": "contact",
+        "a": "landing",
+        "b": "post_left_near",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              8.94,
+              -8.0925,
+              5.5120000000000005
+            ],
+            [
+              9.84,
+              -5.907500000000001,
+              5.728
+            ]
+          ],
+          "bounds_b": [
+            [
+              9.615,
+              -7.874,
+              4.0
+            ],
+            [
+              9.795,
+              -7.69,
+              5.5120000000000005
+            ]
+          ],
+          "axis_gaps": [
+            -0.22499999999999964,
+            -0.40249999999999897,
+            0.0
+          ],
+          "axis_overlap": [
+            0.17999999999999972,
+            0.18399999999999928,
+            0.0
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "stair_post_left_near_clearance",
+        "type": "clearance",
+        "a": "step_08",
+        "b": "post_left_near",
+        "minimum": 0.04,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              9.84,
+              -7.805,
+              4.0
+            ],
+            [
+              10.11,
+              -6.195,
+              5.728
+            ]
+          ],
+          "bounds_b": [
+            [
+              9.615,
+              -7.874,
+              4.0
+            ],
+            [
+              9.795,
+              -7.69,
+              5.5120000000000005
+            ]
+          ],
+          "axis_gaps": [
+            0.04499999999999993,
+            -0.11499999999999932,
+            -1.5120000000000005
+          ],
+          "axis_overlap": [
+            0.0,
+            0.11499999999999932,
+            1.5120000000000005
+          ],
+          "signed_gap": 0.04499999999999993,
+          "separation": 0.04499999999999993,
+          "translation_b_to_touch": [
+            0.04499999999999993,
+            0.0,
+            0.0
+          ]
+        },
+        "message": "Euclidean separation meets minimum clearance"
+      },
+      {
+        "id": "post_left_far_base_contact",
+        "type": "contact",
+        "a": "post_left_far",
+        "b": "base",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              9.012,
+              -7.874,
+              4.0
+            ],
+            [
+              9.192,
+              -7.69,
+              5.5120000000000005
+            ]
+          ],
+          "bounds_b": [
+            [
+              8.625,
+              -8.265,
+              3.76
+            ],
+            [
+              12.225,
+              -5.735,
+              4.0
+            ]
+          ],
+          "axis_gaps": [
+            -0.5670000000000002,
+            -0.5750000000000002,
+            0.0
+          ],
+          "axis_overlap": [
+            0.17999999999999972,
+            0.18399999999999928,
+            0.0
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "landing_post_left_far_contact",
+        "type": "contact",
+        "a": "landing",
+        "b": "post_left_far",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              8.94,
+              -8.0925,
+              5.5120000000000005
+            ],
+            [
+              9.84,
+              -5.907500000000001,
+              5.728
+            ]
+          ],
+          "bounds_b": [
+            [
+              9.012,
+              -7.874,
+              4.0
+            ],
+            [
+              9.192,
+              -7.69,
+              5.5120000000000005
+            ]
+          ],
+          "axis_gaps": [
+            -0.25200000000000067,
+            -0.40249999999999897,
+            0.0
+          ],
+          "axis_overlap": [
+            0.17999999999999972,
+            0.18399999999999928,
+            0.0
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "post_right_near_base_contact",
+        "type": "contact",
+        "a": "post_right_near",
+        "b": "base",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              9.615,
+              -6.31,
+              4.0
+            ],
+            [
+              9.795,
+              -6.126,
+              5.5120000000000005
+            ]
+          ],
+          "bounds_b": [
+            [
+              8.625,
+              -8.265,
+              3.76
+            ],
+            [
+              12.225,
+              -5.735,
+              4.0
+            ]
+          ],
+          "axis_gaps": [
+            -1.17,
+            -0.5749999999999993,
+            0.0
+          ],
+          "axis_overlap": [
+            0.17999999999999972,
+            0.18399999999999928,
+            0.0
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "landing_post_right_near_contact",
+        "type": "contact",
+        "a": "landing",
+        "b": "post_right_near",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              8.94,
+              -8.0925,
+              5.5120000000000005
+            ],
+            [
+              9.84,
+              -5.907500000000001,
+              5.728
+            ]
+          ],
+          "bounds_b": [
+            [
+              9.615,
+              -6.31,
+              4.0
+            ],
+            [
+              9.795,
+              -6.126,
+              5.5120000000000005
+            ]
+          ],
+          "axis_gaps": [
+            -0.22499999999999964,
+            -0.40249999999999897,
+            0.0
+          ],
+          "axis_overlap": [
+            0.17999999999999972,
+            0.18399999999999928,
+            0.0
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "stair_post_right_near_clearance",
+        "type": "clearance",
+        "a": "step_08",
+        "b": "post_right_near",
+        "minimum": 0.04,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              9.84,
+              -7.805,
+              4.0
+            ],
+            [
+              10.11,
+              -6.195,
+              5.728
+            ]
+          ],
+          "bounds_b": [
+            [
+              9.615,
+              -6.31,
+              4.0
+            ],
+            [
+              9.795,
+              -6.126,
+              5.5120000000000005
+            ]
+          ],
+          "axis_gaps": [
+            0.04499999999999993,
+            -0.11499999999999932,
+            -1.5120000000000005
+          ],
+          "axis_overlap": [
+            0.0,
+            0.11499999999999932,
+            1.5120000000000005
+          ],
+          "signed_gap": 0.04499999999999993,
+          "separation": 0.04499999999999993,
+          "translation_b_to_touch": [
+            0.04499999999999993,
+            0.0,
+            0.0
+          ]
+        },
+        "message": "Euclidean separation meets minimum clearance"
+      },
+      {
+        "id": "post_right_far_base_contact",
+        "type": "contact",
+        "a": "post_right_far",
+        "b": "base",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              9.012,
+              -6.31,
+              4.0
+            ],
+            [
+              9.192,
+              -6.126,
+              5.5120000000000005
+            ]
+          ],
+          "bounds_b": [
+            [
+              8.625,
+              -8.265,
+              3.76
+            ],
+            [
+              12.225,
+              -5.735,
+              4.0
+            ]
+          ],
+          "axis_gaps": [
+            -0.5670000000000002,
+            -0.5749999999999993,
+            0.0
+          ],
+          "axis_overlap": [
+            0.17999999999999972,
+            0.18399999999999928,
+            0.0
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      },
+      {
+        "id": "landing_post_right_far_contact",
+        "type": "contact",
+        "a": "landing",
+        "b": "post_right_far",
+        "tolerance": 1e-06,
+        "status": "pass",
+        "method": "exact_axis_aligned_boxes",
+        "evidence": {
+          "bounds_a": [
+            [
+              8.94,
+              -8.0925,
+              5.5120000000000005
+            ],
+            [
+              9.84,
+              -5.907500000000001,
+              5.728
+            ]
+          ],
+          "bounds_b": [
+            [
+              9.012,
+              -6.31,
+              4.0
+            ],
+            [
+              9.192,
+              -6.126,
+              5.5120000000000005
+            ]
+          ],
+          "axis_gaps": [
+            -0.25200000000000067,
+            -0.40249999999999897,
+            0.0
+          ],
+          "axis_overlap": [
+            0.17999999999999972,
+            0.18399999999999928,
+            0.0
+          ],
+          "signed_gap": 0.0,
+          "separation": 0.0,
+          "translation_b_to_touch": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contact_kind": "face",
+          "support_proven": false
+        },
+        "message": "Geometric touch is within tolerance; this does not prove support"
+      }
+    ],
+    "summary": {
+      "total": 34,
+      "pass": 34,
+      "fail": 0,
+      "unknown": 0
+    },
+    "status": "pass",
+    "sampling": {
+      "resolution": 24,
+      "sample_points": 0,
+      "primitive_evaluations": 0,
+      "max_sample_points": 2000000,
+      "max_primitive_evaluations": 32000000
+    },
+    "limitations": [
+      "Only declared part relations are checked",
+      "Generic checks can remain unknown; sampled misses never certify non-overlap",
+      "Contact includes edge and point touch and does not establish support or stability",
+      "Conservative bounds outside export bounds do not alone prove clipping"
+    ]
+  },
+  "output": "/workspace/scratch/037c3d2cfbd0/tide-forge/artifacts/agent-trial/repaired.json"
+}

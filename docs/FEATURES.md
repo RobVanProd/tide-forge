@@ -14,6 +14,13 @@ repository does not provide its modeling/rendering engine source.
 
 ## What runs now
 
+- **Agent control:** native part inspection, explicit non-overlap/clearance/contact
+  constraints, measured world-space evidence, revision-guarded atomic edits,
+  shared orthographic/perspective cameras, and Python/CLI/HTTP/MCP interfaces.
+  Exact axis-aligned box proofs coexist with conservative sampled checks that
+  can remain unknown. See [the tool contract](AGENT_TOOLS.md) and
+  [verification](AGENT_VERIFICATION.md). This does not yet infer physical intent
+  or audit the separate bespoke Blender showcase automatically.
 - **Local editor:** a scene tree, parameter inspector, JSON editing, undo,
   primitive creation/duplication, project-file opening/saving, camera controls,
   four starting scenes, and OBJ export.
@@ -102,6 +109,17 @@ and [distance-function reference](https://iquilezles.org/articles/distfunctions/
 The former explains lower-bound ray marching and inverse-transforming instance
 queries. These are references for general methods, not a claim of a MagicaCSG
 port or shared implementation.
+
+## Agent-first next milestone
+
+The first control loop is now implemented and tested. The next useful work is
+to bring the original showcase's stairs, catwalks and rail openings into its
+assembly metadata, add usable-access and support relationships, and strengthen
+proofs for rotated/curved geometry. Image-space part masks and witness overlays
+would let an agent connect a visible defect to the same ID it can edit. Scene
+light/material controls and render jobs should use the same revision/camera
+provenance. The current analytical tests certify only their declared geometric
+relationships; they do not certify that a scene is physically plausible.
 
 ## Roadmap ordered by engineering risk
 

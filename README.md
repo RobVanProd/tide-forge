@@ -4,6 +4,42 @@
 
 Tide Forge is an early working foundation for our own nondestructive modeler. Build a scene from shapes, cuts, blends and repeated parts; preview it on a CPU; export a mesh or send it to Blender Cycles for a finished CPU render.
 
+## Agent-first control — 0.2
+
+Agents can now **inspect parts, check declared spatial relationships, apply
+guarded edits, recheck the result, and render from repeatable cameras**. The same
+five tools are available through Python, JSON CLI commands, local HTTP and a
+stdio MCP server. They report which parts conflict, world-space evidence, and
+whether a result is proven or still unknown.
+
+The first reproducible test repairs a deliberately broken staircase: **6 failed
+checks → 34 passed**, with 19 unrelated parts preserved. A separate fresh agent
+used only the public commands on a rotated and scaled variant: **9 failed
+checks → 34 passed** in one transaction. These are bounded placement tests, not
+a claim of general visual understanding or structural validation.
+
+![Agent placement test: identical before/after cameras](artifacts/agent-benchmark/comparison.png)
+
+- [Agent tools, MCP setup and scene contract](docs/AGENT_TOOLS.md)
+- [Reproducible placement benchmark](docs/AGENT_BENCHMARK.md)
+- [Independent agent trial](docs/AGENT_VERIFICATION.md)
+- [CPU Cycles render of the repaired assembly](artifacts/agent-benchmark/cycles_after.png)
+
+```bash
+python -m forge_core.cli inspect examples/agent_stairs_broken.json
+python -m forge_core.cli analyze examples/agent_stairs_broken.json  # exits 1: intentional failures
+python scripts/agent_benchmark.py
+python -m forge_core.cli preview examples/agent_stairs.json --view right --output right.png
+python -m forge_core.mcp
+```
+
+Intent is explicit: a join may require contact while another pair must remain
+separate. Exact axis-aligned box checks provide analytical measurements;
+general geometry uses conservative bounds and signed-field witnesses. A finite
+sample that finds no collision returns **unknown**, never an unsupported pass.
+This first layer covers native JSON scenes. The bespoke Tide Engine scene below
+still needs its parts and access paths migrated to that representation.
+
 ## The Tide Engine
 
 A monumental ceramic shell opens to reveal copper-lined spiral chambers, two turbine assemblies and maintenance bridges. The construction uses a sampled implicit shell plus original procedural meshes and curves. Every component, camera and light is editable in the included Blender scene.
@@ -124,7 +160,7 @@ python -m unittest discover -s tests -v
 
 Tests cover shape values, sign conventions, transforms, nested composition, invalid scene graphs, material selection, mesh orientation and closure, a preserved through-hole, real exports, and local HTTP rendering and input limits. See [the verification record](docs/VERIFICATION.md) for the measurements from this build.
 
-The 40 Python tests and seven development-only frontend DOM tests passed. To run the latter, use `npm ci --ignore-scripts` and `npm run test:studio`. The cloud browser could not reach the local service, so no live browser layout/end-to-end pass is claimed.
+The original baseline had 40 Python tests and seven development-only frontend DOM tests. The expanded agent, spatial and camera checks and their measured results are recorded in [agent verification](docs/AGENT_VERIFICATION.md). To run the DOM tests, use `npm ci --ignore-scripts` and `npm run test:studio`. These checks do not claim a live browser layout/end-to-end pass.
 
 ## Project origin
 

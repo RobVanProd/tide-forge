@@ -1,33 +1,135 @@
-"""Command-line scene validation and CPU mesh export."""
+"""Headless geometry, agent inspection, transactions and rendering tools."""
 
 import argparse
 import json
+import os
+from pathlib import Path
 import sys
+import tempfile
 
 from .core import Scene, SceneError, export_mesh, validate_scene
 
 
+def load_json(path):
+    source = Path(path)
+    if source.stat().st_size > 1024 * 1024:
+        raise SceneError("JSON inputs must be at most 1 MiB")
+    try:
+        return json.loads(source.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeError) as error:
+        raise SceneError(f"Cannot read JSON: {error}") from error
+
+
+def atomic_write(path, data):
+    """Replace one output only after it is completely written and flushed."""
+    destination = Path(path).expanduser().resolve()
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix="." + destination.name + "-", dir=destination.parent)
+    try:
+        with os.fdopen(fd, "wb") as output:
+            output.write(data)
+            output.flush()
+            os.fsync(output.fileno())
+        os.replace(temporary, destination)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+    return str(destination)
+
+
+def json_bytes(value):
+    return (json.dumps(value, indent=2, allow_nan=False) + "\n").encode("utf-8")
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Tide Forge CPU implicit/CSG tools")
+    parser = argparse.ArgumentParser(description="Tide Forge CPU geometry and agent tools")
     sub = parser.add_subparsers(dest="command", required=True)
-    check = sub.add_parser("validate", help="Validate a scene graph and its resource limits")
-    check.add_argument("scene")
+    for name, help_text in (("validate", "Validate native graph and resource limits"),
+                            ("inspect", "Inspect node paths, named parts and world bounds"),
+                            ("analyze", "Check declared spatial constraints; fail/unknown exit 1")):
+        command = sub.add_parser(name, help=help_text)
+        command.add_argument("scene")
+        if name == "analyze":
+            command.add_argument("--resolution", type=int, default=24)
     export = sub.add_parser("export", help="Extract a CPU mesh with marching cubes")
     export.add_argument("scene")
     export.add_argument("output", help=".obj, .stl, .ply or .glb destination")
     export.add_argument("--resolution", type=int, default=96, help="Longest-axis grid points (16–512, subject to memory limit)")
     export.add_argument("--allow-clipped", action="store_true", help="Allow an open mesh where bounds cut through the solid")
+    probe = sub.add_parser("probe", help="Sample signed fields at world XYZ positions")
+    probe.add_argument("scene")
+    probe.add_argument("points", help="JSON file containing a list of XYZ positions")
+    edit = sub.add_parser("edit", help="Apply a guarded transaction atomically to a new scene file")
+    edit.add_argument("scene")
+    edit.add_argument("transaction", help="JSON expected_revision and operations")
+    edit.add_argument("--output", required=True, help="Result scene JSON")
+    edit.add_argument("--report", help="Optional transaction/analysis JSON record")
+    preview = sub.add_parser("preview", help="Render a CPU PNG with a reproducible camera")
+    preview.add_argument("scene")
+    preview.add_argument("--output", required=True)
+    preview.add_argument("--metadata", help="Metadata JSON (default: <image stem>.preview.json)")
+    preview.add_argument("--width", type=int, default=320)
+    preview.add_argument("--height", type=int, default=240)
+    preview.add_argument("--refined", action="store_true")
+    camera = preview.add_mutually_exclusive_group()
+    camera.add_argument("--view", choices=("front", "right", "top", "iso"))
+    camera.add_argument("--camera-json", help="Path to a JSON file containing the explicit world camera")
+    sub.add_parser("schema", help="Print discoverable MCP tool input schemas")
+    sub.add_parser("mcp", help="Run the stateless MCP tools over stdio")
     args = parser.parse_args(argv)
+    from .agent import (AgentError, analyze_document, apply_transaction, inspect_document,
+                        preview_document, probe_document, tool_definitions)
     try:
-        scene = Scene.load(args.scene)
-        if args.command == "validate":
-            result = validate_scene(scene)
+        if args.command == "mcp":
+            from .mcp import serve_stdio
+            return serve_stdio()
+        if args.command == "schema":
+            result = {"tools": tool_definitions()}
         else:
-            result = export_mesh(scene, args.output, args.resolution, allow_clipped=args.allow_clipped)
-    except (SceneError, OSError) as error:
+            scene = Scene.from_dict(load_json(args.scene))
+            if args.command == "validate":
+                result = validate_scene(scene)
+            elif args.command == "inspect":
+                result = inspect_document(scene)
+            elif args.command == "analyze":
+                result = analyze_document(scene, resolution=args.resolution)
+            elif args.command == "probe":
+                result = probe_document(scene, load_json(args.points))
+            elif args.command == "edit":
+                if Path(args.output).resolve() == Path(args.transaction).resolve():
+                    raise SceneError("Scene output cannot overwrite the transaction file")
+                if args.report and Path(args.report).resolve() in {Path(args.output).resolve(), Path(args.scene).resolve(), Path(args.transaction).resolve()}:
+                    raise SceneError("Report output must be separate from scene and transaction files")
+                result = apply_transaction(scene, load_json(args.transaction))
+                result["output"] = atomic_write(args.output, json_bytes(result["scene"]))
+                if args.report:
+                    atomic_write(args.report, json_bytes(result))
+            elif args.command == "preview":
+                if Path(args.output).suffix.lower() != ".png":
+                    raise SceneError("Preview output must end in .png")
+                camera_value = load_json(args.camera_json) if args.camera_json else None
+                png, result = preview_document(scene, camera=camera_value, view=args.view,
+                                               width=args.width, height=args.height, refined=args.refined)
+                metadata = Path(args.metadata) if args.metadata else Path(args.output).with_suffix(".preview.json")
+                inputs = {Path(args.scene).resolve()}
+                if args.camera_json:
+                    inputs.add(Path(args.camera_json).resolve())
+                if metadata.resolve() in inputs or metadata.resolve() == Path(args.output).resolve():
+                    raise SceneError("Preview metadata would overwrite a scene/camera input; choose a different output name")
+                result["image"] = atomic_write(args.output, png)
+                result["metadata"] = str(metadata.resolve())
+                atomic_write(metadata, json_bytes(result))
+            else:
+                result = export_mesh(scene, args.output, args.resolution, allow_clipped=args.allow_clipped)
+    except AgentError as error:
+        print(json.dumps(error.as_dict(), allow_nan=False), file=sys.stderr)
+        return 2
+    except (SceneError, OSError, ValueError, TypeError) as error:
         print(json.dumps({"error": str(error)}), file=sys.stderr)
         return 2
-    print(json.dumps(result, indent=2))
+    print(json.dumps(result, indent=2, allow_nan=False))
+    if args.command == "analyze" and result["status"] in ("fail", "unknown"):
+        return 1
     return 0
 
 

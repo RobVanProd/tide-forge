@@ -1,0 +1,97 @@
+{
+  "output": "/workspace/scratch/037c3d2cfbd0/tide-forge/artifacts/agent-benchmark/cycles_after.png",
+  "width": 960,
+  "height": 720,
+  "camera": {
+    "position": [
+      3.925559850123027,
+      -6.99325406427558,
+      6.381739002162395
+    ],
+    "target": [
+      0.0,
+      1.8,
+      1.2
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "fov_y_degrees": 38.0,
+    "projection": "perspective"
+  },
+  "camera_source": "view:iso",
+  "samples": 64,
+  "threads": 8,
+  "resolution": 192,
+  "denoise_requested": true,
+  "save_blend": null,
+  "scene_name": "Agent stair assembly \u2014 placement benchmark",
+  "source_file": "/workspace/scratch/037c3d2cfbd0/tide-forge/artifacts/agent-benchmark/repaired_scene.json",
+  "source_sha256": "91f7baf31d714a1900383d232f2efe70dcec93019d77953e971ba2c20ed55b3e",
+  "node_count": 22,
+  "primitive_work": 21,
+  "vertices": 59555,
+  "triangles": 119134,
+  "watertight": true,
+  "mesh_seconds": 8.5684,
+  "backend": "Blender Cycles",
+  "blender_version": "4.3.2",
+  "device": "CPU",
+  "denoiser": "disabled",
+  "denoise_fallback_reason": "This Blender build has no OpenImageDenoise support; rendered without denoising",
+  "denoising_use_gpu": false,
+  "render_seconds": 12.255,
+  "blender_total_seconds": 12.4119,
+  "normalized_render_scale": 2.500000055879356,
+  "normalized_render_origin": [
+    -4.470348358154297e-08,
+    1.7499999493360519,
+    1.0925000190734862
+  ],
+  "original_bounds": [
+    [
+      -1.0999999940395355,
+      -0.25000000596046446,
+      -0.2
+    ],
+    [
+      1.0999999046325684,
+      3.7499999046325683,
+      2.3850000381469725
+    ]
+  ],
+  "camera_position": [
+    9.813899993896484,
+    -21.858135223388672,
+    13.223097801208496
+  ],
+  "camera_world": {
+    "position": [
+      3.925559850123027,
+      -6.99325406427558,
+      6.381739002162395
+    ],
+    "target": [
+      0.0,
+      1.8,
+      1.2
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "fov_y_degrees": 38.0,
+    "projection": "perspective"
+  },
+  "camera_sensor_fit": "VERTICAL",
+  "material_assignment": "Scene field winner at each triangle centroid; one material per face",
+  "material_color_space": "Scene colors are sRGB; converted to linear light for Cycles",
+  "geometry_method": "CPU sampled implicit field; marching cubes",
+  "seed": 1729,
+  "total_seconds": 22.7261,
+  "log_file": "/workspace/scratch/037c3d2cfbd0/tide-forge/artifacts/agent-benchmark/cycles_after.log",
+  "output_bytes": 780160
+}

@@ -51,6 +51,36 @@ class StudioHTTPTests(unittest.TestCase):
         self.assertFalse(data['gpu'])
         self.assertIn('CPU',data['renderer'])
 
+    def test_agent_schema_and_inspection(self):
+        status,body,_=self.request('/api/tools')
+        self.assertEqual(status,200)
+        self.assertEqual(len(json.loads(body)['tools']),5)
+        status,body,_=self.request('/api/inspect',{'scene':self.scene})
+        self.assertEqual(status,200,body[:300])
+        result=json.loads(body)
+        self.assertEqual(len(result['revision']),64)
+        self.assertTrue(result['nodes'])
+
+    def test_agent_edit_returns_copy_and_stale_revision_is_conflict(self):
+        _,body,_=self.request('/api/inspect',{'scene':self.scene})
+        revision=json.loads(body)['revision']
+        request={'expected_revision':revision,'operations':[
+            {'op':'translate','path':'/root','delta':[.1,0,0]}]}
+        status,body,_=self.request('/api/edit',{'scene':self.scene,'request':request})
+        self.assertEqual(status,200,body[:300])
+        result=json.loads(body)
+        self.assertNotEqual(result['revision'],revision)
+        self.assertEqual(result['scene']['root']['translate'],[.1,0,0])
+        self.assertNotIn('translate',self.scene['root'])
+        status,body,_=self.request('/api/edit',{'scene':result['scene'],'request':request})
+        self.assertEqual(status,409,body[:300])
+        self.assertEqual(json.loads(body)['error']['code'],'stale_revision')
+
+    def test_undeclared_geometry_is_not_claimed_spatially_valid(self):
+        status,body,_=self.request('/api/analyze',{'scene':self.scene})
+        self.assertEqual(status,200,body[:300])
+        self.assertEqual(json.loads(body)['status'],'unconstrained')
+
     def test_cpu_preview_png(self):
         status,body,headers=self.request('/api/render',
             {'scene':self.scene,'width':160,'height':120})

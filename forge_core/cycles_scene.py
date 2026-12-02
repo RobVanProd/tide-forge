@@ -13,8 +13,13 @@ import sys
 import time
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 import numpy as np
+
+# Blender starts this as a script, not as a package. The shared camera helper
+# only needs Python/NumPy; mesh-extraction dependencies stay outside Blender.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from forge_core.camera import camera_basis, resolve_camera
 
 
 def material_number(material, key, default, low, high):
@@ -152,27 +157,55 @@ def main():
     area('Cool soft fill', (9, -3, 6), 1500, 7, (.65, .82, 1))
     area('Top rim', (0, 7, 11), 2800, 6, (.88, .94, 1))
 
-    camera_data = bpy.data.cameras.new('Fitted camera')
-    camera = bpy.data.objects.new('Fitted camera', camera_data)
+    camera_data = bpy.data.cameras.new('Tide Forge camera')
+    camera = bpy.data.objects.new('Tide Forge camera', camera_data)
     bpy.context.collection.objects.link(camera)
     camera_data.lens = 55
     camera_data.sensor_width = 36
     camera_data.sensor_fit = 'HORIZONTAL'
     camera_data.clip_start = .01
     camera_data.clip_end = 1000
-    direction = np.array([1.25, -2.8, 1.65], dtype=float)
-    direction /= np.linalg.norm(direction)
-    right = np.cross(-direction, [0, 0, 1])
-    right /= np.linalg.norm(right)
-    up = np.cross(right, -direction)
-    corners = np.array(list(itertools.product(*zip(lower, upper))))
-    tan_half_x = 36 / (2 * 55)
-    aspect = config['width'] / config['height']
-    tan_half_y = tan_half_x / aspect
-    required_distance = max(float(np.max(np.abs(corners @ right) / tan_half_x + corners @ direction)), float(np.max(np.abs(corners @ up) / tan_half_y + corners @ direction)))
-    distance = required_distance * 1.16
-    camera.location = (direction * distance).tolist()
-    aim(camera, (0, 0, 0))
+    if config.get('camera') is not None:
+        world_camera = resolve_camera([original_min, original_max], config['camera'], config['width'], config['height'])
+        forward, right, up = camera_basis(world_camera)
+        camera.location = ((np.asarray(world_camera['position']) - origin) * render_scale).tolist()
+        camera.rotation_mode = 'QUATERNION'
+        camera.rotation_quaternion = Matrix(np.column_stack((right, up, -forward)).tolist()).to_quaternion()
+        # VERTICAL makes fov_y and ortho_scale mean the same thing for wide and
+        # portrait images; Blender's default AUTO would switch conventions.
+        camera_data.sensor_fit = 'VERTICAL'
+        # A 50 mm virtual sensor keeps lens values within Blender's 1–5000 mm
+        # limits throughout the public 1–175 degree vertical FOV range.
+        camera_data.sensor_height = 50
+        camera_data.lens = 25 / math.tan(math.radians(world_camera['fov_y_degrees']) / 2)
+        if world_camera['projection'] == 'orthographic':
+            camera_data.type = 'ORTHO'
+            camera_data.ortho_scale = world_camera['ortho_scale'] * render_scale
+        else:
+            camera_data.type = 'PERSP'
+        camera_data.clip_start = 1e-5
+        camera_distance = float(np.linalg.norm(np.asarray(camera.location)))
+        camera_data.clip_end = max(1000, camera_distance + float(np.linalg.norm(upper - lower)) * 4)
+    else:
+        # Preserve the original final-render framing when no camera is supplied.
+        direction = np.array([1.25, -2.8, 1.65], dtype=float)
+        direction /= np.linalg.norm(direction)
+        right = np.cross(-direction, [0, 0, 1])
+        right /= np.linalg.norm(right)
+        up = np.cross(right, -direction)
+        corners = np.array(list(itertools.product(*zip(lower, upper))))
+        tan_half_x = 36 / (2 * 55)
+        aspect = config['width'] / config['height']
+        tan_half_y = tan_half_x / aspect
+        required_distance = max(float(np.max(np.abs(corners @ right) / tan_half_x + corners @ direction)), float(np.max(np.abs(corners @ up) / tan_half_y + corners @ direction)))
+        distance = required_distance * 1.16
+        camera.location = (direction * distance).tolist()
+        aim(camera, (0, 0, 0))
+        world_camera = resolve_camera([original_min, original_max], {
+            'position': (np.asarray(camera.location) / render_scale + origin).tolist(),
+            'target': origin.tolist(), 'up': [0, 0, 1], 'projection': 'perspective',
+            'fov_y_degrees': math.degrees(2 * math.atan(tan_half_y)),
+        }, config['width'], config['height'])
     scene.camera = camera
     if config.get('save_blend'):
         bpy.ops.wm.save_as_mainfile(filepath=config['save_blend'])
@@ -190,8 +223,11 @@ def main():
         'render_seconds': round(time.perf_counter() - render_started, 4),
         'blender_total_seconds': round(time.perf_counter() - started, 4),
         'normalized_render_scale': render_scale,
+        'normalized_render_origin': origin.tolist(),
         'original_bounds': [original_min.tolist(), original_max.tolist()],
         'camera_position': list(camera.location),
+        'camera_world': world_camera,
+        'camera_sensor_fit': camera_data.sensor_fit,
         'material_assignment': 'Scene field winner at each triangle centroid; one material per face',
         'material_color_space': 'Scene colors are sRGB; converted to linear light for Cycles',
         'geometry_method': 'CPU sampled implicit field; marching cubes',

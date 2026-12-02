@@ -1,0 +1,34 @@
+{
+  "api_version": 1,
+  "revision": "9f23f1c2151d2b77cc7dbfc9763406f083de932b07d786a81a7e6dc1234a7abb",
+  "renderer": "NumPy CPU ray marcher",
+  "gpu": false,
+  "milliseconds": 3272,
+  "hits": 37110,
+  "rays": 307200,
+  "steps": 64,
+  "width": 640,
+  "height": 480,
+  "unresolved_rays": 0,
+  "camera": {
+    "position": [
+      14.266870813188746,
+      -15.706590621542794,
+      10.570669473409147
+    ],
+    "target": [
+      10.379999999999999,
+      -7.0,
+      5.4399999999999995
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "fov_y_degrees": 38.0,
+    "projection": "perspective"
+  },
+  "image": "/workspace/scratch/037c3d2cfbd0/tide-forge/artifacts/agent-trial/after.png",
+  "metadata": "/workspace/scratch/037c3d2cfbd0/tide-forge/artifacts/agent-trial/after.preview.json"
+}

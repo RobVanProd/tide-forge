@@ -1,0 +1,26 @@
+{
+  "expected_revision": "46ef44086ada366903599e720684c45520073502502f9dec96294cc8f7f146ed",
+  "operations": [
+    {
+      "op": "translate",
+      "part": "step_04",
+      "delta": [
+        0,
+        0.12,
+        0
+      ],
+      "space": "world"
+    },
+    {
+      "op": "translate",
+      "part": "landing",
+      "delta": [
+        0,
+        -0.3500000000000001,
+        0
+      ],
+      "space": "world"
+    }
+  ],
+  "require_constraints": true
+}

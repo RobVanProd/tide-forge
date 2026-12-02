@@ -65,12 +65,18 @@ def _integer(value: Any, label: str, minimum: int, maximum: int) -> int:
 
 
 def _rotation(degrees: np.ndarray) -> np.ndarray:
-    x, y, z = np.deg2rad(degrees)
+    # Preserve equivalent rotations even for large allowed Euler inputs. Exact
+    # quarter turns must agree with analytical axis-aligned spatial checks.
+    normalized = np.remainder(degrees, 360)
+    x, y, z = np.deg2rad(normalized)
     cx, sx, cy, sy, cz, sz = math.cos(x), math.sin(x), math.cos(y), math.sin(y), math.cos(z), math.sin(z)
     rx = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
     ry = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
     rz = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
-    return rz @ ry @ rx
+    matrix = rz @ ry @ rx
+    if np.all(np.remainder(normalized, 90) == 0):
+        matrix = np.rint(matrix)
+    return matrix
 
 
 @dataclass

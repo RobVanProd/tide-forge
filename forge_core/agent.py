@@ -1,0 +1,350 @@
+"""Stateless, bounded tools for an inspect/check/edit/render agent loop.
+
+Scenes remain plain data. Edits return a new document and never mutate the
+input, write a file, evaluate expressions, or change a declared constraint.
+The CLI and MCP transport use this same API.
+"""
+
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+from typing import Any
+
+import numpy as np
+
+from .core import Scene, SceneError, _integer, _rotation, _vector, validate_scene
+
+
+API_VERSION = 1
+MAX_DOCUMENT_BYTES = 512 * 1024
+MAX_OPERATIONS = 128
+MAX_PROBE_POINTS = 4096
+MAX_PROBE_WORK = 4_000_000
+
+# Structural changes are deliberately separate from a placement transaction:
+# a repair must not "succeed" by deleting the failing part or its constraint.
+EDIT_FIELDS = frozenset({
+    "center", "translate", "rotation", "scale", "material", "cut_material",
+    "size", "radius", "major_radius", "minor_radius", "height", "radii",
+    "radius_bottom", "radius_top", "normal", "offset", "step", "count", "centered",
+})
+COMMON_FIELDS = frozenset({"center", "translate", "rotation", "scale", "material"})
+SHAPE_FIELDS = {
+    "sphere": {"radius"}, "box": {"size", "radius"},
+    "rounded_box": {"size", "radius"}, "torus": {"major_radius", "minor_radius"},
+    "cylinder": {"radius", "height"},
+    "cone": {"radius_bottom", "radius_top", "height"},
+    "capped_cone": {"radius_bottom", "radius_top", "height"},
+    "ellipsoid": {"radii"}, "plane": {"normal", "offset"},
+    "smooth_union": {"radius"}, "difference": {"cut_material"},
+    "array": {"step", "count", "centered"},
+}
+
+
+class AgentError(SceneError):
+    """An actionable tool error, including diagnostics for a rejected edit."""
+
+    def __init__(self, code: str, message: str, details: Any = None):
+        super().__init__(message)
+        self.code = code
+        self.details = details
+
+    def as_dict(self):
+        result = {"error": {"code": self.code, "message": str(self)}}
+        if self.details is not None:
+            result["error"]["details"] = self.details
+        return result
+
+
+def _json_bytes(document) -> bytes:
+    try:
+        return json.dumps(document, sort_keys=True, separators=(",", ":"),
+                          ensure_ascii=True, allow_nan=False).encode("utf-8")
+    except (TypeError, ValueError, OverflowError, RecursionError) as error:
+        raise AgentError("invalid_json", "Document must contain finite JSON data") from error
+
+
+def _scene(value) -> Scene:
+    document = value.document if isinstance(value, Scene) else value
+    if len(_json_bytes(document)) > MAX_DOCUMENT_BYTES:
+        raise AgentError("document_budget", "Agent scenes are limited to 512 KiB of compact JSON")
+    # Scene.document is public and can be changed after compilation. Recompile
+    # at this boundary so revision, inspection and sampled geometry agree.
+    return Scene.from_dict(document)
+
+
+def scene_revision(scene) -> str:
+    """Canonical document SHA-256, including camera and assembly intent."""
+    return hashlib.sha256(_json_bytes(_scene(scene).document)).hexdigest()
+
+
+def _envelope(scene: Scene, result: dict) -> dict:
+    return {"api_version": API_VERSION, "revision": scene_revision(scene), **result}
+
+
+def _escape(token):
+    return token.replace("~", "~0").replace("/", "~1")
+
+
+def _inventory(document):
+    stack = [(document["root"], "/root", [])]
+    stack.extend((node, "/objects/" + _escape(name), [])
+                 for name, node in document.get("objects", {}).items())
+    count = 0
+    while stack:
+        node, path, ancestors = stack.pop()
+        count += 1
+        if count > 4096 or len(ancestors) > 48:
+            raise AgentError("inventory_budget", "Node inventory exceeds its 4096-node/48-level budget")
+        if not isinstance(node, dict) or not isinstance(node.get("type"), str):
+            raise AgentError("invalid_node", f"Invalid node at {path}")
+        yield node, path, ancestors
+        kind = node["type"]
+        if kind in ("transform", "array") and "child" in node:
+            stack.append((node["child"], path + "/child", ancestors + [node]))
+        children = node.get("children", []) if kind in ("union", "intersection", "difference", "smooth_union") else []
+        if not isinstance(children, list):
+            raise AgentError("invalid_node", f"children must be an array at {path}")
+        for i in range(len(children) - 1, -1, -1):
+            stack.append((children[i], f"{path}/children/{i}", ancestors + [node]))
+
+
+def inspect_document(document) -> dict:
+    from .spatial import inspect_scene
+    scene = _scene(document)
+    spatial = inspect_scene(scene)
+    nodes = [{"path": path, "type": node["type"],
+              "parameters": {key: copy.deepcopy(value) for key, value in node.items()
+                             if key not in ("child", "children")},
+              "editable_fields": sorted(COMMON_FIELDS | SHAPE_FIELDS.get(node["type"], set()))}
+             for node, path, _ in _inventory(scene.document)]
+    return _envelope(scene, {
+        **spatial, "nodes": nodes, "geometry": validate_scene(scene),
+        "coordinates": {"up": "Z", "length": "scene units (no implied physical scale)",
+                        "rotation": "XYZ degrees; local-to-parent Rz @ Ry @ Rx",
+                        "primitive_axis": "cylinder, cone and torus: local Y",
+                        "size": "full box dimensions", "field": "negative inside"},
+    })
+
+
+def analyze_document(document, resolution=24) -> dict:
+    from .spatial import analyze_scene
+    scene = _scene(document)
+    return _envelope(scene, analyze_scene(scene, resolution=resolution))
+
+
+def probe_document(document, points) -> dict:
+    scene = _scene(document)
+    if not isinstance(points, list) or not 1 <= len(points) <= MAX_PROBE_POINTS:
+        raise AgentError("probe_budget", f"points must contain 1–{MAX_PROBE_POINTS} XYZ positions")
+    if len(points) * scene.primitive_work > MAX_PROBE_WORK:
+        raise AgentError("probe_budget", "Point count × expanded primitive work exceeds 4,000,000")
+    positions = np.array([_vector(p, "point") for p in points])
+    values, materials = scene.sample_with_material(positions)
+    if not np.isfinite(values).all():
+        raise AgentError("nonfinite_field", "Scene produced non-finite field values")
+    return _envelope(scene, {
+        "points": positions.tolist(), "field_values": values.tolist(),
+        "inside": (values < 0).tolist(), "material_ids": materials.tolist(),
+        "semantics": "Negative inside; field magnitudes may be conservative bounds, not exact distances",
+    })
+
+
+def _check_keys(value, allowed, label):
+    if not isinstance(value, dict):
+        raise AgentError("invalid_request", f"{label} must be an object")
+    extra = set(value) - set(allowed)
+    if extra:
+        raise AgentError("invalid_request", f"Unsupported {label} fields: {', '.join(sorted(extra))}")
+
+
+def _select(document, operation):
+    has_part, has_path = "part" in operation, "path" in operation
+    if has_part == has_path:
+        raise AgentError("invalid_selector", "Select exactly one part ID or node path")
+    path = operation.get("path")
+    if has_part:
+        parts = document.get("assembly", {}).get("parts", [])
+        matches = [part for part in parts if part.get("id") == operation["part"]]
+        if len(matches) != 1:
+            raise AgentError("unknown_part", f"Part ID must select exactly one part: {operation['part']!r}")
+        path = matches[0]["path"]
+    if not isinstance(path, str):
+        raise AgentError("invalid_selector", "A node path must be a JSON Pointer string")
+    for node, candidate, ancestors in _inventory(document):
+        if candidate == path:
+            return node, path, ancestors
+    raise AgentError("unknown_path", f"No scene node at {path!r}")
+
+
+def _parent_linear(ancestors):
+    result = np.eye(3)
+    for parent in ancestors:
+        if parent["type"] == "array":
+            raise AgentError("ambiguous_world_edit", "An array prototype has multiple world occurrences; edit it in local space")
+        scale = parent.get("scale", 1)
+        scale = np.asarray(scale if isinstance(scale, list) else [scale] * 3, dtype=float)
+        result = result @ _rotation(np.array(parent.get("rotation", [0, 0, 0]), dtype=float)) @ np.diag(scale)
+    if not np.isfinite(result).all() or np.linalg.cond(result) > 1e12:
+        raise AgentError("singular_parent", "Parent transform is too ill-conditioned for a world-space edit")
+    return result
+
+
+def apply_transaction(document, request) -> dict:
+    """Apply a guarded batch to a copy; reject the whole batch on any error.
+
+    ``set`` uses parent-local values. ``translate`` adds a displacement in
+    parent-local or world coordinates. World translation accounts for every
+    ancestor rotation and scale. Constraints are checked only after all edits.
+    """
+    from .spatial import inspect_scene
+    scene = _scene(document)
+    inspect_scene(scene)  # validate all selectors and declarations first
+    _check_keys(request, {"expected_revision", "operations", "require_constraints", "resolution"}, "transaction")
+    revision = scene_revision(scene)
+    if request.get("expected_revision") != revision:
+        raise AgentError("stale_revision", "Scene changed or expected_revision is missing; inspect it before editing",
+                         {"actual_revision": revision})
+    operations = request.get("operations")
+    if not isinstance(operations, list) or not 1 <= len(operations) <= MAX_OPERATIONS:
+        raise AgentError("invalid_operations", "A transaction requires 1–128 operations")
+    require = request.get("require_constraints", False)
+    if not isinstance(require, bool):
+        raise AgentError("invalid_request", "require_constraints must be true or false")
+    # Validate resolution even for transactions with no sampling constraints.
+    resolution = _integer(request.get("resolution", 24), "resolution", 8, 64)
+    updated = copy.deepcopy(scene.document)
+    changes = []
+    for index, operation in enumerate(operations):
+        _check_keys(operation, {"op", "part", "path", "values", "delta", "space"}, "operation")
+        node, path, ancestors = _select(updated, operation)
+        before = {key: copy.deepcopy(value) for key, value in node.items() if key in EDIT_FIELDS}
+        if operation.get("op") == "set":
+            if "delta" in operation or "space" in operation:
+                raise AgentError("invalid_operation", "set accepts values, not delta or space")
+            values = operation.get("values")
+            if not isinstance(values, dict) or not values:
+                raise AgentError("invalid_operation", "set requires a nonempty values object")
+            allowed = COMMON_FIELDS | SHAPE_FIELDS.get(node["type"], set())
+            if not set(values) <= allowed:
+                raise AgentError("invalid_field", f"Unsupported fields for {node['type']}: {sorted(set(values) - allowed)}")
+            if "center" in values and "translate" in values:
+                raise AgentError("invalid_field", "Set center or translate, never both")
+            if "translate" in values:
+                node.pop("center", None)
+            if "center" in values:
+                node.pop("translate", None)
+            node.update(copy.deepcopy(values))
+        elif operation.get("op") == "translate":
+            if "values" in operation:
+                raise AgentError("invalid_operation", "translate accepts delta and space, not values")
+            displacement = _vector(operation.get("delta"), "delta")
+            space = operation.get("space", "world")
+            if space not in ("world", "local"):
+                raise AgentError("invalid_operation", "Translation space must be world or local")
+            if space == "world":
+                if not path.startswith("/root"):
+                    raise AgentError("ambiguous_world_edit", "A named definition has no unique world frame; edit it in local space")
+                displacement = np.linalg.solve(_parent_linear(ancestors), displacement)
+            previous = _vector(node.get("translate", node.get("center", [0, 0, 0])), "translate")
+            node.pop("center", None)
+            node["translate"] = (previous + displacement).tolist()
+        else:
+            raise AgentError("invalid_operation", "Supported operations are set and translate")
+        # Check even an unused named definition, which the root compiler would
+        # otherwise never visit. The original graph is still untouched.
+        Scene.from_dict({**updated, "root": node})
+        changes.append({"index": index, "part": operation.get("part"), "path": path,
+                        "before": before, "after": {key: copy.deepcopy(value) for key, value in node.items() if key in EDIT_FIELDS}})
+    candidate = _scene(updated)
+    analysis = analyze_document(candidate, resolution=resolution)
+    if require and analysis["status"] != "pass":
+        raise AgentError("constraint_gate", "Transaction rejected: every declared constraint must be proven pass",
+                         {"candidate_revision": scene_revision(candidate), "analysis": analysis})
+    return _envelope(candidate, {"applied": True, "input_revision": revision,
+                                 "scene": candidate.document, "changes": changes, "analysis": analysis})
+
+
+def preview_document(document, camera=None, view=None, width=320, height=240, refined=False):
+    from .camera import fit_camera
+    from .preview import render_cpu
+    scene = _scene(document)
+    width, height = _integer(width, "width", 64, 960), _integer(height, "height", 64, 720)
+    if width * height > 480_000 or width * height * scene.primitive_work > 12_000_000:
+        raise AgentError("preview_budget", "Preview exceeds 480,000 pixels or 12,000,000 pixel × primitive work")
+    if scene.primitive_work > 128:
+        raise AgentError("preview_budget", "Preview supports up to 128 expanded primitive evaluations")
+    if not isinstance(refined, bool):
+        raise AgentError("invalid_request", "refined must be true or false")
+    if camera is not None and view is not None:
+        raise AgentError("invalid_camera", "Provide camera or view, not both")
+    if view is not None:
+        camera = fit_camera(scene.bounds, view=view, width=width, height=height)
+    png, stats = render_cpu(scene, camera=camera, width=width, height=height, refined=refined)
+    return png, _envelope(scene, {"renderer": "NumPy CPU ray marcher", "gpu": False, **stats})
+
+
+def tool_definitions() -> list[dict]:
+    """Discoverable MCP tool schemas; same data is exposed by CLI schema."""
+    scene = {"type": "object", "description": "Complete native version-1 Tide Forge scene JSON"}
+    selector = {"part": {"type": "string", "description": "assembly part ID"},
+                "path": {"type": "string", "description": "Exact node path from inspect"}}
+    vector = {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}
+    operation = {"type": "object", "additionalProperties": False, "properties": {
+        "op": {"enum": ["set", "translate"]}, **selector,
+        "values": {"type": "object", "minProperties": 1,
+                   "description": "Geometry fields listed by inspect; values are parent-local"},
+        "delta": vector, "space": {"enum": ["world", "local"], "default": "world"}},
+        "required": ["op"], "oneOf": [{"required": ["part"]}, {"required": ["path"]}]}
+    request = {"type": "object", "additionalProperties": False, "properties": {
+        "expected_revision": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "operations": {"type": "array", "items": operation, "minItems": 1, "maxItems": MAX_OPERATIONS},
+        "require_constraints": {"type": "boolean", "default": False},
+        "resolution": {"type": "integer", "minimum": 8, "maximum": 64, "default": 24}},
+        "required": ["expected_revision", "operations"]}
+    definitions = [
+        ("tide_inspect", "Inspect scene nodes, part IDs, world bounds, intent and revision before editing.", {}, []),
+        ("tide_analyze", "Check declared contact, non_overlap and clearance constraints. Unknown is not a pass.",
+         {"resolution": {"type": "integer", "minimum": 8, "maximum": 64, "default": 24}}, []),
+        ("tide_probe", "Sample the final signed field and material at world positions; magnitudes may be conservative.",
+         {"points": {"type": "array", "items": vector, "minItems": 1, "maxItems": MAX_PROBE_POINTS}}, ["points"]),
+        ("tide_edit", "Return an atomically edited copy using an expected revision; never writes files or changes constraints.",
+         {"request": request}, ["request"]),
+        ("tide_preview", "Return a CPU-rendered PNG plus exact camera and revision for matched diagnostic views.",
+         {"camera": {"type": "object"}, "view": {"enum": ["front", "right", "top", "iso"]},
+          "width": {"type": "integer", "minimum": 64, "maximum": 960, "default": 320},
+          "height": {"type": "integer", "minimum": 64, "maximum": 720, "default": 240},
+          "refined": {"type": "boolean", "default": False}}, []),
+    ]
+    return [{"name": name, "description": description,
+             "inputSchema": {"type": "object", "properties": {"scene": scene, **props},
+                             "required": ["scene", *required], "additionalProperties": False},
+             "annotations": {"readOnlyHint": True, "destructiveHint": False,
+                             "idempotentHint": True, "openWorldHint": False}}
+            for name, description, props, required in definitions]
+
+
+def call_tool(name, arguments):
+    """Return (JSON result, optional PNG bytes), with strict top-level keys."""
+    definitions = {item["name"]: item for item in tool_definitions()}
+    if name not in definitions:
+        raise AgentError("unknown_tool", f"Unknown Tide Forge tool {name!r}")
+    schema = definitions[name]["inputSchema"]
+    _check_keys(arguments, schema["properties"], "arguments")
+    missing = set(schema["required"]) - set(arguments)
+    if missing:
+        raise AgentError("invalid_request", f"Missing arguments: {sorted(missing)}")
+    if name == "tide_preview":
+        image, result = preview_document(arguments["scene"], **{k: v for k, v in arguments.items() if k != "scene"})
+        return result, image
+    if name == "tide_inspect":
+        result = inspect_document(arguments["scene"])
+    elif name == "tide_analyze":
+        result = analyze_document(arguments["scene"], arguments.get("resolution", 24))
+    elif name == "tide_probe":
+        result = probe_document(arguments["scene"], arguments["points"])
+    else:
+        result = apply_transaction(arguments["scene"], arguments["request"])
+    return result, None
