@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 from pathlib import Path
 import unittest
 
@@ -29,12 +30,57 @@ def bounds(node):
 
 
 class ShowcaseAccessTests(unittest.TestCase):
+    def assertDocumentMatches(self, actual, expected, path="/"):
+        """Compare fixture structure exactly, allowing only float roundoff.
+
+        NumPy's three-vector norm can differ in its final bits across CPU/BLAS
+        builds. This allowance applies only to generated fixture comparisons;
+        it does not change any scene or geometric acceptance tolerance.
+        """
+        self.assertIs(type(actual), type(expected), path)
+        if isinstance(expected, dict):
+            self.assertEqual(actual.keys(), expected.keys(), path)
+            for key in expected:
+                self.assertDocumentMatches(actual[key], expected[key], path + str(key) + "/")
+        elif isinstance(expected, list):
+            self.assertEqual(len(actual), len(expected), path)
+            for index, (a, b) in enumerate(zip(actual, expected)):
+                self.assertDocumentMatches(a, b, path + str(index) + "/")
+        elif isinstance(expected, float):
+            self.assertTrue(math.isfinite(actual) and math.isfinite(expected) and
+                            math.isclose(actual, expected, rel_tol=1e-14, abs_tol=1e-14),
+                            f"{path}: {actual!r} != {expected!r} beyond float roundoff")
+        else:
+            self.assertEqual(actual, expected, path)
+
+    def test_fixture_comparison_accepts_only_numeric_roundoff(self):
+        original = {"lengths": [3.12551214108433, 1.0]}
+        other_cpu = {"lengths": [3.125512141084326, math.nextafter(1.0, math.inf)]}
+        self.assertDocumentMatches(other_cpu, original)
+        drifted = copy.deepcopy(original)
+        drifted["lengths"][0] += 1e-7
+        with self.assertRaises(AssertionError):
+            self.assertDocumentMatches(drifted, original)
+
+    def test_fixture_comparison_keeps_structure_and_nonfloat_values_exact(self):
+        original = {"version": 1, "values": [1.0], "name": "a", "enabled": True}
+        changed_documents = [
+            {**original, "version": True}, {**original, "version": 1.0},
+            {**original, "version": 2}, {**original, "values": [1]},
+            {**original, "values": []}, {**original, "values": [float("nan")]},
+            {**original, "name": "b"}, {**original, "enabled": 1},
+            {**original, "extra": None}, {key: value for key, value in original.items() if key != "name"},
+        ]
+        for changed in changed_documents:
+            with self.subTest(changed=changed), self.assertRaises(AssertionError):
+                self.assertDocumentMatches(changed, original)
+
     def test_checked_in_documents_match_the_shared_builder_and_are_fresh(self):
         for variant in ("legacy", "repaired"):
             with self.subTest(variant=variant):
                 expected = build_access_scene(variant)
                 published = json.loads((ROOT / "examples" / f"tide_access_{variant}.json").read_text())
-                self.assertEqual(published, expected)
+                self.assertDocumentMatches(published, expected)
                 changed = build_access_scene(variant)
                 changed["materials"][0]["color"][0] = 0
                 changed["root"]["children"][0]["name"] = "changed"

@@ -76,7 +76,7 @@ render settings and matched camera metadata. Its related files include:
 | Evidence | File |
 | --- | --- |
 | Native repaired scene and all checks | [native-after.json](../artifacts/showcase-access/native-after.json) |
-| Local suite: 178 Python tests and seven DOM tests | [verification.json](../artifacts/showcase-access/verification.json) |
+| Local suite: 180 Python tests and seven DOM tests | [verification.json](../artifacts/showcase-access/verification.json) |
 | Actual repaired mesh parity and full context | [context-after.json](../artifacts/showcase-access/context-after.json) |
 | Actual original rail obstruction witnesses | [context-before.json](../artifacts/showcase-access/context-before.json) |
 | Preserved unrelated objects and geometry hashes | [replacement.json](../artifacts/showcase-access/replacement.json) |

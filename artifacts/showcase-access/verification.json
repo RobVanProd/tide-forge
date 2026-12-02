@@ -1,19 +1,21 @@
 {
   "schema_version": 1,
   "passed": true,
-  "tested_at_utc": "2026-12-02T19:21:59.724182+00:00",
+  "tested_at_utc": "2026-12-02T21:09:02.245690+00:00",
   "python": "3.12.16",
   "python_tests": {
     "command": "python -m unittest discover -s tests -v",
-    "tests": 178,
+    "tests": 180,
     "passed": true,
-    "log_sha256": "4e91347f4ce2dba64177e2859210c36627f53c4d91fbd83262e750aeb5e3a529"
+    "log_sha256": "4fce861273a69a03a7129a0086c818f8ef486368f4d9d6299b41a4f6b4a6c03d",
+    "tested_at_utc": "2026-12-02T21:09:02.245690+00:00"
   },
   "editor_dom_tests": {
     "command": "npm run test:studio",
     "tests": 7,
     "passed": true,
-    "log_sha256": "a8de19f51aea369a469868e37b17f20fbfe5638e46ff66c92f8e90c98e0bbdac"
+    "log_sha256": "a8de19f51aea369a469868e37b17f20fbfe5638e46ff66c92f8e90c98e0bbdac",
+    "tested_at_utc": "2026-12-02T19:21:59.724182+00:00"
   },
   "original_agent_trial_replay": {
     "command": "python scripts/replay_agent_trial.py",
@@ -36,7 +38,8 @@
       "reference_probe_points": 10000,
       "maximum_reference_field_error": 1.2490009027033011e-15,
       "expected_file_sha256": "a3918396bb7b7ffc55b378875f23f6fe48eb0da413e39cd256075f1e629c12b0"
-    }
+    },
+    "tested_at_utc": "2026-12-02T19:21:59.724182+00:00"
   },
   "source_sha256": {
     "build_scene.py": "3875908ffcd59412d13d4a7de60a6fcc96cf63d5469b47c8530f103491af91c5",
@@ -63,9 +66,24 @@
     "tests/test_blender_assembly.py": "58f19839430f0295d13df645e595de8a5e2b283fbebe7b0d1ed1c14f7c20c62e",
     "tests/test_camera.py": "53fc96fb6661bc907b498852922ac173757cc6917523c9552ca5f260fb2cddd5",
     "tests/test_core.py": "805c301a207ec6a057501447f076a3d227e0faff7d047074eed9b2686b7929f7",
-    "tests/test_showcase_access.py": "72065186c9978b62785bb646781a02d8d47efab731d5b8139cb70ccf366cc3ec",
+    "tests/test_showcase_access.py": "605c597a7d11c404651fc9a7818177c7faf2f43cbc10b9e71da80848c2ed6826",
     "tests/test_spatial.py": "8549f4ae4a52fdb966a9c20852bd36113f97fb2f16810f39da78cec9bcfeef8e",
     "tests/test_studio.py": "a28c07bb1cf864c9794e1771f66ee4addad1b0822e8ceb93c3b16a22310dda50"
   },
-  "scope": "Local Python/HTTP/MCP/geometry tests, frontend DOM tests and prior agent repair replay; full Blender/render evidence is in report.json and fresh-build.json"
+  "scope": "Local Python/HTTP/MCP/geometry tests, frontend DOM tests and prior agent repair replay; full Blender/render evidence is in report.json and fresh-build.json",
+  "ci_roundoff_regression": {
+    "observed_run": "https://github.com/RobVanProd/tide-forge/actions/runs/46952309672",
+    "observed_head": "9ac5e3977de50fcac824b3bf1bd49bde5a57b545",
+    "observed_lengths": [
+      3.12551214108433,
+      3.125512141084326
+    ],
+    "fix": "Allow rel_tol=1e-14 and abs_tol=1e-14 only for float leaves when comparing generated fixtures across CPU/BLAS builds; keep structure and other types exact",
+    "regressions": [
+      "Observed CI difference and one-ULP difference accepted",
+      "1e-7 geometric drift rejected",
+      "Key, length, type, nonfloat value changes and nonfinite floats rejected"
+    ],
+    "production_geometry_and_acceptance_tolerances_changed": false
+  }
 }
