@@ -14,6 +14,17 @@ repository does not provide its modeling/rendering engine source.
 
 ## What runs now
 
+- **Agent control:** native part inspection, explicit non-overlap/clearance/contact
+  constraints, measured world-space evidence, revision-guarded atomic edits,
+  shared orthographic/perspective cameras, and Python/CLI/HTTP/MCP interfaces.
+  Exact axis-aligned box proofs coexist with conservative sampled checks that
+  can remain unknown. See [the tool contract](AGENT_TOOLS.md) and
+  [verification](AGENT_VERIFICATION.md). Explicit access routes add exact box
+  foot support, rise/going, continuous strip coverage and swept clearance.
+- **Showcase access:** 200 native, editable service-access parts feed an exact
+  Blender box adapter. A separate saved-scene audit checks actual mesh parity
+  and the complete render-visible context, with matched CPU renders. See
+  [showcase verification](SHOWCASE_ACCESS.md). Physical intent remains explicit.
 - **Local editor:** a scene tree, parameter inspector, JSON editing, undo,
   primitive creation/duplication, project-file opening/saving, camera controls,
   four starting scenes, and OBJ export.
@@ -102,6 +113,18 @@ and [distance-function reference](https://iquilezles.org/articles/distfunctions/
 The former explains lower-bound ray marching and inverse-transforming instance
 queries. These are references for general methods, not a claim of a MagicaCSG
 port or shared implementation.
+
+## Agent-first next milestone
+
+The control loop now operates the original showcase's stairs, catwalks and rail
+openings through native metadata. Access proofs cover horizontal box supports
+and transformed box obstacles; the surrounding Blender scene has an explicit
+evaluated-mesh gate. Next, strengthen proofs for curved geometry and load paths.
+Image-space part masks and witness overlays
+would let an agent connect a visible defect to the same ID it can edit. Scene
+light/material controls and render jobs should use the same revision/camera
+provenance. The current analytical tests certify only their declared geometric
+relationships; they do not certify that a scene is physically plausible.
 
 ## Roadmap ordered by engineering risk
 

@@ -1,0 +1,46 @@
+{
+  "trial": "fresh_agent_rotated_stair_v1",
+  "result": "pass",
+  "agent_context": "Fresh agent with no implementation, test, reference scene or scripted repair access; used only public CLI and supplied scene/outputs. One scenario, not a success-rate estimate.",
+  "before": {
+    "total": 34,
+    "pass": 25,
+    "fail": 9,
+    "unknown": 0
+  },
+  "after": {
+    "total": 34,
+    "pass": 34,
+    "fail": 0,
+    "unknown": 0
+  },
+  "source_revision": "d89578af0d02b6469c90b0e092ba6f796ff241b216b6bc359617a152c085ecb1",
+  "repaired_revision": "9f23f1c2151d2b77cc7dbfc9763406f083de932b07d786a81a7e6dc1234a7abb",
+  "allowed_parts": [
+    "landing",
+    "step_02",
+    "step_06"
+  ],
+  "other_parts_preserved": 18,
+  "independent_reference_probes": 10000,
+  "maximum_reference_field_error": 1.2490009027033011e-15,
+  "request_file": "request.json",
+  "actions_file": "actions.json",
+  "agent_verification_file": "verification.json",
+  "observed_usability_fixes": [
+    "Preview sidecar now uses .preview.json to preserve same-stem analysis.",
+    "Camera option help explicitly requests a file path."
+  ],
+  "artifact_sha256": {
+    "input.json": "0f5679394cb143f4c0d79f878bf76453b505e983396e9b4196741eaf8efff077",
+    "request.json": "7af8e304ee80e961d3470b3b98cfdd97894e49df8303cb1ad5501e39194152a1",
+    "repaired.json": "66cf432f54fa6201656c6c60fd3618c39a5f4ef782bb37ca31a2b783f96525ba",
+    "before.png": "4eb52dca2ae8275e0d9db5a6fa0df84bbba891cb20068c0d9905a34c8258eb16",
+    "after.png": "413b358ed1e8d401c47fcf35cf0cd5273c2e41c070b1ce6e20a0d40333888bea",
+    "camera.json": "9c19c65a066155d43bcd8e75a15880e9a382531132186287f91ae8b3d985ed19",
+    "actions.json": "259f4e3c2de33615c3b17d4de4e51bca4684ad9c80e626560cf05fa14aef60d0",
+    "verification.json": "bb8231c9c4ab856677e46fd46dc59c805ef5c3e3a4a08f6e2475476b215087a2",
+    "expected.json": "a3918396bb7b7ffc55b378875f23f6fe48eb0da413e39cd256075f1e629c12b0"
+  },
+  "reference_file": "expected.json"
+}

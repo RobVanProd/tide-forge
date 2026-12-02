@@ -4,6 +4,71 @@
 
 Tide Forge is an early working foundation for our own nondestructive modeler. Build a scene from shapes, cuts, blends and repeated parts; preview it on a CPU; export a mesh or send it to Blender Cycles for a finished CPU render.
 
+## Agent-first control — 0.3
+
+Agents can now **inspect parts, check spatial and walking-route relationships, apply
+guarded edits, recheck the result, and render from repeatable cameras**. The same
+five tools are available through Python, JSON CLI commands, local HTTP and a
+stdio MCP server. They report which parts conflict, world-space evidence, and
+whether a result is proven or still unknown.
+
+The first reproducible test repairs a deliberately broken staircase: **6 failed
+checks → 34 passed**, with 19 unrelated parts preserved. A separate fresh agent
+used only the public commands on a rotated and scaled variant: **9 failed
+checks → 34 passed** in one transaction. These are bounded placement tests, not
+a claim of general visual understanding or structural validation.
+
+![Agent placement test: identical before/after cameras](artifacts/agent-benchmark/comparison.png)
+
+- [Agent tools, MCP setup and scene contract](docs/AGENT_TOOLS.md)
+- [Reproducible placement benchmark](docs/AGENT_BENCHMARK.md)
+- [Independent agent trial](docs/AGENT_VERIFICATION.md)
+- [CPU Cycles render of the repaired assembly](artifacts/agent-benchmark/cycles_after.png)
+
+```bash
+python -m forge_core.cli inspect examples/agent_stairs_broken.json
+python -m forge_core.cli analyze examples/agent_stairs_broken.json  # exits 1: intentional failures
+python scripts/agent_benchmark.py
+python -m forge_core.cli preview examples/agent_stairs.json --view right --output right.png
+python -m forge_core.mcp
+```
+
+Intent is explicit: a join may require contact while another pair must remain
+separate. Exact axis-aligned box checks provide analytical measurements;
+general geometry uses conservative bounds and signed-field witnesses. A finite
+sample that finds no collision returns **unknown**, never an unsupported pass.
+The Tide Engine's service stairs, bridges and rail openings now use this same
+native representation, with an exact Blender adapter and a separate audit of
+the actual surrounding evaluated meshes.
+
+### Tested on the original showcase
+
+The original stair entered an uninterrupted bridge rail. Its 22 increments also
+implied a rise of about 297 mm at the scene's stated scale. The repaired access
+has two 18-riser flights, three supported landings and an open bridge entry.
+Each rise is about 182 mm, with 300 mm tread going. The geometric route targets
+900 mm clear width and 2.1 m headroom; these are declared design targets, not a
+building-code or structural certification.
+
+![Original and repaired access from the same camera](artifacts/showcase-access/access-comparison.png)
+
+All **223 native checks pass**: 50 spatial relationships and 173 access checks.
+The saved Blender audit proves that all **200 controlled parts** match their
+native box boundaries and that the declared route clears the full surrounding
+scene. The replacement preserves the other 200 scene objects. A guarded test
+also restores a blocking rail, detects the failure, and repairs only that part.
+
+- [Access design, results and reproduction](docs/SHOWCASE_ACCESS.md)
+- [How actual mesh parity and context clearance are verified](docs/SHOWCASE_REVIEW.md)
+- [Full verification report](artifacts/showcase-access/report.json)
+- [Native editable access scene](examples/tide_access_repaired.json)
+
+```bash
+python scripts/showcase_access_benchmark.py --native-only
+# Full gate: actual .blend replacement, context audit and two matched view pairs.
+python scripts/showcase_access_benchmark.py --blender blender
+```
+
 ## The Tide Engine
 
 A monumental ceramic shell opens to reveal copper-lined spiral chambers, two turbine assemblies and maintenance bridges. The construction uses a sampled implicit shell plus original procedural meshes and curves. Every component, camera and light is editable in the included Blender scene.
@@ -13,9 +78,13 @@ A monumental ceramic shell opens to reveal copper-lined spiral chambers, two tur
 - [Full-size hero image](renders/tide_engine_hero.png)
 - [Intake detail](renders/tide_engine_detail.png)
 - [Four-second camera move](renders/tide_engine_motion.mp4)
-- [Editable Blender scene](Tide_Engine.blend)
+- [Historical editable Blender baseline](Tide_Engine.blend)
 
-The showcase is **a separate procedural build**, not a claim that the first JSON editor can already express every swept shell, curved blade or bridge. Its shell generator explores an advanced geometry path we can bring into the general kernel later. The native editor has its own sample scenes and a working generic Cycles renderer.
+The shell and machinery retain a separate procedural build; the native editor
+does not yet express every swept shell or curved blade. The service-access
+assembly now comes from native JSON through an exact box adapter. The included
+large `.blend`, original hero/detail stills and motion clip remain the historical
+baseline. The new access evidence above uses the updated geometry.
 
 ## Run the studio
 
@@ -92,6 +161,20 @@ blender -b --factory-startup -t 8 --python build_scene.py -- \
   --camera detail --width 1800 --samples 80 --threads 4 --output renders/tide_engine_detail_raw.png
 ```
 
+Fresh builds use the repaired native access and save the scene to
+`renders/Tide_Engine_access.blend`; pass `--save-blend path.blend` to choose a
+different output or `--access-scene scene.json` to use an edited native assembly.
+The tracked historical baseline is not overwritten. To update the original
+saved scene without rebuilding its shell:
+
+```bash
+blender -b Tide_Engine.blend --python-exit-code 1 \
+  --python scripts/showcase_access_blender.py -- replace \
+  --scene examples/tide_access_repaired.json \
+  --output-blend renders/Tide_Engine_access.blend \
+  --report renders/access-replacement.json
+```
+
 The system Blender used here lacks an integrated denoiser. The finished stills use the official [Intel Open Image Denoise](https://www.openimagedenoise.org/) CPU tool on scene-linear EXR, followed by the saved Blender AgX display transform. This removes Monte Carlo noise; it does not synthesize a replacement image.
 
 Optional standalone denoising:
@@ -124,7 +207,7 @@ python -m unittest discover -s tests -v
 
 Tests cover shape values, sign conventions, transforms, nested composition, invalid scene graphs, material selection, mesh orientation and closure, a preserved through-hole, real exports, and local HTTP rendering and input limits. See [the verification record](docs/VERIFICATION.md) for the measurements from this build.
 
-The 40 Python tests and seven development-only frontend DOM tests passed. To run the latter, use `npm ci --ignore-scripts` and `npm run test:studio`. The cloud browser could not reach the local service, so no live browser layout/end-to-end pass is claimed.
+The original baseline had 40 Python tests and seven development-only frontend DOM tests. The expanded agent, spatial and camera checks and their measured results are recorded in [agent verification](docs/AGENT_VERIFICATION.md). To run the DOM tests, use `npm ci --ignore-scripts` and `npm run test:studio`. These checks do not claim a live browser layout/end-to-end pass.
 
 ## Project origin
 

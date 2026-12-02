@@ -1,0 +1,143 @@
+{
+  "method": "Equality and arithmetic checks on saved public CLI inspect/analyze responses only",
+  "input_revision": "31dfa0dbbcf5a0e22bd51b9da4cbaa931ad774bc23a9aa1435758fb234ebc278",
+  "output_revision": "11f2314984ae7e26e8446a0e1d512ece476e3ecd9f5ee9e092186aaacd80eb3f",
+  "before_summary": {
+    "total": 219,
+    "pass": 218,
+    "fail": 1,
+    "unknown": 0
+  },
+  "after_summary": {
+    "total": 219,
+    "pass": 219,
+    "fail": 0,
+    "unknown": 0
+  },
+  "before_access_summary": {
+    "total": 169,
+    "pass": 168,
+    "fail": 1,
+    "unknown": 0
+  },
+  "after_access_summary": {
+    "total": 169,
+    "pass": 169,
+    "fail": 0,
+    "unknown": 0
+  },
+  "changed_node_paths": [
+    "/root/children/3"
+  ],
+  "changed_fields": [
+    "center",
+    "size"
+  ],
+  "part_count_unchanged": 200,
+  "node_count_unchanged": 201,
+  "unrelated_nodes_unchanged": true,
+  "unrelated_part_bounds_unchanged": true,
+  "part_declarations_unchanged": true,
+  "constraint_declarations_unchanged": true,
+  "access_declarations_unchanged": true,
+  "geometry_header_unchanged": true,
+  "rail_endpoint_post_overlap_widths": {
+    "upper_deck_post_front_0_00": [
+      0.01200000000000001,
+      0.02400000000000002,
+      0.011999999999998678
+    ],
+    "upper_deck_post_front_0_01": [
+      0.011999999999999567,
+      0.02400000000000002,
+      0.011999999999998678
+    ]
+  },
+  "guard_segments_outside_entry": {
+    "west_mid": {
+      "parts": [
+        "upper_deck_rail_front_0_mid",
+        "upper_entry_return_west_mid"
+      ],
+      "x_intervals": [
+        [
+          2.8,
+          2.8999999999999995
+        ],
+        [
+          2.8999999999999995,
+          2.96
+        ]
+      ],
+      "join_gap": 0.0,
+      "coverage": [
+        2.8,
+        2.96
+      ]
+    },
+    "east_mid": {
+      "parts": [
+        "upper_entry_return_east_mid",
+        "upper_deck_rail_front_1_mid"
+      ],
+      "x_intervals": [
+        [
+          3.4399999999999995,
+          3.5
+        ],
+        [
+          3.5000000000000004,
+          7.300000000000001
+        ]
+      ],
+      "join_gap": 4.440892098500626e-16,
+      "coverage": [
+        3.44,
+        7.3
+      ]
+    },
+    "west_high": {
+      "parts": [
+        "upper_deck_rail_front_0_high",
+        "upper_entry_return_west_high"
+      ],
+      "x_intervals": [
+        [
+          2.8,
+          2.8999999999999995
+        ],
+        [
+          2.8999999999999995,
+          2.96
+        ]
+      ],
+      "join_gap": 0.0,
+      "coverage": [
+        2.8,
+        2.96
+      ]
+    },
+    "east_high": {
+      "parts": [
+        "upper_entry_return_east_high",
+        "upper_deck_rail_front_1_high"
+      ],
+      "x_intervals": [
+        [
+          3.4399999999999995,
+          3.5
+        ],
+        [
+          3.5000000000000004,
+          7.300000000000001
+        ]
+      ],
+      "join_gap": 4.440892098500626e-16,
+      "coverage": [
+        3.44,
+        7.3
+      ]
+    }
+  },
+  "guard_evidence_limit": "Exact-box continuity is not a structural or code-compliance certificate"
+}

@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "method": "Fresh implicit shell build at spacing0.045, full build_scene.py --save-only, reopen and strict actual-mesh audit",
+  "commands": [
+    "python build_sdf.py --spacing .045",
+    "blender -b --factory-startup -t 8 --python-exit-code 1 --python build_scene.py -- --save-only --preview --save-blend /tmp/tide-showcase-access/fresh-built.blend",
+    "blender -b /tmp/tide-showcase-access/fresh-built.blend --python-exit-code 1 --python scripts/audit_access_context.py -- --scene examples/tide_access_repaired.json --output artifacts/showcase-access/fresh-build-context.json"
+  ],
+  "build_stats": {
+    "title": "The Tide Engine",
+    "renderer": "Blender Cycles",
+    "blender_version": "4.3.2",
+    "device": "CPU",
+    "denoiser": "none",
+    "threads": 8,
+    "resolution": [
+      960,
+      720
+    ],
+    "max_samples": 24,
+    "adaptive_threshold": 0.03500000014901161,
+    "objects": 400,
+    "mesh_vertices": 311108,
+    "mesh_polygons": 560830,
+    "camera": "hero",
+    "geometry_build_seconds": 14.168,
+    "mechanism": {
+      "objects": 78,
+      "vertices": 51280,
+      "faces": 49614,
+      "rotor_axes": [
+        "Rotor_Intake_Assembly",
+        "Rotor_Recirculation_Assembly"
+      ],
+      "intake_center": [
+        5.312637903880794,
+        0.34,
+        5.833703348743741
+      ],
+      "secondary_center": [
+        2.558847194706916,
+        0.29,
+        8.742830329563414
+      ],
+      "intake_radius": 1.6,
+      "vessel_locations": [
+        [
+          -0.5678466167066689,
+          1.0670426187329323,
+          2.684227483258345
+        ],
+        [
+          -4.127521715481956,
+          1.0268004674003175,
+          5.44225727428931
+        ],
+        [
+          -4.355946204697146,
+          0.9908316995159333,
+          9.45778637507279
+        ]
+      ],
+      "duct_endpoint": [
+        3.708221706743822,
+        0.32686997680347196,
+        5.928805210722006
+      ],
+      "spiral_center": [
+        0.0,
+        0.0,
+        8.4
+      ]
+    },
+    "access_assembly": {
+      "revision": "11f2314984ae7e26e8446a0e1d512ece476e3ecd9f5ee9e092186aaacd80eb3f",
+      "parts": 200,
+      "objects": 200,
+      "geometry": "Exact native box boundaries; no geometric modifiers"
+    },
+    "external_art_assets": false
+  },
+  "render_performed": false,
+  "source_sha256": {
+    "build_sdf.py": "9bfb9282e3692ee4d68857f7046646a8a9f9e04cd70e695f73552ba2f3cc153f",
+    "build_scene.py": "3875908ffcd59412d13d4a7de60a6fcc96cf63d5469b47c8530f103491af91c5",
+    "add_engine_details.py": "cfe695c333d08be1d41c96d0b7e1840aa92bb941d1d03850116d06ba7f550a76",
+    "forge_core/blender_assembly.py": "59ca119f06f41bbf009f98aba8dd92e9b482164161ddc2cd7656e8ee7da7fae5",
+    "forge_core/showcase_access.py": "c8b4b2edae3cfc5a59c6967a20a160fc6147f63c33bde0fa62cc6667fd0ea484"
+  },
+  "context_audit": {
+    "status": "pass",
+    "parity": "pass",
+    "clearance": "pass",
+    "coverage": {
+      "render_visible_colliders": 388,
+      "unresolved_objects": [],
+      "declared_parts": 200,
+      "corridors": 46,
+      "segments": 42,
+      "turn_enclosures": 4
+    }
+  }
+}

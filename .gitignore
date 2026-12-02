@@ -15,4 +15,5 @@ renders/*
 !renders/tide_engine_motion.json
 tools/
 node_modules/
+artifacts/**/*.log
 

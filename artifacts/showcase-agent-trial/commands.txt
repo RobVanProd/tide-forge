@@ -1,0 +1,76 @@
+Recorded commands in UTC start order; complete original results are in transcript.jsonl.gz, indexed in transcript.txt.
+
+2026-12-02T19:13:21.524427+00:00 exit=0
+python -m forge_core.cli inspect artifacts/showcase-access/blocked-entry.json
+
+2026-12-02T19:13:21.527184+00:00 exit=0
+python -m forge_core.cli schema
+
+2026-12-02T19:13:21.533322+00:00 exit=0
+sha256sum artifacts/showcase-access/blocked-entry.json
+
+2026-12-02T19:13:21.542972+00:00 exit=0
+cat AGENTS.md docs/AGENT_TOOLS.md
+
+2026-12-02T19:13:35.958915+00:00 exit=0
+python -m forge_core.cli preview --help
+
+2026-12-02T19:13:35.960719+00:00 exit=1
+python -m forge_core.cli analyze artifacts/showcase-access/blocked-entry.json
+
+2026-12-02T19:14:17.351907+00:00 exit=0
+python artifacts/showcase-agent-trial/derive_transaction.py
+
+2026-12-02T19:14:21.939568+00:00 exit=0
+python -m forge_core.cli preview artifacts/showcase-access/blocked-entry.json --camera-json artifacts/showcase-agent-trial/top.requested.camera.json --width 256 --height 192 --output artifacts/showcase-agent-trial/before.top.png --metadata artifacts/showcase-agent-trial/before.top.preview.json
+
+2026-12-02T19:14:21.941273+00:00 exit=0
+python -m forge_core.cli preview artifacts/showcase-access/blocked-entry.json --camera-json artifacts/showcase-agent-trial/front.requested.camera.json --width 256 --height 192 --output artifacts/showcase-agent-trial/before.front.png --metadata artifacts/showcase-agent-trial/before.front.preview.json
+
+2026-12-02T19:14:33.830991+00:00 exit=0
+python -m forge_core.cli edit artifacts/showcase-access/blocked-entry.json artifacts/showcase-agent-trial/transaction.json --output artifacts/showcase-agent-trial/repaired.json --report artifacts/showcase-agent-trial/transaction-result.json
+
+2026-12-02T19:14:40.252412+00:00 exit=0
+python -m forge_core.cli analyze artifacts/showcase-agent-trial/repaired.json
+
+2026-12-02T19:14:40.261232+00:00 exit=0
+python -m forge_core.cli inspect artifacts/showcase-agent-trial/repaired.json
+
+2026-12-02T19:15:25.808810+00:00 exit=0
+python -m forge_core.cli preview artifacts/showcase-agent-trial/repaired.json --camera-json artifacts/showcase-agent-trial/front.camera.json --width 256 --height 192 --output artifacts/showcase-agent-trial/after.front.png --metadata artifacts/showcase-agent-trial/after.front.preview.json
+
+2026-12-02T19:15:25.847538+00:00 exit=0
+python -m forge_core.cli preview artifacts/showcase-agent-trial/repaired.json --camera-json artifacts/showcase-agent-trial/top.camera.json --width 256 --height 192 --output artifacts/showcase-agent-trial/after.top.png --metadata artifacts/showcase-agent-trial/after.top.preview.json
+
+2026-12-02T19:16:05.117695+00:00 exit=0
+python artifacts/showcase-agent-trial/verify_evidence.py
+
+2026-12-02T19:16:05.626678+00:00 exit=0
+sha256sum artifacts/showcase-access/blocked-entry.json
+
+2026-12-02T19:17:04.921601+00:00 exit=0
+python -m forge_core.cli preview artifacts/showcase-agent-trial/repaired.json --camera-json artifacts/showcase-agent-trial/oblique.camera.json --width 256 --height 192 --output artifacts/showcase-agent-trial/after.oblique.png --metadata artifacts/showcase-agent-trial/after.oblique.preview.json
+
+2026-12-02T19:17:04.936771+00:00 exit=0
+python -m forge_core.cli preview artifacts/showcase-access/blocked-entry.json --camera-json artifacts/showcase-agent-trial/oblique.camera.json --width 256 --height 192 --output artifacts/showcase-agent-trial/before.oblique.png --metadata artifacts/showcase-agent-trial/before.oblique.preview.json
+
+2026-12-02T19:19:01.450226+00:00 exit=0
+python artifacts/showcase-agent-trial/verify_previews.py
+
+2026-12-02T19:19:43.831493+00:00 exit=1
+python -m forge_core.cli analyze artifacts/showcase-access/blocked-entry.json
+
+2026-12-02T19:19:44.652838+00:00 exit=0
+python -m forge_core.cli edit artifacts/showcase-access/blocked-entry.json artifacts/showcase-agent-trial/transaction.json --output artifacts/showcase-agent-trial/repaired.final.json --report artifacts/showcase-agent-trial/final.transaction-result.json
+
+2026-12-02T19:19:45.523458+00:00 exit=0
+python -m forge_core.cli analyze artifacts/showcase-agent-trial/repaired.final.json
+
+2026-12-02T19:19:45.525607+00:00 exit=0
+python -m forge_core.cli inspect artifacts/showcase-agent-trial/repaired.final.json
+
+2026-12-02T19:19:45.528807+00:00 exit=0
+sha256sum artifacts/showcase-access/blocked-entry.json artifacts/showcase-agent-trial/repaired.json artifacts/showcase-agent-trial/repaired.final.json
+
+2026-12-02T19:20:22.954490+00:00 exit=0
+python artifacts/showcase-agent-trial/verify_final_replay.py

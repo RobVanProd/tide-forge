@@ -1,0 +1,19 @@
+{
+  "position": [
+    3.2,
+    -5.5,
+    4.49
+  ],
+  "target": [
+    3.2,
+    -0.98,
+    4.49
+  ],
+  "up": [
+    0,
+    0,
+    1
+  ],
+  "projection": "orthographic",
+  "ortho_scale": 1.1
+}

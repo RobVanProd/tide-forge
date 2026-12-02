@@ -1,0 +1,95 @@
+{
+  "source_revision": "31dfa0dbbcf5a0e22bd51b9da4cbaa931ad774bc23a9aa1435758fb234ebc278",
+  "rail_before": {
+    "type": "box",
+    "center": [
+      3.15,
+      -0.9848,
+      4.640000000000001
+    ],
+    "size": [
+      0.7,
+      0.024,
+      0.024
+    ],
+    "material": 1,
+    "rotation": [
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "name": "upper_deck_rail_front_0_high"
+  },
+  "west_post_center": [
+    2.8,
+    -0.9848,
+    4.46
+  ],
+  "east_post_center": [
+    2.9,
+    -0.9848,
+    4.46
+  ],
+  "transaction": {
+    "expected_revision": "31dfa0dbbcf5a0e22bd51b9da4cbaa931ad774bc23a9aa1435758fb234ebc278",
+    "operations": [
+      {
+        "op": "set",
+        "part": "upper_deck_rail_front_0_high",
+        "values": {
+          "center": [
+            2.8499999999999996,
+            -0.9848,
+            4.640000000000001
+          ],
+          "size": [
+            0.10000000000000009,
+            0.024,
+            0.024
+          ]
+        }
+      }
+    ],
+    "require_constraints": true
+  },
+  "requested_cameras": {
+    "front": {
+      "position": [
+        3.2,
+        -5.5,
+        4.49
+      ],
+      "target": [
+        3.2,
+        -0.98,
+        4.49
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "projection": "orthographic",
+      "ortho_scale": 1.1
+    },
+    "top": {
+      "position": [
+        3.2,
+        -1.05,
+        8.4
+      ],
+      "target": [
+        3.2,
+        -1.05,
+        4.4
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "projection": "orthographic",
+      "ortho_scale": 1.4
+    }
+  }
+}

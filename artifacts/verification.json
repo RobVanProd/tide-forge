@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "python_version": "3.12.16",
+  "python_tests": {
+    "passed": 103,
+    "failed": 0,
+    "command": "python -m unittest discover -s tests -v"
+  },
+  "dom_tests": {
+    "passed": 7,
+    "failed": 0,
+    "command": "npm run test:studio"
+  },
+  "reports": {
+    "scripted_placement": "agent-benchmark/report.json",
+    "fresh_agent_trial": "agent-trial/report.json",
+    "cycles_camera_parity": "camera-parity/report.json",
+    "cycles_render": "agent-benchmark/cycles_after.json"
+  },
+  "source_sha256": {
+    "forge_core/core.py": "4cce5dad9e3b008f0897a58d01d7508d5d4f566dcc56399505ad4a0ea2be25ff",
+    "forge_core/agent.py": "03d007c6be05c9816a37b98f71afb77a148b8fb82fad84151dbc3be0d7bdcd1f",
+    "forge_core/spatial.py": "1d3dadd95c5d17f5a288412cda4b2628658f4c4c11f9204330dd631046340713",
+    "forge_core/camera.py": "996d97d0dcc56dac9b38d4bb0131f4bfb96164bb1ad1a3916b6dd5de74b26804",
+    "forge_core/preview.py": "7767a07d992ff5d47eab77e87fff06d56daf8285027e2883c969d8b5108721d4",
+    "forge_core/mcp.py": "0cea29e5e62a6b8882811419e1d020fcd7dc87fbb7f9d2f979c521525155d826",
+    "forge_core/cli.py": "e9163d698fcafd921f2e40a84c87e4ffa5b4cca86ae4bcf205570676d20f6dcc",
+    "serve.py": "fa0c912cee350e248800dff249c17bfcc2e5436472aff375d3a630b7a3d306a1"
+  }
+}

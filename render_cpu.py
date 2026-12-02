@@ -26,6 +26,7 @@ import time
 import numpy as np
 
 from forge_core import Scene, SceneError
+from forge_core.camera import VIEWS, fit_camera, resolve_camera
 
 
 def bounded_integer(low, high):
@@ -53,6 +54,9 @@ def main(argv=None):
     parser.add_argument("--timeout", type=bounded_integer(10, 86400), default=3600, help="Maximum Blender subprocess seconds")
     parser.add_argument("--no-denoise", action="store_true", help="Disable CPU OpenImageDenoise even when available")
     parser.add_argument("--save-blend", type=Path, help="Optional editable Blender scene")
+    cameras = parser.add_mutually_exclusive_group()
+    cameras.add_argument("--camera-json", type=Path, help="JSON file containing an explicit world-space camera")
+    cameras.add_argument("--view", choices=VIEWS, help="Fit a shared front/right/top/iso camera to scene bounds")
     args = parser.parse_args(argv)
     started = time.perf_counter()
     output = args.output.expanduser().resolve()
@@ -64,12 +68,35 @@ def main(argv=None):
         parser.error("--save-blend must end in .blend")
     if args.width * (args.height or round(args.width * 2 / 3)) > 33_554_432:
         parser.error("Image size exceeds the 33.5-million-pixel limit")
+    scene_path = args.scene.expanduser().resolve()
+    inputs = {scene_path}
+    if args.camera_json:
+        args.camera_json = args.camera_json.expanduser().resolve()
+        inputs.add(args.camera_json)
+    if any(path in inputs for path in (output, metadata_path, log_path)):
+        parser.error("Render outputs would overwrite a scene/camera input; choose a different output name")
     executable = shutil.which(args.blender)
     if executable is None:
         parser.error(f"Blender executable not found: {args.blender!r}. Install Blender or pass --blender /path/to/blender")
-    scene_path = args.scene.expanduser().resolve()
     try:
         scene = Scene.load(scene_path)
+        height = args.height or round(args.width * 2 / 3)
+        camera = None
+        camera_source = "legacy_fitted"
+        if args.camera_json:
+            if args.camera_json.stat().st_size > 64 * 1024:
+                raise SceneError("Camera JSON must be at most 64 KB")
+            camera_data = json.loads(args.camera_json.read_text(encoding="utf-8"))
+            if not isinstance(camera_data, dict):
+                raise SceneError("Camera JSON must contain a camera object")
+            camera = resolve_camera(scene.bounds, camera_data, args.width, height)
+            camera_source = "camera_json"
+        elif args.view:
+            camera = fit_camera(scene.bounds, args.view, args.width, height)
+            camera_source = "view:" + args.view
+        elif "camera" in scene.document:
+            camera = resolve_camera(scene.bounds, scene.document["camera"], args.width, height)
+            camera_source = "scene"
         # mesh() rejects clipped bounds; a high-quality render should not quietly
         # turn missing export geometry into a plausible-looking final image.
         mesh = scene.mesh(args.resolution)
@@ -87,7 +114,9 @@ def main(argv=None):
             "output": str(output),
             "metadata": str(metadata_path),
             "width": args.width,
-            "height": args.height or round(args.width * 2 / 3),
+            "height": height,
+            "camera": camera,
+            "camera_source": camera_source,
             "samples": args.samples,
             "threads": args.threads,
             "resolution": args.resolution,
@@ -127,7 +156,7 @@ def main(argv=None):
         metadata["output_bytes"] = output.stat().st_size
         metadata_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
         print(json.dumps({"image": str(output), "metadata": str(metadata_path), "render_device": metadata["device"], "denoiser": metadata["denoiser"], "total_seconds": metadata["total_seconds"]}, indent=2))
-    except (SceneError, OSError, subprocess.TimeoutExpired) as error:
+    except (SceneError, OSError, json.JSONDecodeError, subprocess.TimeoutExpired) as error:
         print(f"Tide Forge render error: {error}", file=sys.stderr)
         return 2
     return 0

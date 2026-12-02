@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "cwd": "/workspace/scratch/037c3d2cfbd0/tide-forge",
+  "actions": [
+    {
+      "command": "python -m forge_core.cli --help",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m forge_core.cli schema",
+      "exit_code": 0
+    },
+    {
+      "command": "cat docs/AGENT_TOOLS.md",
+      "exit_code": 1,
+      "result": "File absent"
+    },
+    {
+      "command": "cat artifacts/agent-trial/input.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m forge_core.cli inspect --help",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m forge_core.cli inspect artifacts/agent-trial/input.json > artifacts/agent-trial/inspect.json",
+      "exit_code": 0,
+      "revision": "d89578af0d02b6469c90b0e092ba6f796ff241b216b6bc359617a152c085ecb1"
+    },
+    {
+      "command": "python -m forge_core.cli analyze --help",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m forge_core.cli edit --help",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m forge_core.cli preview --help",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m forge_core.cli analyze artifacts/agent-trial/input.json > artifacts/agent-trial/before.json",
+      "exit_code": 1,
+      "result": "Analysis file subsequently overwritten by preview sidecar"
+    },
+    {
+      "command": "cat artifacts/agent-trial/inspect.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m forge_core.cli preview artifacts/agent-trial/input.json --output artifacts/agent-trial/before.png --view iso --width 640 --height 480 > artifacts/agent-trial/before-preview.json",
+      "exit_code": 0,
+      "result": {
+        "unresolved_rays": 0,
+        "sidecar": "/workspace/scratch/037c3d2cfbd0/tide-forge/artifacts/agent-trial/before.json"
+      }
+    },
+    {
+      "command": "cat artifacts/agent-trial/before.json",
+      "exit_code": 0,
+      "result": "Detected preview metadata had replaced analysis"
+    },
+    {
+      "command": "python -m forge_core.cli analyze artifacts/agent-trial/input.json > artifacts/agent-trial/before.json",
+      "exit_code": 1,
+      "result": {
+        "total": 34,
+        "pass": 25,
+        "fail": 9,
+        "unknown": 0
+      }
+    },
+    {
+      "command": "cat artifacts/agent-trial/before.json",
+      "exit_code": 0,
+      "result": "Large report; parsed failure subset with JSON utility"
+    },
+    {
+      "operation": "JSON utility: write request.json and camera.json",
+      "request_sources": [
+        "step_01_step_02_contact",
+        "step_05_step_06_contact",
+        "top_step_landing_contact"
+      ],
+      "camera_source": "before-preview.json.camera",
+      "result": {
+        "operations": 3,
+        "require_constraints": true
+      }
+    },
+    {
+      "command": "python -m forge_core.cli edit artifacts/agent-trial/input.json artifacts/agent-trial/request.json --output artifacts/agent-trial/repaired.json --report artifacts/agent-trial/edit-report.json > artifacts/agent-trial/edit-stdout.json",
+      "exit_code": 0,
+      "result": {
+        "applied": true,
+        "operations": 3,
+        "summary": {
+          "total": 34,
+          "pass": 34,
+          "fail": 0,
+          "unknown": 0
+        }
+      }
+    },
+    {
+      "command": "python -m forge_core.cli inspect artifacts/agent-trial/repaired.json > artifacts/agent-trial/after-inspect.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m forge_core.cli preview artifacts/agent-trial/repaired.json --output artifacts/agent-trial/after.png --camera-json '{\"position\":[14.266870813188746,-15.706590621542794,10.570669473409147],\"target\":[10.379999999999999,-7.0,5.4399999999999995],\"up\":[0.0,0.0,1.0],\"fov_y_degrees\":38.0,\"projection\":\"perspective\"}' --width 640 --height 480 > artifacts/agent-trial/after-preview.json",
+      "exit_code": 2,
+      "result": "File-not-found: --camera-json expects a JSON file path, not inline JSON text"
+    },
+    {
+      "command": "python -m forge_core.cli preview artifacts/agent-trial/repaired.json --output artifacts/agent-trial/after.png --camera-json artifacts/agent-trial/camera.json --width 640 --height 480 > artifacts/agent-trial/after-preview.json",
+      "exit_code": 0,
+      "result": {
+        "metadata": "/workspace/scratch/037c3d2cfbd0/tide-forge/artifacts/agent-trial/after.preview.json",
+        "unresolved_rays": 0
+      }
+    },
+    {
+      "command": "python -m forge_core.cli analyze artifacts/agent-trial/repaired.json > artifacts/agent-trial/after.json",
+      "exit_code": 0,
+      "result": {
+        "total": 34,
+        "pass": 34,
+        "fail": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "operation": "JSON utility: compare input/repaired scene, before/after bounds, and camera metadata",
+      "exit_code": 0,
+      "output": "artifacts/agent-trial/verification.json",
+      "result": {
+        "non_target_scene_identical": true,
+        "shape_fields_identical": true,
+        "cameras_identical": true
+      }
+    }
+  ],
+  "observations": [
+    "Initial preview created before.json beside before.png and overwrote analysis; analysis was rerun. Maintainer updated preview metadata naming during trial; after preview reports after.preview.json.",
+    "--camera-json accepted a file path; its initial help text did not say file.",
+    "translate edits canonicalized the three moved primitive nodes from center to translate while preserving their other fields."
+  ]
+}

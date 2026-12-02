@@ -1,0 +1,37 @@
+{
+  "expected_revision": "d89578af0d02b6469c90b0e092ba6f796ff241b216b6bc359617a152c085ecb1",
+  "operations": [
+    {
+      "op": "translate",
+      "part": "step_02",
+      "delta": [
+        0.0810000000000013,
+        0.0,
+        0.0
+      ],
+      "space": "world"
+    },
+    {
+      "op": "translate",
+      "part": "step_06",
+      "delta": [
+        -0.1169999999999991,
+        0.0,
+        0.0
+      ],
+      "space": "world"
+    },
+    {
+      "op": "translate",
+      "part": "landing",
+      "delta": [
+        0.2519999999999989,
+        0.0,
+        0.0
+      ],
+      "space": "world"
+    }
+  ],
+  "require_constraints": true,
+  "resolution": 24
+}

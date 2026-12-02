@@ -1,0 +1,63 @@
+{
+  "renderer": "Blender Cycles",
+  "blender_version": "4.3.2",
+  "device": "CPU",
+  "denoiser": "none",
+  "samples": 64,
+  "adaptive_sampling": false,
+  "seed": 67,
+  "threads": 8,
+  "resolution": [
+    960,
+    720
+  ],
+  "camera": {
+    "name": "access",
+    "position": [
+      8.1,
+      -13.8,
+      8.0
+    ],
+    "target": [
+      4.15,
+      -1.45,
+      2.95
+    ],
+    "lens": 72,
+    "sensor_fit": "HORIZONTAL",
+    "matrix_world": [
+      [
+        0.9524688720703125,
+        -0.11055760085582733,
+        0.28386619687080383,
+        8.100000381469727
+      ],
+      [
+        0.3046358525753021,
+        0.34566745162010193,
+        -0.8875308632850647,
+        -13.800000190734863
+      ],
+      [
+        -2.144815702820324e-08,
+        0.931821346282959,
+        0.36291730403900146,
+        8.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "view_transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "exposure": 0.23000000417232513,
+  "blend_sha256": "8a3f3918ade1cc4d83031c8711cf55d7980477595392e39c83f3ff342b7f1d3a",
+  "native_revision": null,
+  "image": "access-before.png",
+  "render_seconds": 43.066,
+  "image_sha256": "93536538ecacac08a45956316f0bb564a5f9952870afc2528db3b7aeb3092c99"
+}

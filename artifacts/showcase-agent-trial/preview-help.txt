@@ -1,0 +1,19 @@
+usage: cli.py preview [-h] --output OUTPUT [--metadata METADATA]
+                      [--width WIDTH] [--height HEIGHT] [--refined]
+                      [--view {front,right,top,iso} | --camera-json CAMERA_JSON]
+                      scene
+
+positional arguments:
+  scene
+
+options:
+  -h, --help            show this help message and exit
+  --output OUTPUT
+  --metadata METADATA   Metadata JSON (default: <image stem>.preview.json)
+  --width WIDTH
+  --height HEIGHT
+  --refined
+  --view {front,right,top,iso}
+  --camera-json CAMERA_JSON
+                        Path to a JSON file containing the explicit world
+                        camera

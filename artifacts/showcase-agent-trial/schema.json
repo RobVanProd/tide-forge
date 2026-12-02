@@ -1,0 +1,251 @@
+{
+  "tools": [
+    {
+      "name": "tide_inspect",
+      "description": "Inspect scene nodes, part IDs, world bounds, intent and revision before editing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "object",
+            "description": "Complete native version-1 Tide Forge scene JSON"
+          }
+        },
+        "required": [
+          "scene"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "tide_analyze",
+      "description": "Check declared contact, non_overlap, clearance and access-route constraints. Unknown is not a pass.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "object",
+            "description": "Complete native version-1 Tide Forge scene JSON"
+          },
+          "resolution": {
+            "type": "integer",
+            "minimum": 8,
+            "maximum": 64,
+            "default": 24
+          }
+        },
+        "required": [
+          "scene"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "tide_probe",
+      "description": "Sample the final signed field and material at world positions; magnitudes may be conservative.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "object",
+            "description": "Complete native version-1 Tide Forge scene JSON"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "minItems": 1,
+            "maxItems": 4096
+          }
+        },
+        "required": [
+          "scene",
+          "points"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "tide_edit",
+      "description": "Return an atomically edited copy using an expected revision; never writes files or changes constraints.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "object",
+            "description": "Complete native version-1 Tide Forge scene JSON"
+          },
+          "request": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "expected_revision": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "operations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "set",
+                        "translate"
+                      ]
+                    },
+                    "part": {
+                      "type": "string",
+                      "description": "assembly part ID"
+                    },
+                    "path": {
+                      "type": "string",
+                      "description": "Exact node path from inspect"
+                    },
+                    "values": {
+                      "type": "object",
+                      "minProperties": 1,
+                      "description": "Geometry fields listed by inspect; values are parent-local"
+                    },
+                    "delta": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "space": {
+                      "enum": [
+                        "world",
+                        "local"
+                      ],
+                      "default": "world"
+                    }
+                  },
+                  "required": [
+                    "op"
+                  ],
+                  "oneOf": [
+                    {
+                      "required": [
+                        "part"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "path"
+                      ]
+                    }
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 128
+              },
+              "require_constraints": {
+                "type": "boolean",
+                "default": false
+              },
+              "resolution": {
+                "type": "integer",
+                "minimum": 8,
+                "maximum": 64,
+                "default": 24
+              }
+            },
+            "required": [
+              "expected_revision",
+              "operations"
+            ]
+          }
+        },
+        "required": [
+          "scene",
+          "request"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "tide_preview",
+      "description": "Return a CPU-rendered PNG plus exact camera and revision for matched diagnostic views.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "object",
+            "description": "Complete native version-1 Tide Forge scene JSON"
+          },
+          "camera": {
+            "type": "object"
+          },
+          "view": {
+            "enum": [
+              "front",
+              "right",
+              "top",
+              "iso"
+            ]
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 64,
+            "maximum": 960,
+            "default": 320
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 64,
+            "maximum": 720,
+            "default": 240
+          },
+          "refined": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "scene"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
