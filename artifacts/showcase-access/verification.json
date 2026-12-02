@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "tested_at_utc": "2026-12-02T19:21:59.724182+00:00",
+  "python": "3.12.16",
+  "python_tests": {
+    "command": "python -m unittest discover -s tests -v",
+    "tests": 178,
+    "passed": true,
+    "log_sha256": "4e91347f4ce2dba64177e2859210c36627f53c4d91fbd83262e750aeb5e3a529"
+  },
+  "editor_dom_tests": {
+    "command": "npm run test:studio",
+    "tests": 7,
+    "passed": true,
+    "log_sha256": "a8de19f51aea369a469868e37b17f20fbfe5638e46ff66c92f8e90c98e0bbdac"
+  },
+  "original_agent_trial_replay": {
+    "command": "python scripts/replay_agent_trial.py",
+    "result": {
+      "result": "pass",
+      "description": "Replay of recorded agent decisions, not a fresh model evaluation",
+      "before": {
+        "total": 34,
+        "pass": 25,
+        "fail": 9,
+        "unknown": 0
+      },
+      "after": {
+        "total": 34,
+        "pass": 34,
+        "fail": 0,
+        "unknown": 0
+      },
+      "unaffected_parts_preserved": 18,
+      "reference_probe_points": 10000,
+      "maximum_reference_field_error": 1.2490009027033011e-15,
+      "expected_file_sha256": "a3918396bb7b7ffc55b378875f23f6fe48eb0da413e39cd256075f1e629c12b0"
+    }
+  },
+  "source_sha256": {
+    "build_scene.py": "3875908ffcd59412d13d4a7de60a6fcc96cf63d5469b47c8530f103491af91c5",
+    "forge_core/__init__.py": "170bb5622f6e92eace175bfd904d22684692a91677b871d1bd56c2a85d0129ec",
+    "forge_core/access.py": "3d0153bdb8a62e703b8e2082c36d48ba969e22a65a61ea55ec60118748fe3424",
+    "forge_core/agent.py": "0ba4fe276ebdaf0afe8306e8771adde162e679f58a9f79fdc9f1ece0772c7812",
+    "forge_core/blender_assembly.py": "59ca119f06f41bbf009f98aba8dd92e9b482164161ddc2cd7656e8ee7da7fae5",
+    "forge_core/camera.py": "996d97d0dcc56dac9b38d4bb0131f4bfb96164bb1ad1a3916b6dd5de74b26804",
+    "forge_core/cli.py": "95c591b81acb7a6e09f6b6e62931f1c571c375ac19973913615c523791bf0be1",
+    "forge_core/core.py": "4cce5dad9e3b008f0897a58d01d7508d5d4f566dcc56399505ad4a0ea2be25ff",
+    "forge_core/cycles_scene.py": "97804b9537cf9d30fa36ad4a85bb3c5aa59a2867e2a795aee18b851a62ea2e36",
+    "forge_core/mcp.py": "0cea29e5e62a6b8882811419e1d020fcd7dc87fbb7f9d2f979c521525155d826",
+    "forge_core/preview.py": "7767a07d992ff5d47eab77e87fff06d56daf8285027e2883c969d8b5108721d4",
+    "forge_core/showcase_access.py": "c8b4b2edae3cfc5a59c6967a20a160fc6147f63c33bde0fa62cc6667fd0ea484",
+    "forge_core/spatial.py": "23f3a7e5f1cbb1ab00af69e2ed27de469d3f30d33a667130a6bd77e4318df947",
+    "scripts/audit_access_context.py": "2033dea9a144ead78c1b63bd852e254b2e894b96a962cd68ff951e67d19737ea",
+    "scripts/showcase_access_benchmark.py": "93c2428a546dbf6924bd41ba6cdcac96f24093072b7adef67226bc0ca0536872",
+    "scripts/showcase_access_blender.py": "4d379fa05a7be3e094a944d6f29bdd59b1e33b39d77d3a00b585eba2260a79ea",
+    "serve.py": "9dc8da85aa75fd52622af619d0feb50e746972e6a779d868acc16224ee2d278e",
+    "tests/test_access.py": "8aa455eee77854f0cdd84c8454a2db0ccf08949f1c861b17d7027bd93261502f",
+    "tests/test_access_context.py": "782a1d8e602c46bd80a748c7102d5b07e508c7ab2ba6b66032a6b7376c843544",
+    "tests/test_agent_benchmark.py": "c1eaddc105feb45615024dc7b9bf39805f6e58f004ecfc96b1e7917c74058b3f",
+    "tests/test_agent_tools.py": "e1ec77e08d38bdaaabaf9eaa47adca3282df35be6028edc3655e1c96f5af1a2d",
+    "tests/test_blender_assembly.py": "58f19839430f0295d13df645e595de8a5e2b283fbebe7b0d1ed1c14f7c20c62e",
+    "tests/test_camera.py": "53fc96fb6661bc907b498852922ac173757cc6917523c9552ca5f260fb2cddd5",
+    "tests/test_core.py": "805c301a207ec6a057501447f076a3d227e0faff7d047074eed9b2686b7929f7",
+    "tests/test_showcase_access.py": "72065186c9978b62785bb646781a02d8d47efab731d5b8139cb70ccf366cc3ec",
+    "tests/test_spatial.py": "8549f4ae4a52fdb966a9c20852bd36113f97fb2f16810f39da78cec9bcfeef8e",
+    "tests/test_studio.py": "a28c07bb1cf864c9794e1771f66ee4addad1b0822e8ceb93c3b16a22310dda50"
+  },
+  "scope": "Local Python/HTTP/MCP/geometry tests, frontend DOM tests and prior agent repair replay; full Blender/render evidence is in report.json and fresh-build.json"
+}

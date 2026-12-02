@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "tested_at_utc": "2026-12-02T19:19:25.592204+00:00",
+  "source_sha256": {
+    "forge_core/core.py": "4cce5dad9e3b008f0897a58d01d7508d5d4f566dcc56399505ad4a0ea2be25ff",
+    "forge_core/spatial.py": "23f3a7e5f1cbb1ab00af69e2ed27de469d3f30d33a667130a6bd77e4318df947",
+    "forge_core/access.py": "3d0153bdb8a62e703b8e2082c36d48ba969e22a65a61ea55ec60118748fe3424",
+    "forge_core/agent.py": "0ba4fe276ebdaf0afe8306e8771adde162e679f58a9f79fdc9f1ece0772c7812",
+    "forge_core/showcase_access.py": "c8b4b2edae3cfc5a59c6967a20a160fc6147f63c33bde0fa62cc6667fd0ea484",
+    "forge_core/blender_assembly.py": "59ca119f06f41bbf009f98aba8dd92e9b482164161ddc2cd7656e8ee7da7fae5",
+    "build_scene.py": "3875908ffcd59412d13d4a7de60a6fcc96cf63d5469b47c8530f103491af91c5",
+    "scripts/showcase_access_blender.py": "4d379fa05a7be3e094a944d6f29bdd59b1e33b39d77d3a00b585eba2260a79ea",
+    "scripts/audit_access_context.py": "2033dea9a144ead78c1b63bd852e254b2e894b96a962cd68ff951e67d19737ea",
+    "scripts/showcase_access_benchmark.py": "93c2428a546dbf6924bd41ba6cdcac96f24093072b7adef67226bc0ca0536872"
+  },
+  "python_version": "3.12.16",
+  "scope": "Declared service route geometry, exact Blender box parity, surrounding evaluated mesh clearance and matched CPU renders",
+  "mode": "full_blender",
+  "limitations": [
+    "Geometric design targets are not building-code or structural certification",
+    "The corridor is an upright width/headroom sweep, not an articulated human model",
+    "Legacy native round-member enclosures are diagnostic approximations; actual baseline meshes are audited separately",
+    "The chosen route covers the stair connection, not every possible route across the scene"
+  ],
+  "native": {
+    "status": "pass",
+    "legacy": {
+      "status": "fail",
+      "summary": {
+        "total": 99,
+        "pass": 56,
+        "fail": 30,
+        "unknown": 13
+      }
+    },
+    "repaired": {
+      "status": "pass",
+      "summary": {
+        "total": 223,
+        "pass": 223,
+        "fail": 0,
+        "unknown": 0
+      },
+      "spatial_summary": {
+        "total": 50,
+        "pass": 50,
+        "fail": 0,
+        "unknown": 0
+      },
+      "access_summary": {
+        "total": 173,
+        "pass": 173,
+        "fail": 0,
+        "unknown": 0
+      },
+      "revision": "11f2314984ae7e26e8446a0e1d512ece476e3ecd9f5ee9e092186aaacd80eb3f"
+    },
+    "rail_intervention": {
+      "blocked_summary": {
+        "total": 223,
+        "pass": 222,
+        "fail": 1,
+        "unknown": 0
+      },
+      "blocking_segments": [
+        "lower_to_intake/segment/40/clearance"
+      ],
+      "transaction_operations": 1,
+      "changed_parts": 1,
+      "unchanged_parts": 199,
+      "constraints_and_routes_preserved": true,
+      "repaired_revision": "11f2314984ae7e26e8446a0e1d512ece476e3ecd9f5ee9e092186aaacd80eb3f"
+    },
+    "parts": 200,
+    "stations": 43
+  },
+  "baseline_sha256": "8a3f3918ade1cc4d83031c8711cf55d7980477595392e39c83f3ff342b7f1d3a",
+  "replacement": {
+    "status": "pass",
+    "removed_legacy_objects": 224,
+    "native_objects": 200,
+    "context_preservation": {
+      "status": "pass",
+      "retained_objects": 200,
+      "changed_objects": []
+    },
+    "baseline_unchanged": true
+  },
+  "context_before": {
+    "status": "fail",
+    "parity": "unknown",
+    "clearance": "fail",
+    "counts": {
+      "pairs": 10712,
+      "segment_pairs": 9888,
+      "fail": 55,
+      "evaluated_triangle_corridor_intersection": 55,
+      "unknown": 75,
+      "surface_boundary_tolerance": 32,
+      "pass": 10582,
+      "evaluated_mesh_aabb_separation": 10467,
+      "turn_enclosure_pairs": 824,
+      "conservative_turn_enclosure_hit": 2,
+      "exhaustive_surface_separation_and_outside_bounds": 115,
+      "unresolved_solid_containment": 41
+    },
+    "coverage": {
+      "render_visible_colliders": 412,
+      "unresolved_objects": [],
+      "declared_parts": 110,
+      "corridors": 26,
+      "segments": 24,
+      "turn_enclosures": 2
+    }
+  },
+  "context_after": {
+    "status": "pass",
+    "parity": "pass",
+    "clearance": "pass",
+    "counts": {
+      "pairs": 17848,
+      "segment_pairs": 16296,
+      "pass": 17762,
+      "evaluated_mesh_aabb_separation": 17762,
+      "turn_enclosure_pairs": 1552,
+      "permitted_support_pairs": 86
+    },
+    "coverage": {
+      "render_visible_colliders": 388,
+      "unresolved_objects": [],
+      "declared_parts": 200,
+      "corridors": 46,
+      "segments": 42,
+      "turn_enclosures": 4
+    }
+  },
+  "renders": {
+    "access": {
+      "matched": true,
+      "before": {
+        "renderer": "Blender Cycles",
+        "blender_version": "4.3.2",
+        "device": "CPU",
+        "denoiser": "none",
+        "samples": 64,
+        "adaptive_sampling": false,
+        "seed": 67,
+        "threads": 8,
+        "resolution": [
+          960,
+          720
+        ],
+        "camera": {
+          "name": "access",
+          "position": [
+            8.1,
+            -13.8,
+            8.0
+          ],
+          "target": [
+            4.15,
+            -1.45,
+            2.95
+          ],
+          "lens": 72,
+          "sensor_fit": "HORIZONTAL",
+          "matrix_world": [
+            [
+              0.9524688720703125,
+              -0.11055760085582733,
+              0.28386619687080383,
+              8.100000381469727
+            ],
+            [
+              0.3046358525753021,
+              0.34566745162010193,
+              -0.8875308632850647,
+              -13.800000190734863
+            ],
+            [
+              -2.144815702820324e-08,
+              0.931821346282959,
+              0.36291730403900146,
+              8.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "view_transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": 0.23000000417232513,
+        "blend_sha256": "8a3f3918ade1cc4d83031c8711cf55d7980477595392e39c83f3ff342b7f1d3a",
+        "native_revision": null,
+        "image": "access-before.png",
+        "render_seconds": 43.066,
+        "image_sha256": "93536538ecacac08a45956316f0bb564a5f9952870afc2528db3b7aeb3092c99"
+      },
+      "after": {
+        "renderer": "Blender Cycles",
+        "blender_version": "4.3.2",
+        "device": "CPU",
+        "denoiser": "none",
+        "samples": 64,
+        "adaptive_sampling": false,
+        "seed": 67,
+        "threads": 8,
+        "resolution": [
+          960,
+          720
+        ],
+        "camera": {
+          "name": "access",
+          "position": [
+            8.1,
+            -13.8,
+            8.0
+          ],
+          "target": [
+            4.15,
+            -1.45,
+            2.95
+          ],
+          "lens": 72,
+          "sensor_fit": "HORIZONTAL",
+          "matrix_world": [
+            [
+              0.9524688720703125,
+              -0.11055760085582733,
+              0.28386619687080383,
+              8.100000381469727
+            ],
+            [
+              0.3046358525753021,
+              0.34566745162010193,
+              -0.8875308632850647,
+              -13.800000190734863
+            ],
+            [
+              -2.144815702820324e-08,
+              0.931821346282959,
+              0.36291730403900146,
+              8.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "view_transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": 0.23000000417232513,
+        "blend_sha256": "ec7a68934e07078f2dabcb480c9cf043721c2f644c2667b3e88ce15d69ceaef1",
+        "native_revision": "11f2314984ae7e26e8446a0e1d512ece476e3ecd9f5ee9e092186aaacd80eb3f",
+        "image": "access-after.png",
+        "render_seconds": 41.793,
+        "image_sha256": "a936ecd3effd7456f6d5908117e956cbccc39e57c654454b7551cd05b0ec9264"
+      }
+    },
+    "front": {
+      "matched": true,
+      "before": {
+        "renderer": "Blender Cycles",
+        "blender_version": "4.3.2",
+        "device": "CPU",
+        "denoiser": "none",
+        "samples": 64,
+        "adaptive_sampling": false,
+        "seed": 67,
+        "threads": 8,
+        "resolution": [
+          960,
+          720
+        ],
+        "camera": {
+          "name": "front",
+          "position": [
+            4.2,
+            -18.0,
+            4.8
+          ],
+          "target": [
+            4.2,
+            -1.45,
+            2.9
+          ],
+          "ortho_scale": 6.3,
+          "sensor_fit": "HORIZONTAL",
+          "matrix_world": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              4.199999809265137
+            ],
+            [
+              0.0,
+              0.11405432969331741,
+              -0.993474543094635,
+              -18.0
+            ],
+            [
+              0.0,
+              0.993474543094635,
+              0.11405432969331741,
+              4.800000190734863
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "view_transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": 0.23000000417232513,
+        "blend_sha256": "8a3f3918ade1cc4d83031c8711cf55d7980477595392e39c83f3ff342b7f1d3a",
+        "native_revision": null,
+        "image": "front-before.png",
+        "render_seconds": 38.315,
+        "image_sha256": "36e755acb4a13467dc6d94847ab650a076d6aa5f029fd59e48ddce51c79bec78"
+      },
+      "after": {
+        "renderer": "Blender Cycles",
+        "blender_version": "4.3.2",
+        "device": "CPU",
+        "denoiser": "none",
+        "samples": 64,
+        "adaptive_sampling": false,
+        "seed": 67,
+        "threads": 8,
+        "resolution": [
+          960,
+          720
+        ],
+        "camera": {
+          "name": "front",
+          "position": [
+            4.2,
+            -18.0,
+            4.8
+          ],
+          "target": [
+            4.2,
+            -1.45,
+            2.9
+          ],
+          "ortho_scale": 6.3,
+          "sensor_fit": "HORIZONTAL",
+          "matrix_world": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              4.199999809265137
+            ],
+            [
+              0.0,
+              0.11405432969331741,
+              -0.993474543094635,
+              -18.0
+            ],
+            [
+              0.0,
+              0.993474543094635,
+              0.11405432969331741,
+              4.800000190734863
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "view_transform": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "exposure": 0.23000000417232513,
+        "blend_sha256": "ec7a68934e07078f2dabcb480c9cf043721c2f644c2667b3e88ce15d69ceaef1",
+        "native_revision": "11f2314984ae7e26e8446a0e1d512ece476e3ecd9f5ee9e092186aaacd80eb3f",
+        "image": "front-after.png",
+        "render_seconds": 40.535,
+        "image_sha256": "4f9d6b1317e68f4b87c0ef1e0970e22084cec5254fa58f983bb3268d80c147d2"
+      }
+    }
+  }
+}

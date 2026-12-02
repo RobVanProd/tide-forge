@@ -18,6 +18,8 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from add_engine_details import build_details
+from forge_core.blender_assembly import build_blender_assembly
+from forge_core.showcase_access import build_access_scene
 
 argv = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 parser = argparse.ArgumentParser()
@@ -28,6 +30,8 @@ parser.add_argument('--width', type=int, default=0)
 parser.add_argument('--threads', type=int, default=8)
 parser.add_argument('--save-only', action='store_true')
 parser.add_argument('--output', default='')
+parser.add_argument('--access-scene', type=Path, help='Native access JSON; defaults to the repaired service assembly')
+parser.add_argument('--save-blend', type=Path, help='Explicit scene output (the tracked historical baseline is never overwritten)')
 args = parser.parse_args(argv)
 started = time.perf_counter()
 bpy.ops.object.select_all(action='SELECT')
@@ -183,50 +187,12 @@ for x in [-5.6,-2.3,1,4.3,7.6]:
         for dx in [-.14,.14]:
             cyl_between('Foundation bolt',(x+dx,y,.63),(x+dx,y,.69),.035,M['bronze'],verts=6)
 
-def catwalk(name,points,width=.46,rail=True):
-    # Every bridge segment gets a real steel deck, edge beams and handrails.
-    for k in range(len(points)-1):
-        a,b=Vector(points[k]),Vector(points[k+1]);d=b-a
-        h=Vector((d.x,d.y,0)).normalized();side=Vector((-h.y,h.x,0))
-        n=max(3,int(d.length/.11));verts=[];faces=[]
-        for i in range(n):
-            t=(i+.5)/n;p=a+d*t
-            # Thin gaps leave a visible industrial grating rhythm.
-            plank=cube(name+' grate',p,(width,d.length/n*.73,.035),M['dark_metal'],.004)
-            plank.rotation_euler.z=math.atan2(d.y,d.x)-math.pi/2
-        for sign in [-1,1]:
-            edge_a=a+side*(width*.51*sign);edge_b=b+side*(width*.51*sign)
-            curve(name+' edge beam',[edge_a-Vector((0,0,.035)),edge_b-Vector((0,0,.035))],.028,M['bronze'])
-            if rail:
-                for height in [.19,.36]:
-                    curve(name+' rail',[edge_a+Vector((0,0,height)),edge_b+Vector((0,0,height))],.012,M['bronze'],res=2)
-                for i in range(int(d.length/.47)+2):
-                    p=edge_a+(edge_b-edge_a)*i/(int(d.length/.47)+1)
-                    cyl_between(name+' baluster',p,p+Vector((0,0,.36)),.012,M['dark_metal'],verts=8)
-        # Subtle recessed deck edge lights, not a neon outline everywhere.
-        if k==0:
-            for t in np.linspace(.10,.9,5):
-                p=a+d*float(t)-side*width*.49+Vector((0,0,.025))
-                sphere(name+' marker',p,(.025,.025,.010),M['warm_light'])
-
-catwalk('Intake maintenance bridge',[(2.8,-.74,4.28),(7.3,-.74,4.28)],.48)
+# These editable native parts are also the exact mesh geometry audited by the
+# agent tools. Surrounding architecture and machinery keep their original build.
+access_document = json.loads(args.access_scene.read_text()) if args.access_scene else build_access_scene('repaired')
+access_stats = build_blender_assembly(access_document, M, architecture)
 for x in [3.0,6.9]:
     cyl_between('Bridge diagonal brace',(x,-.65,4.22),(x-.45,.5,3.2),.05,M['dark_metal'])
-catwalk('Lower service promenade',[(-4.65,-2.0,2.1),(2.7,-2.0,2.1)],.45)
-
-# One readable stair links the two bridge levels.
-a=Vector((2.7,-2.0,2.1));b=Vector((4.5,-.74,4.28));n=22
-side=Vector((-(b-a).y,(b-a).x,0)).normalized()
-for i in range(n):
-    p=a+(b-a)*(i+.5)/n
-    step=cube('Access stair tread',p,(.49,.125,.045),M['dark_metal'],.009)
-    step.rotation_euler.z=math.atan2((b-a).y,(b-a).x)-math.pi/2
-for sign in [-1,1]:
-    aa=a+side*.27*sign;bb=b+side*.27*sign
-    curve('Stair load bearing stringer',[aa-Vector((0,0,.08)),bb-Vector((0,0,.08))],.035,M['bronze'])
-    curve('Stair handrail',[aa+Vector((0,0,.36)),bb+Vector((0,0,.36))],.014,M['bronze'])
-    for t in np.linspace(0,1,7):
-        p=aa+(bb-aa)*float(t);cyl_between('Stair post',p,p+Vector((0,0,.36)),.012,M['dark_metal'],verts=8)
 
 def worker(name,pos,angle=0,gesture=False):
     # Human dimensions are consistent; one scene unit represents 3 metres.
@@ -359,8 +325,9 @@ s.frame_set(1)
 output=Path(args.output) if args.output else ROOT/'renders'/('tide_engine_'+args.camera+('_preview' if args.preview else '')+'.png')
 output.parent.mkdir(parents=True,exist_ok=True)
 s.render.filepath=str(output)
-blend_path=ROOT/'Tide_Engine.blend'
-if args.camera=='hero':
+blend_path=args.save_blend or ROOT/'renders'/'Tide_Engine_access.blend'
+if args.camera=='hero' or args.save_blend:
+    blend_path.parent.mkdir(parents=True,exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(blend_path),compress=True)
 stats={'title':'The Tide Engine','renderer':'Blender Cycles','blender_version':bpy.app.version_string,
        'device':s.cycles.device,'denoiser':'OpenImageDenoise CPU' if s.cycles.use_denoising else 'none','threads':s.render.threads,
@@ -369,7 +336,7 @@ stats={'title':'The Tide Engine','renderer':'Blender Cycles','blender_version':b
        'mesh_vertices':sum(len(o.data.vertices) for o in bpy.data.objects if o.type=='MESH'),
        'mesh_polygons':sum(len(o.data.polygons) for o in bpy.data.objects if o.type=='MESH'),
        'camera':args.camera,'geometry_build_seconds':round(time.perf_counter()-started,3),
-       'mechanism':detail_stats,'external_art_assets':False}
+       'mechanism':detail_stats,'access_assembly':access_stats,'external_art_assets':False}
 print('BUILD_STATS',json.dumps(stats),flush=True)
 if not args.save_only:
     rt=time.perf_counter();bpy.ops.render.render(write_still=True)

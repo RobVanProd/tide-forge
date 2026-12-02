@@ -25,10 +25,14 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run test:studio
       - run: python scripts/replay_agent_trial.py
+      - name: Check showcase access and guarded rail repair
+        run: python scripts/showcase_access_benchmark.py --native-only --output artifacts/ci-showcase-access
       - name: Reproduce placement evidence
         run: python scripts/agent_benchmark.py --output artifacts/ci-agent-benchmark
       - uses: actions/upload-artifact@v4
         with:
           name: agent-placement-evidence
-          path: artifacts/ci-agent-benchmark
+          path: |
+            artifacts/ci-agent-benchmark
+            artifacts/ci-showcase-access
           retention-days: 14

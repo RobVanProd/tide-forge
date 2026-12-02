@@ -1,0 +1,44 @@
+{
+  "front": {
+    "camera_matched": true,
+    "width": 256,
+    "height": 192,
+    "before_unresolved_rays": 732,
+    "after_unresolved_rays": 731,
+    "before_milliseconds": 28230,
+    "after_milliseconds": 43063,
+    "renderer": "NumPy CPU ray marcher",
+    "gpu": false,
+    "before_steps": 96,
+    "after_steps": 96,
+    "rays": 49152
+  },
+  "top": {
+    "camera_matched": true,
+    "width": 256,
+    "height": 192,
+    "before_unresolved_rays": 951,
+    "after_unresolved_rays": 957,
+    "before_milliseconds": 35297,
+    "after_milliseconds": 48985,
+    "renderer": "NumPy CPU ray marcher",
+    "gpu": false,
+    "before_steps": 96,
+    "after_steps": 96,
+    "rays": 49152
+  },
+  "oblique": {
+    "camera_matched": true,
+    "width": 256,
+    "height": 192,
+    "before_unresolved_rays": 0,
+    "after_unresolved_rays": 0,
+    "before_milliseconds": 18539,
+    "after_milliseconds": 18946,
+    "renderer": "NumPy CPU ray marcher",
+    "gpu": false,
+    "before_steps": 63,
+    "after_steps": 63,
+    "rays": 49152
+  }
+}

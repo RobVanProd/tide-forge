@@ -136,7 +136,7 @@ def get_scene(data):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version='TideForge/0.2'
+    server_version='TideForge/0.3'
 
     def allowed_origin(self):
         host=self.headers.get('Host','')

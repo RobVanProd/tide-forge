@@ -1,0 +1,63 @@
+{
+  "renderer": "Blender Cycles",
+  "blender_version": "4.3.2",
+  "device": "CPU",
+  "denoiser": "none",
+  "samples": 64,
+  "adaptive_sampling": false,
+  "seed": 67,
+  "threads": 8,
+  "resolution": [
+    960,
+    720
+  ],
+  "camera": {
+    "name": "front",
+    "position": [
+      4.2,
+      -18.0,
+      4.8
+    ],
+    "target": [
+      4.2,
+      -1.45,
+      2.9
+    ],
+    "ortho_scale": 6.3,
+    "sensor_fit": "HORIZONTAL",
+    "matrix_world": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        4.199999809265137
+      ],
+      [
+        0.0,
+        0.11405432969331741,
+        -0.993474543094635,
+        -18.0
+      ],
+      [
+        0.0,
+        0.993474543094635,
+        0.11405432969331741,
+        4.800000190734863
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "view_transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "exposure": 0.23000000417232513,
+  "blend_sha256": "ec7a68934e07078f2dabcb480c9cf043721c2f644c2667b3e88ce15d69ceaef1",
+  "native_revision": "11f2314984ae7e26e8446a0e1d512ece476e3ecd9f5ee9e092186aaacd80eb3f",
+  "image": "front-after.png",
+  "render_seconds": 40.535,
+  "image_sha256": "4f9d6b1317e68f4b87c0ef1e0970e22084cec5254fa58f983bb3268d80c147d2"
+}

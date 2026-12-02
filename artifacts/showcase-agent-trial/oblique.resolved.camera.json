@@ -1,0 +1,20 @@
+{
+  "position": [
+    2.4,
+    -3.6,
+    6.2
+  ],
+  "target": [
+    3.2,
+    -1.05,
+    4.43
+  ],
+  "up": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "fov_y_degrees": 38.0,
+  "projection": "orthographic",
+  "ortho_scale": 1.5
+}

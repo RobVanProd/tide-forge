@@ -1,0 +1,4 @@
+# Keep machine evidence available while focusing pull-request review on code.
+artifacts/**/*.json linguist-generated=true
+artifacts/**/*.jsonl.gz linguist-generated=true
+artifacts/**/*.png binary

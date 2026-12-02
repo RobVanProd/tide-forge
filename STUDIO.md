@@ -53,7 +53,7 @@ POST `/api/render` (PNG), and POST `/api/export` (OBJ). POST requests use JSON
 with a `scene` property. Render also accepts `camera: {yaw,pitch,zoom}`,
 `width`, `height` and `refined`; export accepts a `resolution` from 24 to 160.
 
-Version 0.2 also exposes GET `/api/tools` and POST `/api/inspect`,
+Version 0.3 also exposes GET `/api/tools` and POST `/api/inspect`,
 `/api/analyze`, `/api/probe`, `/api/edit`. The PNG renderer accepts explicit
 world cameras and `{view: "front"|"right"|"top"|"iso"}`. The new agent API is
 stateless and shares the same geometry with the editor. See

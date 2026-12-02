@@ -1,0 +1,22 @@
+{
+  "expected_revision": "31dfa0dbbcf5a0e22bd51b9da4cbaa931ad774bc23a9aa1435758fb234ebc278",
+  "operations": [
+    {
+      "op": "set",
+      "part": "upper_deck_rail_front_0_high",
+      "values": {
+        "center": [
+          2.8499999999999996,
+          -0.9848,
+          4.640000000000001
+        ],
+        "size": [
+          0.10000000000000009,
+          0.024,
+          0.024
+        ]
+      }
+    }
+  ],
+  "require_constraints": true
+}

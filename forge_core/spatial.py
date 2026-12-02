@@ -23,7 +23,7 @@ import numpy as np
 from .core import Scene, SceneError, _rotation
 
 
-MAX_PARTS = 128
+MAX_PARTS = 256
 MAX_CONSTRAINTS = 256
 MAX_SAMPLE_POINTS = 2_000_000
 MAX_SAMPLE_WORK = 32_000_000

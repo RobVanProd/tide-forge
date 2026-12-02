@@ -120,19 +120,37 @@ def inspect_document(document) -> dict:
                              if key not in ("child", "children")},
               "editable_fields": sorted(COMMON_FIELDS | SHAPE_FIELDS.get(node["type"], set()))}
              for node, path, _ in _inventory(scene.document)]
-    return _envelope(scene, {
+    result = {
         **spatial, "nodes": nodes, "geometry": validate_scene(scene),
         "coordinates": {"up": "Z", "length": "scene units (no implied physical scale)",
                         "rotation": "XYZ degrees; local-to-parent Rz @ Ry @ Rx",
                         "primitive_axis": "cylinder, cone and torus: local Y",
                         "size": "full box dimensions", "field": "negative inside"},
-    })
+    }
+    if "access" in scene.document:
+        from .access import inspect_access
+        result["access"] = inspect_access(scene)
+    return _envelope(scene, result)
 
 
 def analyze_document(document, resolution=24) -> dict:
     from .spatial import analyze_scene
     scene = _scene(document)
-    return _envelope(scene, analyze_scene(scene, resolution=resolution))
+    result = analyze_scene(scene, resolution=resolution)
+    if "access" in scene.document:
+        from .access import analyze_access
+        access = analyze_access(scene)
+        result["spatial_summary"] = result["summary"]
+        result["access"] = access
+        result["results"] = [{**entry, "domain": "spatial"} for entry in result["results"]] + [
+            {**entry, "domain": "access"} for entry in access["results"]]
+        result["summary"] = {key: result["spatial_summary"].get(key, 0) + access["summary"].get(key, 0)
+                             for key in ("total", "pass", "fail", "unknown")}
+        counts = result["summary"]
+        result["status"] = ("fail" if counts["fail"] else "unknown" if counts["unknown"]
+                            else "pass" if counts["total"] else "unconstrained")
+        result["limitations"] = list(dict.fromkeys(result["limitations"] + access.get("limitations", [])))
+    return _envelope(scene, result)
 
 
 def probe_document(document, points) -> dict:
@@ -274,8 +292,8 @@ def preview_document(document, camera=None, view=None, width=320, height=240, re
     width, height = _integer(width, "width", 64, 960), _integer(height, "height", 64, 720)
     if width * height > 480_000 or width * height * scene.primitive_work > 12_000_000:
         raise AgentError("preview_budget", "Preview exceeds 480,000 pixels or 12,000,000 pixel × primitive work")
-    if scene.primitive_work > 128:
-        raise AgentError("preview_budget", "Preview supports up to 128 expanded primitive evaluations")
+    if scene.primitive_work > 256:
+        raise AgentError("preview_budget", "Agent preview supports up to 256 expanded primitive evaluations; reduce image size to stay within the pixel work budget")
     if not isinstance(refined, bool):
         raise AgentError("invalid_request", "refined must be true or false")
     if camera is not None and view is not None:
@@ -306,7 +324,7 @@ def tool_definitions() -> list[dict]:
         "required": ["expected_revision", "operations"]}
     definitions = [
         ("tide_inspect", "Inspect scene nodes, part IDs, world bounds, intent and revision before editing.", {}, []),
-        ("tide_analyze", "Check declared contact, non_overlap and clearance constraints. Unknown is not a pass.",
+        ("tide_analyze", "Check declared contact, non_overlap, clearance and access-route constraints. Unknown is not a pass.",
          {"resolution": {"type": "integer", "minimum": 8, "maximum": 64, "default": 24}}, []),
         ("tide_probe", "Sample the final signed field and material at world positions; magnitudes may be conservative.",
          {"points": {"type": "array", "items": vector, "minItems": 1, "maxItems": MAX_PROBE_POINTS}}, ["points"]),

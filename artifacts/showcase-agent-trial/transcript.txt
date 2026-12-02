@@ -1,0 +1,180 @@
+Original verbatim raw trace: transcript.jsonl.gz (deterministic gzip, mtime=0).
+Raw bytes: 5241242; raw SHA-256: 8126a0dfea03e4ac343d762dd00269ce0d2cc0d3bb73687d9971973befc126d6
+Archive bytes: 230369; archive SHA-256: 2592647dd00335e7dca9ab65d725d460b4f0a897e8407d79916e4fef5163fb78
+Decompression verified byte-identical before deleting the redundant uncompressed JSONL.
+Commands below are sorted by UTC start; raw_record identifies their original JSONL record.
+
+[2026-12-02T19:13:21.524427+00:00] raw_record=4 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python -m forge_core.cli inspect artifacts/showcase-access/blocked-entry.json
+stdout: 199301 bytes; SHA-256 32e5e97526c121bedeb76f408b0eb2c526e4f49c521bc2f005353528f08e0a91
+stdout artifacts: before.inspect.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:13:21.527184+00:00] raw_record=3 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python -m forge_core.cli schema
+stdout: 6948 bytes; SHA-256 bdac7823d39efa3bf4ec6c2e84e433f62c16d3b47ade0eff9167849e461501ef
+stdout artifacts: schema.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:13:21.533322+00:00] raw_record=1 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ sha256sum artifacts/showcase-access/blocked-entry.json
+stdout: 111 bytes; SHA-256 dd69d9868c46b0c32e9ba1c3a1046739dcb2e9ccdfd03130f8be6efa2fbf2204
+stdout artifacts: source-after.sha256, source.sha256
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:13:21.542972+00:00] raw_record=2 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ cat AGENTS.md docs/AGENT_TOOLS.md
+stdout: 13861 bytes; SHA-256 327f9f4604ebed4ec016b92e522c0e97b869124d64c2b04d6283370321cfaad0
+stdout artifacts: docs.txt
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:13:35.958915+00:00] raw_record=5 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python -m forge_core.cli preview --help
+stdout: 642 bytes; SHA-256 fe83bb0ea48de084b45dc0f35c1ca65b17a6703b3fbcbdc5eca212a0baf55445
+stdout artifacts: preview-help.txt
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:13:35.960719+00:00] raw_record=6 exit=1
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python -m forge_core.cli analyze artifacts/showcase-access/blocked-entry.json
+stdout: 628673 bytes; SHA-256 deed2cbdcb957c66f461d9f810da67ef52e59696761c509958f2e118cb2e8a9e
+stdout artifacts: before.analysis.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:14:17.351907+00:00] raw_record=7 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python artifacts/showcase-agent-trial/derive_transaction.py
+stdout: 1593 bytes; SHA-256 b933d25a8798b47d13e087b99b9d3ea2a70552117e35cf45d50a55c6065d9456
+stdout artifacts: derivation.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:14:21.939568+00:00] raw_record=12 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python -m forge_core.cli preview artifacts/showcase-access/blocked-entry.json --camera-json artifacts/showcase-agent-trial/top.requested.camera.json --width 256 --height 192 --output artifacts/showcase-agent-trial/before.top.png --metadata artifacts/showcase-agent-trial/before.top.preview.json
+stdout: 781 bytes; SHA-256 6f6be143f4d75513bd9daca73657eda033db2eaf430fca2a81589c0b6e2e108e
+stdout artifacts: before.top.preview.json, before.top.stdout.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:14:21.941273+00:00] raw_record=11 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python -m forge_core.cli preview artifacts/showcase-access/blocked-entry.json --camera-json artifacts/showcase-agent-trial/front.requested.camera.json --width 256 --height 192 --output artifacts/showcase-agent-trial/before.front.png --metadata artifacts/showcase-agent-trial/before.front.preview.json
+stdout: 786 bytes; SHA-256 f72f40e141bb59aac183a0cf97e15d80ce2b81196beae91c58f504c6a3630534
+stdout artifacts: before.front.preview.json, before.front.stdout.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:14:33.830991+00:00] raw_record=8 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python -m forge_core.cli edit artifacts/showcase-access/blocked-entry.json artifacts/showcase-agent-trial/transaction.json --output artifacts/showcase-agent-trial/repaired.json --report artifacts/showcase-agent-trial/transaction-result.json
+stdout: 793688 bytes; SHA-256 aad6fe15d32c7bc098bcfd2a7e5e7dfaf33f9d28307e2a82cacb9091c204a9a0
+stdout artifacts: edit.stdout.json, transaction-result.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:14:40.252412+00:00] raw_record=10 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python -m forge_core.cli analyze artifacts/showcase-agent-trial/repaired.json
+stdout: 627820 bytes; SHA-256 332480c7abe8533cf5b36f3a06bd596cc26cb3c2550cdb02dc7902bebb3bc604
+stdout artifacts: after.analysis.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:14:40.261232+00:00] raw_record=9 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python -m forge_core.cli inspect artifacts/showcase-agent-trial/repaired.json
+stdout: 199346 bytes; SHA-256 ade7283e1b3088f36c37e7ed996ea8949b0934d8e650a2f2fd2ef098becb633f
+stdout artifacts: after.inspect.json, final.after.inspect.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:15:25.808810+00:00] raw_record=15 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python -m forge_core.cli preview artifacts/showcase-agent-trial/repaired.json --camera-json artifacts/showcase-agent-trial/front.camera.json --width 256 --height 192 --output artifacts/showcase-agent-trial/after.front.png --metadata artifacts/showcase-agent-trial/after.front.preview.json
+stdout: 784 bytes; SHA-256 af249103598f3c345e7bddacc1d5e3efe78f97024755b0ca69046c080ba01832
+stdout artifacts: after.front.preview.json, after.front.stdout.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:15:25.847538+00:00] raw_record=16 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python -m forge_core.cli preview artifacts/showcase-agent-trial/repaired.json --camera-json artifacts/showcase-agent-trial/top.camera.json --width 256 --height 192 --output artifacts/showcase-agent-trial/after.top.png --metadata artifacts/showcase-agent-trial/after.top.preview.json
+stdout: 779 bytes; SHA-256 869e9463ffc77e0b71e581c66b363dba5fcaa11b63cb8a20dbe128e7ae17fec5
+stdout artifacts: after.top.preview.json, after.top.stdout.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:16:05.117695+00:00] raw_record=13 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python artifacts/showcase-agent-trial/verify_evidence.py
+stdout: 3046 bytes; SHA-256 f75d825f247e8edb0ab2b58632812c212d542e97725d1ecb75cee95212ef83e3
+stdout artifacts: verification.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:16:05.626678+00:00] raw_record=14 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ sha256sum artifacts/showcase-access/blocked-entry.json
+stdout: 111 bytes; SHA-256 dd69d9868c46b0c32e9ba1c3a1046739dcb2e9ccdfd03130f8be6efa2fbf2204
+stdout artifacts: source-after.sha256, source.sha256
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:17:04.921601+00:00] raw_record=18 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python -m forge_core.cli preview artifacts/showcase-agent-trial/repaired.json --camera-json artifacts/showcase-agent-trial/oblique.camera.json --width 256 --height 192 --output artifacts/showcase-agent-trial/after.oblique.png --metadata artifacts/showcase-agent-trial/after.oblique.preview.json
+stdout: 785 bytes; SHA-256 a5011575853c26fe7733ded0c4929a6826c84de778aa4e0691b818b75e93e667
+stdout artifacts: after.oblique.preview.json, after.oblique.stdout.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:17:04.936771+00:00] raw_record=17 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python -m forge_core.cli preview artifacts/showcase-access/blocked-entry.json --camera-json artifacts/showcase-agent-trial/oblique.camera.json --width 256 --height 192 --output artifacts/showcase-agent-trial/before.oblique.png --metadata artifacts/showcase-agent-trial/before.oblique.preview.json
+stdout: 787 bytes; SHA-256 a12eaec3607bd300a0226f5ee9b59746e52fba5a2f181dab1737bfdf0ad353b2
+stdout artifacts: before.oblique.preview.json, before.oblique.stdout.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:19:01.450226+00:00] raw_record=19 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python artifacts/showcase-agent-trial/verify_previews.py
+stdout: 1028 bytes; SHA-256 f09fe816001608a129d31df4a3d85d60a98e2283caf4b25dc4ce9854ebf28d97
+stdout artifacts: preview-verification.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:19:43.831493+00:00] raw_record=20 exit=1
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python -m forge_core.cli analyze artifacts/showcase-access/blocked-entry.json
+stdout: 656383 bytes; SHA-256 c9d6f852a58c8f5804d7fcbd849479648d908722402cdf52fbd8c4c4ee5c4ef7
+stdout artifacts: final.before.analysis.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:19:44.652838+00:00] raw_record=21 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python -m forge_core.cli edit artifacts/showcase-access/blocked-entry.json artifacts/showcase-agent-trial/transaction.json --output artifacts/showcase-agent-trial/repaired.final.json --report artifacts/showcase-agent-trial/final.transaction-result.json
+stdout: 823636 bytes; SHA-256 378109e679c21a7cd1545b25f5d0c3c5a4a44e9d86b99e0c3b0e99b27e63717f
+stdout artifacts: final.edit.stdout.json, final.transaction-result.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:19:45.523458+00:00] raw_record=24 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python -m forge_core.cli analyze artifacts/showcase-agent-trial/repaired.final.json
+stdout: 655550 bytes; SHA-256 76b236fb6517db69e1ca98d3a472bc3af6119bbb21fb248473b2d4aab688a593
+stdout artifacts: final.after.analysis.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:19:45.525607+00:00] raw_record=23 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python -m forge_core.cli inspect artifacts/showcase-agent-trial/repaired.final.json
+stdout: 199346 bytes; SHA-256 ade7283e1b3088f36c37e7ed996ea8949b0934d8e650a2f2fd2ef098becb633f
+stdout artifacts: after.inspect.json, final.after.inspect.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:19:45.528807+00:00] raw_record=22 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ sha256sum artifacts/showcase-access/blocked-entry.json artifacts/showcase-agent-trial/repaired.json artifacts/showcase-agent-trial/repaired.final.json
+stdout: 339 bytes; SHA-256 9a3d658586e011db06c9a336b43042510be9a51271026cbd254188800fb4a054
+stdout artifacts: final.sha256
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+[2026-12-02T19:20:22.954490+00:00] raw_record=25 exit=0
+cwd: /workspace/scratch/037c3d2cfbd0/tide-forge
+$ python artifacts/showcase-agent-trial/verify_final_replay.py
+stdout: 1387 bytes; SHA-256 6999608f7a5ef784509e4cbf6ec259a7ec950da0de477488696465e60f76d7d5
+stdout artifacts: final.verification.json
+stderr: 0 bytes; SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855

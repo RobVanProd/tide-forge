@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "method": "Independent parent replay of the fresh-agent transaction on current public API; exact equality against recorded output and canonical geometry",
+  "input_revision": "31dfa0dbbcf5a0e22bd51b9da4cbaa931ad774bc23a9aa1435758fb234ebc278",
+  "output_revision": "11f2314984ae7e26e8446a0e1d512ece476e3ecd9f5ee9e092186aaacd80eb3f",
+  "summary": {
+    "total": 223,
+    "pass": 223,
+    "fail": 0,
+    "unknown": 0
+  },
+  "changed_paths": [
+    "/root/children/3"
+  ],
+  "unchanged_parts": 199,
+  "all_part_and_route_intent_preserved": true,
+  "canonical_geometry_identical": true,
+  "transaction_sha256": "5c8008177e6e330f2ee4f4145aafb4b3525078b0e23eb1d353180975b49349b4"
+}

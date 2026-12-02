@@ -1,0 +1,18 @@
+{
+  "evidence_boundary": "The trial agent did not read or hash implementation files. Stable checker fingerprints were supplied by the parent agent after the original repair and before final replay.",
+  "initial_tool_version": {
+    "fingerprint": null,
+    "description": "Tool checkout in progress during original trial; exact command UTC times and all 219-check results are retained. No exact initial implementation fingerprint is claimed."
+  },
+  "final_tool_version": {
+    "source": "Parent agent stable-code notification",
+    "description": "Frozen checker with additional turn-clearance checks; independently exercised through public CLI after notification.",
+    "sha256_by_filename": {
+      "access.py": "3d0153bdb8a62e703b8e2082c36d48ba969e22a65a61ea55ec60118748fe3424",
+      "agent.py": "0ba4fe276ebdaf0afe8306e8771adde162e679f58a9f79fdc9f1ece0772c7812",
+      "core.py": "4cce5dad9e3b008f0897a58d01d7508d5d4f566dcc56399505ad4a0ea2be25ff",
+      "spatial.py": "23f3a7e5f1cbb1ab00af69e2ed27de469d3f30d33a667130a6bd77e4318df947",
+      "cli.py": "95c591b81acb7a6e09f6b6e62931f1c571c375ac19973913615c523791bf0be1"
+    }
+  }
+}

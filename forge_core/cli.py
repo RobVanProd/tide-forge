@@ -46,7 +46,7 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     for name, help_text in (("validate", "Validate native graph and resource limits"),
                             ("inspect", "Inspect node paths, named parts and world bounds"),
-                            ("analyze", "Check declared spatial constraints; fail/unknown exit 1")):
+                            ("analyze", "Check declared spatial and access constraints; fail/unknown exit 1")):
         command = sub.add_parser(name, help=help_text)
         command.add_argument("scene")
         if name == "analyze":
