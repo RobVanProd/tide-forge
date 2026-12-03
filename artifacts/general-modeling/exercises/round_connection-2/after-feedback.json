@@ -1,0 +1,160 @@
+{
+  "api_version": 1,
+  "revision": "42d59ec63308917d309b72b198ad9bfb99e2025f9d378a08e21d7b9c7fed5e86",
+  "status": "pass",
+  "scope": "declared_relationships_only",
+  "complete_design_proof": false,
+  "summary": {
+    "total": 4,
+    "pass": 4,
+    "fail": 0,
+    "unknown": 0
+  },
+  "findings": [],
+  "candidates": [],
+  "warnings": [],
+  "coverage": {
+    "named_parts": 2,
+    "declared_checks": 4,
+    "parts_without_direct_relationships": [],
+    "all_scene_geometry_audited": false
+  },
+  "modeling_features": [
+    {
+      "id": "anchor_c811b4_datum",
+      "part": "anchor_c811b4",
+      "type": "cylinder_end",
+      "declaration": {
+        "id": "anchor_c811b4_datum",
+        "part": "anchor_c811b4",
+        "type": "cylinder_end",
+        "side": 1
+      },
+      "part_path": "/root/children/0",
+      "status": "resolved",
+      "binding": "geometry_derived",
+      "point": [
+        -0.19872358115876865,
+        0.17221769587328084,
+        0.010124967708475529
+      ],
+      "direction": [
+        0.17445840835927912,
+        0.9846645437674432,
+        0.0
+      ],
+      "direction_kind": "normal",
+      "axis_direction": [
+        0.17445840835927912,
+        0.9846645437674432,
+        0.0
+      ],
+      "radius": 0.36318539405454886,
+      "radius_status": "resolved",
+      "cross_section_normal": [
+        0.17445840835927912,
+        0.9846645437674432,
+        0.0
+      ],
+      "solid_contact_proven": false,
+      "cross_section_radii": [
+        0.36318539405454886,
+        0.36318539405454886
+      ],
+      "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+      "radius_roundoff": 2.0644699478370334e-14,
+      "circularity_roundoff": 2.0644699478370334e-14,
+      "local_point": [
+        0.0,
+        0.5349882920021118,
+        0.0
+      ],
+      "measurement_scope": "Geometry-derived cylinder end construction cross-section; not an opening certificate",
+      "point_roundoff": 2.842170943040401e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/0",
+        "primitive_path": "/root/children/0",
+        "node_type": "cylinder",
+        "references": []
+      }
+    },
+    {
+      "id": "piece_3cee0b_datum",
+      "part": "piece_3cee0b",
+      "type": "cylinder_end",
+      "declaration": {
+        "id": "piece_3cee0b_datum",
+        "part": "piece_3cee0b",
+        "type": "cylinder_end",
+        "side": -1
+      },
+      "part_path": "/root/children/1",
+      "status": "resolved",
+      "binding": "geometry_derived",
+      "point": [
+        -0.19872358115876868,
+        0.17221769587328084,
+        0.010124967708475558
+      ],
+      "direction": [
+        -0.17445840835927912,
+        -0.9846645437674432,
+        0.0
+      ],
+      "direction_kind": "normal",
+      "axis_direction": [
+        0.17445840835927912,
+        0.9846645437674432,
+        0.0
+      ],
+      "radius": 0.36318539405454886,
+      "radius_status": "resolved",
+      "cross_section_normal": [
+        0.17445840835927912,
+        0.9846645437674432,
+        0.0
+      ],
+      "solid_contact_proven": false,
+      "cross_section_radii": [
+        0.36318539405454886,
+        0.36318539405454886
+      ],
+      "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+      "radius_roundoff": 2.0644699478370334e-14,
+      "circularity_roundoff": 2.0644699478370334e-14,
+      "local_point": [
+        0.0,
+        -0.5349882920021118,
+        0.0
+      ],
+      "measurement_scope": "Geometry-derived cylinder end construction cross-section; not an opening certificate",
+      "point_roundoff": 2.842170943040401e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/1",
+        "primitive_path": "/root/children/1",
+        "node_type": "cylinder",
+        "references": []
+      }
+    }
+  ],
+  "limitations": [
+    "Only declared part relations are checked",
+    "Generic checks can remain unknown; sampled misses never certify non-overlap",
+    "Contact includes edge and point touch and does not establish support or stability",
+    "Conservative bounds outside export bounds do not alone prove clipping",
+    "Only declared construction-datum relations are checked; a pass is not whole-scene correctness",
+    "Declared datums are intent, not proof of a surface, hole, connection or occupied material",
+    "Primitive features do not bind through Boolean composites or repeated arrays",
+    "Cylinder end features describe construction cross-sections, not a certified opening or fluid path",
+    "Equal circular radii do not establish bore clearance, engagement, mechanical fit or contact",
+    "Alignment and coaxiality concern datum directions and axes, not complete solid clearance",
+    "Suggested translations require a new guarded edit and rechecking every declared relation",
+    "Only declared relationships are evaluated; this feedback does not infer what an artist intended",
+    "Feature alignment does not establish surface contact, an open bore, physical fit or structural support",
+    "Translation candidates are unaccepted proposals; they may conflict with other constraints",
+    "An angle or point match can leave twist, insertion depth or shape choices undetermined",
+    "Beauty renders, materials and arbitrary undeclared collisions need separate review"
+  ]
+}

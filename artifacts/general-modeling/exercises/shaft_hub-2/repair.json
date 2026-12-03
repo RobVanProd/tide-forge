@@ -1,0 +1,17 @@
+{
+  "expected_revision": "26ef0ab7e794077e03056a02feb7b83f28a8dbc6a9f6c509acc90e9a673b0af2",
+  "operations": [
+    {
+      "op": "translate",
+      "part": "piece_bed42f",
+      "delta": [
+        -0.32434747470038794,
+        -0.33180643178642866,
+        -0.22204515152547277
+      ],
+      "space": "world"
+    }
+  ],
+  "require_constraints": true,
+  "resolution": 24
+}

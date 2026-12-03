@@ -1,0 +1,19 @@
+{
+  "position": [
+    6.5,
+    -7.5,
+    4.8
+  ],
+  "target": [
+    0,
+    0.1,
+    1.45
+  ],
+  "up": [
+    0,
+    0,
+    1
+  ],
+  "projection": "perspective",
+  "fov_y_degrees": 25
+}

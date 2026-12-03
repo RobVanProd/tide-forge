@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "name": "shaft_hub",
+  "bounds": [
+    [
+      -3,
+      -3,
+      -1.5
+    ],
+    [
+      3,
+      3,
+      3
+    ]
+  ],
+  "materials": [
+    {
+      "name": "Graphite",
+      "color": [
+        0.12,
+        0.21,
+        0.25
+      ],
+      "metallic": 0.65,
+      "roughness": 0.28
+    },
+    {
+      "name": "Copper",
+      "color": [
+        0.81,
+        0.42,
+        0.2
+      ],
+      "metallic": 0.8,
+      "roughness": 0.24
+    },
+    {
+      "name": "Lagoon",
+      "color": [
+        0.12,
+        0.65,
+        0.59
+      ],
+      "metallic": 0.2,
+      "roughness": 0.3
+    },
+    {
+      "name": "Ivory",
+      "color": [
+        0.86,
+        0.83,
+        0.74
+      ],
+      "metallic": 0.0,
+      "roughness": 0.38
+    }
+  ],
+  "root": {
+    "type": "union",
+    "rotation": [
+      0,
+      0,
+      -21.37694003503421
+    ],
+    "scale": 0.9978990188659542,
+    "translate": [
+      -0.01267779659735399,
+      -0.17837672765889742,
+      0.08282535746288852
+    ],
+    "children": [
+      {
+        "type": "cylinder",
+        "radius": 0.1377143906445296,
+        "height": 1.8391337266099852,
+        "material": 1
+      },
+      {
+        "type": "difference",
+        "center": [
+          0.3256714379708615,
+          0.23612708639119412,
+          0.21775742842416795
+        ],
+        "children": [
+          {
+            "type": "cylinder",
+            "radius": 0.516428964916986,
+            "height": 0.505761774817746,
+            "material": 2
+          },
+          {
+            "type": "cylinder",
+            "radius": 0.19509538674641694,
+            "height": 0.7356534906439941
+          }
+        ],
+        "cut_material": 2
+      }
+    ]
+  },
+  "assembly": {
+    "parts": [
+      {
+        "id": "anchor_ad92f2",
+        "path": "/root/children/0",
+        "role": "reference"
+      },
+      {
+        "id": "piece_c954db",
+        "path": "/root/children/1",
+        "role": "placed_component"
+      }
+    ],
+    "constraints": []
+  },
+  "modeling": {
+    "features": [
+      {
+        "id": "anchor_ad92f2_datum",
+        "part": "anchor_ad92f2",
+        "type": "cylinder_axis"
+      },
+      {
+        "id": "piece_c954db_datum",
+        "part": "piece_c954db",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "direction_kind": "axis"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "connection_position",
+        "type": "coincident",
+        "a": "anchor_ad92f2_datum",
+        "b": "piece_c954db_datum",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "common_axis",
+        "type": "coaxial",
+        "a": "anchor_ad92f2_datum",
+        "b": "piece_c954db_datum",
+        "tolerance": 1e-06,
+        "angle_tolerance_degrees": 0.01
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "expected_revision": "bc7654f74a4081edebba6530a44a42ebe285f6192733920a54871e8028908761",
+  "operations": [
+    {
+      "op": "add_part",
+      "id": "piece_e6c037",
+      "node": {
+        "type": "cylinder",
+        "radius": 0.367175915669393,
+        "height": 1.0883274280918855,
+        "center": [
+          0.18885405781436237,
+          0.8549306197511913,
+          0.22173838884018776
+        ],
+        "material": 1
+      },
+      "role": "placed_component"
+    }
+  ],
+  "add_features": [
+    {
+      "id": "anchor_3c1854_datum",
+      "part": "anchor_3c1854",
+      "type": "cylinder_end",
+      "side": 1
+    },
+    {
+      "id": "piece_e6c037_datum",
+      "part": "piece_e6c037",
+      "type": "cylinder_end",
+      "side": -1
+    }
+  ],
+  "add_constraints": [
+    {
+      "id": "connection_position",
+      "type": "coincident",
+      "a": "anchor_3c1854_datum",
+      "b": "piece_e6c037_datum",
+      "tolerance": 1e-06
+    },
+    {
+      "id": "end_direction",
+      "type": "aligned",
+      "a": "anchor_3c1854_datum",
+      "b": "piece_e6c037_datum",
+      "mode": "opposed",
+      "angle_tolerance_degrees": 0.01
+    },
+    {
+      "id": "common_axis",
+      "type": "coaxial",
+      "a": "anchor_3c1854_datum",
+      "b": "piece_e6c037_datum",
+      "tolerance": 1e-06,
+      "angle_tolerance_degrees": 0.01
+    },
+    {
+      "id": "section_radius",
+      "type": "equal_radius",
+      "a": "anchor_3c1854_datum",
+      "b": "piece_e6c037_datum",
+      "tolerance": 1e-06
+    }
+  ]
+}

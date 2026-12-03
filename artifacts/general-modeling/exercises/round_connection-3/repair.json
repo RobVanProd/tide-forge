@@ -1,0 +1,17 @@
+{
+  "expected_revision": "377faff721ad95109e119ed9063f0c1a21e00c139e8c47d0a4a8a45c4c0a20b8",
+  "operations": [
+    {
+      "op": "translate",
+      "part": "piece_6f2ea5",
+      "delta": [
+        -0.2533492971511248,
+        -0.3651505259225748,
+        -0.2949381133545488
+      ],
+      "space": "world"
+    }
+  ],
+  "require_constraints": true,
+  "resolution": 24
+}

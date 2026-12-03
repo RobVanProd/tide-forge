@@ -1,0 +1,63 @@
+{
+  "renderer": "Blender Cycles",
+  "blender_version": "4.3.2",
+  "device": "CPU",
+  "denoiser": "none",
+  "samples": 192,
+  "adaptive_sampling": false,
+  "seed": 67,
+  "threads": 8,
+  "resolution": [
+    1600,
+    1200
+  ],
+  "camera": {
+    "name": "hero",
+    "position": [
+      18,
+      -36,
+      18.3
+    ],
+    "target": [
+      0.7,
+      0,
+      6.5
+    ],
+    "lens": 63,
+    "sensor_fit": "HORIZONTAL",
+    "matrix_world": [
+      [
+        0.9013276100158691,
+        -0.12272051721811295,
+        0.41538918018341064,
+        18.0
+      ],
+      [
+        0.433137983083725,
+        0.2553722858428955,
+        -0.8643937110900879,
+        -36.0
+      ],
+      [
+        -3.583057406331136e-08,
+        0.9590227603912354,
+        0.2833290100097656,
+        18.299999237060547
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "view_transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "exposure": 0.23000000417232513,
+  "blend_sha256": "066a39d746c1e56db5b4a40cebb813447c4ac8a85daa65aa5579b80e17bfd01d",
+  "native_revision": "11f2314984ae7e26e8446a0e1d512ece476e3ecd9f5ee9e092186aaacd80eb3f",
+  "image": "showcase-after.png",
+  "render_seconds": 237.804,
+  "image_sha256": "ce568791f047268a18fa3219c4da9d9ee82fd9e548d4055ec02e38eb3d1bc7a1"
+}

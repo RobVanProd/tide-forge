@@ -1,0 +1,158 @@
+{
+  "output": "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/general-modeling/instrument/before.png",
+  "width": 960,
+  "height": 640,
+  "camera": {
+    "position": [
+      7.8,
+      -5.3,
+      4.5
+    ],
+    "target": [
+      0.0,
+      0.3,
+      1.45
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "fov_y_degrees": 25.0,
+    "projection": "perspective"
+  },
+  "camera_source": "camera_json",
+  "samples": 48,
+  "threads": 8,
+  "resolution": 128,
+  "denoise_requested": true,
+  "save_blend": null,
+  "scene_name": "Meridian desk telescope",
+  "source_file": "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/general-modeling/instrument/before-scene.json",
+  "source_sha256": "0f80d93c20910f5164f41eeec6942dd2f78313f09378af38c7c2be21d0dc6ae8",
+  "node_count": 57,
+  "primitive_work": 41,
+  "vertices": 85009,
+  "triangles": 170030,
+  "watertight": true,
+  "base_vertex_count": 42826,
+  "material_refinement": {
+    "method": "adaptive_conforming_material_subdivision",
+    "status": "bounded_approximation",
+    "stopping_reason": "level_limit",
+    "levels_requested": 3,
+    "levels_completed": 3,
+    "base_vertices": 42826,
+    "base_triangles": 85664,
+    "vertices": 85009,
+    "triangles": 170030,
+    "sampled_boundary_metric": "Area of faces with a vertex material different from their centroid label; finite probes are not an exhaustive boundary proof",
+    "initial_mixed_faces": 2986,
+    "initial_mixed_area": 1.9259759821767717,
+    "remaining_mixed_faces": 24160,
+    "remaining_mixed_area": 0.24629861861926483,
+    "base_surface_area": 55.97601692666312,
+    "refined_surface_area": 55.97601692666312,
+    "added_material_samples": 889462,
+    "added_primitive_evaluations": 36467942,
+    "max_triangles": 750000,
+    "max_sample_points": 2000000,
+    "max_primitive_evaluations": 128000000,
+    "coordinate_precision_relative_tolerance": 1e-10,
+    "geometry_changed": false,
+    "base_vertices_preserved": true,
+    "conforming_shared_edges": true,
+    "complete_material_boundary_proof": false,
+    "normal_policy": "Interpolate the renderer's original smooth vertex normals through midpoint ancestry",
+    "history": [
+      {
+        "level": 1,
+        "faces_before": 85664,
+        "faces_after": 97606,
+        "sampled_mixed_faces_before": 2986,
+        "split_edges": 5971
+      },
+      {
+        "level": 2,
+        "faces_before": 97606,
+        "faces_after": 121638,
+        "sampled_mixed_faces_before": 6009,
+        "split_edges": 12016
+      },
+      {
+        "level": 3,
+        "faces_before": 121638,
+        "faces_after": 170030,
+        "sampled_mixed_faces_before": 12098,
+        "split_edges": 24196
+      }
+    ],
+    "limitations": [
+      "The original sampled piecewise-linear geometry is retained within floating-point precision, including any silhouette or thin-feature errors",
+      "Insufficient coordinate precision stops refinement before an imbalanced or collapsed midpoint split",
+      "A small material island can evade finite vertex, midpoint and centroid probes",
+      "Material labels remain one per final triangle; unresolved seams retain finite tessellation error",
+      "Native material sampling determines all labels, including Boolean cuts, overrides and first-child ties"
+    ]
+  },
+  "mesh_seconds": 7.7958,
+  "backend": "Blender Cycles",
+  "blender_version": "4.3.2",
+  "device": "CPU",
+  "denoiser": "disabled",
+  "smooth_normal_policy": "Original Blender smooth vertex normals interpolated through conforming midpoint splits",
+  "denoise_fallback_reason": "This Blender build has no OpenImageDenoise support; rendered without denoising",
+  "denoising_use_gpu": false,
+  "render_seconds": 8.2942,
+  "blender_total_seconds": 8.9334,
+  "normalized_render_scale": 2.485402282742313,
+  "normalized_render_origin": [
+    4.470348358154297e-08,
+    0.2167255640029908,
+    1.6499436736106872
+  ],
+  "original_bounds": [
+    [
+      -1.723722368478775,
+      -1.7950212001800536,
+      0.020000004768371576
+    ],
+    [
+      1.7237224578857422,
+      2.2284723281860352,
+      3.279887342453003
+    ]
+  ],
+  "camera_position": [
+    19.386137008666992,
+    -13.711282730102539,
+    7.083536624908447
+  ],
+  "camera_world": {
+    "position": [
+      7.8,
+      -5.3,
+      4.5
+    ],
+    "target": [
+      0.0,
+      0.3,
+      1.45
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "fov_y_degrees": 25.0,
+    "projection": "perspective"
+  },
+  "camera_sensor_fit": "VERTICAL",
+  "material_assignment": "Scene field winner at each triangle centroid; one material per face",
+  "material_color_space": "Scene colors are sRGB; converted to linear light for Cycles",
+  "geometry_method": "CPU sampled implicit field; marching cubes",
+  "seed": 1729,
+  "total_seconds": 18.6065,
+  "log_file": "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/general-modeling/instrument/before.log",
+  "output_bytes": 793219
+}

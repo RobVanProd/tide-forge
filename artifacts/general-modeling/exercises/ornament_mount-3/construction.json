@@ -1,0 +1,103 @@
+{
+  "expected_revision": "f98bbd9a5fca70f407b185cfb8a202a15cd526f4cce4807b7378d7c878757260",
+  "operations": [
+    {
+      "op": "add_part",
+      "id": "piece_282f23",
+      "node": {
+        "type": "union",
+        "center": [
+          0.20084109114564774,
+          0.37065138176082235,
+          0.2585593377680838
+        ],
+        "children": [
+          {
+            "type": "cylinder",
+            "radius": 0.25391074283843873,
+            "height": 0.12,
+            "rotation": [
+              90,
+              0,
+              0
+            ],
+            "center": [
+              0,
+              0,
+              0.06
+            ],
+            "material": 1
+          },
+          {
+            "type": "ellipsoid",
+            "radii": [
+              0.22851966855459485,
+              0.1777375199869071,
+              0.5594107132797167
+            ],
+            "center": [
+              0,
+              0,
+              0.6594107132797167
+            ],
+            "material": 3
+          },
+          {
+            "type": "torus",
+            "major_radius": 0.3808661142576581,
+            "minor_radius": 0.065,
+            "center": [
+              0,
+              0,
+              0.661121752057847
+            ],
+            "material": 2
+          }
+        ]
+      },
+      "role": "placed_component"
+    }
+  ],
+  "add_features": [
+    {
+      "id": "anchor_c958dd_datum",
+      "part": "anchor_c958dd",
+      "type": "box_face",
+      "axis": "z",
+      "side": 1
+    },
+    {
+      "id": "piece_282f23_datum",
+      "part": "piece_282f23",
+      "type": "declared",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "direction_kind": "normal"
+    }
+  ],
+  "add_constraints": [
+    {
+      "id": "connection_position",
+      "type": "coincident",
+      "a": "anchor_c958dd_datum",
+      "b": "piece_282f23_datum",
+      "tolerance": 1e-06
+    },
+    {
+      "id": "mount_direction",
+      "type": "aligned",
+      "a": "anchor_c958dd_datum",
+      "b": "piece_282f23_datum",
+      "mode": "opposed",
+      "angle_tolerance_degrees": 0.01
+    }
+  ]
+}

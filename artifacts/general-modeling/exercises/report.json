@@ -1,0 +1,415 @@
+{
+  "status": "pass",
+  "scope": "Scripted construction and measurement-driven translation exercises",
+  "is_llm_success_rate": false,
+  "complete_design_proof": false,
+  "cases": [
+    {
+      "family": "round_connection",
+      "seed": 521901,
+      "variant": 0,
+      "directory": "round_connection-0",
+      "scope": "Derived cylinder ends, circular section radii and axial alignment; solid blanks, not a fluid connection",
+      "before": {
+        "total": 4,
+        "pass": 2,
+        "fail": 2,
+        "unknown": 0
+      },
+      "after": {
+        "total": 4,
+        "pass": 4,
+        "fail": 0,
+        "unknown": 0
+      },
+      "repair_derived_from": "public feedback candidate only",
+      "unrelated_geometry_and_intent_preserved": true,
+      "stale_revision_rejected": true,
+      "before_revision": "6c36b191080714419a98680bc84e06a6dff800d05d3ddec0e9c6e8c32094d3c6",
+      "after_revision": "ff28544b102532dc7aa3a03706790d6f215dcb0abe9fc6fa953d2ec535c7328f",
+      "files_sha256": {
+        "seed.json": "5759fdced2de4f1be225dac3650c5f7db5cb83da01572a872b97fe8ee2c57d11",
+        "construction.json": "20d314931dfecc559c0ec8705416c1b7ac3811adac01fd8380e30968067094a0",
+        "before.json": "dae2ff3a42b580f49da15ce6f6797fc74c4f7bb3a82448a145d51a053a26e670",
+        "before-feedback.json": "9219ed91331d7a322b554653e5b6ba629f22ab5be28dc2371e0077ab97f159ac",
+        "repair.json": "2652ae9746bc3b45a2dfb06341637b71d41be84cfe43139501f486b5d510a772",
+        "after.json": "88d20d252dce979e2d8ea0ed4cffd38980e37f20c17f7d1a7bd5d95afd020080",
+        "after-feedback.json": "60ac732f2e0feef0391e11d0a17911974a785ca7802dd50ada980f7bd73c4405"
+      }
+    },
+    {
+      "family": "round_connection",
+      "seed": 521902,
+      "variant": 1,
+      "directory": "round_connection-1",
+      "scope": "Derived cylinder ends, circular section radii and axial alignment; solid blanks, not a fluid connection",
+      "before": {
+        "total": 4,
+        "pass": 2,
+        "fail": 2,
+        "unknown": 0
+      },
+      "after": {
+        "total": 4,
+        "pass": 4,
+        "fail": 0,
+        "unknown": 0
+      },
+      "repair_derived_from": "public feedback candidate only",
+      "unrelated_geometry_and_intent_preserved": true,
+      "stale_revision_rejected": true,
+      "before_revision": "08123a507580ab418238a1551ba81f67be6fc182983932209fb085272bfcb0e0",
+      "after_revision": "7d0d3a6ec25b3c855c5b2be57a0dd1e465fdabc9e0b4357bdca7f411c94cb8f2",
+      "files_sha256": {
+        "seed.json": "e73e108cb24751980f9be4cae0fcfbaa1a6b54f10b36f838bee06d5aef343a37",
+        "construction.json": "01cc3ea5873d07e050debbc301d4e9d4d66fb0d4ca6ce2227a7ed5d40cb0f439",
+        "before.json": "46fd1b0ddfa4364d1b60714c24bb38d27e35abd63ae04b202566e363f09b7296",
+        "before-feedback.json": "68f2596aaa08c0e3f9a0fdb5992da3915388db13e6a11cedecd50f679fa12483",
+        "repair.json": "0e1ba0be91c7ae1f92b4c4b1216fe0437900940446ae9a1123184be0a1bf7c76",
+        "after.json": "5796eed449d528e19e6f8151d503c9dce20f24988844ebf33c7424a23ffd4c4f",
+        "after-feedback.json": "862b1c8e4fb1ee526310f350097ab89e10ce6deab876f9235495af3eae4856be"
+      }
+    },
+    {
+      "family": "round_connection",
+      "seed": 521903,
+      "variant": 2,
+      "directory": "round_connection-2",
+      "scope": "Derived cylinder ends, circular section radii and axial alignment; solid blanks, not a fluid connection",
+      "before": {
+        "total": 4,
+        "pass": 2,
+        "fail": 2,
+        "unknown": 0
+      },
+      "after": {
+        "total": 4,
+        "pass": 4,
+        "fail": 0,
+        "unknown": 0
+      },
+      "repair_derived_from": "public feedback candidate only",
+      "unrelated_geometry_and_intent_preserved": true,
+      "stale_revision_rejected": true,
+      "before_revision": "682318cb1f88ed04fa89d73ceaa2789234374d6f2344ffe230488afe9c6c4291",
+      "after_revision": "42d59ec63308917d309b72b198ad9bfb99e2025f9d378a08e21d7b9c7fed5e86",
+      "files_sha256": {
+        "seed.json": "3f00ce22b375b617d60b34f0e003b9b6c66618661ca77d1dfbd197ad3f5c636e",
+        "construction.json": "e5759166dda08e63aaba0ddddcd6c878058656124a20da1f9d7d34bba0859aab",
+        "before.json": "d2e219ba45b6180fbab24203da08fd494e78bf1a11e8120f90c6474ed55317b8",
+        "before-feedback.json": "b673b7aab5c46b272ca4353ac20311b352112d46e64d32dccf9d321cb1096dbf",
+        "repair.json": "fd5cab4b3041f91930d2379cc083338ecb48a553aeb3a837d7e37e60c9f0179a",
+        "after.json": "275938a4b2a656513b5b041f095c3a3397c6d3bfd4976ca740ab60a526dc2c7a",
+        "after-feedback.json": "c3e708f42e26568ccaabcd0070aa14cacf734df8702ce4e92791b45c2b80018c"
+      }
+    },
+    {
+      "family": "round_connection",
+      "seed": 521904,
+      "variant": 3,
+      "directory": "round_connection-3",
+      "scope": "Derived cylinder ends, circular section radii and axial alignment; solid blanks, not a fluid connection",
+      "before": {
+        "total": 4,
+        "pass": 2,
+        "fail": 2,
+        "unknown": 0
+      },
+      "after": {
+        "total": 4,
+        "pass": 4,
+        "fail": 0,
+        "unknown": 0
+      },
+      "repair_derived_from": "public feedback candidate only",
+      "unrelated_geometry_and_intent_preserved": true,
+      "stale_revision_rejected": true,
+      "before_revision": "377faff721ad95109e119ed9063f0c1a21e00c139e8c47d0a4a8a45c4c0a20b8",
+      "after_revision": "9d6cbd4961f9cad47a6f70d38e2a2078d75568a8fcfca9ebb37ba5ccb2f2180b",
+      "files_sha256": {
+        "seed.json": "b9910e103bf71b1ea8af967acc6ff4844554474d4ffb799fa47f189d067515ce",
+        "construction.json": "84cf00f535c1fed4ee3b36a575627e0d768b27985b67f3abe0027c741e356ece",
+        "before.json": "82a6273416e036d2b406eb16a35a67e147b3f02922121c6c502e33e14c129740",
+        "before-feedback.json": "2987229698e6a7883d6067dead19969190843063dfac73d40c3587462980c677",
+        "repair.json": "296383d1528cfb398d8664e4672c57fd5c48fa264d8148b47074375071b3a06b",
+        "after.json": "5223b13041d6bf5a8fe35cb4129bd01b8eb822ab32a0a82d7e765c6507494df4",
+        "after-feedback.json": "1f146db09625e3dad718b177e88b6a9fe2e5480d473c2beb7b908e6d11089ce7"
+      }
+    },
+    {
+      "family": "shaft_hub",
+      "seed": 522001,
+      "variant": 0,
+      "directory": "shaft_hub-0",
+      "scope": "Derived shaft axis and explicitly declared CSG hub datum; relation pass does not certify bore fit or engagement",
+      "before": {
+        "total": 2,
+        "pass": 0,
+        "fail": 2,
+        "unknown": 0
+      },
+      "after": {
+        "total": 2,
+        "pass": 2,
+        "fail": 0,
+        "unknown": 0
+      },
+      "repair_derived_from": "public feedback candidate only",
+      "unrelated_geometry_and_intent_preserved": true,
+      "stale_revision_rejected": true,
+      "before_revision": "fcdddf9e09a071be9d87c12f958925ef70354e49c61b57c0763ccdcc261411aa",
+      "after_revision": "c8769c96bb7754a972f71f8548b3ae2aab072c71e1fd346751bfb8086448be5e",
+      "files_sha256": {
+        "seed.json": "33e035e1c42db59e83292f6396c0bc0143f4a275f638dd04b68da4769cbba91c",
+        "construction.json": "80ce84a218f540b57a2008b7803503f138da7988789238bbcba2342a77837352",
+        "before.json": "42143e01471f83cbf246c7a248f6fde92c0d0465e351de0df78e001c70e865e1",
+        "before-feedback.json": "5144a44b4a42008d01a4a5962763645d2ef1a1893698352f8756e6147d19b67f",
+        "repair.json": "79c0b84ac6c668a885c03046766b2f5ac0d6c70af7e59b22217bae56b0644716",
+        "after.json": "d7742ee7525001a9af1dabe27cab7e997f9c9acbf3ca21d0d68d274447cb4443",
+        "after-feedback.json": "b68ce89c23bd860baa2008bd118a6d6f8d4ca34ddb610d0808a0075e4f264639"
+      }
+    },
+    {
+      "family": "shaft_hub",
+      "seed": 522002,
+      "variant": 1,
+      "directory": "shaft_hub-1",
+      "scope": "Derived shaft axis and explicitly declared CSG hub datum; relation pass does not certify bore fit or engagement",
+      "before": {
+        "total": 2,
+        "pass": 0,
+        "fail": 2,
+        "unknown": 0
+      },
+      "after": {
+        "total": 2,
+        "pass": 2,
+        "fail": 0,
+        "unknown": 0
+      },
+      "repair_derived_from": "public feedback candidate only",
+      "unrelated_geometry_and_intent_preserved": true,
+      "stale_revision_rejected": true,
+      "before_revision": "126d57a9d4697770a810c6e271ea5e4aa005c69bea67d45aaa51e2d8e8ab9cc8",
+      "after_revision": "4537d4f421faedbdd9a6fc1b050b8c6a3a9327e8ffe72e745941dc383702941a",
+      "files_sha256": {
+        "seed.json": "a3e7cc6c1dc748e1d145e3c65aebbdb73f579cfc817f115afca1bc6f6f9b3212",
+        "construction.json": "471c1b09fadba713a896434fe7ca4ef8ca0d63ef0aadbdd0045aa4c10863d3dd",
+        "before.json": "8aa9a663cb4c75d398f0ec529f5ec1e9569f153df440b92a284b9c58d82c6c8d",
+        "before-feedback.json": "622c1cec59768b6f2042ae50dc97d45af9aeaaeb42534b80f24d6de93e65c056",
+        "repair.json": "a1702f93baf469dfa748ed2906468bea95de555af7858c05a0e16029e0eac970",
+        "after.json": "f038acf19a58cf5394fb63ed1842edb89dd59f87992aba02b71f0e4a749a8e8a",
+        "after-feedback.json": "9f4cef7f61b95d13a8ad9b9e0bf8c1276f423be7def286b7c58e64508c1d7b52"
+      }
+    },
+    {
+      "family": "shaft_hub",
+      "seed": 522003,
+      "variant": 2,
+      "directory": "shaft_hub-2",
+      "scope": "Derived shaft axis and explicitly declared CSG hub datum; relation pass does not certify bore fit or engagement",
+      "before": {
+        "total": 2,
+        "pass": 0,
+        "fail": 2,
+        "unknown": 0
+      },
+      "after": {
+        "total": 2,
+        "pass": 2,
+        "fail": 0,
+        "unknown": 0
+      },
+      "repair_derived_from": "public feedback candidate only",
+      "unrelated_geometry_and_intent_preserved": true,
+      "stale_revision_rejected": true,
+      "before_revision": "26ef0ab7e794077e03056a02feb7b83f28a8dbc6a9f6c509acc90e9a673b0af2",
+      "after_revision": "4694cc49198ca4df1ff3b8f6a319f2f6494c62c10704b257affd8eaa01fad59a",
+      "files_sha256": {
+        "seed.json": "bb4675c7911095f65d0c26ccf6b47d2379b7f25b85dc190866785360194facf9",
+        "construction.json": "affe2a1daa3eb6cb37f6a34bdc9621048da9f28c8d5996fefd88ba88074c2ffe",
+        "before.json": "2447e759879f5ad52343c4e5b89c1e9fd76d394b8ca6eb2a23ef316ab2287428",
+        "before-feedback.json": "ebb9c30c00cbcee2447baa139d19283b6fd5dcdc60d77f30a54402f54ca1c994",
+        "repair.json": "2d89795562b965c398c334e22f13884a9b93c63f6bdf2a0b2f36bbce0763c082",
+        "after.json": "56c82cf7f7237b75a15778148b2f0b9e200d86a2ffe504be0627dee67b907740",
+        "after-feedback.json": "c6d15e5cc1459198b00934f5f7787cdb3a278ed0acbbd622e66e961ac5c1f94c"
+      }
+    },
+    {
+      "family": "shaft_hub",
+      "seed": 522004,
+      "variant": 3,
+      "directory": "shaft_hub-3",
+      "scope": "Derived shaft axis and explicitly declared CSG hub datum; relation pass does not certify bore fit or engagement",
+      "before": {
+        "total": 2,
+        "pass": 0,
+        "fail": 2,
+        "unknown": 0
+      },
+      "after": {
+        "total": 2,
+        "pass": 2,
+        "fail": 0,
+        "unknown": 0
+      },
+      "repair_derived_from": "public feedback candidate only",
+      "unrelated_geometry_and_intent_preserved": true,
+      "stale_revision_rejected": true,
+      "before_revision": "67b052f5a472b49721c35e1b4638accc284403107701f50b26e712e04dc5994a",
+      "after_revision": "a6bfd3f48e7133f63dbd0a4c9dbc0462efe38d915095bb5d2e67e67b925c5af7",
+      "files_sha256": {
+        "seed.json": "908e394567992cb525845d8a3dff37db267d2044ac6d865b201cc1f7a1556fcb",
+        "construction.json": "af53d4cd5b2d6288abd4ba5d25d3e494799d0757bd61c3343f9bc246fe25dd29",
+        "before.json": "58e506cd866c5f15a79cef9298c62b9ec28813d77971f1f03878ec35fe8b73e9",
+        "before-feedback.json": "b73104a3ae0d2c1eb0476bf0f03c5be2b3718ab399c716095942d4096c09521b",
+        "repair.json": "da9c9e5949f8be93789b55c6357ff95610631fb63504a5c7a9d20ffa1ee43373",
+        "after.json": "89460e3804b92345f10241a659163aa00e680f2823987c5f794af5964ae3c945",
+        "after-feedback.json": "befdbea80f3f79c932bf723f80511570165817db099d6bb21be27da40e595fdc"
+      }
+    },
+    {
+      "family": "ornament_mount",
+      "seed": 522101,
+      "variant": 0,
+      "directory": "ornament_mount-0",
+      "scope": "Derived plinth face and declared composite mounting datum; no structural support or full footprint proof",
+      "before": {
+        "total": 2,
+        "pass": 1,
+        "fail": 1,
+        "unknown": 0
+      },
+      "after": {
+        "total": 2,
+        "pass": 2,
+        "fail": 0,
+        "unknown": 0
+      },
+      "repair_derived_from": "public feedback candidate only",
+      "unrelated_geometry_and_intent_preserved": true,
+      "stale_revision_rejected": true,
+      "before_revision": "7c38fd792c6580bd3227e2ed63dc5d7fd2f7d6c7aca19e16d7ebde70f73ccdd6",
+      "after_revision": "67de14e71a2696d9606b22e069e23b9136a22f43ad69ea53e3398ab8d4976d25",
+      "files_sha256": {
+        "seed.json": "cff11810495ddbce5a02b3df8dfff92a26b1de493384c8610edfd758bd8634d1",
+        "construction.json": "628ec3faea38b2d5923c4c30921962c20a7d7fce46637b268ab38c771bdf0fe0",
+        "before.json": "9fa590ad0ce447e235a462473d4216047795b89bad2f4af98b3e32182ef170fa",
+        "before-feedback.json": "8333f55516cfaf7d826a79709984efa458df37123ee1024d485bd4b7f968a0ae",
+        "repair.json": "54b45adc43fcf633825c56a6eaa1c193383e6005829f6b6eba2ab101b2f9fe00",
+        "after.json": "b2cf74759dcad5e431706ca2455cc116422991fba9ffe0b3553963700bb0b1ee",
+        "after-feedback.json": "d66a750c43a4ae3cd657d922ecc6f2f796e3a43fbb831ffd0a12f220fc7423a7"
+      }
+    },
+    {
+      "family": "ornament_mount",
+      "seed": 522102,
+      "variant": 1,
+      "directory": "ornament_mount-1",
+      "scope": "Derived plinth face and declared composite mounting datum; no structural support or full footprint proof",
+      "before": {
+        "total": 2,
+        "pass": 1,
+        "fail": 1,
+        "unknown": 0
+      },
+      "after": {
+        "total": 2,
+        "pass": 2,
+        "fail": 0,
+        "unknown": 0
+      },
+      "repair_derived_from": "public feedback candidate only",
+      "unrelated_geometry_and_intent_preserved": true,
+      "stale_revision_rejected": true,
+      "before_revision": "4713a0bf45474f6389ed32b77285100e920e485340e4e4a1ab97f4f7274b2473",
+      "after_revision": "e72e9c3beba076bbf41d6fe1fd72e78ceedd84c2b3c965bd57eaae2f678b422a",
+      "files_sha256": {
+        "seed.json": "7b7242922a5f2328bf01fafedbf728ce842d5cd6c931afac33ddb007843c03bb",
+        "construction.json": "8f97bdc195c35e990ac78e6d448848518bbbdcf7f1b4cdd88c08ff1b3b42e7a0",
+        "before.json": "e7bc79ce987d9d25e37901521bc3ae5a939464d0070c051b45cff4abdbaeca8f",
+        "before-feedback.json": "cf71ec942a34b62575c016c0dbc73e56ccdf704c38f9d156ddd1e19bcee8d715",
+        "repair.json": "4e2b4755ff91965f64363dba2f30106c57136f67ef9ba034d7ce2c4d35b2ad11",
+        "after.json": "fac8e7a14c36682c49cc46c96d05a4a4faa567b19ef16d3b4b7be0a33d90b9c7",
+        "after-feedback.json": "8095c1642eec388da1b7167c90d40cebdacb81dc6a4a21bb42342b867ba3314b"
+      }
+    },
+    {
+      "family": "ornament_mount",
+      "seed": 522103,
+      "variant": 2,
+      "directory": "ornament_mount-2",
+      "scope": "Derived plinth face and declared composite mounting datum; no structural support or full footprint proof",
+      "before": {
+        "total": 2,
+        "pass": 1,
+        "fail": 1,
+        "unknown": 0
+      },
+      "after": {
+        "total": 2,
+        "pass": 2,
+        "fail": 0,
+        "unknown": 0
+      },
+      "repair_derived_from": "public feedback candidate only",
+      "unrelated_geometry_and_intent_preserved": true,
+      "stale_revision_rejected": true,
+      "before_revision": "688eded92c9796ae841b2ce6e0c22efdf49f3f367a7dcecf00d487681e3f89bd",
+      "after_revision": "106b78531e01430caf6d76196619ce1e8da71606e764a0b046cb780762285f62",
+      "files_sha256": {
+        "seed.json": "820b62efd15adad015ea79b8f9e6ec6fc1cf36d6c58440f5a09e7b10112e97e9",
+        "construction.json": "1b3b8e4db156bb15a805feb222864381f417a9e1e05cc59ad80078b343001b1d",
+        "before.json": "be2d9e6da7e6f79e0baa174360281b009d4a6034f031c23b9496b72e634f9939",
+        "before-feedback.json": "cdbdd412b92364f5311ac070e0ed43e0e4e8ca9401dce7c2307917c19b401f38",
+        "repair.json": "4fb2445954e0badfe6c4ef15090e473c339276302434dcc33efa3c0fb7da3d57",
+        "after.json": "38554361c6c74193690752a9802f8dd6f5a2ef997c74cec4c91ff31709dcf8ba",
+        "after-feedback.json": "2c810b408be02220ac7b8e5fd8564ec181d44ecb5bf8736673d3a7c17c8aed7c"
+      }
+    },
+    {
+      "family": "ornament_mount",
+      "seed": 522104,
+      "variant": 3,
+      "directory": "ornament_mount-3",
+      "scope": "Derived plinth face and declared composite mounting datum; no structural support or full footprint proof",
+      "before": {
+        "total": 2,
+        "pass": 1,
+        "fail": 1,
+        "unknown": 0
+      },
+      "after": {
+        "total": 2,
+        "pass": 2,
+        "fail": 0,
+        "unknown": 0
+      },
+      "repair_derived_from": "public feedback candidate only",
+      "unrelated_geometry_and_intent_preserved": true,
+      "stale_revision_rejected": true,
+      "before_revision": "b2fa02a1d530ae1aea2387e6ed923f66b92873c03dd4a0f851ad4794d4c44b59",
+      "after_revision": "7c3e70d573427ee5e0ef62cfaa7787f1fa14b79cf5ad093da33c405377584324",
+      "files_sha256": {
+        "seed.json": "dc482a6b1738d34a561f94b3988683385d170d3e8b53dfaa97a9c1810f916c2d",
+        "construction.json": "ccaeb0100a6c00e2129aa4c7dd3e18a701af0c60e3bb3f74c3833d875310b3fc",
+        "before.json": "4d35f27d250eb966506d0a60ddfd7127d1541b1cd0a9f0aa1c590c39c82c6798",
+        "before-feedback.json": "8d8c17dfd154182ee7c7205cbce04ddb0d45fc166e93d3044e9fc2907aaa45c9",
+        "repair.json": "b8d042a0868d01bd07e45e1c74670e091a8bc03c99ad2dd949989a9bf145ed90",
+        "after.json": "654c2d7d7fddbe0a51ab2a406c439c30dc43b241aac5d3e1b82cb3b5b939e85e",
+        "after-feedback.json": "62805cc6e0b78feaabb36fa7ab43e013d121cb1a6f1da7d2fe1e9e20773944b8"
+      }
+    }
+  ],
+  "case_count": 12,
+  "families": [
+    "round_connection",
+    "shaft_hub",
+    "ornament_mount"
+  ],
+  "limitations": [
+    "Only declared feature relations are gated; no general collision, support or bore-fit certificate",
+    "Declared datums on CSG are intent; primitive parameters are derived only for supported bindings",
+    "These cases exercise translation repair; rotations and dimensions have separate unit regressions"
+  ]
+}

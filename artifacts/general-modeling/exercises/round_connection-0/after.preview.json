@@ -1,0 +1,32 @@
+{
+  "api_version": 1,
+  "revision": "ff28544b102532dc7aa3a03706790d6f215dcb0abe9fc6fa953d2ec535c7328f",
+  "renderer": "NumPy CPU ray marcher",
+  "gpu": false,
+  "milliseconds": 211,
+  "hits": 4260,
+  "rays": 97200,
+  "steps": 92,
+  "width": 360,
+  "height": 270,
+  "unresolved_rays": 0,
+  "camera": {
+    "position": [
+      3.6,
+      -5.0,
+      3.0
+    ],
+    "target": [
+      0.0,
+      0.15,
+      0.4
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "fov_y_degrees": 36.0,
+    "projection": "perspective"
+  }
+}
