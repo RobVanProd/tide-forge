@@ -81,15 +81,17 @@ def main(argv=None):
     camera = preview.add_mutually_exclusive_group()
     camera.add_argument("--view", choices=("front", "right", "top", "iso"))
     camera.add_argument("--camera-json", help="Path to a JSON file containing the explicit world camera")
-    diagnose = sub.add_parser("diagnose", help="Save exact part/depth/normal buffers, display PNGs and a frame for picking")
+    diagnose = sub.add_parser("diagnose", help="Save analytic or sampled-mesh diagnostics and a bound frame for picking")
     diagnose.add_argument("scene")
     diagnose.add_argument("--output-prefix", required=True, help="Prefix for .parts.png, .depth.png, .normals.png, .status.png, .buffers.npz and .diagnostics.json")
     diagnose.add_argument("--width", type=int, default=320)
     diagnose.add_argument("--height", type=int, default=240)
+    diagnose.add_argument("--backend", choices=("analytic", "mesh"), default="analytic")
+    diagnose.add_argument("--mesh-resolution", type=int, default=64, help="Mesh longest-axis grid points (16–128); sampled surface only")
     camera = diagnose.add_mutually_exclusive_group()
     camera.add_argument("--view", choices=("front", "right", "top", "iso"))
     camera.add_argument("--camera-json", help="Path to the explicit world camera object")
-    pick = sub.add_parser("pick", help="Resolve a pixel from a saved diagnostic frame to an exact part")
+    pick = sub.add_parser("pick", help="Resolve a pixel within its saved analytic or sampled-mesh diagnostic frame")
     pick.add_argument("scene")
     pick.add_argument("--frame", required=True, help="Diagnostics metadata JSON or its standalone frame object")
     pick.add_argument("--pixel", type=int, nargs=2, metavar=("X", "Y"), required=True)
@@ -156,7 +158,8 @@ def main(argv=None):
                     raise SceneError("Diagnostic outputs must not overwrite scene or camera inputs")
                 camera_value = load_json(args.camera_json) if args.camera_json else None
                 buffers, result = diagnostics_document(scene, camera=camera_value, view=args.view,
-                                                        width=args.width, height=args.height)
+                                                        width=args.width, height=args.height,
+                                                        backend=args.backend, mesh_resolution=args.mesh_resolution)
                 contents = {channel: diagnostic_png(buffers, result, channel) for channel in CHANNELS}
                 contents["buffers"] = buffers_npz(buffers)
                 result["files"] = {key: {"path": path.name, "sha256": hashlib.sha256(contents[key]).hexdigest(),

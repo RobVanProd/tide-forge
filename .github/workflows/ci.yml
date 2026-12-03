@@ -35,6 +35,10 @@ jobs:
         run: python scripts/modeling_benchmark.py --variants 2 --no-previews --output artifacts/ci-modeling
       - name: Construct and repair the native desk instrument
         run: python scripts/build_feedback_instrument.py --output artifacts/ci-instrument --example-output artifacts/ci-instrument/example.json
+      - name: Build and inspect profile, revolve and sweep studies
+        run: |
+          python scripts/build_profile_studies.py --output artifacts/ci-profiles --examples artifacts/ci-profiles/examples
+          python scripts/inspect_profile_studies.py --studies artifacts/ci-profiles
       - uses: actions/upload-artifact@v4
         with:
           name: agent-placement-evidence
@@ -44,4 +48,5 @@ jobs:
             artifacts/ci-pixel-repair-trial.json
             artifacts/ci-modeling
             artifacts/ci-instrument
+            artifacts/ci-profiles
           retention-days: 14

@@ -71,7 +71,7 @@ def presets():
         {'type':'array','count':[3,3,3],'step':[1.8,1.8,1.8],
          'centered':True,'child':{'type':'sphere','radius':1.12,'material':1}},
     ]}
-    return [{'id':key,'title':title,'subtitle':sub,
+    studies = [{'id':key,'title':title,'subtitle':sub,
              'scene':{'version':1,'bounds':[[-4,-4,-4],[4,4,4]],
                       'materials':MATERIALS,'root':root}}
             for key,title,sub,root in [
@@ -79,6 +79,13 @@ def presets():
                 ('bloom','Soft union','Blended forms with editable radii.',bloom),
                 ('orbit','Orbital assembly','Nested rings and a hollow core.',orbit),
                 ('lattice','Lattice crop','An array clipped by a sphere.',lattice)]]
+    for key, title, subtitle in (
+            ('vase', 'Glass vase', 'A revolved wall profile with an open mouth.'),
+            ('handle', 'Swept handle', 'A circular section along a three-dimensional path.'),
+            ('bracket', 'Profile bracket', 'An extruded section with mounting holes.')):
+        studies.append({'id': key, 'title': title, 'subtitle': subtitle,
+                        'scene': json.loads((HERE / 'examples' / f'profile_{key}.json').read_text(encoding='utf-8'))})
+    return studies
 
 
 def validate_budget(data):

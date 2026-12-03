@@ -29,6 +29,26 @@ datum is not proof of solid contact, support, bore fit or full-scene clearance.
 Dimension edits must recalculate supported primitive features. Keep circular
 section checks unknown under unsupported elliptic/sheared transformations.
 
+Profiles use explicit polygon coordinates: extrusions are X/Z sections centered
+along local Y, and full revolves use radius/Y about that same axis. Sweeps are
+constant-radius capsule unions along a 3D polyline. Keep local operator
+measurements separate from transformed/Boolean solid measurements. Do not call
+a declared profile datum a geometry-derived cylinder feature.
+
+Use backend="mesh" for curved diagnostics and retain its version-2 frame,
+resolution and mesh digest. Intersect the complete root before attributing a
+named part. Numeric ties and uncertain ownership stay ambiguous/unknown. Glass
+is opaque in these diagnostic images; never pass a refracted beauty pixel as
+though it belonged to the sampled diagnostic surface. Keep the analytic box
+backend's separate scope and compatibility intact.
+
+When changing profiles, sweeps or curved picking, run the profile study builder
+and pixel replay. Real Blender mesh parity is scoped to resolved triangle hits;
+unverified ambiguous pixels keep its overall status unknown. When changing
+glass rendering, run check_glass_transmission.py and preserve its reopened
+shader-socket evidence and controlled IOR comparison. Cavity shells must retain
+inward-to-void winding; independent outward repair per shell adds void volume.
+
 `python scripts/modeling_benchmark.py` exercises public construction and measured
 translation repairs across three non-stair assembly families. It is a scripted
 engineering exercise, not a model success-rate benchmark. The actual rotor joint
