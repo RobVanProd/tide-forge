@@ -62,7 +62,7 @@ class Session:
             self.initialized = True
             result = {"protocolVersion": PROTOCOL_VERSION, "capabilities": {"tools": {"listChanged": False}},
                       "serverInfo": {"name": "tide-forge", "version": __version__},
-                      "instructions": "Inspect first. Declare assembly intent. Unknown checks are not passes. Edits return copies and require the inspected revision. Use tide_diagnostics and its saved frame with tide_pick to identify visible native parts; refresh diagnostics after edits. Use the same camera for before/after previews."}
+                      "instructions": "Inspect first. Use tide_construct to append named geometry and new modeling intent; use tide_feedback for measured errors and guarded candidates. Declare assembly intent. Unknown checks are not passes. Edits return copies and require the inspected revision. Use tide_diagnostics and its saved frame with tide_pick to identify visible native parts; refresh diagnostics after edits. Use the same camera for before/after previews."}
         elif not self.ready:
             return _error(request_id, -32002, "Initialize and send notifications/initialized before using tools")
         elif method == "tools/list":

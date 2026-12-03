@@ -27,6 +27,7 @@ import numpy as np
 
 from forge_core import Scene, SceneError
 from forge_core.camera import VIEWS, fit_camera, resolve_camera
+from forge_core.material_mesh import refine_material_mesh
 
 
 def bounded_integer(low, high):
@@ -49,6 +50,8 @@ def main(argv=None):
     parser.add_argument("--height", type=bounded_integer(64, 8192), help="Defaults to two thirds of width")
     parser.add_argument("--samples", type=bounded_integer(1, 4096), default=64)
     parser.add_argument("--resolution", type=bounded_integer(16, 512), default=96, help="Longest-axis mesh grid resolution")
+    parser.add_argument("--material-refinement", type=bounded_integer(0, 6), default=3,
+                        help="Conforming material-boundary subdivision levels (0 keeps legacy centroid labels; default 3)")
     parser.add_argument("--threads", type=bounded_integer(1, 256), default=max(1, min(32, os.cpu_count() or 1)))
     parser.add_argument("--blender", default="blender", help="Blender executable name or absolute path")
     parser.add_argument("--timeout", type=bounded_integer(10, 86400), default=3600, help="Maximum Blender subprocess seconds")
@@ -105,6 +108,16 @@ def main(argv=None):
         for first in range(0, len(centroids), 200_000):
             last = min(first + 200_000, len(centroids))
             _, face_material[first:last] = scene.sample_with_material(centroids[first:last])
+        refined = refine_material_mesh(scene, mesh.vertices, mesh.faces, face_material,
+                                       max_levels=args.material_refinement)
+        if len(refined.normal_parents):
+            import trimesh
+            refined_mesh = trimesh.Trimesh(vertices=refined.vertices, faces=refined.faces, process=False)
+            watertight = bool(refined_mesh.is_watertight)
+            if mesh.is_watertight and not watertight:
+                raise SceneError("Material refinement changed a watertight mesh's topology")
+        else:
+            watertight = bool(mesh.is_watertight)
         output.parent.mkdir(parents=True, exist_ok=True)
         if args.save_blend:
             args.save_blend = args.save_blend.expanduser().resolve()
@@ -128,21 +141,28 @@ def main(argv=None):
             "source_sha256": hashlib.sha256(scene_path.read_bytes()).hexdigest(),
             "node_count": scene.node_count,
             "primitive_work": scene.primitive_work,
-            "vertices": len(mesh.vertices),
-            "triangles": len(mesh.faces),
-            "watertight": bool(mesh.is_watertight),
+            "vertices": len(refined.vertices),
+            "triangles": len(refined.faces),
+            "watertight": watertight,
+            "base_vertex_count": refined.base_vertex_count,
+            "material_refinement": refined.report,
             "mesh_seconds": round(mesh_seconds, 4),
         }
         with tempfile.TemporaryDirectory(prefix="tide-forge-render-") as temp:
             temp = Path(temp)
             # Preserve world-coordinate precision until Blender normalizes the
             # object for lighting; float32 here can erase small distant models.
-            np.savez_compressed(temp / "geometry.npz", vertices=np.asarray(mesh.vertices, dtype=np.float64), faces=np.asarray(mesh.faces, dtype=np.int32), face_material=face_material)
+            geometry = {"vertices": refined.vertices, "faces": refined.faces.astype(np.int32),
+                        "face_material": refined.face_material}
+            if len(refined.normal_parents):
+                geometry["base_faces"] = refined.base_faces.astype(np.int32)
+                geometry["normal_parents"] = refined.normal_parents.astype(np.int32)
+            np.savez_compressed(temp / "geometry.npz", **geometry)
             config["geometry"] = str(temp / "geometry.npz")
             (temp / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
             script = Path(__file__).resolve().parent / "forge_core" / "cycles_scene.py"
             command = [executable, "--background", "--factory-startup", "--python-exit-code", "1", "--python", str(script), "--", str(temp / "config.json")]
-            print(f"Tide Forge: {len(mesh.faces):,} triangles; rendering {config['width']}×{config['height']} at {args.samples} samples on CPU", flush=True)
+            print(f"Tide Forge: {len(refined.faces):,} triangles ({len(mesh.faces):,} base); rendering {config['width']}×{config['height']} at {args.samples} samples on CPU", flush=True)
             with log_path.open("w", encoding="utf-8") as log:
                 result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, timeout=args.timeout, check=False)
             if result.returncode != 0:

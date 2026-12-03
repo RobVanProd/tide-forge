@@ -20,6 +20,14 @@ interactive preview, not a path-traced image or physical lighting simulation.
 - Render preview uses 320×240 pixels; Refine view uses 640×480 pixels.
 - Ctrl/Cmd+Enter applies JSON; Ctrl/Cmd+S saves the current applied scene.
 
+For scenes containing assembly, modeling or access metadata, local add,
+duplicate, remove and Boolean-kind controls are disabled with an explanation.
+Those operations could otherwise rebind existing part paths. Scalar editing,
+materials, JSON authoring and undo still work. Use the
+[construction API](docs/MODELING_FEEDBACK.md) to append named parts while
+preserving identity; the Studio does not yet expose that API through a visual
+construction panel.
+
 The view uses Z up. Core cylinders and tori use local Y as their axis; a
 90-degree X rotation makes them vertical. Bounds in the JSON define the
 preview/mesh volume and camera framing. Expand the bounds if edits extend
@@ -53,9 +61,10 @@ POST `/api/render` (PNG), and POST `/api/export` (OBJ). POST requests use JSON
 with a `scene` property. Render also accepts `camera: {yaw,pitch,zoom}`,
 `width`, `height` and `refined`; export accepts a `resolution` from 24 to 160.
 
-Version 0.3 also exposes GET `/api/tools` and POST `/api/inspect`,
-`/api/analyze`, `/api/probe`, `/api/edit`. The PNG renderer accepts explicit
-world cameras and `{view: "front"|"right"|"top"|"iso"}`. The new agent API is
+The agent service also exposes GET `/api/tools` and POST `/api/inspect`,
+`/api/analyze`, `/api/probe`, `/api/edit`, `/api/construct`, `/api/feedback`,
+`/api/diagnostics` and `/api/pick`. The PNG renderer accepts explicit
+world cameras and `{view: "front"|"right"|"top"|"iso"}`. The agent API is
 stateless and shares the same geometry with the editor. See
 [the agent contract](docs/AGENT_TOOLS.md) for request/response shapes, guarded
 transactions, declared part relationships and the separate stdio MCP server.

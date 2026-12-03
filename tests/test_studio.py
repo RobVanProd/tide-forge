@@ -55,7 +55,7 @@ class StudioHTTPTests(unittest.TestCase):
     def test_agent_schema_and_inspection(self):
         status,body,_=self.request('/api/tools')
         self.assertEqual(status,200)
-        self.assertEqual(len(json.loads(body)['tools']),7)
+        self.assertEqual(len(json.loads(body)['tools']),9)
         status,body,_=self.request('/api/inspect',{'scene':self.scene})
         self.assertEqual(status,200,body[:300])
         result=json.loads(body)
@@ -81,6 +81,25 @@ class StudioHTTPTests(unittest.TestCase):
         status,body,_=self.request('/api/analyze',{'scene':self.scene})
         self.assertEqual(status,200,body[:300])
         self.assertEqual(json.loads(body)['status'],'unconstrained')
+
+    def test_construct_feedback_and_invalid_metadata_validation(self):
+        from test_modeling_tools import joint
+        from forge_core.agent import scene_revision
+        scene=joint()
+        status,body,_=self.request('/api/feedback',{'scene':scene})
+        self.assertEqual(status,200,body[:300])
+        self.assertEqual(json.loads(body)['status'],'fail')
+        request={'expected_revision':scene_revision(scene),'operations':[
+            {'op':'duplicate_part','source_part':'fixed','id':'spare','delta':[1,0,0]}]}
+        status,body,_=self.request('/api/construct',{'scene':scene,'request':request})
+        self.assertEqual(status,200,body[:300])
+        built=json.loads(body)['scene']
+        self.assertEqual(len(built['assembly']['parts']),3)
+        status,body,_=self.request('/api/construct',{'scene':built,'request':request})
+        self.assertEqual(status,409,body[:300])
+        scene['modeling']['features'][0]['part']='missing'
+        status,body,_=self.request('/api/validate',{'scene':scene})
+        self.assertEqual(status,400,body[:300])
 
     def test_diagnostic_frame_pick_and_stale_conflict(self):
         scene={'version':1,'bounds':[[-2,-2,-2],[2,2,2]],

@@ -1,14 +1,14 @@
 # Tide Forge
 
-**Build editable geometry. Check placement. Render on the CPU.**
+**Build editable geometry. Describe its connections. Check the result.**
 
-[![The Tide Engine: a ceramic and copper mechanism with its corrected service-access assembly](artifacts/gallery/tide-engine-current.png)](artifacts/gallery/tide-engine-current.png)
+[![The Tide Engine: corrected service access, seated turbine housings and blade clearance](artifacts/general-modeling/showcase-after.png)](artifacts/general-modeling/showcase-after.png)
 
-*The current Tide Engine, including the corrected service access. Actual Blender Cycles CPU render, 192 samples, no denoising. [Render record](artifacts/gallery/tide-engine-current.json).*
+*The current Tide Engine, including corrected service access and turbine joints. Actual Blender Cycles CPU render, 192 samples, no denoising. [Render record](artifacts/general-modeling/showcase-after.json) · [Measured machinery repairs](artifacts/general-modeling/showcase-joints.json).*
 
 [![Geometry and agent tools](https://github.com/RobVanProd/tide-forge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RobVanProd/tide-forge/actions/workflows/ci.yml)
 
-[Quickstart](#quickstart) · [Studio guide](STUDIO.md) · [Agent API](docs/AGENT_TOOLS.md) · [Render guide](docs/SHOWCASE_BUILD.md) · [Roadmap](docs/FEATURES.md)
+[Quickstart](#quickstart) · [Modeling feedback](docs/MODELING_FEEDBACK.md) · [Studio guide](STUDIO.md) · [Agent API](docs/AGENT_TOOLS.md) · [Render guide](docs/SHOWCASE_BUILD.md) · [Roadmap](docs/FEATURES.md)
 
 Tide Forge is a local geometry studio for people and agents. Compose shapes, cuts, blends and repeated parts; inspect their placement; then export a mesh or make a CPU render. Native JSON keeps the editable model, intended relationships and repeatable cameras together.
 
@@ -18,8 +18,8 @@ Tide Forge is a local geometry studio for people and agents. Compose shapes, cut
 | --- | --- |
 | Model | Primitives, boolean operations, smooth unions, transforms, named references and arrays |
 | Edit | Local scene tree, parameter inspector, materials, full JSON and undo |
-| Control with an agent | Inspect, analyze, probe, diagnose, pick surfaces, make revision-guarded edits and preview through Python, CLI, HTTP or MCP |
-| Check geometry | Declared contact, separation, clearance, foot support, step dimensions and access routes, with evidence and explicit unknowns |
+| Control with an agent | Nine tools for construction, inspection, feedback, analysis, probing, guarded edits, pixel diagnostics/picking and previews through Python, CLI, HTTP or MCP |
+| Check geometry | Declared contact, separation, clearance, feature-point distance, alignment, coaxiality, equal circular radii and access routes, with evidence and explicit unknowns |
 | Render and export | NumPy CPU previews; OBJ, STL, PLY and GLB meshes; Blender Cycles CPU renders |
 
 The project is in active development. The [feature map](docs/FEATURES.md) separates working tools from planned work.
@@ -62,9 +62,50 @@ python -m forge_core pick examples/tide_access_repaired.json \
 python -m forge_core.mcp
 ```
 
-Use the feedback loop: **inspect → analyze → edit → recheck → render**. Address named parts and include the expected scene revision with each transaction. Recheck every declared relationship after an edit. The [agent guide](docs/AGENT_TOOLS.md) documents setup, contracts, evidence and failure states.
+Use the feedback loop: **construct → inspect → feedback → edit → recheck → render**. Address named parts and include the expected scene revision with each transaction. Recheck every declared relationship after an edit. The [agent guide](docs/AGENT_TOOLS.md) documents setup, contracts, evidence and failure states.
 
 [Visual diagnostics](docs/VISUAL_DIAGNOSTICS.md) connect image pixels to named box parts, with depth, normals and explicit unknowns. Inspect the pick status; a pixel can be background or ambiguous. Regenerate the frame after editing.
+
+## Modeling beyond stairs
+
+Version 0.5 adds append-only part construction and measured feature relationships.
+An agent can build with primitives and complete Boolean subtrees, attach named
+connection points or axes, and obtain a revision-guarded translation candidate
+from a failed relationship. The candidate must pass every declared spatial,
+access and modeling check before a guarded edit accepts it.
+
+The [modeling guide](docs/MODELING_FEEDBACK.md) explains the supported features,
+five relationship types, construction contract and limits. Geometry-derived
+features follow current dimensions and transforms. Authored datums on composite
+parts remain explicitly declared intent; they do not establish physical fit.
+
+The [varied exercise report](artifacts/general-modeling/exercises/report.json)
+records **12 construction-and-repair cases** across round connections, shafts
+with hollow hubs and mounted ornaments. A separate
+[13-part desk telescope](examples/feedback_instrument.json) uses the same public
+tools for a complete new model. These are reproducible exercises, not a general
+model success-rate estimate.
+
+[![Meridian desk telescope: a new native model built and repaired through the public tools](artifacts/general-modeling/instrument/after.png)](artifacts/general-modeling/instrument/after.png)
+
+*A new native model, rendered with Cycles CPU. The [construction and repair
+record](artifacts/general-modeling/instrument/report.json) retains the declared
+relationships and matched views. A separate renderer fix refines material
+boundaries on the unchanged sampled surface; the
+[earlier material rendering](artifacts/general-modeling/instrument/renderer-baseline.png)
+retains the same scene and camera for comparison.*
+
+The actual showcase also received measured repairs beyond its stairs: both
+casings now meet their flanges and rear rings, all 50 fastener heads meet their
+flange faces, and both blade assemblies have positive full-rotation clearance
+from their casings. The [joint audit](artifacts/general-modeling/showcase-joints.json)
+checks evaluated triangles; the [saved-scene access audit](artifacts/general-modeling/showcase-joints-access.json)
+confirms the changed machinery preserves the declared route.
+
+```bash
+python scripts/modeling_benchmark.py
+python -m forge_core feedback examples/feedback_instrument.json
+```
 
 ## Geometry you can check
 
@@ -81,10 +122,11 @@ These checks establish specific geometric relationships. Contact does not prove 
 | Evidence | What it establishes |
 | --- | --- |
 | [Access design and reproduction](docs/SHOWCASE_ACCESS.md) · [report](artifacts/showcase-access/report.json) | The real showcase repair and its declared route targets |
-| [Actual-scene audit](docs/SHOWCASE_REVIEW.md) · [saved-scene results](artifacts/showcase-access/context-after.json) | Native box/mesh parity and declared route clearance in the audited scene |
+| [Actual-scene audit method](docs/SHOWCASE_REVIEW.md) · [current saved-scene results](artifacts/general-modeling/showcase-joints-access.json) | Native box/mesh parity and declared route clearance after the machinery repairs |
 | [Visual verification](docs/VISUAL_DIAGNOSTICS.md#recorded-mesh-comparison) | Matching resolved rays in two views, with boundary ambiguity and context limits retained |
 | [Pixel-to-repair trial](artifacts/pixel-repair-trial/rationale.md) · [independent replay](artifacts/visual-diagnostics/pixel-repair-replay.json) | A fresh agent identified and repaired the blocking part through the public tools |
-| [Automated checks](https://github.com/RobVanProd/tide-forge/actions/workflows/ci.yml) · [Completion verification](artifacts/visual-diagnostics/completion/verification.json) | 241 Python tests, 7 DOM tests, recorded repair replay, complete diagnostic bundles and fresh scoped Blender comparisons |
+| [Automated checks](https://github.com/RobVanProd/tide-forge/actions/workflows/ci.yml) · [Version 0.5 verification](artifacts/general-modeling/verification.json) | Software tests, varied construction/repair exercises, machinery audit and a new native model |
+| [Version 0.4 completion record](artifacts/visual-diagnostics/completion/verification.json) | Historical 241 Python tests, 7 DOM tests, recorded repair replay, diagnostic bundles and scoped Blender comparisons |
 
 ```bash
 python -W error -m unittest discover -s tests -v
@@ -102,6 +144,7 @@ python scripts/showcase_access_benchmark.py --blender blender
 | [Getting started](docs/GETTING_STARTED.md) | Installation, native scene format, exports and tests |
 | [Studio](STUDIO.md) | Editor controls and local workflow |
 | [Agent tools](docs/AGENT_TOOLS.md) | Python, CLI, HTTP and MCP contracts |
+| [Modeling feedback](docs/MODELING_FEEDBACK.md) | Construct named geometry, declare connections, measure errors and submit guarded repairs |
 | [Visual diagnostics](docs/VISUAL_DIAGNOSTICS.md) | Part, depth and normal views; revision-bound pixel picking |
 | [Showcase build](docs/SHOWCASE_BUILD.md) | Rebuild the sculpture, render, denoise and animate |
 | [Feature map and roadmap](docs/FEATURES.md) | Current coverage, limits and planned work |

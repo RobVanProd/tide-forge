@@ -21,6 +21,27 @@ bespoke Blender construction path.
 7. Preserve the source scene, transaction, diagnostic evidence and camera when
    recording a render result.
 
+Use `tide_construct` to append named geometry and new modeling intent without
+rebinding existing part paths. A one-child root union is a valid seed. Use
+`tide_feedback` to read measurements and unaccepted guarded candidates. Modeling
+features distinguish geometry-derived datums from declared intent; a matching
+datum is not proof of solid contact, support, bore fit or full-scene clearance.
+Dimension edits must recalculate supported primitive features. Keep circular
+section checks unknown under unsupported elliptic/sheared transformations.
+
+`python scripts/modeling_benchmark.py` exercises public construction and measured
+translation repairs across three non-stair assembly families. It is a scripted
+engineering exercise, not a model success-rate benchmark. The actual rotor joint
+audit in `scripts/check_showcase_joints.py` uses evaluated triangles for face
+seating and full-rotation radial clearance; preserve source/scene hashes and
+unrelated geometry when changing the showcase.
+
+Native Cycles rendering refines sampled material boundaries on the existing
+triangle surface. When changing that stage, preserve the native scene and camera
+for comparison, check shared-edge topology and surface preservation, and retain
+its probe/work/coordinate-precision limits. A cleaner material edge does not
+prove that the underlying sampled geometry or every material island is exact.
+
 Access routes add foot-support, rise/going, continuous-strip support and swept
 width/headroom checks. Only each segment's current and next supports are exempt
 from clearance. A later floor can block earlier headroom. Keep generic unknowns

@@ -1,10 +1,10 @@
 # Tide Forge agent tools
 
-Version 0.4 adds part, depth, normal and status diagnostics plus revision-bound
-pixel picking to the **inspect → analyze → edit → recheck → render** loop.
-Seven tools are available through Python, a JSON CLI, local HTTP and a stdio
-MCP server. An agent can connect a visible surface to the named part it can edit,
-then recheck the existing spatial and walking-route constraints.
+Version 0.5 adds named-part construction and measured modeling feedback to the
+**construct → inspect → feedback → edit → recheck → render** loop.
+Nine tools are available through Python, a JSON CLI, local HTTP and a stdio
+MCP server. An agent can create geometry, state intended connections and recheck
+all spatial, walking-route and modeling relationships after each guarded edit.
 
 Exact visual diagnostics cover fully declared native box assemblies. Unsupported
 or incomplete geometry remains unknown, and tied boundaries remain ambiguous.
@@ -31,13 +31,15 @@ The benchmark saves its repair, full evidence and matched images in
 
 | MCP tool | Python function in `forge_core.agent` | Result |
 | --- | --- | --- |
-| `tide_inspect` | `inspect_document(scene)` | Revision, node paths and editable fields, named physical parts, conservative world bounds, declared constraints |
-| `tide_analyze` | `analyze_document(scene, resolution=24)` | Spatial and access pass/fail/unknown, witnesses, measurements, combined counts and work budgets |
+| `tide_inspect` | `inspect_document(scene)` | Revision, node paths and editable fields, named physical parts, conservative world bounds, declared constraints and resolved modeling features |
+| `tide_analyze` | `analyze_document(scene, resolution=24)` | Spatial, access and modeling pass/fail/unknown, witnesses, measurements, combined counts and work budgets |
 | `tide_probe` | `probe_document(scene, points)` | World-space point samples, signed field values, inside flags and material IDs |
 | `tide_edit` | `apply_transaction(scene, request)` | New scene, new revision, changed parameter values and post-edit analysis; input remains unchanged |
 | `tide_preview` | `preview_document(scene, ...)` | Deterministic CPU PNG plus exact resolved camera, revision, hits, unresolved rays and timing |
 | `tide_diagnostics` | `diagnostic_preview_document(scene, ...)` | One part/depth/normal/status PNG plus ID mappings, coverage, camera and immutable frame metadata |
 | `tide_pick` | `pick_document(scene, frame, pixel)` | Finite JSON with exact part/component, surface point, ray depth and normal, or explicit background/ambiguous/unknown status |
+| `tide_construct` | `construct_document(scene, request)` | Appended named geometry and/or modeling intent, stable existing paths, new revision and combined analysis |
+| `tide_feedback` | `feedback_document(scene, resolution=24)` | Scoped failed/unknown findings, affected parts, coverage gaps and unaccepted guarded translation candidates |
 
 For numeric Python access, `diagnostics_document(scene, ...)` returns
 `(buffers, metadata)`. The buffers contain part IDs, component IDs, depth, normals,
@@ -139,6 +141,20 @@ budgets also remain unknown when they prevent a proof.
 Primitive and transformed field values can be conservative distance bounds.
 The tools never label all field magnitudes as exact geometric distances.
 
+### Construct and connect other kinds of parts
+
+The [modeling feedback guide](MODELING_FEEDBACK.md) documents `tide_construct`
+and `tide_feedback`. Construction appends named primitives or Boolean subtrees
+without rebinding existing part paths. Optional `modeling` metadata describes
+geometry-derived cylinder ends/axes, box faces and sphere centers, or explicitly
+declared datums on arbitrary parts. Its checks cover coincidence, distance,
+direction alignment, coaxiality and equal circular radii.
+
+Analysis retains separate spatial, access and modeling reports and combines
+their results. A modeling pass cannot erase an unknown spatial relationship.
+Declared datums express intent; their agreement does not prove physical contact
+or clearance. Feedback candidates are proposals, not accepted edits.
+
 ## Declare a walking route
 
 Optional `access.routes` names a sequence of world-space stations on assembly
@@ -167,9 +183,9 @@ cannot turn a displaced or tilted tread into a valid walking surface.
 
 The example is a metadata fragment; both referenced parts must exist in the
 scene. Inspection returns normalized routes. Analysis retains `spatial_summary`,
-adds a full `access` report, and combines both domains into the top-level
-`results`, `summary` and `status`. Scenes without `access` keep their prior result
-shape. A failed or unknown access check rejects a guarded transaction even if
+adds a full `access` report, and combines all present domains into the top-level
+`results`, `summary` and `status`. Scenes without `access` or `modeling` keep their
+prior result shape. A failed or unknown access check rejects a guarded transaction even if
 all pairwise spatial relationships pass.
 
 | Access result | Evidence |
@@ -222,8 +238,9 @@ Setting `translate` removes the synonymous `center` field, and vice versa.
 
 Use exactly one `part` ID or `path` per operation. World edits to unplaced
 definitions and descendants of array prototypes are ambiguous and rejected.
-Transactions cannot add/delete parts, change node types, remove constraints,
-or lower their tolerances. Full scene authoring remains a separate JSON task.
+Edit transactions cannot add/delete parts, change node types, remove constraints,
+or lower their tolerances. Use `tide_construct` to append parts and intent;
+removal or arbitrary graph reorganization remains a separate JSON authoring task.
 
 ```bash
 python -m forge_core.cli edit scene.json transaction.json \
@@ -232,7 +249,7 @@ python -m forge_core.cli edit scene.json transaction.json \
 
 All operations validate before a result is written. A stale revision, invalid
 second operation, or failed final constraint gate rejects the whole batch.
-`require_constraints: true` requires **every declared spatial and access check to pass**;
+`require_constraints: true` requires **every declared spatial, access and modeling check to pass**;
 unknown and unconstrained results reject the edit too. If an intermediate edit
 is useful, omit that gate, inspect the returned analysis, then continue. Errors
 include machine-readable codes and, for a rejected gate, candidate diagnostics.
@@ -330,9 +347,11 @@ contains the complete `scene` value.
 | Route | Additional request fields | Response |
 | --- | --- | --- |
 | `/api/inspect` | None | Node and part inventory, intent and revision |
-| `/api/analyze` | Optional `resolution` | Spatial and access analysis |
+| `/api/analyze` | Optional `resolution` | Spatial, access and modeling analysis |
 | `/api/probe` | `points` | Field samples |
 | `/api/edit` | `request` | New scene, revision and post-edit analysis |
+| `/api/construct` | `request` | Appended geometry/intent, new scene, revision and analysis |
+| `/api/feedback` | Optional `resolution` | Scoped findings, coverage and unaccepted repair candidates |
 | `/api/diagnostics` | Optional `camera` or `view`, `width`, `height`, `channel` | Diagnostic metadata and a base64 PNG |
 | `/api/pick` | Unchanged `frame` and integer `pixel: [x, y]` | Finite JSON hit evidence |
 

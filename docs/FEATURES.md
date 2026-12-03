@@ -15,6 +15,14 @@ repository does not provide its modeling/rendering engine source.
 
 ## What runs now
 
+- **Construction and modeling feedback:** append named primitives or complete
+  Boolean subtrees while preserving existing part identity; measure derived
+  cylinder ends/axes, box faces, sphere centers and explicitly declared datums.
+  Coincidence, distance, alignment, coaxiality and equal circular radii feed the
+  same guarded edit gate as spatial/access checks. Feedback offers unaccepted
+  translation candidates with measured scope. See [the modeling contract and
+  varied exercises](MODELING_FEEDBACK.md). Datum agreement does not prove fit,
+  contact or general collision freedom.
 - **Agent control:** native part inspection, explicit non-overlap/clearance/contact
   constraints, measured world-space evidence, revision-guarded atomic edits,
   shared orthographic/perspective cameras, and Python/CLI/HTTP/MCP interfaces.
@@ -36,7 +44,9 @@ repository does not provide its modeling/rendering engine source.
   [showcase verification](SHOWCASE_ACCESS.md). Physical intent remains explicit.
 - **Local editor:** a scene tree, parameter inspector, JSON editing, undo,
   primitive creation/duplication, project-file opening/saving, camera controls,
-  four starting scenes, and OBJ export.
+  four starting scenes, and OBJ export. Local structural controls refuse scenes
+  with assembly/modeling/access metadata to protect part identity; use the
+  construction API to append parts to those scenes.
 - **CPU preview:** NumPy evaluates signed fields and marches rays. Local shading,
   approximate ambient occlusion and specular highlights make geometry readable.
   It is not a path tracer and does not simulate bounced light.
@@ -48,8 +58,12 @@ repository does not provide its modeling/rendering engine source.
   exports OBJ, STL, PLY and GLB. PLY/GLB retain sampled vertex colors; STL cannot
   store these materials, and OBJ vertex-color support depends on the reader.
 - **Offline rendering:** `render_cpu.py` meshes a native JSON scene and uses
-  Blender Cycles on the CPU. It assigns each triangle the material selected by
-  the original field at its centroid. Metallic, roughness and emission values
+  Blender Cycles on the CPU. Bounded, conforming subdivision refines sampled
+  material boundaries on the existing triangle surface; each resulting face
+  receives the original field's material at its centroid. The bridge preserves
+  the original smooth normals through midpoint interpolation. This reduces
+  material aliasing without changing the native model or repairing geometric
+  sampling errors. Metallic, roughness and emission values
   are available in the material JSON. Color triples use sRGB, matching the
   editor's color picker; the Cycles bridge converts them to linear light.
   CPU OpenImageDenoise runs when the chosen
@@ -133,8 +147,14 @@ now connect supported visible surfaces to the same IDs an agent can edit.
 Their exact scope is the complete declared box assembly; unsupported scene
 coverage cannot produce an apparently verified hit or background pixel.
 
-Next, extend those proofs to curved geometry, add collision/witness overlays,
-and establish load-path checks. Scene light/material controls and render jobs
+Version 0.5 adds general feature relationships and append-only construction,
+with 12 varied scripted repair cases and a new native desk telescope. A separate
+evaluated-triangle audit repairs and checks turbine seating and full-rotation
+casing clearance. These are additional scoped tools; exact pixel picking still
+does not cover arbitrary curves.
+
+Next, extend pixel diagnostics to curved geometry, add collision/witness overlays,
+profile/revolve/sweep tools and load-path checks. Scene light/material controls and render jobs
 should use the same revision/camera provenance. The current analytical tests
 establish only their declared geometric relationships; they do not establish
 that a scene is physically plausible.

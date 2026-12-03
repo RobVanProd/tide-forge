@@ -8,7 +8,7 @@ The Tide Engine combines a sampled implicit ceramic shell with procedural machin
 
 | Asset | Version |
 | --- | --- |
-| [Current hero](../artifacts/gallery/tide-engine-current.png) · [render record](../artifacts/gallery/tide-engine-current.json) | Corrected service access; actual Cycles CPU render, 192 samples, no denoising |
+| [Current hero](../artifacts/general-modeling/showcase-after.png) · [render record](../artifacts/general-modeling/showcase-after.json) | Corrected service access and turbine joints; actual Cycles CPU render, 192 samples, no denoising |
 | [Hero image](../renders/tide_engine_hero.png) | Original showcase |
 | [Intake detail](../renders/tide_engine_detail.png) | Original showcase |
 | [Four-second camera move](../renders/tide_engine_motion.mp4) | Original showcase |
@@ -34,7 +34,7 @@ blender -b --factory-startup -t 8 --python build_scene.py -- \
   --output renders/tide_engine_detail_raw.png
 ```
 
-The hero build saves `renders/Tide_Engine_access.blend`. Choose another output with `--save-blend path.blend`, supply an edited assembly with `--access-scene scene.json`, or use `--save-only` to save without rendering. The available cameras are `hero`, `detail` and `rear`.
+The hero build saves `renders/Tide_Engine_access.blend`. Current machinery construction includes the seated casing/fastener/rear-ring planes and blade clearance repair. Choose another output with `--save-blend path.blend`, supply an edited assembly with `--access-scene scene.json`, or use `--save-only` to save without rendering. The available cameras are `hero`, `detail` and `rear`.
 
 Generated shell meshes and Blender files can be large. Keep temporary outputs and runtime dependencies out of git.
 
@@ -51,6 +51,22 @@ blender -b Tide_Engine.blend --python-exit-code 1 \
 ```
 
 The replacement removes the selected legacy access objects, inserts the native box assembly and records the surrounding scene for a preservation check. Use a separate output filename to retain the baseline.
+
+Repair and audit the original machinery in that saved access scene:
+
+```bash
+python scripts/check_showcase_joints.py \
+  --blend renders/Tide_Engine_access.blend \
+  --repair-output-blend renders/Tide_Engine_joints.blend \
+  --output artifacts/local/showcase-joints.json
+```
+
+The [joint report](../artifacts/general-modeling/showcase-joints.json) records
+actual triangle seating and rotation-clearance evidence, six changed objects
+and 394 preserved unrelated objects. This is a check of the named turbine
+relationships, not of every connection in the sculpture. The
+[current access-context report](../artifacts/general-modeling/showcase-joints-access.json)
+reopens and checks the repaired saved scene.
 
 ## Reproduce the access evidence
 

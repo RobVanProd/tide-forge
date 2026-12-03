@@ -136,6 +136,33 @@ def main():
         raise ValueError('Face material indices exceed the material list')
     mesh.polygons.foreach_set('material_index', face_material)
     mesh.polygons.foreach_set('use_smooth', np.ones(len(faces), dtype=bool))
+    normal_policy = 'Blender smooth vertex normals'
+    if 'normal_parents' in source:
+        # Topology refinement must not recalculate a different area-weighted
+        # normal at every new seam vertex. Derive normals from the original
+        # Blender mesh and interpolate them through the recorded midpoints.
+        base_count = int(config['base_vertex_count'])
+        base_faces = np.asarray(source['base_faces'], dtype=np.int32)
+        parents = np.asarray(source['normal_parents'], dtype=np.int32)
+        if (not 0 < base_count <= len(vertices) or parents.shape != (len(vertices) - base_count, 2)
+                or base_faces.ndim != 2 or base_faces.shape[1] != 3
+                or np.any(base_faces < 0) or np.any(base_faces >= base_count)
+                or np.any(parents < 0)
+                or np.any(parents >= np.arange(base_count, len(vertices))[:, None])):
+            raise ValueError('Invalid base mesh or material-refinement normal ancestry')
+        base_mesh = bpy.data.meshes.new('Original field mesh normal reference')
+        base_mesh.from_pydata(vertices[:base_count].tolist(), [], base_faces.tolist())
+        base_mesh.update()
+        base_mesh.polygons.foreach_set('use_smooth', np.ones(len(base_faces), dtype=bool))
+        normals = np.zeros((len(vertices), 3), dtype=np.float64)
+        base_mesh.vertices.foreach_get('normal', normals[:base_count].reshape(-1))
+        for index, (a, b) in enumerate(parents, start=base_count):
+            normals[index] = (normals[a] + normals[b]) * .5
+        lengths = np.linalg.norm(normals, axis=1)
+        np.divide(normals, lengths[:, None], out=normals, where=lengths[:, None] > 1e-15)
+        mesh.normals_split_custom_set_from_vertices(normals.tolist())
+        bpy.data.meshes.remove(base_mesh)
+        normal_policy = 'Original Blender smooth vertex normals interpolated through conforming midpoint splits'
 
     ground_material = bpy.data.materials.new('Neutral charcoal studio floor')
     ground_material.use_nodes = True
@@ -218,6 +245,7 @@ def main():
         'blender_version': bpy.app.version_string,
         'device': scene.cycles.device,
         'denoiser': 'OpenImageDenoise CPU' if scene.cycles.use_denoising else 'disabled',
+        'smooth_normal_policy': normal_policy,
         'denoise_fallback_reason': None if (not config['denoise_requested'] or oidn_available) else 'This Blender build has no OpenImageDenoise support; rendered without denoising',
         'denoising_use_gpu': False,
         'render_seconds': round(time.perf_counter() - render_started, 4),
