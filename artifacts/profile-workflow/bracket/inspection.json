@@ -1,0 +1,1069 @@
+{
+  "api_version": 1,
+  "revision": "ef80b10241c8251ccba33511ee2085ab3af34d9bfc49c53d4b0e46820f478a06",
+  "parts": [
+    {
+      "id": "base",
+      "path": "/root/children/0",
+      "role": "display or mounting base",
+      "bounds": [
+        [
+          -0.25,
+          -0.85,
+          0.0
+        ],
+        [
+          3.05,
+          0.85,
+          0.16
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    },
+    {
+      "id": "bracket",
+      "path": "/root/children/1",
+      "role": "extruded concave section with four through cuts",
+      "bounds": [
+        [
+          0.0,
+          -0.55,
+          0.16
+        ],
+        [
+          2.8,
+          0.55,
+          2.71
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    },
+    {
+      "id": "fastener_0",
+      "path": "/root/children/2",
+      "role": "display fastener head",
+      "bounds": [
+        [
+          0.685,
+          -0.235,
+          0.46
+        ],
+        [
+          1.155,
+          0.235,
+          0.56
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    },
+    {
+      "id": "fastener_1",
+      "path": "/root/children/3",
+      "role": "display fastener head",
+      "bounds": [
+        [
+          1.8850000000000002,
+          -0.235,
+          0.46
+        ],
+        [
+          2.355,
+          0.235,
+          0.56
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    }
+  ],
+  "constraints": [],
+  "warnings": [],
+  "coordinate_system": "right handed; Z up; scene units",
+  "bounds_semantics": "conservative enclosures, exact for axis-aligned boxes",
+  "nodes": [
+    {
+      "path": "/root",
+      "type": "union",
+      "parameters": {
+        "type": "union"
+      },
+      "editable_fields": [
+        "center",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/0",
+      "type": "extrude",
+      "parameters": {
+        "type": "extrude",
+        "profile": "mount_plate",
+        "height": 0.16,
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "center": [
+          0,
+          0,
+          0.08
+        ],
+        "material": 0
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "profile",
+        "rotation",
+        "scale",
+        "translate"
+      ],
+      "construction_geometry": {
+        "type": "extrude",
+        "frame": "operator local coordinates before node and ancestor transforms",
+        "profile": {
+          "name": "mount_plate",
+          "vertices": 8,
+          "points": [
+            [
+              -0.25,
+              -0.72
+            ],
+            [
+              -0.12,
+              -0.85
+            ],
+            [
+              2.93,
+              -0.85
+            ],
+            [
+              3.05,
+              -0.73
+            ],
+            [
+              3.05,
+              0.73
+            ],
+            [
+              2.93,
+              0.85
+            ],
+            [
+              -0.12,
+              0.85
+            ],
+            [
+              -0.25,
+              0.72
+            ]
+          ],
+          "closure": "implicit",
+          "bounds": [
+            [
+              -0.25,
+              -0.85
+            ],
+            [
+              3.05,
+              0.85
+            ]
+          ],
+          "area": 5.5786999999999995,
+          "perimeter": 9.707106781186546,
+          "centroid": [
+            1.4007113963229187,
+            -1.1102230246251565e-16
+          ],
+          "scope": "Simple polygon in its authored local 2D coordinates; no holes or curved segments"
+        },
+        "surface_approximation": "Native polygon segments; mesh export adds its separate grid approximation",
+        "profile_coordinates": [
+          "X",
+          "Z"
+        ],
+        "axis": "Y",
+        "height": 0.16,
+        "local_volume": 0.8925919999999999,
+        "local_surface_area": 12.710537084989847,
+        "field_semantics": "Euclidean signed distance before nonuniform transforms"
+      }
+    },
+    {
+      "path": "/root/children/1",
+      "type": "difference",
+      "parameters": {
+        "type": "difference",
+        "material": 3,
+        "translate": [
+          0.0,
+          0.0,
+          0.16
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "cut_material",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/1/children/0",
+      "type": "extrude",
+      "parameters": {
+        "type": "extrude",
+        "profile": "bracket_section",
+        "height": 1.1
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "profile",
+        "rotation",
+        "scale",
+        "translate"
+      ],
+      "construction_geometry": {
+        "type": "extrude",
+        "frame": "operator local coordinates before node and ancestor transforms",
+        "profile": {
+          "name": "bracket_section",
+          "vertices": 7,
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              2.8,
+              0.0
+            ],
+            [
+              2.8,
+              0.3
+            ],
+            [
+              0.38,
+              0.3
+            ],
+            [
+              0.3,
+              0.38
+            ],
+            [
+              0.3,
+              2.55
+            ],
+            [
+              0.0,
+              2.55
+            ]
+          ],
+          "closure": "implicit",
+          "bounds": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              2.8,
+              2.55
+            ]
+          ],
+          "area": 1.5181999999999998,
+          "perimeter": 10.653137084989847,
+          "centroid": [
+            0.8419808545207043,
+            0.7172443244192686
+          ],
+          "scope": "Simple polygon in its authored local 2D coordinates; no holes or curved segments"
+        },
+        "surface_approximation": "Native polygon segments; mesh export adds its separate grid approximation",
+        "profile_coordinates": [
+          "X",
+          "Z"
+        ],
+        "axis": "Y",
+        "height": 1.1,
+        "local_volume": 1.6700199999999998,
+        "local_surface_area": 14.754850793488831,
+        "field_semantics": "Euclidean signed distance before nonuniform transforms"
+      }
+    },
+    {
+      "path": "/root/children/1/children/1",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.17,
+        "height": 0.8,
+        "center": [
+          0.92,
+          0,
+          0.15
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 3
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/1/children/2",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.17,
+        "height": 0.8,
+        "center": [
+          2.12,
+          0,
+          0.15
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 3
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/1/children/3",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.17,
+        "height": 0.8,
+        "rotation": [
+          0,
+          0,
+          90
+        ],
+        "center": [
+          0.15,
+          0,
+          0.9
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/1/children/4",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.17,
+        "height": 0.8,
+        "rotation": [
+          0,
+          0,
+          90
+        ],
+        "center": [
+          0.15,
+          0,
+          1.95
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/2",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.235,
+        "height": 0.1,
+        "center": [
+          0.92,
+          0,
+          0.51
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 4
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/3",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.235,
+        "height": 0.1,
+        "center": [
+          2.12,
+          0,
+          0.51
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 4
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    }
+  ],
+  "geometry": {
+    "valid": true,
+    "version": 1,
+    "node_count": 10,
+    "primitive_work": 21,
+    "materials": 5,
+    "bounds": [
+      [
+        -0.65,
+        -1.2,
+        -0.2
+      ],
+      [
+        3.45,
+        1.2,
+        3.1
+      ]
+    ]
+  },
+  "profiles": {
+    "named": [
+      {
+        "name": "mount_plate",
+        "vertices": 8,
+        "points": [
+          [
+            -0.25,
+            -0.72
+          ],
+          [
+            -0.12,
+            -0.85
+          ],
+          [
+            2.93,
+            -0.85
+          ],
+          [
+            3.05,
+            -0.73
+          ],
+          [
+            3.05,
+            0.73
+          ],
+          [
+            2.93,
+            0.85
+          ],
+          [
+            -0.12,
+            0.85
+          ],
+          [
+            -0.25,
+            0.72
+          ]
+        ],
+        "closure": "implicit",
+        "bounds": [
+          [
+            -0.25,
+            -0.85
+          ],
+          [
+            3.05,
+            0.85
+          ]
+        ],
+        "area": 5.5786999999999995,
+        "perimeter": 9.707106781186546,
+        "centroid": [
+          1.4007113963229187,
+          -1.1102230246251565e-16
+        ],
+        "scope": "Simple polygon in its authored local 2D coordinates; no holes or curved segments"
+      },
+      {
+        "name": "bracket_section",
+        "vertices": 7,
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            2.8,
+            0.0
+          ],
+          [
+            2.8,
+            0.3
+          ],
+          [
+            0.38,
+            0.3
+          ],
+          [
+            0.3,
+            0.38
+          ],
+          [
+            0.3,
+            2.55
+          ],
+          [
+            0.0,
+            2.55
+          ]
+        ],
+        "closure": "implicit",
+        "bounds": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            2.8,
+            2.55
+          ]
+        ],
+        "area": 1.5181999999999998,
+        "perimeter": 10.653137084989847,
+        "centroid": [
+          0.8419808545207043,
+          0.7172443244192686
+        ],
+        "scope": "Simple polygon in its authored local 2D coordinates; no holes or curved segments"
+      }
+    ],
+    "limits": {
+      "max_named_profiles": 128,
+      "max_profile_vertices": 256,
+      "max_total_named_vertices": 4096,
+      "max_path_points": 128
+    },
+    "limitations": [
+      "Profiles are simple polygons; curved segments and holes are not inferred",
+      "Revolution is full 360 degrees around local Y",
+      "Sweep sections are constant-radius circles on a 3D polyline with rounded ends/joins",
+      "Measurements use local operator coordinates; transformed/Boolean assemblies need separate analysis"
+    ]
+  },
+  "material_parameters": [
+    {
+      "index": 0,
+      "color": [
+        0.045,
+        0.27,
+        0.25
+      ],
+      "roughness": 0.26,
+      "metallic": 0.3,
+      "emission": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "index": 1,
+      "color": [
+        0.83,
+        0.98,
+        0.95
+      ],
+      "roughness": 0.065,
+      "metallic": 0.0,
+      "emission": 0.0,
+      "transmission": 1.0,
+      "ior": 1.46
+    },
+    {
+      "index": 2,
+      "color": [
+        0.83,
+        0.61,
+        0.28
+      ],
+      "roughness": 0.25,
+      "metallic": 0.82,
+      "emission": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "index": 3,
+      "color": [
+        0.47,
+        0.57,
+        0.63
+      ],
+      "roughness": 0.31,
+      "metallic": 0.76,
+      "emission": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "index": 4,
+      "color": [
+        0.075,
+        0.09,
+        0.11
+      ],
+      "roughness": 0.28,
+      "metallic": 0.65,
+      "emission": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    }
+  ],
+  "render_scope": {
+    "preview": "opaque solid-shading preview; no transmission or refracted rays",
+    "cycles": "native materials support transmission and index of refraction",
+    "diagnostics": "opaque first geometry surface, including glass; never a refracted beauty-render pick"
+  },
+  "coordinates": {
+    "up": "Z",
+    "length": "scene units (no implied physical scale)",
+    "rotation": "XYZ degrees; local-to-parent Rz @ Ry @ Rx",
+    "primitive_axis": "cylinder, cone, torus and revolve: local Y; extrusion along local Y",
+    "size": "full box dimensions",
+    "field": "negative inside"
+  },
+  "modeling": {
+    "features": [
+      {
+        "id": "plate_top",
+        "part": "base",
+        "type": "declared",
+        "declaration": {
+          "id": "plate_top",
+          "part": "base",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.08,
+            0.0
+          ]
+        },
+        "part_path": "/root/children/0",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          0.0,
+          0.16
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.08,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 2.842170943040401e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/0",
+          "primitive_path": "/root/children/0",
+          "node_type": "extrude",
+          "references": []
+        }
+      },
+      {
+        "id": "bracket_bottom",
+        "part": "bracket",
+        "type": "declared",
+        "declaration": {
+          "id": "bracket_bottom",
+          "part": "bracket",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "part_path": "/root/children/1",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          0.0,
+          0.16
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 2.842170943040401e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/1",
+          "primitive_path": "/root/children/1",
+          "node_type": "difference",
+          "references": []
+        }
+      },
+      {
+        "id": "fastener_bottom_0",
+        "part": "fastener_0",
+        "type": "cylinder_end",
+        "declaration": {
+          "id": "fastener_bottom_0",
+          "part": "fastener_0",
+          "type": "cylinder_end",
+          "side": -1
+        },
+        "part_path": "/root/children/2",
+        "status": "resolved",
+        "binding": "geometry_derived",
+        "point": [
+          0.92,
+          0.0,
+          0.46
+        ],
+        "direction": [
+          0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_kind": "normal",
+        "axis_direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "radius": 0.235,
+        "radius_status": "resolved",
+        "cross_section_normal": [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        "solid_contact_proven": false,
+        "cross_section_radii": [
+          0.235,
+          0.235
+        ],
+        "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+        "radius_roundoff": 1.3358203432289883e-14,
+        "circularity_roundoff": 1.3358203432289883e-14,
+        "local_point": [
+          0.0,
+          -0.05,
+          0.0
+        ],
+        "measurement_scope": "Geometry-derived cylinder end construction cross-section; not an opening certificate",
+        "point_roundoff": 2.989688247670815e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/2",
+          "primitive_path": "/root/children/2",
+          "node_type": "cylinder",
+          "references": []
+        }
+      },
+      {
+        "id": "bracket_hole_0",
+        "part": "bracket",
+        "type": "declared",
+        "declaration": {
+          "id": "bracket_hole_0",
+          "part": "bracket",
+          "type": "declared",
+          "point": [
+            0.92,
+            0.0,
+            0.3
+          ]
+        },
+        "part_path": "/root/children/1",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.92,
+          0.0,
+          0.45999999999999996
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.92,
+          0.0,
+          0.3
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 2.842170943040401e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/1",
+          "primitive_path": "/root/children/1",
+          "node_type": "difference",
+          "references": []
+        }
+      },
+      {
+        "id": "fastener_bottom_1",
+        "part": "fastener_1",
+        "type": "cylinder_end",
+        "declaration": {
+          "id": "fastener_bottom_1",
+          "part": "fastener_1",
+          "type": "cylinder_end",
+          "side": -1
+        },
+        "part_path": "/root/children/3",
+        "status": "resolved",
+        "binding": "geometry_derived",
+        "point": [
+          2.12,
+          0.0,
+          0.46
+        ],
+        "direction": [
+          0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_kind": "normal",
+        "axis_direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "radius": 0.235,
+        "radius_status": "resolved",
+        "cross_section_normal": [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        "solid_contact_proven": false,
+        "cross_section_radii": [
+          0.235,
+          0.235
+        ],
+        "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+        "radius_roundoff": 1.3358203432289883e-14,
+        "circularity_roundoff": 1.3358203432289883e-14,
+        "local_point": [
+          0.0,
+          -0.05,
+          0.0
+        ],
+        "measurement_scope": "Geometry-derived cylinder end construction cross-section; not an opening certificate",
+        "point_roundoff": 6.197301440180445e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/3",
+          "primitive_path": "/root/children/3",
+          "node_type": "cylinder",
+          "references": []
+        }
+      },
+      {
+        "id": "bracket_hole_1",
+        "part": "bracket",
+        "type": "declared",
+        "declaration": {
+          "id": "bracket_hole_1",
+          "part": "bracket",
+          "type": "declared",
+          "point": [
+            2.12,
+            0.0,
+            0.3
+          ]
+        },
+        "part_path": "/root/children/1",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          2.12,
+          0.0,
+          0.45999999999999996
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          2.12,
+          0.0,
+          0.3
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 6.085432464754409e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/1",
+          "primitive_path": "/root/children/1",
+          "node_type": "difference",
+          "references": []
+        }
+      }
+    ],
+    "constraints": [
+      {
+        "id": "bracket_seating",
+        "type": "coincident",
+        "a": "plate_top",
+        "b": "bracket_bottom",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "hole_registration_0",
+        "type": "coincident",
+        "a": "fastener_bottom_0",
+        "b": "bracket_hole_0",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "hole_registration_1",
+        "type": "coincident",
+        "a": "fastener_bottom_1",
+        "b": "bracket_hole_1",
+        "tolerance": 1e-06
+      }
+    ],
+    "warnings": [
+      {
+        "feature": "plate_top",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "bracket_bottom",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "bracket_hole_0",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "bracket_hole_1",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      }
+    ],
+    "coordinate_system": "World coordinates; scene units; angles in degrees",
+    "coverage": {
+      "features": 6,
+      "resolved_features": 6,
+      "unknown_features": 0,
+      "declared_intent_features": 4
+    },
+    "limits": {
+      "max_features": 512,
+      "max_constraints": 512,
+      "max_binding_steps": 16384,
+      "max_world_magnitude": 1000000000000.0
+    },
+    "work": {
+      "binding_steps": 8
+    },
+    "limitations": [
+      "Only declared construction-datum relations are checked; a pass is not whole-scene correctness",
+      "Declared datums are intent, not proof of a surface, hole, connection or occupied material",
+      "Primitive features do not bind through Boolean composites or repeated arrays",
+      "Cylinder end features describe construction cross-sections, not a certified opening or fluid path",
+      "Equal circular radii do not establish bore clearance, engagement, mechanical fit or contact",
+      "Alignment and coaxiality concern datum directions and axes, not complete solid clearance",
+      "Suggested translations require a new guarded edit and rechecking every declared relation"
+    ]
+  }
+}

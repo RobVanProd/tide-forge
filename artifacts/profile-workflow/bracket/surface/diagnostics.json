@@ -1,0 +1,245 @@
+{
+  "api_version": 1,
+  "revision": "ef80b10241c8251ccba33511ee2085ab3af34d9bfc49c53d4b0e46820f478a06",
+  "camera": {
+    "position": [
+      6.6,
+      -8.0,
+      5.4
+    ],
+    "target": [
+      1.2,
+      0.0,
+      1.1
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "fov_y_degrees": 29.0,
+    "projection": "perspective"
+  },
+  "width": 256,
+  "height": 192,
+  "backend": "sampled_mesh_bvh",
+  "surface_model": "sampled_native_mesh",
+  "geometry_status": "sampled",
+  "mesh_resolution": 64,
+  "mesh_sha256": "500bf12ecf34390d308be25f2186323b195738c387f893d5d01d78909488b7c9",
+  "mesh": {
+    "vertices": 5448,
+    "triangles": 10892,
+    "watertight": true,
+    "grid_shape": [
+      64,
+      38,
+      52
+    ],
+    "cell_spacing": [
+      0.06507936507936508,
+      0.06486486486486487,
+      0.06470588235294118
+    ],
+    "cell_diagonal": 0.11238160732140794,
+    "bounds_clipped": false
+  },
+  "coverage": {
+    "status": "complete",
+    "issues": [],
+    "surface_coverage": "complete root mesh, including undeclared geometry",
+    "binding": "Only uniquely owned sampled surfaces receive an editable part"
+  },
+  "parts": [
+    {
+      "index": 1,
+      "id": "base",
+      "path": "/root/children/0",
+      "role": "display or mounting base",
+      "color": [
+        90,
+        118,
+        162
+      ],
+      "exact": false
+    },
+    {
+      "index": 2,
+      "id": "bracket",
+      "path": "/root/children/1",
+      "role": "extruded concave section with four through cuts",
+      "color": [
+        81,
+        81,
+        126
+      ],
+      "exact": false
+    },
+    {
+      "index": 3,
+      "id": "fastener_0",
+      "path": "/root/children/2",
+      "role": "display fastener head",
+      "color": [
+        223,
+        78,
+        127
+      ],
+      "exact": false
+    },
+    {
+      "index": 4,
+      "id": "fastener_1",
+      "path": "/root/children/3",
+      "role": "display fastener head",
+      "color": [
+        220,
+        102,
+        226
+      ],
+      "exact": false
+    }
+  ],
+  "components": [],
+  "status_codes": {
+    "background": 0,
+    "hit": 1,
+    "ambiguous": 2,
+    "unknown": 3
+  },
+  "semantics": {
+    "layout": "top-left origin; [y,x]; normalized pixel-centre camera rays",
+    "scope": "first two-sided intersection of the complete root marching-cubes mesh; no ground, lighting, Blender context or antialiasing",
+    "transparency": "opaque geometry-ID diagnostic, including glass; never a refracted beauty-render ray",
+    "depth": "world ray distance to this sampled mesh; not exact continuous geometry",
+    "normal": "triangle facet normal oriented toward increasing native field by sided probes; not the analytic curved-surface normal",
+    "triangle_id": "one-based ordered mesh face index; zero means absent; pick triangle_index is zero-based",
+    "part_id": "one-based sorted declared part ID; zero means unassigned",
+    "component_id": "always zero: sampled CSG triangles do not assert analytic component identity",
+    "candidate_count": "near-active root coverage leaves; triangle_count separately records nearest triangle ties",
+    "binding": "unique minimum native leaf field with separation greater than twice a grid-cell diagonal; this conservative margin can leave seams ambiguous",
+    "inside": "first forward mesh exit; internal CSG faces are absent from the root mesh",
+    "background": "no intersected triangle in this sampled mesh; does not rule out sub-grid geometry",
+    "numeric": "float64 BVH and triangle intersections; coplanar rays, non-coplanar edge ties and surface origins are unresolved",
+    "error": "Cell spacing reports sampling scale, not a global surface-error bound. Thin features can be omitted. No physical fit or clearance proof."
+  },
+  "limits": {
+    "max_mesh_resolution": 128,
+    "max_triangles": 200000,
+    "max_mesh_grid_work": 64000000,
+    "max_ray_triangle_tests": 32000000,
+    "max_ray_node_tests": 16000000,
+    "max_part_sample_work": 32000000,
+    "max_coverage_leaves": 512
+  },
+  "work": {
+    "mesh_grid_work": 2655744,
+    "coverage_leaves": 4,
+    "ray_node_tests": 375952,
+    "ray_triangle_tests": 123398,
+    "rays": 49152,
+    "part_and_normal_field_work": 382914
+  },
+  "status_counts": {
+    "background": 43074,
+    "hit": 3943,
+    "ambiguous": 2135,
+    "unknown": 0
+  },
+  "candidate_counts": {
+    "0": 43074,
+    "1": 3943,
+    "2": 2135
+  },
+  "frame": {
+    "version": 2,
+    "revision": "ef80b10241c8251ccba33511ee2085ab3af34d9bfc49c53d4b0e46820f478a06",
+    "camera": {
+      "position": [
+        6.6,
+        -8.0,
+        5.4
+      ],
+      "target": [
+        1.2,
+        0.0,
+        1.1
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "fov_y_degrees": 29.0,
+      "projection": "perspective"
+    },
+    "width": 256,
+    "height": 192,
+    "backend": "mesh",
+    "mesh_resolution": 64,
+    "mesh_sha256": "500bf12ecf34390d308be25f2186323b195738c387f893d5d01d78909488b7c9",
+    "id": "eb6dce59d86d404759e2c441564a4d7ff76f157bbd206b616055160f09588c44"
+  },
+  "display": {
+    "channels": [
+      "parts",
+      "depth",
+      "normals",
+      "status"
+    ],
+    "status_legend": [
+      {
+        "value": 0,
+        "name": "background",
+        "color": [
+          12,
+          20,
+          28
+        ]
+      },
+      {
+        "value": 1,
+        "name": "hit",
+        "color": [
+          45,
+          212,
+          157
+        ]
+      },
+      {
+        "value": 2,
+        "name": "ambiguous",
+        "color": [
+          244,
+          94,
+          198
+        ]
+      },
+      {
+        "value": 3,
+        "name": "unknown",
+        "color": [
+          242,
+          174,
+          57
+        ]
+      }
+    ],
+    "depth": {
+      "units": "scene units along a normalized world ray",
+      "valid_range": [
+        9.622184296158839,
+        11.659881630423568
+      ],
+      "display": "linear grayscale: nearest 255, farthest 48; exact values are in buffers.npz",
+      "scope": "distance to the sampled mesh; not exact continuous geometry"
+    },
+    "normals": {
+      "space": "world",
+      "kind": "sampled triangle facet normal oriented by native field sided probes",
+      "display": "RGB = round(255 * (XYZ + 1) / 2); exact values are in buffers.npz"
+    },
+    "parts": "Palette colors are display-only; use numeric part_id and the parts mapping, or tide_pick",
+    "invalid_values": "depth is NaN for background/unknown and may be finite for ambiguous boundaries; normal is NaN unless status is hit. Status is authoritative"
+  }
+}

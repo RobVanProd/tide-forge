@@ -1,0 +1,207 @@
+{
+  "expected_revision": "0f1846b14b7f1675aac25fd9aa4a08708d89c9ad859c671badfa0d141783e521",
+  "operations": [
+    {
+      "op": "add_part",
+      "id": "bracket",
+      "node": {
+        "type": "difference",
+        "material": 3,
+        "center": [
+          0.13,
+          0,
+          0.16
+        ],
+        "children": [
+          {
+            "type": "extrude",
+            "profile": "bracket_section",
+            "height": 1.1
+          },
+          {
+            "type": "cylinder",
+            "radius": 0.17,
+            "height": 0.8,
+            "center": [
+              0.92,
+              0,
+              0.15
+            ],
+            "rotation": [
+              90,
+              0,
+              0
+            ],
+            "material": 3
+          },
+          {
+            "type": "cylinder",
+            "radius": 0.17,
+            "height": 0.8,
+            "center": [
+              2.12,
+              0,
+              0.15
+            ],
+            "rotation": [
+              90,
+              0,
+              0
+            ],
+            "material": 3
+          },
+          {
+            "type": "cylinder",
+            "radius": 0.17,
+            "height": 0.8,
+            "rotation": [
+              0,
+              0,
+              90
+            ],
+            "center": [
+              0.15,
+              0,
+              0.9
+            ]
+          },
+          {
+            "type": "cylinder",
+            "radius": 0.17,
+            "height": 0.8,
+            "rotation": [
+              0,
+              0,
+              90
+            ],
+            "center": [
+              0.15,
+              0,
+              1.95
+            ]
+          }
+        ]
+      },
+      "role": "extruded concave section with four through cuts"
+    },
+    {
+      "op": "add_part",
+      "id": "fastener_0",
+      "node": {
+        "type": "cylinder",
+        "radius": 0.235,
+        "height": 0.1,
+        "center": [
+          0.92,
+          0,
+          0.51
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 4
+      },
+      "role": "display fastener head"
+    },
+    {
+      "op": "add_part",
+      "id": "fastener_1",
+      "node": {
+        "type": "cylinder",
+        "radius": 0.235,
+        "height": 0.1,
+        "center": [
+          2.12,
+          0,
+          0.51
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 4
+      },
+      "role": "display fastener head"
+    }
+  ],
+  "add_features": [
+    {
+      "id": "plate_top",
+      "part": "base",
+      "type": "declared",
+      "point": [
+        0,
+        0.08,
+        0
+      ]
+    },
+    {
+      "id": "bracket_bottom",
+      "part": "bracket",
+      "type": "declared",
+      "point": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fastener_bottom_0",
+      "part": "fastener_0",
+      "type": "cylinder_end",
+      "side": -1
+    },
+    {
+      "id": "bracket_hole_0",
+      "part": "bracket",
+      "type": "declared",
+      "point": [
+        0.92,
+        0,
+        0.3
+      ]
+    },
+    {
+      "id": "fastener_bottom_1",
+      "part": "fastener_1",
+      "type": "cylinder_end",
+      "side": -1
+    },
+    {
+      "id": "bracket_hole_1",
+      "part": "bracket",
+      "type": "declared",
+      "point": [
+        2.12,
+        0,
+        0.3
+      ]
+    }
+  ],
+  "add_constraints": [
+    {
+      "id": "bracket_seating",
+      "type": "coincident",
+      "a": "plate_top",
+      "b": "bracket_bottom",
+      "tolerance": 1e-06
+    },
+    {
+      "id": "hole_registration_0",
+      "type": "coincident",
+      "a": "fastener_bottom_0",
+      "b": "bracket_hole_0",
+      "tolerance": 1e-06
+    },
+    {
+      "id": "hole_registration_1",
+      "type": "coincident",
+      "a": "fastener_bottom_1",
+      "b": "bracket_hole_1",
+      "tolerance": 1e-06
+    }
+  ]
+}

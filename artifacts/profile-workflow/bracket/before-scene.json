@@ -1,0 +1,398 @@
+{
+  "version": 1,
+  "name": "Angle \u2014 extruded mounting bracket",
+  "bounds": [
+    [
+      -0.65,
+      -1.2,
+      -0.2
+    ],
+    [
+      3.45,
+      1.2,
+      3.1
+    ]
+  ],
+  "materials": [
+    {
+      "name": "Deep teal enamel",
+      "color": [
+        0.045,
+        0.27,
+        0.25
+      ],
+      "metallic": 0.3,
+      "roughness": 0.26
+    },
+    {
+      "name": "Pale sea glass",
+      "color": [
+        0.83,
+        0.98,
+        0.95
+      ],
+      "transmission": 1,
+      "ior": 1.46,
+      "roughness": 0.065
+    },
+    {
+      "name": "Satin brass",
+      "color": [
+        0.83,
+        0.61,
+        0.28
+      ],
+      "metallic": 0.82,
+      "roughness": 0.25
+    },
+    {
+      "name": "Brushed alloy",
+      "color": [
+        0.47,
+        0.57,
+        0.63
+      ],
+      "metallic": 0.76,
+      "roughness": 0.31
+    },
+    {
+      "name": "Graphite",
+      "color": [
+        0.075,
+        0.09,
+        0.11
+      ],
+      "metallic": 0.65,
+      "roughness": 0.28
+    }
+  ],
+  "profiles": {
+    "mount_plate": {
+      "points": [
+        [
+          -0.25,
+          -0.72
+        ],
+        [
+          -0.12,
+          -0.85
+        ],
+        [
+          2.93,
+          -0.85
+        ],
+        [
+          3.05,
+          -0.73
+        ],
+        [
+          3.05,
+          0.73
+        ],
+        [
+          2.93,
+          0.85
+        ],
+        [
+          -0.12,
+          0.85
+        ],
+        [
+          -0.25,
+          0.72
+        ]
+      ]
+    },
+    "bracket_section": {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          2.8,
+          0
+        ],
+        [
+          2.8,
+          0.3
+        ],
+        [
+          0.38,
+          0.3
+        ],
+        [
+          0.3,
+          0.38
+        ],
+        [
+          0.3,
+          2.55
+        ],
+        [
+          0,
+          2.55
+        ]
+      ]
+    }
+  },
+  "camera": {
+    "position": [
+      6.6,
+      -8,
+      5.4
+    ],
+    "target": [
+      1.2,
+      0,
+      1.1
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "projection": "perspective",
+    "fov_y_degrees": 29
+  },
+  "root": {
+    "type": "union",
+    "children": [
+      {
+        "type": "extrude",
+        "profile": "mount_plate",
+        "height": 0.16,
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "center": [
+          0,
+          0,
+          0.08
+        ],
+        "material": 0
+      },
+      {
+        "type": "difference",
+        "material": 3,
+        "center": [
+          0.13,
+          0,
+          0.16
+        ],
+        "children": [
+          {
+            "type": "extrude",
+            "profile": "bracket_section",
+            "height": 1.1
+          },
+          {
+            "type": "cylinder",
+            "radius": 0.17,
+            "height": 0.8,
+            "center": [
+              0.92,
+              0,
+              0.15
+            ],
+            "rotation": [
+              90,
+              0,
+              0
+            ],
+            "material": 3
+          },
+          {
+            "type": "cylinder",
+            "radius": 0.17,
+            "height": 0.8,
+            "center": [
+              2.12,
+              0,
+              0.15
+            ],
+            "rotation": [
+              90,
+              0,
+              0
+            ],
+            "material": 3
+          },
+          {
+            "type": "cylinder",
+            "radius": 0.17,
+            "height": 0.8,
+            "rotation": [
+              0,
+              0,
+              90
+            ],
+            "center": [
+              0.15,
+              0,
+              0.9
+            ]
+          },
+          {
+            "type": "cylinder",
+            "radius": 0.17,
+            "height": 0.8,
+            "rotation": [
+              0,
+              0,
+              90
+            ],
+            "center": [
+              0.15,
+              0,
+              1.95
+            ]
+          }
+        ]
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.235,
+        "height": 0.1,
+        "center": [
+          0.92,
+          0,
+          0.51
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 4
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.235,
+        "height": 0.1,
+        "center": [
+          2.12,
+          0,
+          0.51
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 4
+      }
+    ]
+  },
+  "assembly": {
+    "parts": [
+      {
+        "id": "base",
+        "path": "/root/children/0",
+        "role": "display or mounting base"
+      },
+      {
+        "id": "bracket",
+        "path": "/root/children/1",
+        "role": "extruded concave section with four through cuts"
+      },
+      {
+        "id": "fastener_0",
+        "path": "/root/children/2",
+        "role": "display fastener head"
+      },
+      {
+        "id": "fastener_1",
+        "path": "/root/children/3",
+        "role": "display fastener head"
+      }
+    ],
+    "constraints": []
+  },
+  "notes": {
+    "units": "arbitrary scene units",
+    "intent": "Declared assembly datums; no strength, contact or manufacturing-fit certificate",
+    "curves": "Authored polygon and polyline segments; grid meshing adds another approximation"
+  },
+  "modeling": {
+    "features": [
+      {
+        "id": "plate_top",
+        "part": "base",
+        "type": "declared",
+        "point": [
+          0,
+          0.08,
+          0
+        ]
+      },
+      {
+        "id": "bracket_bottom",
+        "part": "bracket",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "fastener_bottom_0",
+        "part": "fastener_0",
+        "type": "cylinder_end",
+        "side": -1
+      },
+      {
+        "id": "bracket_hole_0",
+        "part": "bracket",
+        "type": "declared",
+        "point": [
+          0.92,
+          0,
+          0.3
+        ]
+      },
+      {
+        "id": "fastener_bottom_1",
+        "part": "fastener_1",
+        "type": "cylinder_end",
+        "side": -1
+      },
+      {
+        "id": "bracket_hole_1",
+        "part": "bracket",
+        "type": "declared",
+        "point": [
+          2.12,
+          0,
+          0.3
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "bracket_seating",
+        "type": "coincident",
+        "a": "plate_top",
+        "b": "bracket_bottom",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "hole_registration_0",
+        "type": "coincident",
+        "a": "fastener_bottom_0",
+        "b": "bracket_hole_0",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "hole_registration_1",
+        "type": "coincident",
+        "a": "fastener_bottom_1",
+        "b": "bracket_hole_1",
+        "tolerance": 1e-06
+      }
+    ]
+  }
+}

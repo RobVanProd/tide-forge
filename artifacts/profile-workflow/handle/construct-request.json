@@ -1,0 +1,293 @@
+{
+  "expected_revision": "534a0c90d52d47fcd939b45a363674ee37013610eb77dfe735da305a30822290",
+  "operations": [
+    {
+      "op": "add_part",
+      "id": "left_mount",
+      "node": {
+        "type": "cylinder",
+        "radius": 0.32,
+        "height": 0.14,
+        "center": [
+          -1.5,
+          0,
+          0.23
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 2
+      },
+      "role": "left mounting collar"
+    },
+    {
+      "op": "add_part",
+      "id": "right_mount",
+      "node": {
+        "type": "cylinder",
+        "radius": 0.32,
+        "height": 0.14,
+        "center": [
+          1.5,
+          0,
+          0.23
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 2
+      },
+      "role": "right mounting collar"
+    },
+    {
+      "op": "add_part",
+      "id": "handle",
+      "node": {
+        "type": "sweep",
+        "path": [
+          [
+            -1.5,
+            -0.0,
+            0.28
+          ],
+          [
+            -1.48716729,
+            -0.04698943,
+            0.42357881
+          ],
+          [
+            -1.44888874,
+            -0.09317486,
+            0.56470095
+          ],
+          [
+            -1.3858193,
+            -0.13776604,
+            0.70095178
+          ],
+          [
+            -1.29903811,
+            -0.18,
+            0.83
+          ],
+          [
+            -1.19003001,
+            -0.21915411,
+            0.94963757
+          ],
+          [
+            -1.06066017,
+            -0.25455844,
+            1.05781746
+          ],
+          [
+            -0.91314214,
+            -0.2856072,
+            1.15268867
+          ],
+          [
+            -0.75,
+            -0.31176915,
+            1.23262794
+          ],
+          [
+            -0.57402515,
+            -0.33259663,
+            1.29626749
+          ],
+          [
+            -0.38822857,
+            -0.3477333,
+            1.34251841
+          ],
+          [
+            -0.19578929,
+            -0.35692015,
+            1.37058935
+          ],
+          [
+            0.0,
+            -0.36,
+            1.38
+          ],
+          [
+            0.19578929,
+            -0.35692015,
+            1.37058935
+          ],
+          [
+            0.38822857,
+            -0.3477333,
+            1.34251841
+          ],
+          [
+            0.57402515,
+            -0.33259663,
+            1.29626749
+          ],
+          [
+            0.75,
+            -0.31176915,
+            1.23262794
+          ],
+          [
+            0.91314214,
+            -0.2856072,
+            1.15268867
+          ],
+          [
+            1.06066017,
+            -0.25455844,
+            1.05781746
+          ],
+          [
+            1.19003001,
+            -0.21915411,
+            0.94963757
+          ],
+          [
+            1.29903811,
+            -0.18,
+            0.83
+          ],
+          [
+            1.3858193,
+            -0.13776604,
+            0.70095178
+          ],
+          [
+            1.44888874,
+            -0.09317486,
+            0.56470095
+          ],
+          [
+            1.48716729,
+            -0.04698943,
+            0.42357881
+          ],
+          [
+            1.5,
+            -0.0,
+            0.28
+          ]
+        ],
+        "radius": 0.15,
+        "material": 2,
+        "center": [
+          -0.15,
+          0.08,
+          0.12
+        ]
+      },
+      "role": "constant circular section on a 3D path"
+    }
+  ],
+  "add_features": [
+    {
+      "id": "plate_left",
+      "part": "base",
+      "type": "declared",
+      "point": [
+        -1.5,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "plate_right",
+      "part": "base",
+      "type": "declared",
+      "point": [
+        1.5,
+        0.06,
+        0
+      ]
+    },
+    {
+      "id": "left_bottom",
+      "part": "left_mount",
+      "type": "cylinder_end",
+      "side": -1
+    },
+    {
+      "id": "right_bottom",
+      "part": "right_mount",
+      "type": "cylinder_end",
+      "side": -1
+    },
+    {
+      "id": "left_seat",
+      "part": "left_mount",
+      "type": "declared",
+      "point": [
+        0,
+        0.05,
+        0
+      ]
+    },
+    {
+      "id": "right_seat",
+      "part": "right_mount",
+      "type": "declared",
+      "point": [
+        0,
+        0.05,
+        0
+      ]
+    },
+    {
+      "id": "handle_left",
+      "part": "handle",
+      "type": "declared",
+      "point": [
+        -1.5,
+        -0.0,
+        0.28
+      ]
+    },
+    {
+      "id": "handle_right",
+      "part": "handle",
+      "type": "declared",
+      "point": [
+        1.5,
+        -0.0,
+        0.28
+      ]
+    }
+  ],
+  "add_constraints": [
+    {
+      "id": "left_mount_seating",
+      "type": "coincident",
+      "a": "plate_left",
+      "b": "left_bottom",
+      "tolerance": 1e-06
+    },
+    {
+      "id": "right_mount_seating",
+      "type": "coincident",
+      "a": "plate_right",
+      "b": "right_bottom",
+      "tolerance": 1e-06
+    },
+    {
+      "id": "handle_left_seating",
+      "type": "coincident",
+      "a": "left_seat",
+      "b": "handle_left",
+      "tolerance": 1e-06
+    },
+    {
+      "id": "handle_right_seating",
+      "type": "coincident",
+      "a": "right_seat",
+      "b": "handle_right",
+      "tolerance": 1e-06
+    }
+  ]
+}

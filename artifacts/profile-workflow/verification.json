@@ -1,0 +1,993 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "created_utc": "2026-12-03T04:57:00.590404+00:00",
+  "status": "software gates passed; visual evidence retains explicit coverage limits",
+  "source": {
+    "repository": "RobVanProd/tide-forge",
+    "base_commit": "5e35862eddc2a2edae54b630233ad2ec50ad5762",
+    "published_commit": "2c2d4643e3ade0c3b8c4e592aed73a142c38709c",
+    "tree": "47df4ba7cb0d299c8615a7d5773ad61e9f9d8192",
+    "local_commit": "a18d29c3c261acb4d6e5fc970d8092b105ecbf23",
+    "published_tree_matches_tested_local_tree": true
+  },
+  "source_sha256": {
+    ".github/workflows/ci.yml": "f93e53eb11bc9e1a05384256b7cdeca9f63dc02b1e7afcba211c775ae8ce818e",
+    "AGENTS.md": "23e0a4bcdb9391b8eea104f45660680ccae2572ec49c8ae903e9f758675ad541",
+    "README.md": "bedf7c0520fad184db76ee8c47478a9335fd18c50e644b3cd3be76f7ba3cfe54",
+    "STUDIO.md": "3f04d2f4ad6283e928480288faa94133d08bf598f5c6374925f7eed3b0120a79",
+    "docs/AGENT_TOOLS.md": "e138a97f6337ae2b1eb08034fee7a85adcd7a236cc326319a160ec811fe17136",
+    "docs/FEATURES.md": "b1c7f5c7d2c7285ab9f92246adf85c1d215235143f74c65a24ff8c9d4dc76bbb",
+    "docs/GETTING_STARTED.md": "7f2e2100832ca6c1c735fb18296b32e10843dc30e43f71fe4569b298668f97ac",
+    "docs/MODELING_FEEDBACK.md": "c9c8b0d23c0da66be20cbff95aa0aafcdf669315b398c8e906733128c7d82964",
+    "docs/PROFILES_AND_SURFACES.md": "b8f862c2b5a42fbf57ebc71989c83104439fa302521beed8dd698dfd03f7f1e4",
+    "docs/VISUAL_DIAGNOSTICS.md": "055f7cc099f8120cba041caa8323a9336accb58c661cef06545a7d5ccf6afa78",
+    "examples/profile_bracket.json": "c536522149b9c3fe2298643276cfe4156511b379aebcadd52a2da84f19137f9d",
+    "examples/profile_handle.json": "15b4413b06b8748c540c34be8bba993568fbee7e6cf09105334a81156ef53449",
+    "examples/profile_vase.json": "e2025160d852129dabe0c336e581f6796b00d83b65c559c163dc2d1663d91853",
+    "forge_core/__init__.py": "c14568ae3bda1bab686b98a88c8d979d2a8c36c37579049e2cc31c0a05615472",
+    "forge_core/agent.py": "f307ecb45fbad7b29c05b56ca2e3d59e37e24ba5191f1ccedcbb6b29282f207c",
+    "forge_core/cli.py": "1e84646adabfc13d48b6ed37981b7353b880d3c113bcfd408990f1fb85a06656",
+    "forge_core/core.py": "38bc13e669a0dd276cc495538377095190085ce0ccb9a480f4c6480c96e5ab5b",
+    "forge_core/cycles_scene.py": "3912c5d35a023e381786f46965b50d5135715bafbc2e637b0a9a99f8ddfc8eb6",
+    "forge_core/materials.py": "e4125c1c4b339a66b71968277da967a72c6eae0154515c2ce39b8e2a0c05dd08",
+    "forge_core/mesh_diagnostics.py": "5e1b70f4d71fb8328256d213dbc1c458e8dbb14e115d7396d53e92f15eaeb464",
+    "forge_core/preview.py": "0edd0e5973a95280f71186137d8e69da007269ff60c1874eb3f40f68eb846c6b",
+    "forge_core/profiles.py": "9456c8a9096622f722bc65a6c5b1da3c95dcc625f51c06d22d5c1c38d0a6cb8b",
+    "forge_core/spatial.py": "0be31b671caa448b94535923e5211eacd7bc5ba40574741a368e8156cf91627e",
+    "render_cpu.py": "fc586ff5c9ce42209f0fcf9754c7772fed743ae20ddf65b8bdd8806162c98211",
+    "scripts/build_feedback_instrument.py": "b9d87d1e386f970754b132b8b3bd68644a29e69eb748f17c6d43eaaa9ad62d46",
+    "scripts/build_profile_studies.py": "88529913b23106a3ffa4808e1985930e7891588e8ebbc5d0727f0214c045bd30",
+    "scripts/check_glass_transmission.py": "261d3c2d4b9d6bd05cbd8548d73b32a5afd0b06c84e443706167ba8c1cc9163b",
+    "scripts/check_mesh_diagnostic_parity.py": "67f63619582279b4cc3db208a05839265d15a0bcb1e4f56332cd782bbd2ae59a",
+    "scripts/inspect_profile_studies.py": "ff6ffb99710e62d35eba635b704f590a279ffc7a1d38c0aba8ff8d9b0c6db4e8",
+    "serve.py": "35ed7011bb7baf87865d5c7fd7f52b9a144feb5d8c32a3e4297587f48c655c3d",
+    "studio/app.js": "3bfcc90909ca0563ab7a8b86edbd76084f9478cc21ab9a7fa3f8c96833456464",
+    "studio/index.html": "83b5e4a88c4c3f69e9b122313e4dce7526d6c52e108293eb1463c1cab2c208e7",
+    "studio/style.css": "2deb828874d460615a1b994c69a625728ed67ca471e4a82cbda5eee8a1a795e4",
+    "tests/studio_dom.test.cjs": "5e7554c8be04a892f118181f8e5cfa59af2b0f9d3ff1dfbea5df70bffd4faceb",
+    "tests/test_materials.py": "dcdbe1e3ebce649a0c6e2b184d5e7d00393cdcb34f9d0cffb08962e9d130fa01",
+    "tests/test_mesh_diagnostics.py": "a0577cbcdcf93ebe884557e63601a1aad713ff01eec9bd9a5bfcab75f5c3823e",
+    "tests/test_mesh_parity.py": "705cfb3bbe84795adf9de76aa0bdb258c96989d2892207d9e170eb992eb940bb",
+    "tests/test_profiles.py": "3e4b88062bb3f75e86955d130b8e2e39ad76bed77da62fd4c576c5e1c831f5a7",
+    "tests/test_studio.py": "9ceb03973f0f1c366a581b30d060f49d30f6ab9efb839aee3415a9dfa02b139f"
+  },
+  "software": {
+    "python": {
+      "passed": 383,
+      "warnings_as_errors": true
+    },
+    "studio_dom": {
+      "passed": 24
+    },
+    "regression_commands": {
+      "checks": [
+        {
+          "command": [
+            "python",
+            "-W",
+            "error",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-v"
+          ],
+          "exit_code": 0,
+          "seconds": 32.818,
+          "log_sha256": "ccbf077741c50938f723e5222d41dc369c2638a8c1e0e738e2a5949232d42f3c",
+          "tests": 383,
+          "evidence": "python-tests.txt"
+        },
+        {
+          "command": [
+            "npm",
+            "run",
+            "test:studio"
+          ],
+          "exit_code": 0,
+          "seconds": 2.583,
+          "log_sha256": "48e5fc6e1f9c74dd4cdaf63c75ea2eefff048d3d6380888e559972ba7928460d",
+          "tests": 24,
+          "evidence": "studio-tests.txt"
+        },
+        {
+          "command": [
+            "python",
+            "scripts/replay_agent_trial.py"
+          ],
+          "exit_code": 0,
+          "seconds": 0.193,
+          "log_sha256": "1c962230dbf1630929fc2ffec5b4000e8e6fae35a6115bc9fe83f90597a5d1ab"
+        },
+        {
+          "command": [
+            "python",
+            "scripts/replay_pixel_repair_trial.py",
+            "--output",
+            "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/regression/pixel-repair.json"
+          ],
+          "exit_code": 0,
+          "seconds": 5.974,
+          "log_sha256": "e2797cf60db6b548832ba69773aca742348e040c4c9387d05f782a493af6b53c"
+        },
+        {
+          "command": [
+            "python",
+            "scripts/showcase_access_benchmark.py",
+            "--native-only",
+            "--output",
+            "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/regression/showcase-access"
+          ],
+          "exit_code": 0,
+          "seconds": 1.855,
+          "log_sha256": "5a0148be382472f1caa592cd1f7a35e7becdd39eac081cc3d10adc9221282b98"
+        },
+        {
+          "command": [
+            "python",
+            "scripts/agent_benchmark.py",
+            "--output",
+            "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/regression/agent-benchmark"
+          ],
+          "exit_code": 0,
+          "seconds": 21.321,
+          "log_sha256": "f64297baa827392acfde385049c64040ce5435d6f39ca48b5daaf5207795532d"
+        },
+        {
+          "command": [
+            "python",
+            "scripts/modeling_benchmark.py",
+            "--variants",
+            "2",
+            "--no-previews",
+            "--output",
+            "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/regression/modeling"
+          ],
+          "exit_code": 0,
+          "seconds": 0.366,
+          "log_sha256": "fc648c49cdfb13d59fc46ae00e319a19479fee9acd34dccbd9d6ba3bdddfec25"
+        },
+        {
+          "command": [
+            "python",
+            "scripts/build_feedback_instrument.py",
+            "--output",
+            "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/regression/instrument",
+            "--example-output",
+            "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/regression/instrument/example.json"
+          ],
+          "exit_code": 0,
+          "seconds": 0.464,
+          "log_sha256": "66c768ac80d9498ece0b03588cbf408ccc65a8f2fd9acf95092fdc54d9f425c6",
+          "note": "Rechecked after correcting historical material-limit wording"
+        },
+        {
+          "command": [
+            "python",
+            "scripts/inspect_profile_studies.py"
+          ],
+          "exit_code": 0,
+          "seconds": 11.154,
+          "log_sha256": "d5449fd9736b9ae0b08c0820597a65a7161db2f70a38765334e5fa20d7430ef5"
+        }
+      ],
+      "passed": true,
+      "complete": true
+    }
+  },
+  "construction": {
+    "studies": [
+      "vase",
+      "handle",
+      "bracket"
+    ],
+    "named_parts": 11,
+    "declared_checks": 9,
+    "passed_after_repair": 9,
+    "all_meshes_watertight": true,
+    "all_mesh_windings_consistent": true,
+    "unrelated_geometry_and_intent_preserved": true,
+    "scripted_exercises_not_llm_trials": true
+  },
+  "pixel_replay": {
+    "passed": true,
+    "cases": 3,
+    "stale_frames_rejected": 3,
+    "report": "pixel-repairs.json"
+  },
+  "mesh_reference": {
+    "status": "unknown",
+    "tested_subset_status": "pass",
+    "tested_pixels": 35823,
+    "tested_surface_hits": 2730,
+    "unverified_ambiguous_pixels": 1041,
+    "mismatched_pixels": 0,
+    "maximum_depth_error": 9.621651127389441e-06,
+    "maximum_normal_l2_error": 5.1935315454885544e-05,
+    "report": "mesh-parity.json"
+  },
+  "camera_reference": {
+    "passed": true,
+    "report": "camera-parity.json"
+  },
+  "glass": {
+    "passed": true,
+    "actual_saved_shader_sockets_reopened": true,
+    "report": "glass/report.json",
+    "comparison": {
+      "roi_xyxy": [
+        80,
+        85,
+        304,
+        310
+      ],
+      "channel_range": [
+        0,
+        255
+      ],
+      "opaque_to_transmitting_mean_absolute_difference": 68.23161375661375,
+      "transmitting_to_refracting_mean_absolute_difference": 46.25558862433862
+    }
+  },
+  "renders": {
+    "vase": {
+      "samples": 512,
+      "resolution": 160,
+      "device": "CPU",
+      "denoiser": "disabled"
+    },
+    "handle": {
+      "samples": 128,
+      "resolution": 160,
+      "device": "CPU",
+      "denoiser": "disabled"
+    },
+    "bracket": {
+      "samples": 128,
+      "resolution": 160,
+      "device": "CPU",
+      "denoiser": "disabled"
+    }
+  },
+  "live_browser": {
+    "status": "blocked",
+    "layout_verified": false,
+    "reason": "Connected browser requires originating extension context; cloud browser could not reach the loopback Studio and access to its error page was policy-blocked. No workaround used."
+  },
+  "independent_review": {
+    "geometry_reviewed_by_picking_author": true,
+    "picking_reviewed_by_geometry_author": true,
+    "material_bridge_reviewed_by_studio_author": true,
+    "ui_response_contract_reviewed_against_server": true,
+    "fixed_findings": [
+      "Enclosed cavity shell winding",
+      "Far-camera parallel-sheet ties",
+      "Numeric triangle near-misses",
+      "Repeated profile validation in coverage setup",
+      "UI background/reasons response fields",
+      "Default material consistency",
+      "Ancestor material override explanation",
+      "Evidence source-stability checks"
+    ]
+  },
+  "complete_visual_proof": false,
+  "physical_fit_or_strength_certified": false,
+  "limits": [
+    "Polygon profiles and circular polyline sweeps; no spline, arbitrary section, taper, partial revolve or 2D holes",
+    "Local operator measurements precede transforms and Boolean cuts",
+    "Mesh sampling can omit sub-grid features; spacing is not a global error bound",
+    "Part seams, numeric boundaries and unsupported coverage remain unresolved",
+    "Glass picking uses the first opaque diagnostic surface, never a refracted beauty ray",
+    "CPU solid preview does not simulate glass; final undenoised Cycles images retain finite-sample noise",
+    "Live browser layout was not verified in this environment"
+  ],
+  "artifact_sha256": {
+    "artifacts/profile-workflow/bracket/before-feedback.json": {
+      "bytes": 17390,
+      "sha256": "e61f4ad82a8b331174b15ebfe7289e8404e9eaa87635422fbb576a1fa8064ee5"
+    },
+    "artifacts/profile-workflow/bracket/before-scene.json": {
+      "bytes": 6906,
+      "sha256": "e3116e94245530ffb5c2b1572775758028a1f76f9ca9927eabafc96cf4cae871"
+    },
+    "artifacts/profile-workflow/bracket/before-surface/buffers.npz": {
+      "bytes": 128158,
+      "sha256": "e1e83a0cfb8f452c3e8fe729adcdc6c5a2553de1d1556685d2a90456e07adb03"
+    },
+    "artifacts/profile-workflow/bracket/before-surface/depth.png": {
+      "bytes": 4904,
+      "sha256": "15ba61622fc6566f01be7d4e017a58b787abdbaf2f025e14d49a8f10dc679ce7"
+    },
+    "artifacts/profile-workflow/bracket/before-surface/diagnostics.json": {
+      "bytes": 6566,
+      "sha256": "66eb570e03c40eadb06ae4a1d14634a14517dc4c6d0adc5b641f3081b204bdef"
+    },
+    "artifacts/profile-workflow/bracket/before-surface/normals.png": {
+      "bytes": 3771,
+      "sha256": "c21bf865254e17c4c7f8008eba7f444871ea143de212b255ae5e1a230e9c1292"
+    },
+    "artifacts/profile-workflow/bracket/before-surface/parts.png": {
+      "bytes": 2023,
+      "sha256": "c4a24c318b6a0eb8de580cc6d90243a1d5220f825cfdf1d851e53646cebbf33c"
+    },
+    "artifacts/profile-workflow/bracket/before-surface/status.png": {
+      "bytes": 2005,
+      "sha256": "3de41e1ef342df8eecdd1fcfe82bd9072332fa740009367a7c5850f74c26156c"
+    },
+    "artifacts/profile-workflow/bracket/camera.json": {
+      "bytes": 181,
+      "sha256": "6ede071b8df4b68a38d31d2f54f1ef4c76abd2f414542639d334df178afeeea3"
+    },
+    "artifacts/profile-workflow/bracket/construct-request.json": {
+      "bytes": 3911,
+      "sha256": "e3521bb57ae817f8e97debecc8f93073ff076e13c8f6324ed1887cbc8c8fed69"
+    },
+    "artifacts/profile-workflow/bracket/feedback.json": {
+      "bytes": 10446,
+      "sha256": "9c6d90562843503f3944d556ba89a8e0eb1f12ada6fc0917168e5c552af72f61"
+    },
+    "artifacts/profile-workflow/bracket/inspection.json": {
+      "bytes": 25001,
+      "sha256": "6b2baff4c2292a6d87919603f526b9c2a27b8e439e1a02591bf739ef78e3a1c0"
+    },
+    "artifacts/profile-workflow/bracket/pixel-repair.json": {
+      "bytes": 15760,
+      "sha256": "9f6ffaf36d5b2da3608f24510461f6ad4d264ed50e22a6602591807e377c0ddb"
+    },
+    "artifacts/profile-workflow/bracket/render.json": {
+      "bytes": 6735,
+      "sha256": "0e6088710db5af1957051bb90f667581f29390c0bca43ab26fb3389ce226280e"
+    },
+    "artifacts/profile-workflow/bracket/render.png": {
+      "bytes": 778538,
+      "sha256": "af20f7b1b5d7bb97f8e8a298c83243ccc1d3ec6b35f8ff5651d2c4ae23480196"
+    },
+    "artifacts/profile-workflow/bracket/repair-attempts.json": {
+      "bytes": 80,
+      "sha256": "92afb475155c57eebc0ebc9b8e6efc4c35b0feb1c80f1190f74d4fdce0f85a47"
+    },
+    "artifacts/profile-workflow/bracket/repair-request.json": {
+      "bytes": 319,
+      "sha256": "826d54d4c3c4771a684154bd6d7896998dc2dabd5c414d3a6657807ebfb5e92a"
+    },
+    "artifacts/profile-workflow/bracket/scene.json": {
+      "bytes": 6910,
+      "sha256": "c536522149b9c3fe2298643276cfe4156511b379aebcadd52a2da84f19137f9d"
+    },
+    "artifacts/profile-workflow/bracket/seed.json": {
+      "bytes": 2909,
+      "sha256": "0ca9e3b0e37e187d95ea8aefa69b29e86d2246c876f340a11c6790f258ba5d36"
+    },
+    "artifacts/profile-workflow/bracket/surface/buffers.npz": {
+      "bytes": 129589,
+      "sha256": "caf1f5b132e44a3b873de85d185a61b4fa2dc8ce71e028cd67ce1c676355bc0e"
+    },
+    "artifacts/profile-workflow/bracket/surface/depth.png": {
+      "bytes": 5196,
+      "sha256": "01676ca987b3217584656221690ac9d8b637aaecf05718b56aaba9d725fe3dee"
+    },
+    "artifacts/profile-workflow/bracket/surface/diagnostics.json": {
+      "bytes": 6553,
+      "sha256": "6d882f05b09a839e5f72ddf31c0a480f0d32df381269b6060108a65f712a66fe"
+    },
+    "artifacts/profile-workflow/bracket/surface/normals.png": {
+      "bytes": 3832,
+      "sha256": "5b92ad83ae8d197766ab2ac3d2c22da63033d5d86dd4621bc4cdb71471880853"
+    },
+    "artifacts/profile-workflow/bracket/surface/parts.png": {
+      "bytes": 2053,
+      "sha256": "1bc2d51c23c93d7a257e6e1770f0d1eb7bf9e3b00568af177d6779776c4fe2fb"
+    },
+    "artifacts/profile-workflow/bracket/surface/status.png": {
+      "bytes": 1950,
+      "sha256": "1d2b539dc959b252804e76cc7a6adda986c94af74084f60237d0831486f1e2e5"
+    },
+    "artifacts/profile-workflow/camera-parity.json": {
+      "bytes": 4766,
+      "sha256": "eefaedc8ee8cb15bf323a47205b45fbcee08f874f73fe947d25571272264ea70"
+    },
+    "artifacts/profile-workflow/gallery.png": {
+      "bytes": 480284,
+      "sha256": "6aef9834181c21febc2ed8786df30285d3c15de437e47cc34fa3580b64b28d47"
+    },
+    "artifacts/profile-workflow/glass/comparison.png": {
+      "bytes": 590410,
+      "sha256": "e09194c2156b3089713e19b72b1231dd3369debc969c2f7e436bc9f1e31cb103"
+    },
+    "artifacts/profile-workflow/glass/opaque-scene.json": {
+      "bytes": 11079,
+      "sha256": "5dad6a38341664277e28e0f2d26df8dbb5e66930a81413a962a7f5e341de3539"
+    },
+    "artifacts/profile-workflow/glass/opaque.json": {
+      "bytes": 7765,
+      "sha256": "7e4f401c5938ab5d73c9059d0003db44e614c40176d777cf31de8a3db874e046"
+    },
+    "artifacts/profile-workflow/glass/opaque.png": {
+      "bytes": 204183,
+      "sha256": "beac0abdc9a43b417e1433390edc15abb659449406259fd3334cce2f736e3276"
+    },
+    "artifacts/profile-workflow/glass/refracting-scene.json": {
+      "bytes": 11079,
+      "sha256": "016e7a04a57ac91de51688d585000b76185db47fd0dec791be8ce5bf4eeece15"
+    },
+    "artifacts/profile-workflow/glass/refracting.json": {
+      "bytes": 7783,
+      "sha256": "bf6acd630edd68baacce6392a16a0b896da2aa9cb718224cdf6d0dd789aec68f"
+    },
+    "artifacts/profile-workflow/glass/refracting.png": {
+      "bytes": 264672,
+      "sha256": "6a5850bbc7bb1d3e007dfba373eccf264458ed9344829ff7b3b63e424dea1e6e"
+    },
+    "artifacts/profile-workflow/glass/report.json": {
+      "bytes": 2979,
+      "sha256": "97357af018dc6c7cf46608817ca5021ecdd9964da42b5ed2c4b4b43bb76cbcbd"
+    },
+    "artifacts/profile-workflow/glass/transmitting-scene.json": {
+      "bytes": 11076,
+      "sha256": "86c9a6881b22ccb10332922863f95a14b19cc2946cfe6ee8800528e7078859d1"
+    },
+    "artifacts/profile-workflow/glass/transmitting.json": {
+      "bytes": 7776,
+      "sha256": "f5e6e392932d10ed56d48b41431109f90c20cb71afc6c03011b2014ebee93f65"
+    },
+    "artifacts/profile-workflow/glass/transmitting.png": {
+      "bytes": 248617,
+      "sha256": "26710d5193bffd105a33c2a9e361cc2fb0ee17b80f6c61ce3d4d9a03541f61f1"
+    },
+    "artifacts/profile-workflow/handle/before-feedback.json": {
+      "bytes": 17664,
+      "sha256": "3c1f82749af8c7e675a231efe33be154e9563e72952e4935e4cf5a0526037cab"
+    },
+    "artifacts/profile-workflow/handle/before-scene.json": {
+      "bytes": 7948,
+      "sha256": "d013608ff06545310910128a11db345c55a60f5d1a677fbb3304db0984580a3e"
+    },
+    "artifacts/profile-workflow/handle/before-surface/buffers.npz": {
+      "bytes": 114646,
+      "sha256": "9bc5db74cd82f0a2401e3ff378339e72d3c6294843c0a78b8cb6cd5cd0d693f2"
+    },
+    "artifacts/profile-workflow/handle/before-surface/depth.png": {
+      "bytes": 4221,
+      "sha256": "4de6f8e187acbefcacb13190b42bf30134d488052be7a96d87d24b9fa3afc98d"
+    },
+    "artifacts/profile-workflow/handle/before-surface/diagnostics.json": {
+      "bytes": 6554,
+      "sha256": "d29fc52f8ade25840bfb9e6f62554e9769b74338b5c4dd7e92c874374bc9d4d4"
+    },
+    "artifacts/profile-workflow/handle/before-surface/normals.png": {
+      "bytes": 5311,
+      "sha256": "53002eb544a97c089139087cd2b25f4f530a3deaddb14c52306ea96958a5b205"
+    },
+    "artifacts/profile-workflow/handle/before-surface/parts.png": {
+      "bytes": 2118,
+      "sha256": "fca8b49c2cef034b6963436ad0d0440002af3fb35385ebc0ee79202f3a3a98b3"
+    },
+    "artifacts/profile-workflow/handle/before-surface/status.png": {
+      "bytes": 2116,
+      "sha256": "11c79f4bfbe43fafb53d37da5edfb0708ee47c7f2968a2e6c9d8b0581579ee4a"
+    },
+    "artifacts/profile-workflow/handle/camera.json": {
+      "bytes": 182,
+      "sha256": "3222741d00e86673bbaee46615262e6274d52e4e6a0ae2533864524e6cd4c52e"
+    },
+    "artifacts/profile-workflow/handle/construct-request.json": {
+      "bytes": 5321,
+      "sha256": "9cd889c4dce1802c7112f035d94c8823ef3c9eb5731c5e45a787e87343ff159c"
+    },
+    "artifacts/profile-workflow/handle/feedback.json": {
+      "bytes": 13033,
+      "sha256": "fc57e2549e57bc64f9fe2dee441b61ea722e7296f295f925ccfecdaff8c1160d"
+    },
+    "artifacts/profile-workflow/handle/inspection.json": {
+      "bytes": 28311,
+      "sha256": "85a543f74f12cc6b3404c895590c4ea37ff5d8b8403fd56c9b9fd35731a6b658"
+    },
+    "artifacts/profile-workflow/handle/pixel-repair.json": {
+      "bytes": 15944,
+      "sha256": "9bf0321a2e3c1ac900a74beb06546d1e029eaa3c44d6a3c2eefbe1d9678fb839"
+    },
+    "artifacts/profile-workflow/handle/render.json": {
+      "bytes": 6690,
+      "sha256": "b405952940067f34b8a0a2278984b08877527f8134a84266e0cd6ec432cdbd17"
+    },
+    "artifacts/profile-workflow/handle/render.png": {
+      "bytes": 802776,
+      "sha256": "2282979952e7776b214fd06dcf389475033bf4c9424669d4e34f636790dcb2fd"
+    },
+    "artifacts/profile-workflow/handle/repair-attempts.json": {
+      "bytes": 84,
+      "sha256": "cbddcf7977c71915029e528eb7405001e075e3994357222ff900b0b9766f7274"
+    },
+    "artifacts/profile-workflow/handle/repair-request.json": {
+      "bytes": 335,
+      "sha256": "c9781db709b622ed97f817e2268019cf9208df843ad8d89f593bcd5ed88e144e"
+    },
+    "artifacts/profile-workflow/handle/scene.json": {
+      "bytes": 7966,
+      "sha256": "15b4413b06b8748c540c34be8bba993568fbee7e6cf09105334a81156ef53449"
+    },
+    "artifacts/profile-workflow/handle/seed.json": {
+      "bytes": 2487,
+      "sha256": "4f715e9b147fa7510a4f40bc96d243badc46c6f1db407017826edf2ccbe71e45"
+    },
+    "artifacts/profile-workflow/handle/surface/buffers.npz": {
+      "bytes": 109527,
+      "sha256": "790d93662bc54b68399174f8c5fbce2a1ddb9f8314d2b624f5724cbf3421a9ab"
+    },
+    "artifacts/profile-workflow/handle/surface/depth.png": {
+      "bytes": 4115,
+      "sha256": "7b4176000342aa44d967d565f7cb80203a57e09c3972851bc7a006c81e6e0fc0"
+    },
+    "artifacts/profile-workflow/handle/surface/diagnostics.json": {
+      "bytes": 6554,
+      "sha256": "2456a17162cab5e4dcbd6ecd89d55024debdbec8a8e625e22805546ebf3b5bb2"
+    },
+    "artifacts/profile-workflow/handle/surface/normals.png": {
+      "bytes": 5139,
+      "sha256": "e21dc05339ec9858e3b57c0ee4a648d6b78bda2b768ed460788676ef9c132a48"
+    },
+    "artifacts/profile-workflow/handle/surface/parts.png": {
+      "bytes": 2067,
+      "sha256": "cdac836d77623903b0a65e690339efeddb063be0557dd87f2b56cd4e65295658"
+    },
+    "artifacts/profile-workflow/handle/surface/status.png": {
+      "bytes": 2062,
+      "sha256": "e643aa4b9a5b9f8115230e08c69b274c21401c685470d609628c9cf4e76d077d"
+    },
+    "artifacts/profile-workflow/mesh-parity.json": {
+      "bytes": 8938,
+      "sha256": "f88e6c25d04b639795bbe1dd4da6b44fd29b8a586a9fafbf5a9e5f44a3d2baf6"
+    },
+    "artifacts/profile-workflow/pixel-repairs.json": {
+      "bytes": 55192,
+      "sha256": "788bc761531cacdef94d5217bd3a47bcf4d4cc1ef4e64710f873407f34fa98b5"
+    },
+    "artifacts/profile-workflow/regression/agent-benchmark/after_analysis.json": {
+      "bytes": 50682,
+      "sha256": "3448157925d06e1aaff8229e9203b3ffd34b1b8162845d71ab858911778ccbfe"
+    },
+    "artifacts/profile-workflow/regression/agent-benchmark/after_front.png": {
+      "bytes": 5386,
+      "sha256": "13e084757ac165a3124643c835adf5a30c0edaa038ca49e94c5053e31dac065a"
+    },
+    "artifacts/profile-workflow/regression/agent-benchmark/after_iso.png": {
+      "bytes": 43121,
+      "sha256": "e4c38cff49137b40b07a60508f6fc7532d20c6e1d2156210bb64d59bbd935cb8"
+    },
+    "artifacts/profile-workflow/regression/agent-benchmark/after_right.png": {
+      "bytes": 4223,
+      "sha256": "bc78e13d4117041e5c9779d887c57abb1728ec4e94de0295457b8afbd2546d3f"
+    },
+    "artifacts/profile-workflow/regression/agent-benchmark/after_top.png": {
+      "bytes": 10346,
+      "sha256": "cbf02f4c5a348ccf99edee12cf7633b82b1659f983fce69facf200c3421a466b"
+    },
+    "artifacts/profile-workflow/regression/agent-benchmark/before_analysis.json": {
+      "bytes": 50986,
+      "sha256": "23c55287dbe94c0648ba6db9bc9f5fc45c17dffb7ca25e127f15573716eea1cb"
+    },
+    "artifacts/profile-workflow/regression/agent-benchmark/before_front.png": {
+      "bytes": 5550,
+      "sha256": "56297194294e6984d206fc0bd8b444382222472ad1259daa0c13ca17a6bed712"
+    },
+    "artifacts/profile-workflow/regression/agent-benchmark/before_iso.png": {
+      "bytes": 43471,
+      "sha256": "10cc13e63a9a17eb303dc8bd3c9b80aeb696127fd79fdb206178f2a68e675326"
+    },
+    "artifacts/profile-workflow/regression/agent-benchmark/before_right.png": {
+      "bytes": 4110,
+      "sha256": "26a41d799c73e6625f267f4d4869973f06a06c21837613401796f62c4cb921a6"
+    },
+    "artifacts/profile-workflow/regression/agent-benchmark/before_top.png": {
+      "bytes": 10753,
+      "sha256": "f38decadea2f35caf4a71a6fa1c7dbce7ef6c3643b4a373348c09192e10081b2"
+    },
+    "artifacts/profile-workflow/regression/agent-benchmark/comparison.png": {
+      "bytes": 101098,
+      "sha256": "ff6c350c6f1fd7aa60e9c95b140b50333a0a92b2c09b921f54e6946edc3f1429"
+    },
+    "artifacts/profile-workflow/regression/agent-benchmark/repair_request.json": {
+      "bytes": 456,
+      "sha256": "296e989726d70fc6eae2cfa1647836be4fd6e6bd2d9da995c59ba26cfacd2c31"
+    },
+    "artifacts/profile-workflow/regression/agent-benchmark/repaired_scene.json": {
+      "bytes": 14299,
+      "sha256": "91f7baf31d714a1900383d232f2efe70dcec93019d77953e971ba2c20ed55b3e"
+    },
+    "artifacts/profile-workflow/regression/agent-benchmark/report.json": {
+      "bytes": 6940,
+      "sha256": "b87f8d573159bfe428db660dc9696b455de4f9279b762e6f0f67812178df9d05"
+    },
+    "artifacts/profile-workflow/regression/agent-trial-replay.json": {
+      "bytes": 499,
+      "sha256": "1c962230dbf1630929fc2ffec5b4000e8e6fae35a6115bc9fe83f90597a5d1ab"
+    },
+    "artifacts/profile-workflow/regression/checks.json": {
+      "bytes": 3308,
+      "sha256": "454ab81856c3aaeb260db62810968fdeb363eb3ef62609a63308972bc359f4a9"
+    },
+    "artifacts/profile-workflow/regression/instrument/after-feedback.json": {
+      "bytes": 40688,
+      "sha256": "9c1f2e31e15223de9d6dc213323548d1f08c90a20251a7139a18114bddf6b3d5"
+    },
+    "artifacts/profile-workflow/regression/instrument/after-inspection.json": {
+      "bytes": 77884,
+      "sha256": "10b86e797fd686cfeed35d360b4bc3ffff061ac66581b075a3b3aab07f21d3a2"
+    },
+    "artifacts/profile-workflow/regression/instrument/after-scene.json": {
+      "bytes": 23559,
+      "sha256": "1b11a39330850dbec027ea4a06f7bcc9ffdfa59d7acc818369119e0961f39b13"
+    },
+    "artifacts/profile-workflow/regression/instrument/before-feedback.json": {
+      "bytes": 45437,
+      "sha256": "53bd7331c553c7c794ba038d516c8748fbf639899f30dc1965cddc4f8d759d0d"
+    },
+    "artifacts/profile-workflow/regression/instrument/before-inspection.json": {
+      "bytes": 77881,
+      "sha256": "029bd756040d55a0a391855b9e93169407dc5fbcb10b6f8ea58c4097928107e8"
+    },
+    "artifacts/profile-workflow/regression/instrument/before-scene.json": {
+      "bytes": 23557,
+      "sha256": "0f80d93c20910f5164f41eeec6942dd2f78313f09378af38c7c2be21d0dc6ae8"
+    },
+    "artifacts/profile-workflow/regression/instrument/camera.json": {
+      "bytes": 184,
+      "sha256": "5d677eb17e9966b271315614e4830212fea0f2dbcab3674735bacb07b11fdd76"
+    },
+    "artifacts/profile-workflow/regression/instrument/construction-request.json": {
+      "bytes": 20560,
+      "sha256": "f1d4ef922aa6b78480efa6e11184b84f07e6220297c1864e6738456c024b0ae6"
+    },
+    "artifacts/profile-workflow/regression/instrument/construction-result.json": {
+      "bytes": 134704,
+      "sha256": "7b4bf85d663bd36af4ef35e32ca4fdc0c82f42f70a724c698b526f8a2931f0c4"
+    },
+    "artifacts/profile-workflow/regression/instrument/example.json": {
+      "bytes": 23559,
+      "sha256": "1b11a39330850dbec027ea4a06f7bcc9ffdfa59d7acc818369119e0961f39b13"
+    },
+    "artifacts/profile-workflow/regression/instrument/repair-attempts.json": {
+      "bytes": 499,
+      "sha256": "09614ff8ee0e01bb1d52df257ee73655d18c5bf3532d6dc545d973d0b54f1e4b"
+    },
+    "artifacts/profile-workflow/regression/instrument/repair-request.json": {
+      "bytes": 340,
+      "sha256": "814b5d052e0bab5bcc41a1a24f367766c220b4f45dff1ebaa9638ea79387b1a1"
+    },
+    "artifacts/profile-workflow/regression/instrument/repair-result.json": {
+      "bytes": 129064,
+      "sha256": "5562fdf74c4f37f5170851e19196bcbe63885312d04abec3b0e2348e8175f31c"
+    },
+    "artifacts/profile-workflow/regression/instrument/report.json": {
+      "bytes": 4612,
+      "sha256": "8449d4dd5424135a811f45b0074d1ee7f19f909d21ad312286f97102637d3421"
+    },
+    "artifacts/profile-workflow/regression/instrument/seed.json": {
+      "bytes": 2164,
+      "sha256": "368c2f9811423c1043cc7c8782fe7c4bc6d2d2a6e3400b2f731adb650cb9554c"
+    },
+    "artifacts/profile-workflow/regression/modeling/ornament_mount-0/after-feedback.json": {
+      "bytes": 4797,
+      "sha256": "d66a750c43a4ae3cd657d922ecc6f2f796e3a43fbb831ffd0a12f220fc7423a7"
+    },
+    "artifacts/profile-workflow/regression/modeling/ornament_mount-0/after.json": {
+      "bytes": 3567,
+      "sha256": "b2cf74759dcad5e431706ca2455cc116422991fba9ffe0b3553963700bb0b1ee"
+    },
+    "artifacts/profile-workflow/regression/modeling/ornament_mount-0/before-feedback.json": {
+      "bytes": 7309,
+      "sha256": "8333f55516cfaf7d826a79709984efa458df37123ee1024d485bd4b7f968a0ae"
+    },
+    "artifacts/profile-workflow/regression/modeling/ornament_mount-0/before.json": {
+      "bytes": 3591,
+      "sha256": "9fa590ad0ce447e235a462473d4216047795b89bad2f4af98b3e32182ef170fa"
+    },
+    "artifacts/profile-workflow/regression/modeling/ornament_mount-0/construction.json": {
+      "bytes": 2169,
+      "sha256": "628ec3faea38b2d5923c4c30921962c20a7d7fce46637b268ab38c771bdf0fe0"
+    },
+    "artifacts/profile-workflow/regression/modeling/ornament_mount-0/repair.json": {
+      "bytes": 371,
+      "sha256": "54b45adc43fcf633825c56a6eaa1c193383e6005829f6b6eba2ab101b2f9fe00"
+    },
+    "artifacts/profile-workflow/regression/modeling/ornament_mount-0/seed.json": {
+      "bytes": 1430,
+      "sha256": "cff11810495ddbce5a02b3df8dfff92a26b1de493384c8610edfd758bd8634d1"
+    },
+    "artifacts/profile-workflow/regression/modeling/ornament_mount-1/after-feedback.json": {
+      "bytes": 4796,
+      "sha256": "8095c1642eec388da1b7167c90d40cebdacb81dc6a4a21bb42342b867ba3314b"
+    },
+    "artifacts/profile-workflow/regression/modeling/ornament_mount-1/after.json": {
+      "bytes": 3546,
+      "sha256": "fac8e7a14c36682c49cc46c96d05a4a4faa567b19ef16d3b4b7be0a33d90b9c7"
+    },
+    "artifacts/profile-workflow/regression/modeling/ornament_mount-1/before-feedback.json": {
+      "bytes": 7305,
+      "sha256": "cf71ec942a34b62575c016c0dbc73e56ccdf704c38f9d156ddd1e19bcee8d715"
+    },
+    "artifacts/profile-workflow/regression/modeling/ornament_mount-1/before.json": {
+      "bytes": 3589,
+      "sha256": "e7bc79ce987d9d25e37901521bc3ae5a939464d0070c051b45cff4abdbaeca8f"
+    },
+    "artifacts/profile-workflow/regression/modeling/ornament_mount-1/construction.json": {
+      "bytes": 2168,
+      "sha256": "8f97bdc195c35e990ac78e6d448848518bbbdcf7f1b4cdd88c08ff1b3b42e7a0"
+    },
+    "artifacts/profile-workflow/regression/modeling/ornament_mount-1/repair.json": {
+      "bytes": 371,
+      "sha256": "4e2b4755ff91965f64363dba2f30106c57136f67ef9ba034d7ce2c4d35b2ad11"
+    },
+    "artifacts/profile-workflow/regression/modeling/ornament_mount-1/seed.json": {
+      "bytes": 1429,
+      "sha256": "7b7242922a5f2328bf01fafedbf728ce842d5cd6c931afac33ddb007843c03bb"
+    },
+    "artifacts/profile-workflow/regression/modeling/report.json": {
+      "bytes": 9575,
+      "sha256": "569f7f55f698dd1f73620f442ea7eb0ff442c00f04a0e35fa40e993bae7e1cc4"
+    },
+    "artifacts/profile-workflow/regression/modeling/round_connection-0/after-feedback.json": {
+      "bytes": 5437,
+      "sha256": "60ac732f2e0feef0391e11d0a17911974a785ca7802dd50ada980f7bd73c4405"
+    },
+    "artifacts/profile-workflow/regression/modeling/round_connection-0/after.json": {
+      "bytes": 2934,
+      "sha256": "88d20d252dce979e2d8ea0ed4cffd38980e37f20c17f7d1a7bd5d95afd020080"
+    },
+    "artifacts/profile-workflow/regression/modeling/round_connection-0/before-feedback.json": {
+      "bytes": 9974,
+      "sha256": "9219ed91331d7a322b554653e5b6ba629f22ab5be28dc2371e0077ab97f159ac"
+    },
+    "artifacts/profile-workflow/regression/modeling/round_connection-0/before.json": {
+      "bytes": 2962,
+      "sha256": "dae2ff3a42b580f49da15ce6f6797fc74c4f7bb3a82448a145d51a053a26e670"
+    },
+    "artifacts/profile-workflow/regression/modeling/round_connection-0/construction.json": {
+      "bytes": 1512,
+      "sha256": "20d314931dfecc559c0ec8705416c1b7ac3811adac01fd8380e30968067094a0"
+    },
+    "artifacts/profile-workflow/regression/modeling/round_connection-0/repair.json": {
+      "bytes": 373,
+      "sha256": "2652ae9746bc3b45a2dfb06341637b71d41be84cfe43139501f486b5d510a772"
+    },
+    "artifacts/profile-workflow/regression/modeling/round_connection-0/seed.json": {
+      "bytes": 1450,
+      "sha256": "5759fdced2de4f1be225dac3650c5f7db5cb83da01572a872b97fe8ee2c57d11"
+    },
+    "artifacts/profile-workflow/regression/modeling/round_connection-1/after-feedback.json": {
+      "bytes": 5436,
+      "sha256": "862b1c8e4fb1ee526310f350097ab89e10ce6deab876f9235495af3eae4856be"
+    },
+    "artifacts/profile-workflow/regression/modeling/round_connection-1/after.json": {
+      "bytes": 2950,
+      "sha256": "5796eed449d528e19e6f8151d503c9dce20f24988844ebf33c7424a23ffd4c4f"
+    },
+    "artifacts/profile-workflow/regression/modeling/round_connection-1/before-feedback.json": {
+      "bytes": 9961,
+      "sha256": "68f2596aaa08c0e3f9a0fdb5992da3915388db13e6a11cedecd50f679fa12483"
+    },
+    "artifacts/profile-workflow/regression/modeling/round_connection-1/before.json": {
+      "bytes": 2959,
+      "sha256": "46fd1b0ddfa4364d1b60714c24bb38d27e35abd63ae04b202566e363f09b7296"
+    },
+    "artifacts/profile-workflow/regression/modeling/round_connection-1/construction.json": {
+      "bytes": 1512,
+      "sha256": "01cc3ea5873d07e050debbc301d4e9d4d66fb0d4ca6ce2227a7ed5d40cb0f439"
+    },
+    "artifacts/profile-workflow/regression/modeling/round_connection-1/repair.json": {
+      "bytes": 371,
+      "sha256": "0e1ba0be91c7ae1f92b4c4b1216fe0437900940446ae9a1123184be0a1bf7c76"
+    },
+    "artifacts/profile-workflow/regression/modeling/round_connection-1/seed.json": {
+      "bytes": 1447,
+      "sha256": "e73e108cb24751980f9be4cae0fcfbaa1a6b54f10b36f838bee06d5aef343a37"
+    },
+    "artifacts/profile-workflow/regression/modeling/shaft_hub-0/after-feedback.json": {
+      "bytes": 5311,
+      "sha256": "b68ce89c23bd860baa2008bd118a6d6f8d4ca34ddb610d0808a0075e4f264639"
+    },
+    "artifacts/profile-workflow/regression/modeling/shaft_hub-0/after.json": {
+      "bytes": 2854,
+      "sha256": "d7742ee7525001a9af1dabe27cab7e997f9c9acbf3ca21d0d68d274447cb4443"
+    },
+    "artifacts/profile-workflow/regression/modeling/shaft_hub-0/before-feedback.json": {
+      "bytes": 9835,
+      "sha256": "5144a44b4a42008d01a4a5962763645d2ef1a1893698352f8756e6147d19b67f"
+    },
+    "artifacts/profile-workflow/regression/modeling/shaft_hub-0/before.json": {
+      "bytes": 2879,
+      "sha256": "42143e01471f83cbf246c7a248f6fde92c0d0465e351de0df78e001c70e865e1"
+    },
+    "artifacts/profile-workflow/regression/modeling/shaft_hub-0/construction.json": {
+      "bytes": 1534,
+      "sha256": "80ce84a218f540b57a2008b7803503f138da7988789238bbcba2342a77837352"
+    },
+    "artifacts/profile-workflow/regression/modeling/shaft_hub-0/repair.json": {
+      "bytes": 373,
+      "sha256": "79c0b84ac6c668a885c03046766b2f5ac0d6c70af7e59b22217bae56b0644716"
+    },
+    "artifacts/profile-workflow/regression/modeling/shaft_hub-0/seed.json": {
+      "bytes": 1357,
+      "sha256": "33e035e1c42db59e83292f6396c0bc0143f4a275f638dd04b68da4769cbba91c"
+    },
+    "artifacts/profile-workflow/regression/modeling/shaft_hub-1/after-feedback.json": {
+      "bytes": 5312,
+      "sha256": "9f4cef7f61b95d13a8ad9b9e0bf8c1276f423be7def286b7c58e64508c1d7b52"
+    },
+    "artifacts/profile-workflow/regression/modeling/shaft_hub-1/after.json": {
+      "bytes": 2893,
+      "sha256": "f038acf19a58cf5394fb63ed1842edb89dd59f87992aba02b71f0e4a749a8e8a"
+    },
+    "artifacts/profile-workflow/regression/modeling/shaft_hub-1/before-feedback.json": {
+      "bytes": 9840,
+      "sha256": "622c1cec59768b6f2042ae50dc97d45af9aeaaeb42534b80f24d6de93e65c056"
+    },
+    "artifacts/profile-workflow/regression/modeling/shaft_hub-1/before.json": {
+      "bytes": 2878,
+      "sha256": "8aa9a663cb4c75d398f0ec529f5ec1e9569f153df440b92a284b9c58d82c6c8d"
+    },
+    "artifacts/profile-workflow/regression/modeling/shaft_hub-1/construction.json": {
+      "bytes": 1533,
+      "sha256": "471c1b09fadba713a896434fe7ca4ef8ca0d63ef0aadbdd0045aa4c10863d3dd"
+    },
+    "artifacts/profile-workflow/regression/modeling/shaft_hub-1/repair.json": {
+      "bytes": 372,
+      "sha256": "a1702f93baf469dfa748ed2906468bea95de555af7858c05a0e16029e0eac970"
+    },
+    "artifacts/profile-workflow/regression/modeling/shaft_hub-1/seed.json": {
+      "bytes": 1357,
+      "sha256": "a3e7cc6c1dc748e1d145e3c65aebbdb73f579cfc817f115afca1bc6f6f9b3212"
+    },
+    "artifacts/profile-workflow/regression/pixel-repair.json": {
+      "bytes": 1590,
+      "sha256": "e2797cf60db6b548832ba69773aca742348e040c4c9387d05f782a493af6b53c"
+    },
+    "artifacts/profile-workflow/regression/python-tests.txt": {
+      "bytes": 62784,
+      "sha256": "ccbf077741c50938f723e5222d41dc369c2638a8c1e0e738e2a5949232d42f3c"
+    },
+    "artifacts/profile-workflow/regression/showcase-access/blocked-entry.json": {
+      "bytes": 102510,
+      "sha256": "1148bf902d504ff1882d177995ae65e13f9b03b7d3dddd43a5ce43b994c1139c"
+    },
+    "artifacts/profile-workflow/regression/showcase-access/entry-repair-result.json": {
+      "bytes": 823527,
+      "sha256": "5914791a6d3f52c9d4fbff04edfec2a2aac3473d8ba527ca1c45cde6e599dbef"
+    },
+    "artifacts/profile-workflow/regression/showcase-access/entry-repair-transaction.json": {
+      "bytes": 451,
+      "sha256": "c244174387191ea33130a207e787ea31e0760c7585dcc24b0664dd3fe2455213"
+    },
+    "artifacts/profile-workflow/regression/showcase-access/native-after.json": {
+      "bytes": 655550,
+      "sha256": "76b236fb6517db69e1ca98d3a472bc3af6119bbb21fb248473b2d4aab688a593"
+    },
+    "artifacts/profile-workflow/regression/showcase-access/native-before.json": {
+      "bytes": 385054,
+      "sha256": "cc99e7f39c6b5b7c19c3e77572bb9324f538a8fcb98c01fd77ba2f3d382ebe3a"
+    },
+    "artifacts/profile-workflow/regression/showcase-access/native-legacy.json": {
+      "bytes": 97908,
+      "sha256": "ce941348591bf4343d86ee3428cf798c56527554ae7f9834e1cdc995772d1ce3"
+    },
+    "artifacts/profile-workflow/regression/showcase-access/native-repaired.json": {
+      "bytes": 102540,
+      "sha256": "698efc9cd7ebd44c0593521bb69e0632d46343c63bd9898305ec308da6729fe4"
+    },
+    "artifacts/profile-workflow/regression/showcase-access/report.json": {
+      "bytes": 2921,
+      "sha256": "95d5cef3bc29d12381f9988dda42579d22e86756c8f0c74e577765233506c9ba"
+    },
+    "artifacts/profile-workflow/regression/studio-tests.txt": {
+      "bytes": 2660,
+      "sha256": "48e5fc6e1f9c74dd4cdaf63c75ea2eefff048d3d6380888e559972ba7928460d"
+    },
+    "artifacts/profile-workflow/studies.json": {
+      "bytes": 41328,
+      "sha256": "8c4d53dfe2e8a69f22e7d355a53d2d0ed6151267479ea123d62336048f59abf0"
+    },
+    "artifacts/profile-workflow/vase/before-feedback.json": {
+      "bytes": 11975,
+      "sha256": "5ab066919256589096d8af5234280fdef4545b997ded0aa535faf2958e8976f9"
+    },
+    "artifacts/profile-workflow/vase/before-scene.json": {
+      "bytes": 5552,
+      "sha256": "c5e941d4d3dc5464a1a6849032dfb3be697b8362f7c5a29b2ff7a4c99fcd566a"
+    },
+    "artifacts/profile-workflow/vase/before-surface/buffers.npz": {
+      "bytes": 316468,
+      "sha256": "929b083180a59ad0c988d0af3bd5e1b2bc0db92cb33eb23574644920f203f107"
+    },
+    "artifacts/profile-workflow/vase/before-surface/depth.png": {
+      "bytes": 5745,
+      "sha256": "51112fc825932eaedf8c0e3657267ffcec2e4413ced85ba61a528a7eb4508f0e"
+    },
+    "artifacts/profile-workflow/vase/before-surface/diagnostics.json": {
+      "bytes": 6305,
+      "sha256": "bb2d1caa217d0ff77a26d9524f7c4b2ae7313177880837a7dc0accb4af967343"
+    },
+    "artifacts/profile-workflow/vase/before-surface/normals.png": {
+      "bytes": 10807,
+      "sha256": "f48ef6bb2338e5e493a745258cd771e8bcec188ddd01feb32e7092c4970ec385"
+    },
+    "artifacts/profile-workflow/vase/before-surface/parts.png": {
+      "bytes": 2180,
+      "sha256": "3459db5ab4443cb62e68344e9c9977ffb35692086f5f619cfbd80ac67425e632"
+    },
+    "artifacts/profile-workflow/vase/before-surface/status.png": {
+      "bytes": 2105,
+      "sha256": "74b8dd36cc1851f1a5c04364323548ff59d2d8f8d6e7cd6b61e37641c47287f1"
+    },
+    "artifacts/profile-workflow/vase/camera.json": {
+      "bytes": 182,
+      "sha256": "f9902c8776f8c83fa0615cd7716308f11966f29239ffcbb3ba97368227042e65"
+    },
+    "artifacts/profile-workflow/vase/construct-request.json": {
+      "bytes": 1712,
+      "sha256": "840123be41c5d0cdd0720e6ba4fa224a17c3a7ea4303ca823d823b35ca9b4448"
+    },
+    "artifacts/profile-workflow/vase/feedback.json": {
+      "bytes": 7481,
+      "sha256": "6babd3a7e7d5e8b6acac35e0a347739433bbb4f8cd64af15c84c9aa05e033e6d"
+    },
+    "artifacts/profile-workflow/vase/inspection.json": {
+      "bytes": 19181,
+      "sha256": "6417c456fbf4b1100ebf10960cd9b06f0d89c34e93fff26ae5f0f11330472fde"
+    },
+    "artifacts/profile-workflow/vase/pixel-repair.json": {
+      "bytes": 15807,
+      "sha256": "b797fb39ecb603316e0a5c912ec9e54d7a41beb0d2e1ea87b341883caa3ba881"
+    },
+    "artifacts/profile-workflow/vase/render.json": {
+      "bytes": 6731,
+      "sha256": "e93654609f7f1499dfffdd084b14f1238b7d3265a1358c8bfbe6f13f0652145e"
+    },
+    "artifacts/profile-workflow/vase/render.png": {
+      "bytes": 822925,
+      "sha256": "8f6be600ea5fb5408a165f676697874857e2bb3d66881901886e6545ea6b9830"
+    },
+    "artifacts/profile-workflow/vase/repair-attempts.json": {
+      "bytes": 77,
+      "sha256": "9bb55744dcc058f5237543f0b5368ae5e8e719b0b091f53a711388470d32463c"
+    },
+    "artifacts/profile-workflow/vase/repair-request.json": {
+      "bytes": 316,
+      "sha256": "d51dbd5db43ce2817618694fc17e5a3eda515e491a1899fdf30be0bc5e354ef0"
+    },
+    "artifacts/profile-workflow/vase/scene.json": {
+      "bytes": 5556,
+      "sha256": "e2025160d852129dabe0c336e581f6796b00d83b65c559c163dc2d1663d91853"
+    },
+    "artifacts/profile-workflow/vase/seed.json": {
+      "bytes": 3812,
+      "sha256": "33544eeddfc164adfbca77843f2742aa07461e2a445fa76f04457b50eb95dca2"
+    },
+    "artifacts/profile-workflow/vase/surface/buffers.npz": {
+      "bytes": 306302,
+      "sha256": "e0b90758f1787b6e0801a425a24c4aef9074b10c3f3c549c017f1cdd0fb4e9c3"
+    },
+    "artifacts/profile-workflow/vase/surface/depth.png": {
+      "bytes": 5574,
+      "sha256": "d501ffdd6dc568beefc0318ccaa2fad11031784049d14c3a25e00ca6317d8437"
+    },
+    "artifacts/profile-workflow/vase/surface/diagnostics.json": {
+      "bytes": 6306,
+      "sha256": "e4fe23a63e64b4a46eb6f02bd3e460f0d34a0c842f3bcced6f1b5ea536cf4aca"
+    },
+    "artifacts/profile-workflow/vase/surface/normals.png": {
+      "bytes": 10308,
+      "sha256": "2872ae2de0fb6b839e26063dfda3a8a862215b274292f2f9d4bef3b960c132bd"
+    },
+    "artifacts/profile-workflow/vase/surface/parts.png": {
+      "bytes": 2080,
+      "sha256": "db659c8b7aa74a07e7e6256170c37e002b712af8e4f53335398272f4c5213c42"
+    },
+    "artifacts/profile-workflow/vase/surface/status.png": {
+      "bytes": 2029,
+      "sha256": "009ec0d455d05ca00843fa047d1a3e5bfb5b1e9377a474f559f5ab5de097150e"
+    }
+  },
+  "artifact_hash_scope": "All retained files under this evidence directory except runtime .log files and this self-referential manifest"
+}
