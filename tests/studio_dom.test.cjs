@@ -177,6 +177,72 @@ test('removing the second Boolean child preserves parent transforms and material
   assert.deepEqual(output.child,{type:'sphere',radius:1});
 });
 
+test('local structural edits preserve scenes with part or relationship references', async t => {
+  for (const metadata of ['assembly','modeling','access']) {
+    await t.test(metadata, async st => {
+      const app=await makeStudio(st);
+      const data=clone(fixtures[0].scene);
+      data.root={type:'union',children:[
+        {type:'sphere',radius:.5,center:[-2,0,0],material:0},
+        {type:'box',size:[1,1,1],center:[2,0,0],material:1},
+      ]};
+      data[metadata]=metadata==='assembly'
+        ? {parts:[{id:'first',path:'/root/children/0'},{id:'second',path:'/root/children/1'}],constraints:[]}
+        : metadata==='modeling' ? {features:[],constraints:[]} : {routes:[]};
+      await app.apply(data);
+      const before=app.scene();
+      const renderCalls=app.calls.filter(call=>call.url==='/api/render').length;
+      app.document.querySelectorAll('.tree-node')[1].click();
+      for (const button of ['add-btn','duplicate-btn','delete-btn']) {
+        app.click(button);
+        assert.deepEqual(app.scene(),before,`${metadata}: ${button} changed a declared scene`);
+        assert.match(app.byId('error').textContent,/part or relationship references/);
+        assert.match(app.byId('error').textContent,/construction tool/);
+      }
+      app.document.querySelectorAll('.tree-node')[0].click();
+      const operation=[...app.document.querySelectorAll('.field-group')]
+        .find(element=>element.querySelector('label')?.textContent==='Operation').querySelector('select');
+      operation.value='difference';
+      operation.dispatchEvent(new app.window.Event('change',{bubbles:true}));
+      assert.deepEqual(app.scene(),before,`${metadata}: changing the Boolean type invalidated part paths`);
+      const refreshed=[...app.document.querySelectorAll('.field-group')]
+        .find(element=>element.querySelector('label')?.textContent==='Operation').querySelector('select');
+      assert.equal(refreshed.value,'union','the inspector must show the unchanged operation');
+      assert.equal(app.calls.filter(call=>call.url==='/api/render').length,renderCalls);
+      app.click('undo-btn');
+      assert.deepEqual(app.scene(),fixtures[0].scene,'refused operations must not consume undo entries');
+    });
+  }
+});
+
+test('declared scenes retain scalar editing and explicit JSON authoring', async t => {
+  const app=await makeStudio(t);
+  const data=clone(fixtures[0].scene);
+  data.root={type:'union',children:[
+    {type:'sphere',radius:.5,center:[-2,0,0],material:0},
+    {type:'box',size:[1,1,1],center:[2,0,0],material:1},
+  ]};
+  data.assembly={parts:[{id:'first',path:'/root/children/0'},{id:'second',path:'/root/children/1'}],constraints:[]};
+  data.modeling={features:[{id:'center',part:'first',type:'sphere_center'}],constraints:[]};
+  await app.apply(data);
+  app.document.querySelectorAll('.tree-node')[1].click();
+  const radius=[...app.document.querySelectorAll('.field-group')]
+    .find(element=>element.querySelector('label')?.textContent==='Radius').querySelector('input');
+  radius.value='.75';
+  radius.dispatchEvent(new app.window.Event('change',{bubbles:true}));
+  assert.equal(app.scene().root.children[0].radius,.75);
+  assert.deepEqual(app.scene().assembly,data.assembly);
+  assert.deepEqual(app.scene().modeling,data.modeling);
+  app.click('undo-btn');
+  assert.deepEqual(app.scene(),data);
+  const authored=clone(data);
+  authored.root.children.push({type:'cylinder',radius:.2,height:1,center:[0,3,0]});
+  authored.assembly.parts.push({id:'pipe',path:'/root/children/2'});
+  await app.apply(authored);
+  assert.deepEqual(app.scene(),authored);
+  assert.deepEqual(app.calls.filter(call=>call.url==='/api/validate').at(-1).payload.scene,authored);
+});
+
 test('bad JSON and a schema rejection leave the applied scene unchanged', async t => {
   const app=await makeStudio(t);
   const original=app.scene();

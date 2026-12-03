@@ -63,7 +63,7 @@ python -m forge_core.cli preview examples/agent_stairs.json \
 
 The broken example intentionally fails analysis. The analyze command exits with code 1 for failed or unknown checks, 0 for passed or unconstrained scenes, and 2 for invalid input. An unconstrained scene has no declared relationships to prove.
 
-An agent should inspect the scene and its intent, analyze it, apply a small revision-guarded transaction, then recheck every relationship and inspect matched views. The [agent guide](AGENT_TOOLS.md) defines the seven tools, transaction contract and evidence states.
+An agent should inspect the scene and its intent, analyze it, apply a small revision-guarded transaction, then recheck every relationship and inspect matched views. The [agent guide](AGENT_TOOLS.md) defines the nine tools, transaction contract and evidence states.
 
 To start the stdio MCP server:
 
@@ -72,6 +72,20 @@ python -m forge_core.mcp
 ```
 
 For an MCP client, configure the absolute path to the environment's Python executable and the repository's `agent_server.py`, as shown in the agent guide.
+
+### Build a new model and use measured feedback
+
+```bash
+python scripts/modeling_benchmark.py
+python -m forge_core inspect examples/feedback_instrument.json
+python -m forge_core feedback examples/feedback_instrument.json
+```
+
+The benchmark builds and repairs round connections, shaft/hub assemblies and
+mounted ornaments. The desk telescope is a complete native example built with
+the same public construction tool. Read [modeling feedback](MODELING_FEEDBACK.md)
+for append-only construction, derived features, declared datums and guarded
+repair candidates. A passed datum relationship does not certify a physical fit.
 
 ### Inspect geometry through an image
 
@@ -134,6 +148,14 @@ python render_cpu.py examples/core_demo.json --output renders/core_demo.png \
 
 For the render command, Blender must be installed and available as `blender`, or supplied through `--blender /path/to/blender`. Rendering explicitly selects Cycles CPU. Integrated CPU denoising is used when the installed Blender build supports it; otherwise the metadata records that it was unavailable.
 
+The render bridge defaults to three bounded material-refinement levels.
+`--material-refinement 0` retains the earlier whole-triangle material labels.
+Refinement subdivides the existing surface where sampled labels disagree and
+keeps shared edges consistent. It improves material edges without changing the
+native model, mesh silhouette or mesh-grid resolution. The render metadata
+records work limits, completed levels and remaining sampled boundary area;
+finite probes do not establish exact material boundaries.
+
 Mesh export uses marching cubes at one resolution per export. PLY and GLB preserve sampled vertex colors. STL has no material support, and OBJ vertex color support depends on the importing app. Keep the native JSON as the editable source.
 
 The Tide Engine has its own procedural shell and machinery build. Follow the [showcase build guide](SHOWCASE_BUILD.md) to reproduce that scene, replace its access assembly, denoise stills or render the camera move.
@@ -146,15 +168,17 @@ npm ci --ignore-scripts
 npm run test:studio
 python scripts/showcase_access_benchmark.py --native-only
 python scripts/replay_pixel_repair_trial.py
+python scripts/modeling_benchmark.py --no-previews
 ```
 
-Python tests cover geometry, transforms, materials, mesh export, spatial analysis, transactions, cameras, HTTP and real MCP subprocesses. The editor tests run in a DOM environment and do not establish live browser layout.
+Python tests cover geometry, transforms, materials, mesh export, spatial and modeling analysis, construction, transactions, cameras, HTTP and real MCP subprocesses. The editor tests run in a DOM environment and do not establish live browser layout.
 
 The native access benchmark checks the real showcase assembly and a guarded blocked-entry repair. Blender adds actual-mesh and surrounding-scene audits; see [access design and reproduction](SHOWCASE_ACCESS.md).
 
 Further records:
 
-- [Completion checks, software tests and fresh Blender verification](../artifacts/visual-diagnostics/completion/verification.json)
+- [Version 0.5 modeling, software and actual-mesh verification](../artifacts/general-modeling/verification.json)
+- [Version 0.4 completion checks and Blender verification](../artifacts/visual-diagnostics/completion/verification.json)
 - [Original version 0.4 software, diagnostic and repair record](../artifacts/visual-diagnostics/verification.json)
 - [Actual-mesh comparison and pixel-to-repair evidence](VISUAL_DIAGNOSTICS.md#recorded-mesh-comparison)
 - [Agent verification](AGENT_VERIFICATION.md)

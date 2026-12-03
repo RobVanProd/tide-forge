@@ -1,0 +1,97 @@
+{
+  "output": "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/general-modeling/instrument/after.png",
+  "width": 960,
+  "height": 640,
+  "camera": {
+    "position": [
+      6.5,
+      -7.5,
+      4.8
+    ],
+    "target": [
+      0.0,
+      0.1,
+      1.45
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "fov_y_degrees": 25.0,
+    "projection": "perspective"
+  },
+  "camera_source": "camera_json",
+  "samples": 48,
+  "threads": 8,
+  "resolution": 128,
+  "denoise_requested": true,
+  "save_blend": null,
+  "scene_name": "Meridian desk telescope",
+  "source_file": "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/general-modeling/instrument/after-scene.json",
+  "source_sha256": "932d15b9eeb88e832a201624d1126c5422c8f8738552f5fd8f9fce73a5c016d7",
+  "node_count": 33,
+  "primitive_work": 23,
+  "vertices": 42716,
+  "triangles": 85436,
+  "watertight": true,
+  "mesh_seconds": 3.568,
+  "backend": "Blender Cycles",
+  "blender_version": "4.3.2",
+  "device": "CPU",
+  "denoiser": "disabled",
+  "denoise_fallback_reason": "This Blender build has no OpenImageDenoise support; rendered without denoising",
+  "denoising_use_gpu": false,
+  "render_seconds": 8.5273,
+  "blender_total_seconds": 8.6585,
+  "normalized_render_scale": 2.4813783288285194,
+  "normalized_render_origin": [
+    4.470348358154297e-08,
+    0.2176336109638215,
+    1.651742899417877
+  ],
+  "original_bounds": [
+    [
+      -1.723722368478775,
+      -1.7973755240440368,
+      0.020000004768371576
+    ],
+    [
+      1.7237224578857422,
+      2.2326427459716798,
+      3.2834857940673827
+    ]
+  ],
+  "camera_position": [
+    16.12895965576172,
+    -19.15036964416504,
+    7.81201696395874
+  ],
+  "camera_world": {
+    "position": [
+      6.5,
+      -7.5,
+      4.8
+    ],
+    "target": [
+      0.0,
+      0.1,
+      1.45
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "fov_y_degrees": 25.0,
+    "projection": "perspective"
+  },
+  "camera_sensor_fit": "VERTICAL",
+  "material_assignment": "Scene field winner at each triangle centroid; one material per face",
+  "material_color_space": "Scene colors are sRGB; converted to linear light for Cycles",
+  "geometry_method": "CPU sampled implicit field; marching cubes",
+  "seed": 1729,
+  "total_seconds": 13.5611,
+  "log_file": "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/general-modeling/instrument/after.log",
+  "output_bytes": 772523
+}

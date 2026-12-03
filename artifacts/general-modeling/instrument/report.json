@@ -1,0 +1,354 @@
+{
+  "status": "pass",
+  "title": "Meridian desk telescope",
+  "scope": "Authored construction exercise and deterministic feedback-driven correction; no new model success-rate trial",
+  "named_parts": 13,
+  "construction_operations": 12,
+  "before": {
+    "total": 17,
+    "pass": 15,
+    "fail": 2,
+    "unknown": 0
+  },
+  "after": {
+    "total": 17,
+    "pass": 17,
+    "fail": 0,
+    "unknown": 0
+  },
+  "changed_parts": [
+    "rear_collar"
+  ],
+  "unchanged_parts": 12,
+  "constraints_and_other_scene_data_preserved": true,
+  "input_revision": "0507da9d621db881abdf343de3cdfbbb5c3cc357e3eeab8554feaa5c069d7fba",
+  "output_revision": "e0df8602d9b3c226192a8769162c54a1eb5816fb594dc02f77258380905d3bc4",
+  "repair": {
+    "policy": "Rank public feedback candidates by failed-part incidence; try fully guarded translations",
+    "fixture_part_name_lookup": false,
+    "target_coordinates_hardcoded": false,
+    "attempts": 1,
+    "transaction": "repair-request.json"
+  },
+  "feature_coverage": {
+    "features": 27,
+    "resolved_features": 27,
+    "unknown_features": 0,
+    "declared_intent_features": 23
+  },
+  "feedback_coverage": {
+    "named_parts": 13,
+    "declared_checks": 17,
+    "parts_without_direct_relationships": [],
+    "all_scene_geometry_audited": false
+  },
+  "complete_design_proof": false,
+  "limits": [
+    "Most interfaces are explicitly declared construction datums on CSG parts; datum coincidence is not proof of an occupied surface",
+    "The native exact pixel diagnostic backend does not cover these curved/Boolean solids",
+    "Undeclared collisions, physical contact, optical behavior, fabrication fit and stability are not certified",
+    "The lens is an opaque reflective display disk; the native material bridge does not expose glass transmission",
+    "Cycles receives a resolution-128 sampled mesh; thin features and sharp edges have discretization error",
+    "Bounded material refinement reduces triangle-label seams but finite probes cannot prove every material boundary; interpolated smooth normals do not promise pixel-identical shading",
+    "The repair is a deterministic policy applied to one authored fault, not an LLM reliability benchmark"
+  ],
+  "rendered": true,
+  "render_commands": [
+    [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "/workspace/scratch/3dedfc51faa6/tide-forge/render_cpu.py",
+      "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/general-modeling/instrument/before-scene.json",
+      "--output",
+      "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/general-modeling/instrument/before.png",
+      "--camera-json",
+      "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/general-modeling/instrument/camera.json",
+      "--width",
+      "960",
+      "--height",
+      "640",
+      "--samples",
+      "48",
+      "--resolution",
+      "128",
+      "--threads",
+      "8",
+      "--blender",
+      "blender"
+    ],
+    [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "/workspace/scratch/3dedfc51faa6/tide-forge/render_cpu.py",
+      "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/general-modeling/instrument/after-scene.json",
+      "--output",
+      "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/general-modeling/instrument/after.png",
+      "--camera-json",
+      "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/general-modeling/instrument/camera.json",
+      "--width",
+      "960",
+      "--height",
+      "640",
+      "--samples",
+      "48",
+      "--resolution",
+      "128",
+      "--threads",
+      "8",
+      "--blender",
+      "blender"
+    ]
+  ],
+  "renders": {
+    "before": {
+      "backend": "Blender Cycles",
+      "device": "CPU",
+      "samples": 48,
+      "threads": 8,
+      "resolution": 128,
+      "width": 960,
+      "height": 640,
+      "denoiser": "disabled",
+      "vertices": 85009,
+      "triangles": 170030,
+      "watertight": true,
+      "total_seconds": 18.6065,
+      "camera": {
+        "position": [
+          7.8,
+          -5.3,
+          4.5
+        ],
+        "target": [
+          0.0,
+          0.3,
+          1.45
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fov_y_degrees": 25.0,
+        "projection": "perspective"
+      },
+      "source_sha256": "0f80d93c20910f5164f41eeec6942dd2f78313f09378af38c7c2be21d0dc6ae8",
+      "base_vertex_count": 42826,
+      "material_refinement": {
+        "method": "adaptive_conforming_material_subdivision",
+        "status": "bounded_approximation",
+        "stopping_reason": "level_limit",
+        "levels_requested": 3,
+        "levels_completed": 3,
+        "base_vertices": 42826,
+        "base_triangles": 85664,
+        "vertices": 85009,
+        "triangles": 170030,
+        "sampled_boundary_metric": "Area of faces with a vertex material different from their centroid label; finite probes are not an exhaustive boundary proof",
+        "initial_mixed_faces": 2986,
+        "initial_mixed_area": 1.9259759821767717,
+        "remaining_mixed_faces": 24160,
+        "remaining_mixed_area": 0.24629861861926483,
+        "base_surface_area": 55.97601692666312,
+        "refined_surface_area": 55.97601692666312,
+        "added_material_samples": 889462,
+        "added_primitive_evaluations": 36467942,
+        "max_triangles": 750000,
+        "max_sample_points": 2000000,
+        "max_primitive_evaluations": 128000000,
+        "coordinate_precision_relative_tolerance": 1e-10,
+        "geometry_changed": false,
+        "base_vertices_preserved": true,
+        "conforming_shared_edges": true,
+        "complete_material_boundary_proof": false,
+        "normal_policy": "Interpolate the renderer's original smooth vertex normals through midpoint ancestry",
+        "history": [
+          {
+            "level": 1,
+            "faces_before": 85664,
+            "faces_after": 97606,
+            "sampled_mixed_faces_before": 2986,
+            "split_edges": 5971
+          },
+          {
+            "level": 2,
+            "faces_before": 97606,
+            "faces_after": 121638,
+            "sampled_mixed_faces_before": 6009,
+            "split_edges": 12016
+          },
+          {
+            "level": 3,
+            "faces_before": 121638,
+            "faces_after": 170030,
+            "sampled_mixed_faces_before": 12098,
+            "split_edges": 24196
+          }
+        ],
+        "limitations": [
+          "The original sampled piecewise-linear geometry is retained within floating-point precision, including any silhouette or thin-feature errors",
+          "Insufficient coordinate precision stops refinement before an imbalanced or collapsed midpoint split",
+          "A small material island can evade finite vertex, midpoint and centroid probes",
+          "Material labels remain one per final triangle; unresolved seams retain finite tessellation error",
+          "Native material sampling determines all labels, including Boolean cuts, overrides and first-child ties"
+        ]
+      },
+      "smooth_normal_policy": "Original Blender smooth vertex normals interpolated through conforming midpoint splits"
+    },
+    "after": {
+      "backend": "Blender Cycles",
+      "device": "CPU",
+      "samples": 48,
+      "threads": 8,
+      "resolution": 128,
+      "width": 960,
+      "height": 640,
+      "denoiser": "disabled",
+      "vertices": 86177,
+      "triangles": 172358,
+      "watertight": true,
+      "total_seconds": 20.0403,
+      "camera": {
+        "position": [
+          7.8,
+          -5.3,
+          4.5
+        ],
+        "target": [
+          0.0,
+          0.3,
+          1.45
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fov_y_degrees": 25.0,
+        "projection": "perspective"
+      },
+      "source_sha256": "1b11a39330850dbec027ea4a06f7bcc9ffdfa59d7acc818369119e0961f39b13",
+      "base_vertex_count": 42320,
+      "material_refinement": {
+        "method": "adaptive_conforming_material_subdivision",
+        "status": "bounded_approximation",
+        "stopping_reason": "level_limit",
+        "levels_requested": 3,
+        "levels_completed": 3,
+        "base_vertices": 42320,
+        "base_triangles": 84644,
+        "vertices": 86177,
+        "triangles": 172358,
+        "sampled_boundary_metric": "Area of faces with a vertex material different from their centroid label; finite probes are not an exhaustive boundary proof",
+        "initial_mixed_faces": 3110,
+        "initial_mixed_area": 2.006348163589964,
+        "remaining_mixed_faces": 25086,
+        "remaining_mixed_area": 0.2563133399689388,
+        "base_surface_area": 55.38354034828309,
+        "refined_surface_area": 55.38354034828309,
+        "added_material_samples": 889524,
+        "added_primitive_evaluations": 36470484,
+        "max_triangles": 750000,
+        "max_sample_points": 2000000,
+        "max_primitive_evaluations": 128000000,
+        "coordinate_precision_relative_tolerance": 1e-10,
+        "geometry_changed": false,
+        "base_vertices_preserved": true,
+        "conforming_shared_edges": true,
+        "complete_material_boundary_proof": false,
+        "normal_policy": "Interpolate the renderer's original smooth vertex normals through midpoint ancestry",
+        "history": [
+          {
+            "level": 1,
+            "faces_before": 84644,
+            "faces_after": 97082,
+            "sampled_mixed_faces_before": 3110,
+            "split_edges": 6219
+          },
+          {
+            "level": 2,
+            "faces_before": 97082,
+            "faces_after": 122070,
+            "sampled_mixed_faces_before": 6248,
+            "split_edges": 12494
+          },
+          {
+            "level": 3,
+            "faces_before": 122070,
+            "faces_after": 172358,
+            "sampled_mixed_faces_before": 12572,
+            "split_edges": 25144
+          }
+        ],
+        "limitations": [
+          "The original sampled piecewise-linear geometry is retained within floating-point precision, including any silhouette or thin-feature errors",
+          "Insufficient coordinate precision stops refinement before an imbalanced or collapsed midpoint split",
+          "A small material island can evade finite vertex, midpoint and centroid probes",
+          "Material labels remain one per final triangle; unresolved seams retain finite tessellation error",
+          "Native material sampling determines all labels, including Boolean cuts, overrides and first-child ties"
+        ]
+      },
+      "smooth_normal_policy": "Original Blender smooth vertex normals interpolated through conforming midpoint splits"
+    }
+  },
+  "source_sha256": {
+    "scripts/build_feedback_instrument.py": "cd1ab8b34e8bdd4ba180c628f1614528bef8c1949dabc51f2c4f1223c48e07c3",
+    "forge_core/core.py": "db39c65d70c93eee58d4c81d85a99f03fc62a7fe9830a12dc0feb24eaa562d7d",
+    "forge_core/agent.py": "bffde6c6ba779513dbefcfa12ff1e0eaaa4527087eafc4eb53284b98f0236100",
+    "forge_core/construction.py": "a1aa2b9f15cc77814f680e5fe59085b35cd27f1be3ad91681efb7c9c414aa929",
+    "forge_core/modeling.py": "972c79077c7106f30ae3a71e0a4cb9428f9f9d967c3382b6ea895e10df71796d",
+    "forge_core/feedback.py": "89ee7ce92f1a5b3a3a250f0e1bbf3f512d04fc8b52338dabdeb1e38a67dcdc68",
+    "render_cpu.py": "d6d42ec6a92eec58db4bb2f07fae196b94e96d5350dd96c892098a306fdd14f0",
+    "forge_core/cycles_scene.py": "aa38032d5df538f568da9fd07f7127f2541b00c2fc0a0871f512cff6c82b4be8",
+    "forge_core/material_mesh.py": "0afedd00e7b06a4b8f74953272c18f02200fe19f2aafb5b6f472e0401d1aafae"
+  },
+  "visual_review": {
+    "draft": "draft-before.png and draft-after.png retain the first 128-grid render pair",
+    "observed": "Near-flush lens seating and sharp collar boundaries produced jagged material seams; the initial front camera hid the ocular",
+    "refinement": "Recessed the lens, rounded collar edges with native cylinders/tori, adjusted intended cosmetic overlaps, and moved to a more side-on matched camera",
+    "evidence": "Draft render source paths are historical; draft-before-scene.json and draft-after-scene.json preserve their source bytes",
+    "renderer_correction": "Bounded conforming material subdivision reduces coarse face-label seams while retaining the original extracted surface; the renderer-baseline and renderer-refined images compare the same native scene and camera",
+    "remaining_limit": "Finite material labels, sampled silhouettes and CPU sampling grain remain; this is not a machined-CAD surface or optical simulation",
+    "final_image_review": "visual-review.json",
+    "renderer_comparison": "renderer-comparison.json",
+    "final_review_matches_current_images": true
+  },
+  "artifact_sha256": {
+    "after-feedback.json": "9c1f2e31e15223de9d6dc213323548d1f08c90a20251a7139a18114bddf6b3d5",
+    "after-inspection.json": "6a7cba96b96580e6be50c0d99ec0c6ecb53e3430e23eead53dd6a326778a3006",
+    "after-scene.json": "1b11a39330850dbec027ea4a06f7bcc9ffdfa59d7acc818369119e0961f39b13",
+    "after.json": "319ef5a0d0c6b7073c9cd1fcdfd20f930057354b247c3481c5c47da252230c49",
+    "after.png": "10639a530377f0f0722981ffa7b81422ca6678d822666606ca84f052e0f7421b",
+    "before-feedback.json": "53bd7331c553c7c794ba038d516c8748fbf639899f30dc1965cddc4f8d759d0d",
+    "before-inspection.json": "16dfb66f6e1103057a83196dc058aede2b3eb44e2fbe9758dc1858b25c363404",
+    "before-scene.json": "0f80d93c20910f5164f41eeec6942dd2f78313f09378af38c7c2be21d0dc6ae8",
+    "before.json": "011e4c7d671f27e77d46df0721fb1c3d6d97e5dbd9f876ef28f6929db4af0085",
+    "before.png": "59029d4486654850a77c141c888bc43a4e50d9d6f1447388856beddd4e23b4eb",
+    "camera.json": "5d677eb17e9966b271315614e4830212fea0f2dbcab3674735bacb07b11fdd76",
+    "construction-request.json": "f1d4ef922aa6b78480efa6e11184b84f07e6220297c1864e6738456c024b0ae6",
+    "construction-result.json": "7b4bf85d663bd36af4ef35e32ca4fdc0c82f42f70a724c698b526f8a2931f0c4",
+    "draft-after-scene.json": "932d15b9eeb88e832a201624d1126c5422c8f8738552f5fd8f9fce73a5c016d7",
+    "draft-after.json": "c780225f61359e7073ef87d9a2a38aefd95de7e304461691002090e1d281b293",
+    "draft-after.png": "6d25d1a23d9d7542b838e3b3fa24ffd247d1e1df525422fc8b55f5e23b392359",
+    "draft-before-scene.json": "6c9ef09b1923adc5dcb55f41aeb1814b1c8e0393368da36f39094d2d086eb434",
+    "draft-before.json": "9380ccab00f0a65d348fee1d074f9dad7d0880cd9d6950eef5e62992ffd60c19",
+    "draft-before.png": "63c134cf8bfa3d1f8afd5e58f8dd5fb35e28d5007e8fc7e9f8a8f8771e07ab70",
+    "draft-camera.json": "1d5d9edc896b0cc14f3dfefba6aaa5115063072fd24bc226aa128dd70001b874",
+    "placement-after-original.json": "d20e92e5aa1c9d39b59be7e29067e210f5484c3f52c6e933feab689ceeee8570",
+    "placement-after-original.png": "312c43691b48c4703321a2b56006b49a22352a7f603fede5242d7d8fe0996402",
+    "placement-before-original.json": "7e32cad0ea2963be817c592bfed84eae6d0641caa6a1dc41f2925e5421bc4bc7",
+    "placement-before-original.png": "159d6d41f99e3b33e9bd4d49bfc335ca0715e134bc6c358794f40b438dec979f",
+    "placement-original-review.json": "05b08dffaa1a34b22e68a032952819bdad606fcbaeeb6a4821d05498b9b74bbc",
+    "renderer-baseline-camera.json": "5d677eb17e9966b271315614e4830212fea0f2dbcab3674735bacb07b11fdd76",
+    "renderer-baseline-scene.json": "1b11a39330850dbec027ea4a06f7bcc9ffdfa59d7acc818369119e0961f39b13",
+    "renderer-baseline.json": "d20e92e5aa1c9d39b59be7e29067e210f5484c3f52c6e933feab689ceeee8570",
+    "renderer-baseline.png": "312c43691b48c4703321a2b56006b49a22352a7f603fede5242d7d8fe0996402",
+    "renderer-comparison.json": "f5d6e89dd48aba4f5a289accffc279371baef78ee4a8404a3f2b7d28c228052c",
+    "renderer-refined.json": "319ef5a0d0c6b7073c9cd1fcdfd20f930057354b247c3481c5c47da252230c49",
+    "renderer-refined.png": "10639a530377f0f0722981ffa7b81422ca6678d822666606ca84f052e0f7421b",
+    "repair-attempts.json": "09614ff8ee0e01bb1d52df257ee73655d18c5bf3532d6dc545d973d0b54f1e4b",
+    "repair-request.json": "814b5d052e0bab5bcc41a1a24f367766c220b4f45dff1ebaa9638ea79387b1a1",
+    "repair-result.json": "5562fdf74c4f37f5170851e19196bcbe63885312d04abec3b0e2348e8175f31c",
+    "seed.json": "368c2f9811423c1043cc7c8782fe7c4bc6d2d2a6e3400b2f731adb650cb9554c",
+    "visual-review.json": "d155abd40059392baab9b8bb4dcb750579324f8c075edc54c077ed736af3ccfe"
+  },
+  "example_sha256": "1b11a39330850dbec027ea4a06f7bcc9ffdfa59d7acc818369119e0961f39b13"
+}

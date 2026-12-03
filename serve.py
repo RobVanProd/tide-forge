@@ -198,6 +198,7 @@ class Handler(BaseHTTPRequestHandler):
             scene=get_scene(payload.get('scene'))
             path=urlsplit(self.path).path
             if path=='/api/validate':
+                inspect_document(scene)
                 self.send(200,json.dumps({'valid':True,'bounds':np.asarray(scene.bounds).tolist()}).encode()); return
             if path=='/api/inspect':
                 result=inspect_document(scene)
@@ -215,9 +216,13 @@ class Handler(BaseHTTPRequestHandler):
                     result=apply_transaction(scene,payload.get('request'))
                     get_scene(result['scene'])
                 self.send(200,json.dumps(result,allow_nan=False).encode()); return
-            if path in ('/api/diagnostics', '/api/pick'):
+            if path in ('/api/diagnostics', '/api/pick', '/api/feedback', '/api/construct'):
                 with RENDER_LOCK:
-                    result,png=call_tool('tide_diagnostics' if path=='/api/diagnostics' else 'tide_pick',payload)
+                    name={'/api/diagnostics':'tide_diagnostics','/api/pick':'tide_pick',
+                          '/api/feedback':'tide_feedback','/api/construct':'tide_construct'}[path]
+                    result,png=call_tool(name,payload)
+                    if path=='/api/construct':
+                        get_scene(result['scene'])
                 if png is not None:
                     result={**result,'image':{'mime_type':'image/png','encoding':'base64',
                                              'data':base64.b64encode(png).decode('ascii')}}

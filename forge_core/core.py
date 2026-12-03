@@ -181,8 +181,12 @@ class _Compiler:
             result = primitive(lambda p: p @ normal - offset)
         elif kind in ("union", "intersection", "difference", "smooth_union"):
             children = node.get("children")
-            if not isinstance(children, list) or len(children) < 2:
-                raise SceneError(f"{kind}.children needs at least two nodes")
+            # A one-part union is the natural seed for append-only modeling.
+            # Its field/material are exactly its child's; empty solids still
+            # have no supported kernel representation in this version.
+            minimum = 1 if kind == "union" else 2
+            if not isinstance(children, list) or len(children) < minimum:
+                raise SceneError(f"{kind}.children needs at least {minimum} node(s)")
             compiled = [self.compile(c, depth + 1, refs) for c in children]
             smoothing = _number(node.get("radius", .2), "smooth_union.radius", positive=True) if kind == "smooth_union" else None
             cut_material = self._material(node["cut_material"], "difference.cut_material") if "cut_material" in node else None

@@ -1,0 +1,1 @@
+{"status": "pass", "cases": 6, "families": ["round_connection", "shaft_hub", "ornament_mount"]}

@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "name": "ornament_mount",
+  "bounds": [
+    [
+      -3,
+      -3,
+      -1.5
+    ],
+    [
+      3,
+      3,
+      3
+    ]
+  ],
+  "materials": [
+    {
+      "name": "Graphite",
+      "color": [
+        0.12,
+        0.21,
+        0.25
+      ],
+      "metallic": 0.65,
+      "roughness": 0.28
+    },
+    {
+      "name": "Copper",
+      "color": [
+        0.81,
+        0.42,
+        0.2
+      ],
+      "metallic": 0.8,
+      "roughness": 0.24
+    },
+    {
+      "name": "Lagoon",
+      "color": [
+        0.12,
+        0.65,
+        0.59
+      ],
+      "metallic": 0.2,
+      "roughness": 0.3
+    },
+    {
+      "name": "Ivory",
+      "color": [
+        0.86,
+        0.83,
+        0.74
+      ],
+      "metallic": 0.0,
+      "roughness": 0.38
+    }
+  ],
+  "root": {
+    "type": "union",
+    "rotation": [
+      0,
+      0,
+      14.119443245115974
+    ],
+    "scale": 0.9067096110996606,
+    "translate": [
+      0.12906264544764817,
+      0.00039744099698899027,
+      0.1199475470310184
+    ],
+    "children": [
+      {
+        "type": "box",
+        "size": [
+          1.7,
+          1.4,
+          0.25
+        ],
+        "center": [
+          0,
+          0,
+          -0.125
+        ],
+        "material": 0
+      }
+    ]
+  },
+  "assembly": {
+    "parts": [
+      {
+        "id": "anchor_3c4bb5",
+        "path": "/root/children/0",
+        "role": "reference"
+      }
+    ],
+    "constraints": []
+  }
+}

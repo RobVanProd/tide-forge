@@ -1,0 +1,3130 @@
+{
+  "api_version": 1,
+  "revision": "0507da9d621db881abdf343de3cdfbbb5c3cc357e3eeab8554feaa5c069d7fba",
+  "parts": [
+    {
+      "id": "base",
+      "path": "/root/children/0",
+      "role": "instrument base",
+      "bounds": [
+        [
+          -1.65,
+          -1.15,
+          0.13999999999999999
+        ],
+        [
+          1.65,
+          1.15,
+          0.43999999999999995
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    },
+    {
+      "id": "base_trim",
+      "path": "/root/children/1",
+      "role": "brass plinth trim",
+      "bounds": [
+        [
+          -1.725,
+          -1.225,
+          0.020000000000000004
+        ],
+        [
+          1.725,
+          1.225,
+          0.14
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    },
+    {
+      "id": "pedestal",
+      "path": "/root/children/2",
+      "role": "upright mount",
+      "bounds": [
+        [
+          -0.28,
+          -0.28,
+          0.43999999999999995
+        ],
+        [
+          0.28,
+          0.28,
+          1.45
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    },
+    {
+      "id": "yoke",
+      "path": "/root/children/3",
+      "role": "fork mount",
+      "bounds": [
+        [
+          -0.9099999999999999,
+          -0.19,
+          1.35
+        ],
+        [
+          0.9099999999999999,
+          0.19,
+          2.65
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    },
+    {
+      "id": "barrel",
+      "path": "/root/children/4",
+      "role": "hollow telescope barrel",
+      "bounds": [
+        [
+          -0.5800000000000001,
+          -1.595758288861802,
+          1.3243456353604202
+        ],
+        [
+          0.5800000000000001,
+          1.595758288861802,
+          3.1756543646395796
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    },
+    {
+      "id": "front_collar",
+      "path": "/root/children/5",
+      "role": "objective collar",
+      "bounds": [
+        [
+          -0.65,
+          -1.8067519668089782,
+          1.9338062422001705
+        ],
+        [
+          0.65,
+          -1.1041352120190113,
+          3.2919594445988327
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    },
+    {
+      "id": "lens_disk",
+      "path": "/root/children/6",
+      "role": "reflective lens placeholder",
+      "bounds": [
+        [
+          -0.52,
+          -1.6394607187023817,
+          2.10349062782399
+        ],
+        [
+          0.52,
+          -1.3102382891766475,
+          3.131951934799
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    },
+    {
+      "id": "rear_collar",
+      "path": "/root/children/7",
+      "role": "rear adapter collar",
+      "bounds": [
+        [
+          -0.39,
+          1.1405017406752813,
+          1.404407084057437
+        ],
+        [
+          0.85,
+          1.7703854381527082,
+          2.68982722914356
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    },
+    {
+      "id": "eyepiece",
+      "path": "/root/children/8",
+      "role": "hollow ocular tube",
+      "bounds": [
+        [
+          -0.27,
+          1.487154250229684,
+          1.4461151077622252
+        ],
+        [
+          0.27,
+          2.2387813386701425,
+          2.1249048131350508
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    },
+    {
+      "id": "eyepiece_band",
+      "path": "/root/children/9",
+      "role": "ocular trim band",
+      "bounds": [
+        [
+          -0.32,
+          1.882582360485619,
+          1.421792511008392
+        ],
+        [
+          0.32,
+          2.153847860822526,
+          2.07181240329699
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    },
+    {
+      "id": "saddle",
+      "path": "/root/children/10",
+      "role": "barrel mounting ring",
+      "bounds": [
+        [
+          -0.68,
+          -0.30034829068641367,
+          1.556329840748369
+        ],
+        [
+          0.68,
+          0.30034829068641367,
+          2.943670159251631
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    },
+    {
+      "id": "pivot_pins",
+      "path": "/root/children/11",
+      "role": "paired trunnion pins",
+      "bounds": [
+        [
+          -0.92,
+          -0.13,
+          2.12
+        ],
+        [
+          0.92,
+          0.13,
+          2.38
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    },
+    {
+      "id": "knobs",
+      "path": "/root/children/12",
+      "role": "paired tilt grips",
+      "bounds": [
+        [
+          -1.07,
+          -0.21,
+          2.04
+        ],
+        [
+          1.07,
+          0.21,
+          2.46
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    }
+  ],
+  "constraints": [],
+  "warnings": [],
+  "coordinate_system": "right handed; Z up; scene units",
+  "bounds_semantics": "conservative enclosures, exact for axis-aligned boxes",
+  "nodes": [
+    {
+      "path": "/root",
+      "type": "union",
+      "parameters": {
+        "type": "union"
+      },
+      "editable_fields": [
+        "center",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/0",
+      "type": "rounded_box",
+      "parameters": {
+        "type": "rounded_box",
+        "size": [
+          3.3,
+          2.3,
+          0.3
+        ],
+        "radius": 0.13,
+        "center": [
+          0,
+          0,
+          0.29
+        ],
+        "material": 0
+      },
+      "editable_fields": [
+        "center",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "size",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/1",
+      "type": "rounded_box",
+      "parameters": {
+        "type": "rounded_box",
+        "size": [
+          3.45,
+          2.45,
+          0.12
+        ],
+        "radius": 0.055,
+        "center": [
+          0,
+          0,
+          0.08
+        ],
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "size",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/2",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.28,
+        "height": 1.01,
+        "material": 2,
+        "center": [
+          0,
+          0,
+          0.945
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/3",
+      "type": "union",
+      "parameters": {
+        "type": "union",
+        "center": [
+          0,
+          0,
+          1.95
+        ],
+        "material": 0
+      },
+      "editable_fields": [
+        "center",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/3/children/0",
+      "type": "rounded_box",
+      "parameters": {
+        "type": "rounded_box",
+        "size": [
+          1.8,
+          0.38,
+          0.2
+        ],
+        "radius": 0.08,
+        "center": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "size",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/3/children/1",
+      "type": "rounded_box",
+      "parameters": {
+        "type": "rounded_box",
+        "size": [
+          0.18,
+          0.38,
+          1.2
+        ],
+        "radius": 0.08,
+        "center": [
+          -0.82,
+          0,
+          0.1
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "size",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/3/children/2",
+      "type": "rounded_box",
+      "parameters": {
+        "type": "rounded_box",
+        "size": [
+          0.18,
+          0.38,
+          1.2
+        ],
+        "radius": 0.08,
+        "center": [
+          0.82,
+          0,
+          0.1
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "size",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/4",
+      "type": "difference",
+      "parameters": {
+        "type": "difference",
+        "material": 1,
+        "center": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "rotation": [
+          -14.0,
+          0,
+          0
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "cut_material",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/4/children/0",
+      "type": "union",
+      "parameters": {
+        "type": "union"
+      },
+      "editable_fields": [
+        "center",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/4/children/0/children/0",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.54,
+        "height": 3.0,
+        "material": 1
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/4/children/0/children/1",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.58,
+        "height": 2.92,
+        "material": 1
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/4/children/0/children/2",
+      "type": "torus",
+      "parameters": {
+        "type": "torus",
+        "major_radius": 0.54,
+        "minor_radius": 0.03999999999999998,
+        "center": [
+          0,
+          -1.46,
+          0
+        ],
+        "material": 1
+      },
+      "editable_fields": [
+        "center",
+        "major_radius",
+        "material",
+        "minor_radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/4/children/0/children/3",
+      "type": "torus",
+      "parameters": {
+        "type": "torus",
+        "major_radius": 0.54,
+        "minor_radius": 0.03999999999999998,
+        "center": [
+          0,
+          1.46,
+          0
+        ],
+        "material": 1
+      },
+      "editable_fields": [
+        "center",
+        "major_radius",
+        "material",
+        "minor_radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/4/children/1",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.5,
+        "height": 3.3,
+        "material": 1
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/5",
+      "type": "difference",
+      "parameters": {
+        "type": "difference",
+        "material": 2,
+        "center": [
+          0.0,
+          -1.4554435894139948,
+          2.6128828433995017
+        ],
+        "rotation": [
+          -14.0,
+          0,
+          0
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "cut_material",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/5/children/0",
+      "type": "union",
+      "parameters": {
+        "type": "union"
+      },
+      "editable_fields": [
+        "center",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/5/children/0/children/0",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.595,
+        "height": 0.4,
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/5/children/0/children/1",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.65,
+        "height": 0.29000000000000004,
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/5/children/0/children/2",
+      "type": "torus",
+      "parameters": {
+        "type": "torus",
+        "major_radius": 0.595,
+        "minor_radius": 0.055,
+        "center": [
+          0,
+          -0.14500000000000002,
+          0
+        ],
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "major_radius",
+        "material",
+        "minor_radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/5/children/0/children/3",
+      "type": "torus",
+      "parameters": {
+        "type": "torus",
+        "major_radius": 0.595,
+        "minor_radius": 0.055,
+        "center": [
+          0,
+          0.14500000000000002,
+          0
+        ],
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "major_radius",
+        "material",
+        "minor_radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/5/children/1",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.495,
+        "height": 0.7,
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/6",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.52,
+        "height": 0.08,
+        "material": 4,
+        "center": [
+          0.0,
+          -1.4748495039395146,
+          2.617721281311495
+        ],
+        "rotation": [
+          -14.0,
+          0,
+          0
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/7",
+      "type": "difference",
+      "parameters": {
+        "type": "difference",
+        "material": 2,
+        "center": [
+          0.23,
+          1.4554435894139948,
+          2.0471171566004984
+        ],
+        "rotation": [
+          -14.0,
+          0,
+          0
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "cut_material",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/7/children/0",
+      "type": "union",
+      "parameters": {
+        "type": "union"
+      },
+      "editable_fields": [
+        "center",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/7/children/0/children/0",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.565,
+        "height": 0.34,
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/7/children/0/children/1",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.62,
+        "height": 0.23000000000000004,
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/7/children/0/children/2",
+      "type": "torus",
+      "parameters": {
+        "type": "torus",
+        "major_radius": 0.565,
+        "minor_radius": 0.055,
+        "center": [
+          0,
+          -0.11500000000000002,
+          0
+        ],
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "major_radius",
+        "material",
+        "minor_radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/7/children/0/children/3",
+      "type": "torus",
+      "parameters": {
+        "type": "torus",
+        "major_radius": 0.565,
+        "minor_radius": 0.055,
+        "center": [
+          0,
+          0.11500000000000002,
+          0
+        ],
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "major_radius",
+        "material",
+        "minor_radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/7/children/1",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.255,
+        "height": 0.64,
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/8",
+      "type": "difference",
+      "parameters": {
+        "type": "difference",
+        "material": 3,
+        "center": [
+          0.0,
+          1.8629677944499132,
+          1.785509960448638
+        ],
+        "rotation": [
+          -14.0,
+          0,
+          0
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "cut_material",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/8/children/0",
+      "type": "union",
+      "parameters": {
+        "type": "union"
+      },
+      "editable_fields": [
+        "center",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/8/children/0/children/0",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.225,
+        "height": 0.64,
+        "material": 3
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/8/children/0/children/1",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.27,
+        "height": 0.55,
+        "material": 3
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/8/children/0/children/2",
+      "type": "torus",
+      "parameters": {
+        "type": "torus",
+        "major_radius": 0.225,
+        "minor_radius": 0.04500000000000001,
+        "center": [
+          0,
+          -0.275,
+          0
+        ],
+        "material": 3
+      },
+      "editable_fields": [
+        "center",
+        "major_radius",
+        "material",
+        "minor_radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/8/children/0/children/3",
+      "type": "torus",
+      "parameters": {
+        "type": "torus",
+        "major_radius": 0.225,
+        "minor_radius": 0.04500000000000001,
+        "center": [
+          0,
+          0.275,
+          0
+        ],
+        "material": 3
+      },
+      "editable_fields": [
+        "center",
+        "major_radius",
+        "material",
+        "minor_radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/8/children/1",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.18,
+        "height": 0.94,
+        "material": 3
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/9",
+      "type": "difference",
+      "parameters": {
+        "type": "difference",
+        "material": 2,
+        "center": [
+          0.0,
+          2.0182151106540727,
+          1.746802457152691
+        ],
+        "rotation": [
+          -14.0,
+          0,
+          0
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "cut_material",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/9/children/0",
+      "type": "union",
+      "parameters": {
+        "type": "union"
+      },
+      "editable_fields": [
+        "center",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/9/children/0/children/0",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.2912,
+        "height": 0.12,
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/9/children/0/children/1",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.32,
+        "height": 0.0624,
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/9/children/0/children/2",
+      "type": "torus",
+      "parameters": {
+        "type": "torus",
+        "major_radius": 0.2912,
+        "minor_radius": 0.0288,
+        "center": [
+          0,
+          -0.0312,
+          0
+        ],
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "major_radius",
+        "material",
+        "minor_radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/9/children/0/children/3",
+      "type": "torus",
+      "parameters": {
+        "type": "torus",
+        "major_radius": 0.2912,
+        "minor_radius": 0.0288,
+        "center": [
+          0,
+          0.0312,
+          0
+        ],
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "major_radius",
+        "material",
+        "minor_radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/9/children/1",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.25,
+        "height": 0.42,
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/10",
+      "type": "difference",
+      "parameters": {
+        "type": "difference",
+        "material": 2,
+        "center": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "rotation": [
+          -14.0,
+          0,
+          0
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "cut_material",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/10/children/0",
+      "type": "union",
+      "parameters": {
+        "type": "union"
+      },
+      "editable_fields": [
+        "center",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/10/children/0/children/0",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.625,
+        "height": 0.28,
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/10/children/0/children/1",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.68,
+        "height": 0.17000000000000004,
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/10/children/0/children/2",
+      "type": "torus",
+      "parameters": {
+        "type": "torus",
+        "major_radius": 0.625,
+        "minor_radius": 0.055,
+        "center": [
+          0,
+          -0.08500000000000002,
+          0
+        ],
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "major_radius",
+        "material",
+        "minor_radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/10/children/0/children/3",
+      "type": "torus",
+      "parameters": {
+        "type": "torus",
+        "major_radius": 0.625,
+        "minor_radius": 0.055,
+        "center": [
+          0,
+          0.08500000000000002,
+          0
+        ],
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "major_radius",
+        "material",
+        "minor_radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/10/children/1",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.56,
+        "height": 0.5800000000000001,
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/11",
+      "type": "union",
+      "parameters": {
+        "type": "union",
+        "center": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/11/children/0",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.13,
+        "height": 0.3,
+        "material": 2,
+        "center": [
+          -0.77,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          90
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/11/children/1",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.13,
+        "height": 0.3,
+        "material": 2,
+        "center": [
+          0.77,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          90
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/12",
+      "type": "union",
+      "parameters": {
+        "type": "union",
+        "center": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "material": 5
+      },
+      "editable_fields": [
+        "center",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/12/children/0",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.21,
+        "height": 0.16,
+        "material": 5,
+        "center": [
+          -0.99,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          90
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/12/children/1",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 0.21,
+        "height": 0.16,
+        "material": 5,
+        "center": [
+          0.99,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          90
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    }
+  ],
+  "geometry": {
+    "valid": true,
+    "version": 1,
+    "node_count": 57,
+    "primitive_work": 41,
+    "materials": 6,
+    "bounds": [
+      [
+        -2.0,
+        -2.4,
+        -0.1
+      ],
+      [
+        2.0,
+        2.8,
+        3.5
+      ]
+    ]
+  },
+  "coordinates": {
+    "up": "Z",
+    "length": "scene units (no implied physical scale)",
+    "rotation": "XYZ degrees; local-to-parent Rz @ Ry @ Rx",
+    "primitive_axis": "cylinder, cone and torus: local Y",
+    "size": "full box dimensions",
+    "field": "negative inside"
+  },
+  "modeling": {
+    "features": [
+      {
+        "id": "base_bottom",
+        "part": "base",
+        "type": "declared",
+        "declaration": {
+          "id": "base_bottom",
+          "part": "base",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            -0.15
+          ]
+        },
+        "part_path": "/root/children/0",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          0.0,
+          0.13999999999999999
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          -0.15
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 2.842170943040401e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/0",
+          "primitive_path": "/root/children/0",
+          "node_type": "rounded_box",
+          "references": []
+        }
+      },
+      {
+        "id": "base_top",
+        "part": "base",
+        "type": "declared",
+        "declaration": {
+          "id": "base_top",
+          "part": "base",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            0.15
+          ]
+        },
+        "part_path": "/root/children/0",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          0.0,
+          0.43999999999999995
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          0.15
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 2.842170943040401e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/0",
+          "primitive_path": "/root/children/0",
+          "node_type": "rounded_box",
+          "references": []
+        }
+      },
+      {
+        "id": "trim_top",
+        "part": "base_trim",
+        "type": "declared",
+        "declaration": {
+          "id": "trim_top",
+          "part": "base_trim",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            0.06
+          ]
+        },
+        "part_path": "/root/children/1",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          0.0,
+          0.14
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          0.06
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 2.842170943040401e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/1",
+          "primitive_path": "/root/children/1",
+          "node_type": "rounded_box",
+          "references": []
+        }
+      },
+      {
+        "id": "pedestal_bottom",
+        "part": "pedestal",
+        "type": "cylinder_end",
+        "declaration": {
+          "id": "pedestal_bottom",
+          "part": "pedestal",
+          "type": "cylinder_end",
+          "side": -1
+        },
+        "part_path": "/root/children/2",
+        "status": "resolved",
+        "binding": "geometry_derived",
+        "point": [
+          0.0,
+          0.0,
+          0.43999999999999995
+        ],
+        "direction": [
+          0.0,
+          -0.0,
+          -1.0
+        ],
+        "direction_kind": "normal",
+        "axis_direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "radius": 0.28,
+        "radius_status": "resolved",
+        "cross_section_normal": [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        "solid_contact_proven": false,
+        "cross_section_radii": [
+          0.28,
+          0.28
+        ],
+        "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+        "radius_roundoff": 1.5916157281026246e-14,
+        "circularity_roundoff": 1.5916157281026246e-14,
+        "local_point": [
+          0.0,
+          -0.505,
+          0.0
+        ],
+        "measurement_scope": "Geometry-derived cylinder end construction cross-section; not an opening certificate",
+        "point_roundoff": 2.842170943040401e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/2",
+          "primitive_path": "/root/children/2",
+          "node_type": "cylinder",
+          "references": []
+        }
+      },
+      {
+        "id": "pedestal_top",
+        "part": "pedestal",
+        "type": "cylinder_end",
+        "declaration": {
+          "id": "pedestal_top",
+          "part": "pedestal",
+          "type": "cylinder_end",
+          "side": 1
+        },
+        "part_path": "/root/children/2",
+        "status": "resolved",
+        "binding": "geometry_derived",
+        "point": [
+          0.0,
+          0.0,
+          1.45
+        ],
+        "direction": [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        "direction_kind": "normal",
+        "axis_direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "radius": 0.28,
+        "radius_status": "resolved",
+        "cross_section_normal": [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        "solid_contact_proven": false,
+        "cross_section_radii": [
+          0.28,
+          0.28
+        ],
+        "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+        "radius_roundoff": 1.5916157281026246e-14,
+        "circularity_roundoff": 1.5916157281026246e-14,
+        "local_point": [
+          0.0,
+          0.505,
+          0.0
+        ],
+        "measurement_scope": "Geometry-derived cylinder end construction cross-section; not an opening certificate",
+        "point_roundoff": 2.842170943040401e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/2",
+          "primitive_path": "/root/children/2",
+          "node_type": "cylinder",
+          "references": []
+        }
+      },
+      {
+        "id": "yoke_foot",
+        "part": "yoke",
+        "type": "declared",
+        "declaration": {
+          "id": "yoke_foot",
+          "part": "yoke",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            -0.5
+          ]
+        },
+        "part_path": "/root/children/3",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          0.0,
+          1.45
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          -0.5
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 5.5422333389287813e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/3",
+          "primitive_path": "/root/children/3",
+          "node_type": "union",
+          "references": []
+        }
+      },
+      {
+        "id": "yoke_pivot",
+        "part": "yoke",
+        "type": "declared",
+        "declaration": {
+          "id": "yoke_pivot",
+          "part": "yoke",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            0.3
+          ]
+        },
+        "part_path": "/root/children/3",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 5.5422333389287813e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/3",
+          "primitive_path": "/root/children/3",
+          "node_type": "union",
+          "references": []
+        }
+      },
+      {
+        "id": "saddle_center",
+        "part": "saddle",
+        "type": "declared",
+        "declaration": {
+          "id": "saddle_center",
+          "part": "saddle",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "part_path": "/root/children/10",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 6.394884621840902e-14,
+        "direction_roundoff_degrees": 6.513775987637284e-12,
+        "source": {
+          "part_path": "/root/children/10",
+          "primitive_path": "/root/children/10",
+          "node_type": "difference",
+          "references": []
+        }
+      },
+      {
+        "id": "saddle_axis",
+        "part": "saddle",
+        "type": "declared",
+        "declaration": {
+          "id": "saddle_axis",
+          "part": "saddle",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "direction_kind": "axis"
+        },
+        "part_path": "/root/children/10",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "direction": [
+          0.0,
+          0.9702957262759966,
+          -0.2419218955996679
+        ],
+        "direction_kind": "axis",
+        "axis_direction": [
+          0.0,
+          0.9702957262759966,
+          -0.2419218955996679
+        ],
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 6.394884621840902e-14,
+        "direction_roundoff_degrees": 6.513775987637284e-12,
+        "source": {
+          "part_path": "/root/children/10",
+          "primitive_path": "/root/children/10",
+          "node_type": "difference",
+          "references": []
+        }
+      },
+      {
+        "id": "barrel_center",
+        "part": "barrel",
+        "type": "declared",
+        "declaration": {
+          "id": "barrel_center",
+          "part": "barrel",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "part_path": "/root/children/4",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 6.394884621840902e-14,
+        "direction_roundoff_degrees": 6.513775987637284e-12,
+        "source": {
+          "part_path": "/root/children/4",
+          "primitive_path": "/root/children/4",
+          "node_type": "difference",
+          "references": []
+        }
+      },
+      {
+        "id": "barrel_front",
+        "part": "barrel",
+        "type": "declared",
+        "declaration": {
+          "id": "barrel_front",
+          "part": "barrel",
+          "type": "declared",
+          "point": [
+            0.0,
+            -1.5,
+            0.0
+          ]
+        },
+        "part_path": "/root/children/4",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          -1.4554435894139948,
+          2.6128828433995017
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          -1.5,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 6.394884621840902e-14,
+        "direction_roundoff_degrees": 6.513775987637284e-12,
+        "source": {
+          "part_path": "/root/children/4",
+          "primitive_path": "/root/children/4",
+          "node_type": "difference",
+          "references": []
+        }
+      },
+      {
+        "id": "barrel_rear",
+        "part": "barrel",
+        "type": "declared",
+        "declaration": {
+          "id": "barrel_rear",
+          "part": "barrel",
+          "type": "declared",
+          "point": [
+            0.0,
+            1.5,
+            0.0
+          ]
+        },
+        "part_path": "/root/children/4",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          1.4554435894139948,
+          1.8871171566004983
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          1.5,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 6.394884621840902e-14,
+        "direction_roundoff_degrees": 6.513775987637284e-12,
+        "source": {
+          "part_path": "/root/children/4",
+          "primitive_path": "/root/children/4",
+          "node_type": "difference",
+          "references": []
+        }
+      },
+      {
+        "id": "barrel_axis",
+        "part": "barrel",
+        "type": "declared",
+        "declaration": {
+          "id": "barrel_axis",
+          "part": "barrel",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "direction_kind": "axis"
+        },
+        "part_path": "/root/children/4",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "direction": [
+          0.0,
+          0.9702957262759966,
+          -0.2419218955996679
+        ],
+        "direction_kind": "axis",
+        "axis_direction": [
+          0.0,
+          0.9702957262759966,
+          -0.2419218955996679
+        ],
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 6.394884621840902e-14,
+        "direction_roundoff_degrees": 6.513775987637284e-12,
+        "source": {
+          "part_path": "/root/children/4",
+          "primitive_path": "/root/children/4",
+          "node_type": "difference",
+          "references": []
+        }
+      },
+      {
+        "id": "front_center",
+        "part": "front_collar",
+        "type": "declared",
+        "declaration": {
+          "id": "front_center",
+          "part": "front_collar",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "part_path": "/root/children/5",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          -1.4554435894139948,
+          2.6128828433995017
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 8.50064431518859e-14,
+        "direction_roundoff_degrees": 6.513775987637284e-12,
+        "source": {
+          "part_path": "/root/children/5",
+          "primitive_path": "/root/children/5",
+          "node_type": "difference",
+          "references": []
+        }
+      },
+      {
+        "id": "front_axis",
+        "part": "front_collar",
+        "type": "declared",
+        "declaration": {
+          "id": "front_axis",
+          "part": "front_collar",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "direction_kind": "axis"
+        },
+        "part_path": "/root/children/5",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          -1.4554435894139948,
+          2.6128828433995017
+        ],
+        "direction": [
+          0.0,
+          0.9702957262759966,
+          -0.2419218955996679
+        ],
+        "direction_kind": "axis",
+        "axis_direction": [
+          0.0,
+          0.9702957262759966,
+          -0.2419218955996679
+        ],
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 8.50064431518859e-14,
+        "direction_roundoff_degrees": 6.513775987637284e-12,
+        "source": {
+          "part_path": "/root/children/5",
+          "primitive_path": "/root/children/5",
+          "node_type": "difference",
+          "references": []
+        }
+      },
+      {
+        "id": "lens_seat",
+        "part": "front_collar",
+        "type": "declared",
+        "declaration": {
+          "id": "lens_seat",
+          "part": "front_collar",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.02,
+            0.0
+          ]
+        },
+        "part_path": "/root/children/5",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          -1.436037674888475,
+          2.6080444054875085
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.02,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 8.50064431518859e-14,
+        "direction_roundoff_degrees": 6.513775987637284e-12,
+        "source": {
+          "part_path": "/root/children/5",
+          "primitive_path": "/root/children/5",
+          "node_type": "difference",
+          "references": []
+        }
+      },
+      {
+        "id": "lens_back",
+        "part": "lens_disk",
+        "type": "cylinder_end",
+        "declaration": {
+          "id": "lens_back",
+          "part": "lens_disk",
+          "type": "cylinder_end",
+          "side": 1
+        },
+        "part_path": "/root/children/6",
+        "status": "resolved",
+        "binding": "geometry_derived",
+        "point": [
+          0.0,
+          -1.4360376748884747,
+          2.608044405487508
+        ],
+        "direction": [
+          0.0,
+          0.9702957262759964,
+          -0.24192189559966787
+        ],
+        "direction_kind": "normal",
+        "axis_direction": [
+          0.0,
+          0.9702957262759966,
+          -0.2419218955996679
+        ],
+        "radius": 0.52,
+        "radius_status": "resolved",
+        "cross_section_normal": [
+          0.0,
+          0.9702957262759964,
+          -0.24192189559966787
+        ],
+        "solid_contact_proven": false,
+        "cross_section_radii": [
+          0.52,
+          0.52
+        ],
+        "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+        "radius_roundoff": 2.955857780762017e-14,
+        "circularity_roundoff": 2.955857780762017e-14,
+        "local_point": [
+          0.0,
+          0.04,
+          0.0
+        ],
+        "measurement_scope": "Geometry-derived cylinder end construction cross-section; not an opening certificate",
+        "point_roundoff": 8.539598453303038e-14,
+        "direction_roundoff_degrees": 6.513775987637284e-12,
+        "source": {
+          "part_path": "/root/children/6",
+          "primitive_path": "/root/children/6",
+          "node_type": "cylinder",
+          "references": []
+        }
+      },
+      {
+        "id": "lens_axis",
+        "part": "lens_disk",
+        "type": "cylinder_axis",
+        "declaration": {
+          "id": "lens_axis",
+          "part": "lens_disk",
+          "type": "cylinder_axis"
+        },
+        "part_path": "/root/children/6",
+        "status": "resolved",
+        "binding": "geometry_derived",
+        "point": [
+          0.0,
+          -1.4748495039395146,
+          2.617721281311495
+        ],
+        "direction": [
+          0.0,
+          0.9702957262759966,
+          -0.2419218955996679
+        ],
+        "direction_kind": "axis",
+        "axis_direction": [
+          0.0,
+          0.9702957262759966,
+          -0.2419218955996679
+        ],
+        "radius": 0.52,
+        "radius_status": "resolved",
+        "cross_section_normal": [
+          0.0,
+          0.9702957262759964,
+          -0.24192189559966787
+        ],
+        "solid_contact_proven": false,
+        "cross_section_radii": [
+          0.52,
+          0.52
+        ],
+        "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+        "radius_roundoff": 2.955857780762017e-14,
+        "circularity_roundoff": 2.955857780762017e-14,
+        "local_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measurement_scope": "Geometry-derived cylinder axis",
+        "point_roundoff": 8.539598453303038e-14,
+        "direction_roundoff_degrees": 6.513775987637284e-12,
+        "source": {
+          "part_path": "/root/children/6",
+          "primitive_path": "/root/children/6",
+          "node_type": "cylinder",
+          "references": []
+        }
+      },
+      {
+        "id": "rear_center",
+        "part": "rear_collar",
+        "type": "declared",
+        "declaration": {
+          "id": "rear_center",
+          "part": "rear_collar",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "part_path": "/root/children/7",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.23,
+          1.4554435894139948,
+          2.0471171566004984
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 7.168755600518573e-14,
+        "direction_roundoff_degrees": 6.513775987637284e-12,
+        "source": {
+          "part_path": "/root/children/7",
+          "primitive_path": "/root/children/7",
+          "node_type": "difference",
+          "references": []
+        }
+      },
+      {
+        "id": "rear_axis",
+        "part": "rear_collar",
+        "type": "declared",
+        "declaration": {
+          "id": "rear_axis",
+          "part": "rear_collar",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "direction_kind": "axis"
+        },
+        "part_path": "/root/children/7",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.23,
+          1.4554435894139948,
+          2.0471171566004984
+        ],
+        "direction": [
+          0.0,
+          0.9702957262759966,
+          -0.2419218955996679
+        ],
+        "direction_kind": "axis",
+        "axis_direction": [
+          0.0,
+          0.9702957262759966,
+          -0.2419218955996679
+        ],
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 7.168755600518573e-14,
+        "direction_roundoff_degrees": 6.513775987637284e-12,
+        "source": {
+          "part_path": "/root/children/7",
+          "primitive_path": "/root/children/7",
+          "node_type": "difference",
+          "references": []
+        }
+      },
+      {
+        "id": "rear_outlet",
+        "part": "rear_collar",
+        "type": "declared",
+        "declaration": {
+          "id": "rear_outlet",
+          "part": "rear_collar",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.1,
+            0.0
+          ]
+        },
+        "part_path": "/root/children/7",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.23,
+          1.5524731620415944,
+          2.022924967040532
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.1,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 7.168755600518573e-14,
+        "direction_roundoff_degrees": 6.513775987637284e-12,
+        "source": {
+          "part_path": "/root/children/7",
+          "primitive_path": "/root/children/7",
+          "node_type": "difference",
+          "references": []
+        }
+      },
+      {
+        "id": "ocular_inlet",
+        "part": "eyepiece",
+        "type": "declared",
+        "declaration": {
+          "id": "ocular_inlet",
+          "part": "eyepiece",
+          "type": "declared",
+          "point": [
+            0.0,
+            -0.32,
+            0.0
+          ]
+        },
+        "part_path": "/root/children/8",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          1.5524731620415944,
+          1.8629249670405317
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          -0.32,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 7.334064931186244e-14,
+        "direction_roundoff_degrees": 6.513775987637284e-12,
+        "source": {
+          "part_path": "/root/children/8",
+          "primitive_path": "/root/children/8",
+          "node_type": "difference",
+          "references": []
+        }
+      },
+      {
+        "id": "ocular_axis",
+        "part": "eyepiece",
+        "type": "declared",
+        "declaration": {
+          "id": "ocular_axis",
+          "part": "eyepiece",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "direction_kind": "axis"
+        },
+        "part_path": "/root/children/8",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          1.8629677944499132,
+          1.785509960448638
+        ],
+        "direction": [
+          0.0,
+          0.9702957262759966,
+          -0.2419218955996679
+        ],
+        "direction_kind": "axis",
+        "axis_direction": [
+          0.0,
+          0.9702957262759966,
+          -0.2419218955996679
+        ],
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 7.334064931186244e-14,
+        "direction_roundoff_degrees": 6.513775987637284e-12,
+        "source": {
+          "part_path": "/root/children/8",
+          "primitive_path": "/root/children/8",
+          "node_type": "difference",
+          "references": []
+        }
+      },
+      {
+        "id": "ocular_band_seat",
+        "part": "eyepiece",
+        "type": "declared",
+        "declaration": {
+          "id": "ocular_band_seat",
+          "part": "eyepiece",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.16,
+            0.0
+          ]
+        },
+        "part_path": "/root/children/8",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          2.0182151106540727,
+          1.746802457152691
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.16,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 7.334064931186244e-14,
+        "direction_roundoff_degrees": 6.513775987637284e-12,
+        "source": {
+          "part_path": "/root/children/8",
+          "primitive_path": "/root/children/8",
+          "node_type": "difference",
+          "references": []
+        }
+      },
+      {
+        "id": "band_center",
+        "part": "eyepiece_band",
+        "type": "declared",
+        "declaration": {
+          "id": "band_center",
+          "part": "eyepiece_band",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "part_path": "/root/children/9",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          2.0182151106540727,
+          1.746802457152691
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 7.586260079666162e-14,
+        "direction_roundoff_degrees": 6.513775987637284e-12,
+        "source": {
+          "part_path": "/root/children/9",
+          "primitive_path": "/root/children/9",
+          "node_type": "difference",
+          "references": []
+        }
+      },
+      {
+        "id": "pins_center",
+        "part": "pivot_pins",
+        "type": "declared",
+        "declaration": {
+          "id": "pins_center",
+          "part": "pivot_pins",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "part_path": "/root/children/11",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 6.394884621840902e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/11",
+          "primitive_path": "/root/children/11",
+          "node_type": "union",
+          "references": []
+        }
+      },
+      {
+        "id": "knobs_center",
+        "part": "knobs",
+        "type": "declared",
+        "declaration": {
+          "id": "knobs_center",
+          "part": "knobs",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "part_path": "/root/children/12",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 6.394884621840902e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/12",
+          "primitive_path": "/root/children/12",
+          "node_type": "union",
+          "references": []
+        }
+      }
+    ],
+    "constraints": [
+      {
+        "id": "plinth_stack",
+        "type": "coincident",
+        "a": "trim_top",
+        "b": "base_bottom",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "pedestal_seat",
+        "type": "coincident",
+        "a": "base_top",
+        "b": "pedestal_bottom",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "fork_mount",
+        "type": "coincident",
+        "a": "pedestal_top",
+        "b": "yoke_foot",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "saddle_mount",
+        "type": "coincident",
+        "a": "yoke_pivot",
+        "b": "saddle_center",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "barrel_centering",
+        "type": "coincident",
+        "a": "saddle_center",
+        "b": "barrel_center",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "barrel_direction",
+        "type": "aligned",
+        "a": "saddle_axis",
+        "b": "barrel_axis",
+        "angle_tolerance_degrees": 0.01,
+        "mode": "same"
+      },
+      {
+        "id": "objective_collar",
+        "type": "coincident",
+        "a": "barrel_front",
+        "b": "front_center",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "objective_direction",
+        "type": "aligned",
+        "a": "barrel_axis",
+        "b": "front_axis",
+        "angle_tolerance_degrees": 0.01,
+        "mode": "same"
+      },
+      {
+        "id": "lens_seating",
+        "type": "coincident",
+        "a": "lens_seat",
+        "b": "lens_back",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "lens_direction",
+        "type": "aligned",
+        "a": "barrel_axis",
+        "b": "lens_axis",
+        "angle_tolerance_degrees": 0.01,
+        "mode": "same"
+      },
+      {
+        "id": "rear_body_seating",
+        "type": "coincident",
+        "a": "barrel_rear",
+        "b": "rear_center",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "rear_direction",
+        "type": "aligned",
+        "a": "barrel_axis",
+        "b": "rear_axis",
+        "angle_tolerance_degrees": 0.01,
+        "mode": "same"
+      },
+      {
+        "id": "ocular_seating",
+        "type": "coincident",
+        "a": "ocular_inlet",
+        "b": "rear_outlet",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "ocular_direction",
+        "type": "aligned",
+        "a": "barrel_axis",
+        "b": "ocular_axis",
+        "angle_tolerance_degrees": 0.01,
+        "mode": "same"
+      },
+      {
+        "id": "ocular_band",
+        "type": "coincident",
+        "a": "ocular_band_seat",
+        "b": "band_center",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "trunnion_centering",
+        "type": "coincident",
+        "a": "saddle_center",
+        "b": "pins_center",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "grip_centering",
+        "type": "coincident",
+        "a": "pins_center",
+        "b": "knobs_center",
+        "tolerance": 1e-05
+      }
+    ],
+    "warnings": [
+      {
+        "feature": "base_bottom",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "base_top",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "trim_top",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "yoke_foot",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "yoke_pivot",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "saddle_center",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "saddle_axis",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "barrel_center",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "barrel_front",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "barrel_rear",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "barrel_axis",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "front_center",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "front_axis",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "lens_seat",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "rear_center",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "rear_axis",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "rear_outlet",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "ocular_inlet",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "ocular_axis",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "ocular_band_seat",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "band_center",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "pins_center",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "knobs_center",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      }
+    ],
+    "coordinate_system": "World coordinates; scene units; angles in degrees",
+    "coverage": {
+      "features": 27,
+      "resolved_features": 27,
+      "unknown_features": 0,
+      "declared_intent_features": 23
+    },
+    "limits": {
+      "max_features": 512,
+      "max_constraints": 512,
+      "max_binding_steps": 16384,
+      "max_world_magnitude": 1000000000000.0
+    },
+    "work": {
+      "binding_steps": 26
+    },
+    "limitations": [
+      "Only declared construction-datum relations are checked; a pass is not whole-scene correctness",
+      "Declared datums are intent, not proof of a surface, hole, connection or occupied material",
+      "Primitive features do not bind through Boolean composites or repeated arrays",
+      "Cylinder end features describe construction cross-sections, not a certified opening or fluid path",
+      "Equal circular radii do not establish bore clearance, engagement, mechanical fit or contact",
+      "Alignment and coaxiality concern datum directions and axes, not complete solid clearance",
+      "Suggested translations require a new guarded edit and rechecking every declared relation"
+    ]
+  }
+}

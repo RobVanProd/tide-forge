@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "name": "ornament_mount",
+  "bounds": [
+    [
+      -3,
+      -3,
+      -1.5
+    ],
+    [
+      3,
+      3,
+      3
+    ]
+  ],
+  "materials": [
+    {
+      "name": "Graphite",
+      "color": [
+        0.12,
+        0.21,
+        0.25
+      ],
+      "metallic": 0.65,
+      "roughness": 0.28
+    },
+    {
+      "name": "Copper",
+      "color": [
+        0.81,
+        0.42,
+        0.2
+      ],
+      "metallic": 0.8,
+      "roughness": 0.24
+    },
+    {
+      "name": "Lagoon",
+      "color": [
+        0.12,
+        0.65,
+        0.59
+      ],
+      "metallic": 0.2,
+      "roughness": 0.3
+    },
+    {
+      "name": "Ivory",
+      "color": [
+        0.86,
+        0.83,
+        0.74
+      ],
+      "metallic": 0.0,
+      "roughness": 0.38
+    }
+  ],
+  "root": {
+    "type": "union",
+    "rotation": [
+      0,
+      0,
+      -28.48194472228903
+    ],
+    "scale": 0.9676220420741326,
+    "translate": [
+      0.08778233459678925,
+      0.030404605040644128,
+      0.0005229229100501719
+    ],
+    "children": [
+      {
+        "type": "box",
+        "size": [
+          1.7,
+          1.4,
+          0.25
+        ],
+        "center": [
+          0,
+          0,
+          -0.125
+        ],
+        "material": 0
+      },
+      {
+        "type": "union",
+        "children": [
+          {
+            "type": "cylinder",
+            "radius": 0.25391074283843873,
+            "height": 0.12,
+            "rotation": [
+              90,
+              0,
+              0
+            ],
+            "center": [
+              0,
+              0,
+              0.06
+            ],
+            "material": 1
+          },
+          {
+            "type": "ellipsoid",
+            "radii": [
+              0.22851966855459485,
+              0.1777375199869071,
+              0.5594107132797167
+            ],
+            "center": [
+              0,
+              0,
+              0.6594107132797167
+            ],
+            "material": 3
+          },
+          {
+            "type": "torus",
+            "major_radius": 0.3808661142576581,
+            "minor_radius": 0.065,
+            "center": [
+              0,
+              0,
+              0.661121752057847
+            ],
+            "material": 2
+          }
+        ],
+        "translate": [
+          -5.551115123125783e-17,
+          1.1102230246251565e-16,
+          5.551115123125783e-17
+        ]
+      }
+    ]
+  },
+  "assembly": {
+    "parts": [
+      {
+        "id": "anchor_c958dd",
+        "path": "/root/children/0",
+        "role": "reference"
+      },
+      {
+        "id": "piece_282f23",
+        "path": "/root/children/1",
+        "role": "placed_component"
+      }
+    ],
+    "constraints": []
+  },
+  "modeling": {
+    "features": [
+      {
+        "id": "anchor_c958dd_datum",
+        "part": "anchor_c958dd",
+        "type": "box_face",
+        "axis": "z",
+        "side": 1
+      },
+      {
+        "id": "piece_282f23_datum",
+        "part": "piece_282f23",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          0,
+          -1
+        ],
+        "direction_kind": "normal"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "connection_position",
+        "type": "coincident",
+        "a": "anchor_c958dd_datum",
+        "b": "piece_282f23_datum",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "mount_direction",
+        "type": "aligned",
+        "a": "anchor_c958dd_datum",
+        "b": "piece_282f23_datum",
+        "mode": "opposed",
+        "angle_tolerance_degrees": 0.01
+      }
+    ]
+  }
+}

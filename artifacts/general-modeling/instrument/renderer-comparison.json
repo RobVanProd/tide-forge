@@ -1,0 +1,165 @@
+{
+  "status": "pass",
+  "scope": "Same native scene and camera before and after bounded render-mesh material refinement; not an exact geometry or physical-fit certificate",
+  "baseline_provenance": "renderer-baseline.png/json preserve the actual pre-refinement render; their output/source path strings are historical. renderer-baseline-scene.json and renderer-baseline-camera.json preserve the input bytes.",
+  "refined_provenance": "renderer-refined.png/json are byte copies of the canonical after.png/json rendered after the final helper/source freeze; metadata output names correctly refer to that canonical run.",
+  "same_native_scene": true,
+  "same_camera": true,
+  "native_scene_sha256": "1b11a39330850dbec027ea4a06f7bcc9ffdfa59d7acc818369119e0961f39b13",
+  "camera_sha256": "5d677eb17e9966b271315614e4830212fea0f2dbcab3674735bacb07b11fdd76",
+  "matched_render_settings": {
+    "backend": "Blender Cycles",
+    "device": "CPU",
+    "width": 960,
+    "height": 640,
+    "samples": 48,
+    "resolution": 128,
+    "threads": 8,
+    "seed": 1729,
+    "denoiser": "disabled"
+  },
+  "images_sha256": {
+    "renderer-baseline.png": "312c43691b48c4703321a2b56006b49a22352a7f603fede5242d7d8fe0996402",
+    "renderer-refined.png": "10639a530377f0f0722981ffa7b81422ca6678d822666606ca84f052e0f7421b"
+  },
+  "metadata_sha256": {
+    "renderer-baseline.json": "d20e92e5aa1c9d39b59be7e29067e210f5484c3f52c6e933feab689ceeee8570",
+    "renderer-refined.json": "319ef5a0d0c6b7073c9cd1fcdfd20f930057354b247c3481c5c47da252230c49"
+  },
+  "source_sha256": {
+    "scripts/build_feedback_instrument.py": "cd1ab8b34e8bdd4ba180c628f1614528bef8c1949dabc51f2c4f1223c48e07c3",
+    "forge_core/core.py": "db39c65d70c93eee58d4c81d85a99f03fc62a7fe9830a12dc0feb24eaa562d7d",
+    "forge_core/agent.py": "bffde6c6ba779513dbefcfa12ff1e0eaaa4527087eafc4eb53284b98f0236100",
+    "forge_core/construction.py": "a1aa2b9f15cc77814f680e5fe59085b35cd27f1be3ad91681efb7c9c414aa929",
+    "forge_core/modeling.py": "972c79077c7106f30ae3a71e0a4cb9428f9f9d967c3382b6ea895e10df71796d",
+    "forge_core/feedback.py": "89ee7ce92f1a5b3a3a250f0e1bbf3f512d04fc8b52338dabdeb1e38a67dcdc68",
+    "render_cpu.py": "d6d42ec6a92eec58db4bb2f07fae196b94e96d5350dd96c892098a306fdd14f0",
+    "forge_core/cycles_scene.py": "aa38032d5df538f568da9fd07f7127f2541b00c2fc0a0871f512cff6c82b4be8",
+    "forge_core/material_mesh.py": "0afedd00e7b06a4b8f74953272c18f02200fe19f2aafb5b6f472e0401d1aafae"
+  },
+  "measurement_recipe": "Scene.from_dict(after-scene.json).mesh(128); sample original triangle-centroid labels; refine_material_mesh(scene, base.vertices, base.faces, labels, max_levels=3); compare trimesh bounds, area, volume, winding, Euler characteristic and per-original-face area sums.",
+  "geometry": {
+    "base": {
+      "vertices": 42320,
+      "triangles": 84644,
+      "surface_area": 55.38354034828309,
+      "volume": 5.24732663130317,
+      "bounds": [
+        [
+          -1.723722368478775,
+          -1.7950212001800536,
+          0.020000004768371576
+        ],
+        [
+          1.7237224578857422,
+          2.2284723281860352,
+          3.279887342453003
+        ]
+      ],
+      "euler_number": -2,
+      "watertight": true,
+      "winding_consistent": true
+    },
+    "refined": {
+      "vertices": 86177,
+      "triangles": 172358,
+      "surface_area": 55.38354034828309,
+      "volume": 5.24732663130317,
+      "bounds": [
+        [
+          -1.723722368478775,
+          -1.7950212001800536,
+          0.020000004768371576
+        ],
+        [
+          1.7237224578857422,
+          2.2284723281860352,
+          3.279887342453003
+        ]
+      ],
+      "euler_number": -2,
+      "watertight": true,
+      "winding_consistent": true
+    },
+    "original_vertices_exactly_preserved": true,
+    "bounds_exactly_preserved": true,
+    "surface_area_absolute_difference": 0.0,
+    "volume_absolute_difference": 0.0,
+    "max_per_original_face_area_error": 1.5178830414797062e-18,
+    "no_parts_or_intent_modified": true
+  },
+  "material_refinement": {
+    "method": "adaptive_conforming_material_subdivision",
+    "status": "bounded_approximation",
+    "stopping_reason": "level_limit",
+    "levels_requested": 3,
+    "levels_completed": 3,
+    "base_vertices": 42320,
+    "base_triangles": 84644,
+    "vertices": 86177,
+    "triangles": 172358,
+    "sampled_boundary_metric": "Area of faces with a vertex material different from their centroid label; finite probes are not an exhaustive boundary proof",
+    "initial_mixed_faces": 3110,
+    "initial_mixed_area": 2.006348163589964,
+    "remaining_mixed_faces": 25086,
+    "remaining_mixed_area": 0.2563133399689388,
+    "base_surface_area": 55.38354034828309,
+    "refined_surface_area": 55.38354034828309,
+    "added_material_samples": 889524,
+    "added_primitive_evaluations": 36470484,
+    "max_triangles": 750000,
+    "max_sample_points": 2000000,
+    "max_primitive_evaluations": 128000000,
+    "coordinate_precision_relative_tolerance": 1e-10,
+    "geometry_changed": false,
+    "base_vertices_preserved": true,
+    "conforming_shared_edges": true,
+    "complete_material_boundary_proof": false,
+    "normal_policy": "Interpolate the renderer's original smooth vertex normals through midpoint ancestry",
+    "history": [
+      {
+        "level": 1,
+        "faces_before": 84644,
+        "faces_after": 97082,
+        "sampled_mixed_faces_before": 3110,
+        "split_edges": 6219
+      },
+      {
+        "level": 2,
+        "faces_before": 97082,
+        "faces_after": 122070,
+        "sampled_mixed_faces_before": 6248,
+        "split_edges": 12494
+      },
+      {
+        "level": 3,
+        "faces_before": 122070,
+        "faces_after": 172358,
+        "sampled_mixed_faces_before": 12572,
+        "split_edges": 25144
+      }
+    ],
+    "limitations": [
+      "The original sampled piecewise-linear geometry is retained within floating-point precision, including any silhouette or thin-feature errors",
+      "Insufficient coordinate precision stops refinement before an imbalanced or collapsed midpoint split",
+      "A small material island can evade finite vertex, midpoint and centroid probes",
+      "Material labels remain one per final triangle; unresolved seams retain finite tessellation error",
+      "Native material sampling determines all labels, including Boolean cuts, overrides and first-child ties"
+    ]
+  },
+  "sampled_mixed_area_reduction_percent": 87.22488227016807,
+  "metric_scope": "Area of triangles whose vertex material differs from their centroid material. This is a finite sampling proxy for material-boundary ambiguity, not an exact mislabeled area or pixel-error measurement.",
+  "smooth_normal_policy": "Original Blender smooth vertex normals interpolated through conforming midpoint splits",
+  "visual_observation": "Matched actual Cycles images show smaller brass/teal sawteeth at the center and rear collars, and a cleaner pedestal/base interface. The original silhouette, framing and assembly remain.",
+  "remaining_limits": [
+    "Final triangles still carry one material; small unprobed material islands and residual seam aliasing remain possible.",
+    "The unchanged resolution-128 field mesh retains silhouette, thin-feature and lens-rim approximation errors.",
+    "48-sample CPU renders have visible grain; this Blender build has no OpenImageDenoise.",
+    "Original smooth vertex normals are interpolated and renormalized; pixel-identical shading is not asserted.",
+    "17 passing construction-datum checks do not certify optical behavior, physical contact, fabrication fit, stability or undeclared collision clearance."
+  ],
+  "preserved_original_placement_images": {
+    "placement-before-original.png": "159d6d41f99e3b33e9bd4d49bfc335ca0715e134bc6c358794f40b438dec979f",
+    "placement-after-original.png": "312c43691b48c4703321a2b56006b49a22352a7f603fede5242d7d8fe0996402"
+  }
+}

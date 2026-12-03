@@ -198,21 +198,34 @@ def build_details(materials):
     def rotor(label,center,radius,blade_count):
         cx,cy,cz=center
         scale=radius/1.60
+        # Derive mating planes from the flange instead of independently placing
+        # each ring.  Keep the front silhouette and casing rear plane unchanged.
+        flange_center=cy-.19*scale
+        flange_depth=.105*scale
+        flange_front=flange_center-flange_depth/2
+        flange_back=flange_center+flange_depth/2
+        casing_back=cy+.39*scale
+        casing_depth=casing_back-flange_back
+        bore=radius*.925
+        bolt_depth=.061*scale
+        rear_ring_minor=.066*scale
         # The casing, flange and rings remain fixed while the blades may rotate.
-        annulus(label+" structural casing",(cx,cy+.22*scale,cz),radius*1.105,radius*.915,
-                .34*scale,material("dark_metal"),96,.025*scale)
-        annulus(label+" copper front flange",(cx,cy-.19*scale,cz),radius*1.08,radius*.925,
-                .105*scale,material("copper"),128,.018*scale)
+        # The shared flange bore leaves positive clearance to the .915R blade
+        # tips, including the polygonal casing's smaller face apothem.
+        annulus(label+" structural casing",(cx,(flange_back+casing_back)/2,cz),radius*1.105,bore,
+                casing_depth,material("dark_metal"),96,.025*scale)
+        annulus(label+" copper front flange",(cx,flange_center,cz),radius*1.08,bore,
+                flange_depth,material("copper"),128,.018*scale)
         torus(label+" inner rolled lip",(cx,cy-.265*scale,cz),radius*.935,.044*scale,material("bronze"),128,12)
         torus(label+" outer rolled lip",(cx,cy-.245*scale,cz),radius*1.07,.026*scale,material("bronze"),128,8)
-        torus(label+" rear pressure ring",(cx,cy+.48*scale,cz),radius*1.015,.066*scale,material("copper"),96,12)
+        torus(label+" rear pressure ring",(cx,casing_back+rear_ring_minor,cz),radius*1.015,rear_ring_minor,material("copper"),96,12)
         bolt_count=32 if radius>1 else 18
         bolt_centers=[]
         for j in range(bolt_count):
             a=math.tau*j/bolt_count
-            bolt_centers.append((cx+radius*1.009*math.cos(a),cy-.276*scale,
+            bolt_centers.append((cx+radius*1.009*math.cos(a),flange_front-bolt_depth/2,
                                  cz+radius*1.009*math.sin(a)))
-        cylinders_y(label+" flange fasteners",bolt_centers,.043*scale,.061*scale,material("dark_metal"),6)
+        cylinders_y(label+" flange fasteners",bolt_centers,.043*scale,bolt_depth,material("dark_metal"),6)
         # Four warm inspection markers break the ring's repetition without
         # covering the mechanism with bright display elements.
         markers=[]

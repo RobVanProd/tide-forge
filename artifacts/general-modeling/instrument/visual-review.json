@@ -1,0 +1,15 @@
+{
+  "kind": "Assistant inspection of the actual final native Cycles images",
+  "images_sha256": {
+    "before.png": "59029d4486654850a77c141c888bc43a4e50d9d6f1447388856beddd4e23b4eb",
+    "after.png": "10639a530377f0f0722981ffa7b81422ca6678d822666606ca84f052e0f7421b",
+    "renderer-baseline.png": "312c43691b48c4703321a2b56006b49a22352a7f603fede5242d7d8fe0996402",
+    "renderer-refined.png": "10639a530377f0f0722981ffa7b81422ca6678d822666606ca84f052e0f7421b"
+  },
+  "placement_observation": "The intentionally displaced rear collar is visibly offset before repair and concentric with the barrel afterward. The remaining twelve named parts and all declared intent are unchanged.",
+  "renderer_observation": "Matched actual Cycles images show smaller brass/teal sawteeth at the center and rear collars, and a cleaner pedestal/base interface. The original silhouette, framing and assembly remain.",
+  "remaining_visible_issues": "Fine material-boundary approximation, sampled lens-rim geometry and 48-sample CPU grain remain visible; the large brass/teal steps and pedestal/base spikes are substantially reduced.",
+  "numerical_comparison": "renderer-comparison.json",
+  "native_scene_edited_for_renderer_comparison": false,
+  "proof_scope": "Guarded construction-datum placement, scene preservation and bounded render-label improvement; no physical-fit, optical or general collision certificate."
+}

@@ -1,0 +1,2085 @@
+{
+  "schema_version": 1,
+  "tested_at_utc": "2026-12-03T00:44:38.406732+00:00",
+  "blender_version": "4.3.2",
+  "source": "/workspace/scratch/3dedfc51faa6/mesh-verification/Tide_Engine_access.blend",
+  "source_blend_sha256": "9de52a753caaf963918725ea43a0a815fa200a40dde70d4591f62a7a0dc113c6",
+  "source_sha256": {
+    "add_engine_details.py": "f38fdfa7482f9a0d9b5e130ef211de3c9195f816d0c92379d8f733851fa087c2",
+    "scripts/check_showcase_joints.py": "471d4006c25c661365c1f3aa78f3684d3cac80073ef8be85261f4a474832c3ea",
+    "scripts/audit_access_context.py": "2033dea9a144ead78c1b63bd852e254b2e894b96a962cd68ff951e67d19737ea",
+    "scripts/showcase_access_blender.py": "4d379fa05a7be3e094a944d6f29bdd59b1e33b39d77d3a00b585eba2260a79ea"
+  },
+  "identity": {
+    "run_id": "01aa7fc68468e736363b31575fec6e5b",
+    "input_blend": "/workspace/scratch/3dedfc51faa6/mesh-verification/Tide_Engine_access.blend",
+    "input_blend_sha256": "9de52a753caaf963918725ea43a0a815fa200a40dde70d4591f62a7a0dc113c6",
+    "source_sha256": {
+      "add_engine_details.py": "f38fdfa7482f9a0d9b5e130ef211de3c9195f816d0c92379d8f733851fa087c2",
+      "scripts/check_showcase_joints.py": "471d4006c25c661365c1f3aa78f3684d3cac80073ef8be85261f4a474832c3ea",
+      "scripts/audit_access_context.py": "2033dea9a144ead78c1b63bd852e254b2e894b96a962cd68ff951e67d19737ea",
+      "scripts/showcase_access_blender.py": "4d379fa05a7be3e094a944d6f29bdd59b1e33b39d77d3a00b585eba2260a79ea"
+    },
+    "comparison_blend": "/workspace/scratch/3dedfc51faa6/machinery-review/Tide_Engine_joints.blend",
+    "comparison_blend_sha256": "066a39d746c1e56db5b4a40cebb813447c4ac8a85daa65aa5579b80e17bfd01d",
+    "loaded_input_blend": "/workspace/scratch/3dedfc51faa6/mesh-verification/Tide_Engine_access.blend",
+    "loaded_comparison_blend": "/workspace/scratch/3dedfc51faa6/machinery-review/Tide_Engine_joints.blend",
+    "read_only_inputs_verified": true
+  },
+  "method": "Evaluated triangle end-plane seating and complete radial envelope with actual interior witnesses",
+  "before": {
+    "status": "fail",
+    "rotors": {
+      "Intake": {
+        "checks": {
+          "front_flange_to_casing": {
+            "status": "fail",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "numerical_tolerance": 2e-06,
+            "components": [
+              {
+                "component": 0,
+                "first_plane": 0.20250000059604645,
+                "second_plane": 0.38999998569488525,
+                "signed_gap": 0.1874999850988388,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              }
+            ],
+            "component_count": 1,
+            "seated_components": 0,
+            "maximum_absolute_gap": 0.1874999850988388
+          },
+          "fasteners_to_flange": {
+            "status": "fail",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "numerical_tolerance": 2e-06,
+            "components": [
+              {
+                "component": 0,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 1,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 2,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 3,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 4,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 5,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 6,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 7,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 8,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 9,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 10,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 11,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 12,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 13,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 14,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 15,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 16,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 17,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 18,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 19,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 20,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 21,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 22,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 23,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 24,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 25,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 26,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 27,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 28,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 29,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 30,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 31,
+                "first_plane": 0.09449999779462814,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.00299999862909317,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              }
+            ],
+            "component_count": 32,
+            "seated_components": 0,
+            "maximum_absolute_gap": 0.00299999862909317
+          },
+          "casing_to_rear_ring": {
+            "status": "fail",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "numerical_tolerance": 2e-06,
+            "components": [
+              {
+                "component": 0,
+                "first_plane": 0.7300000190734863,
+                "second_plane": 0.7540000081062317,
+                "signed_gap": 0.02399998903274536,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              }
+            ],
+            "component_count": 1,
+            "seated_components": 0,
+            "maximum_absolute_gap": 0.02399998903274536
+          },
+          "blade_rotation_clearance": {
+            "status": "fail",
+            "method": "complete_triangle_radial_envelope",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "center": [
+              5.312637805938721,
+              0.3400000035762787,
+              5.833703517913818
+            ],
+            "rotation_degrees": 360,
+            "maximum_rotating_radius": 1.464000391637657,
+            "minimum_casing_surface_radius": 1.4632158295553495,
+            "clearance_lower_bound": -0.0007845620823074828,
+            "numerical_tolerance": 2e-06,
+            "closest_casing_triangle": 254,
+            "interior_witness": {
+              "vertex": 2878,
+              "point": [
+                6.33128547668457,
+                0.5130000114440918,
+                4.78220272064209
+              ],
+              "winding_number": 1.0,
+              "distance_to_surface": 0.0005760483214541366,
+              "nearest_point": [
+                6.330891693780752,
+                0.5130000114440918,
+                4.782623156955116
+              ],
+              "triangle": 662
+            },
+            "scope": "This rotating object and casing only; no guarantee about other scene objects",
+            "casing_boundary_closed": true,
+            "reason": "An actual rotor vertex lies inside the closed casing mesh"
+          }
+        },
+        "geometry_sha256": {
+          "copper front flange": "c765c86810b81549e2ccbe2f5d124132758a7e196c80f60263cfd7a6985399ef",
+          "structural casing": "6ecaac36793b3fb40f75d83f00eff60946d6b9f09283d15a0910b64ebd999b90",
+          "flange fasteners": "d7057f2ee903634bb0c4e99931b49c8b60fb43eb41a11e67c4f3e0c6597e8cc4",
+          "rear pressure ring": "c272e262b87d637af1841ba113be079bacacd9e54c5a356534d15fd91cec335e",
+          "swept turbine blades": "672c5fa0d8023dad5021ade152afb687112fa02db23f9a572c4f4bc6234a98d1"
+        }
+      },
+      "Recirculation": {
+        "checks": {
+          "front_flange_to_casing": {
+            "status": "fail",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "numerical_tolerance": 2e-06,
+            "components": [
+              {
+                "component": 0,
+                "first_plane": 0.24015624821186066,
+                "second_plane": 0.30812498927116394,
+                "signed_gap": 0.06796874105930328,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              }
+            ],
+            "component_count": 1,
+            "seated_components": 0,
+            "maximum_absolute_gap": 0.06796874105930328
+          },
+          "fasteners_to_flange": {
+            "status": "fail",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "numerical_tolerance": 2e-06,
+            "components": [
+              {
+                "component": 0,
+                "first_plane": 0.20100624859333038,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0010875016450881958,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 1,
+                "first_plane": 0.20100624859333038,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0010875016450881958,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 2,
+                "first_plane": 0.20100624859333038,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0010875016450881958,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 3,
+                "first_plane": 0.20100624859333038,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0010875016450881958,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 4,
+                "first_plane": 0.20100624859333038,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0010875016450881958,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 5,
+                "first_plane": 0.20100624859333038,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0010875016450881958,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 6,
+                "first_plane": 0.20100624859333038,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0010875016450881958,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 7,
+                "first_plane": 0.20100624859333038,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0010875016450881958,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 8,
+                "first_plane": 0.20100624859333038,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0010875016450881958,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 9,
+                "first_plane": 0.20100624859333038,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0010875016450881958,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 10,
+                "first_plane": 0.20100624859333038,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0010875016450881958,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 11,
+                "first_plane": 0.20100624859333038,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0010875016450881958,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 12,
+                "first_plane": 0.20100624859333038,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0010875016450881958,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 13,
+                "first_plane": 0.20100624859333038,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0010875016450881958,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 14,
+                "first_plane": 0.20100624859333038,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0010875016450881958,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 15,
+                "first_plane": 0.20100624859333038,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0010875016450881958,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 16,
+                "first_plane": 0.20100624859333038,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0010875016450881958,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              },
+              {
+                "component": 17,
+                "first_plane": 0.20100624859333038,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0010875016450881958,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              }
+            ],
+            "component_count": 18,
+            "seated_components": 0,
+            "maximum_absolute_gap": 0.0010875016450881958
+          },
+          "casing_to_rear_ring": {
+            "status": "fail",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "numerical_tolerance": 2e-06,
+            "components": [
+              {
+                "component": 0,
+                "first_plane": 0.43137499690055847,
+                "second_plane": 0.44007501006126404,
+                "signed_gap": 0.008700013160705566,
+                "status": "fail",
+                "contact": null,
+                "reason": "Mating end planes are separated"
+              }
+            ],
+            "component_count": 1,
+            "seated_components": 0,
+            "maximum_absolute_gap": 0.008700013160705566
+          },
+          "blade_rotation_clearance": {
+            "status": "fail",
+            "method": "complete_triangle_radial_envelope",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "center": [
+              2.558847188949585,
+              0.28999999165534973,
+              8.742830276489258
+            ],
+            "rotation_degrees": 360,
+            "maximum_rotating_radius": 0.530700474762375,
+            "minimum_casing_surface_radius": 0.5304156063693546,
+            "clearance_lower_bound": -0.0002848683930204432,
+            "numerical_tolerance": 2e-06,
+            "closest_casing_triangle": 430,
+            "interior_witness": {
+              "vertex": 539,
+              "point": [
+                2.6345765590667725,
+                0.37591248750686646,
+                9.268099784851074
+              ],
+              "winding_number": 1.0000000000000002,
+              "distance_to_surface": 0.00017333879078564667,
+              "nearest_point": [
+                2.634548322125328,
+                0.37591248750686646,
+                9.267928761427155
+              ],
+              "triangle": 166
+            },
+            "scope": "This rotating object and casing only; no guarantee about other scene objects",
+            "casing_boundary_closed": true,
+            "reason": "An actual rotor vertex lies inside the closed casing mesh"
+          }
+        },
+        "geometry_sha256": {
+          "copper front flange": "ec4c960a5538f168f77e53819146709d4a2509c9abcf0004f31308eedb633dc1",
+          "structural casing": "6c988e369fe6d2d5fd9d7ea119941c2fb9426eeda9de6418e686a8d5eaf3145a",
+          "flange fasteners": "a8ba15efe88c47a9f3e1c12e4161a942f74021dd44700b1ea9ba9c8c22004ea0",
+          "rear pressure ring": "36c30944d9488e21d02dc6f9c575470fd452f82659f02adda7b2c79e9756cdf9",
+          "swept turbine blades": "75aba2d993f221961321bded730bf788072bc5021c5a1dc19b74a00eea44a699"
+        }
+      }
+    },
+    "limits": [
+      "Seats establish geometric contact, not bolt preload, strength, sealing or fluid performance.",
+      "Rotation clearance covers each blade assembly against its casing only.",
+      "Other machinery, unnamed joints and aesthetic defects remain outside these declared checks."
+    ]
+  },
+  "after": {
+    "status": "pass",
+    "rotors": {
+      "Intake": {
+        "checks": {
+          "front_flange_to_casing": {
+            "status": "pass",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "numerical_tolerance": 2e-06,
+            "components": [
+              {
+                "component": 0,
+                "first_plane": 0.20250000059604645,
+                "second_plane": 0.20250000059604645,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    7.022632598876953,
+                    0.20250000059604645,
+                    5.833703517913818
+                  ],
+                  "other_point": [
+                    7.022632598876953,
+                    0.20250000059604645,
+                    5.833703517913818
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              }
+            ],
+            "component_count": 1,
+            "seated_components": 1,
+            "maximum_absolute_gap": 0.0
+          },
+          "fasteners_to_flange": {
+            "status": "pass",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "numerical_tolerance": 2e-06,
+            "components": [
+              {
+                "component": 0,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    6.970037937164307,
+                    0.09749999642372131,
+                    5.833703517913818
+                  ],
+                  "other_point": [
+                    6.970037937164307,
+                    0.09749999642372131,
+                    5.833703517913818
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 1,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    6.9390177726745605,
+                    0.09749999642372131,
+                    6.148657321929932
+                  ],
+                  "other_point": [
+                    6.9390177726745605,
+                    0.09749999642372131,
+                    6.148657321929932
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 2,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    6.847148895263672,
+                    0.09749999642372131,
+                    6.451507568359375
+                  ],
+                  "other_point": [
+                    6.847148895263672,
+                    0.09749999642372131,
+                    6.451507568359375
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 3,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    6.697962284088135,
+                    0.09749999642372131,
+                    6.730616092681885
+                  ],
+                  "other_point": [
+                    6.697962284088135,
+                    0.09749999642372131,
+                    6.730616092681885
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 4,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    6.497190952301025,
+                    0.09749999642372131,
+                    6.975256443023682
+                  ],
+                  "other_point": [
+                    6.497190952301025,
+                    0.09749999642372131,
+                    6.975256443023682
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 5,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    6.2525506019592285,
+                    0.09749999642372131,
+                    7.176027774810791
+                  ],
+                  "other_point": [
+                    6.2525506019592285,
+                    0.09749999642372131,
+                    7.176027774810791
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 6,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    5.973442077636719,
+                    0.09749999642372131,
+                    7.325214385986328
+                  ],
+                  "other_point": [
+                    5.973442077636719,
+                    0.09749999642372131,
+                    7.325214385986328
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 7,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    5.670591831207275,
+                    0.09749999642372131,
+                    7.417083263397217
+                  ],
+                  "other_point": [
+                    5.670591831207275,
+                    0.09749999642372131,
+                    7.417083263397217
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 8,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    5.355638027191162,
+                    0.09749999642372131,
+                    7.448103427886963
+                  ],
+                  "other_point": [
+                    5.355638027191162,
+                    0.09749999642372131,
+                    7.448103427886963
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 9,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    5.040684223175049,
+                    0.09749999642372131,
+                    7.417083263397217
+                  ],
+                  "other_point": [
+                    5.040684223175049,
+                    0.09749999642372131,
+                    7.417083263397217
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 10,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    4.7378339767456055,
+                    0.09749999642372131,
+                    7.325214385986328
+                  ],
+                  "other_point": [
+                    4.7378339767456055,
+                    0.09749999642372131,
+                    7.325214385986328
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 11,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    4.458725452423096,
+                    0.09749999642372131,
+                    7.176027774810791
+                  ],
+                  "other_point": [
+                    4.458725452423096,
+                    0.09749999642372131,
+                    7.176027774810791
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 12,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    4.214084625244141,
+                    0.09749999642372131,
+                    6.975256443023682
+                  ],
+                  "other_point": [
+                    4.214084625244141,
+                    0.09749999642372131,
+                    6.975256443023682
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 13,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    4.013313293457031,
+                    0.09749999642372131,
+                    6.730616092681885
+                  ],
+                  "other_point": [
+                    4.013313293457031,
+                    0.09749999642372131,
+                    6.730616092681885
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 14,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    3.864126682281494,
+                    0.09749999642372131,
+                    6.451507568359375
+                  ],
+                  "other_point": [
+                    3.864126682281494,
+                    0.09749999642372131,
+                    6.451507568359375
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 15,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    3.7722580432891846,
+                    0.09749999642372131,
+                    6.148657321929932
+                  ],
+                  "other_point": [
+                    3.7722580432891846,
+                    0.09749999642372131,
+                    6.148657321929932
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 16,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    3.7412378787994385,
+                    0.09749999642372131,
+                    5.833703517913818
+                  ],
+                  "other_point": [
+                    3.7412378787994385,
+                    0.09749999642372131,
+                    5.833703517913818
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 17,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    3.7722580432891846,
+                    0.09749999642372131,
+                    5.518749713897705
+                  ],
+                  "other_point": [
+                    3.7722580432891846,
+                    0.09749999642372131,
+                    5.518749713897705
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 18,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    3.864126682281494,
+                    0.09749999642372131,
+                    5.2158989906311035
+                  ],
+                  "other_point": [
+                    3.864126682281494,
+                    0.09749999642372131,
+                    5.2158989906311035
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 19,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    4.013313293457031,
+                    0.09749999642372131,
+                    4.936790943145752
+                  ],
+                  "other_point": [
+                    4.013313293457031,
+                    0.09749999642372131,
+                    4.936790943145752
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 20,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    4.214084625244141,
+                    0.09749999642372131,
+                    4.692150115966797
+                  ],
+                  "other_point": [
+                    4.214084625244141,
+                    0.09749999642372131,
+                    4.692150115966797
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 21,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    4.458725452423096,
+                    0.09749999642372131,
+                    4.4913787841796875
+                  ],
+                  "other_point": [
+                    4.458725452423096,
+                    0.09749999642372131,
+                    4.4913787841796875
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 22,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    4.7378339767456055,
+                    0.09749999642372131,
+                    4.34219217300415
+                  ],
+                  "other_point": [
+                    4.7378339767456055,
+                    0.09749999642372131,
+                    4.34219217300415
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 23,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    5.040684223175049,
+                    0.09749999642372131,
+                    4.25032377243042
+                  ],
+                  "other_point": [
+                    5.040684223175049,
+                    0.09749999642372131,
+                    4.25032377243042
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 24,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    5.355638027191162,
+                    0.09749999642372131,
+                    4.219303131103516
+                  ],
+                  "other_point": [
+                    5.355638027191162,
+                    0.09749999642372131,
+                    4.219303131103516
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 25,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    5.670591831207275,
+                    0.09749999642372131,
+                    4.25032377243042
+                  ],
+                  "other_point": [
+                    5.670591831207275,
+                    0.09749999642372131,
+                    4.25032377243042
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 26,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    5.973442077636719,
+                    0.09749999642372131,
+                    4.34219217300415
+                  ],
+                  "other_point": [
+                    5.973442077636719,
+                    0.09749999642372131,
+                    4.34219217300415
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 27,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    6.2525506019592285,
+                    0.09749999642372131,
+                    4.4913787841796875
+                  ],
+                  "other_point": [
+                    6.2525506019592285,
+                    0.09749999642372131,
+                    4.4913787841796875
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 28,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    6.497190952301025,
+                    0.09749999642372131,
+                    4.692150115966797
+                  ],
+                  "other_point": [
+                    6.497190952301025,
+                    0.09749999642372131,
+                    4.692150115966797
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 29,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    6.697962284088135,
+                    0.09749999642372131,
+                    4.936790943145752
+                  ],
+                  "other_point": [
+                    6.697962284088135,
+                    0.09749999642372131,
+                    4.936790943145752
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 30,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    6.847148895263672,
+                    0.09749999642372131,
+                    5.2158989906311035
+                  ],
+                  "other_point": [
+                    6.847148895263672,
+                    0.09749999642372131,
+                    5.2158989906311035
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 31,
+                "first_plane": 0.09749999642372131,
+                "second_plane": 0.09749999642372131,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    6.9390177726745605,
+                    0.09749999642372131,
+                    5.518749713897705
+                  ],
+                  "other_point": [
+                    6.9390177726745605,
+                    0.09749999642372131,
+                    5.518749713897705
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              }
+            ],
+            "component_count": 32,
+            "seated_components": 32,
+            "maximum_absolute_gap": 0.0
+          },
+          "casing_to_rear_ring": {
+            "status": "pass",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "numerical_tolerance": 2e-06,
+            "components": [
+              {
+                "component": 0,
+                "first_plane": 0.7300000190734863,
+                "second_plane": 0.7300000190734863,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    6.936637878417969,
+                    0.7300000190734863,
+                    5.833703517913818
+                  ],
+                  "other_point": [
+                    6.936637878417969,
+                    0.7300000190734863,
+                    5.833703517913818
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              }
+            ],
+            "component_count": 1,
+            "seated_components": 1,
+            "maximum_absolute_gap": 0.0
+          },
+          "blade_rotation_clearance": {
+            "status": "pass",
+            "method": "complete_triangle_radial_envelope",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "center": [
+              5.312637805938721,
+              0.3400000035762787,
+              5.833703517913818
+            ],
+            "rotation_degrees": 360,
+            "maximum_rotating_radius": 1.464000391637657,
+            "minimum_casing_surface_radius": 1.4792072701801493,
+            "clearance_lower_bound": 0.015206878542492364,
+            "numerical_tolerance": 2e-06,
+            "closest_casing_triangle": 206,
+            "interior_witness": null,
+            "scope": "This rotating object and casing only; no guarantee about other scene objects",
+            "casing_boundary_closed": true,
+            "reason": "Every actual casing triangle lies outside the full rotation cylinder"
+          }
+        },
+        "geometry_sha256": {
+          "copper front flange": "c765c86810b81549e2ccbe2f5d124132758a7e196c80f60263cfd7a6985399ef",
+          "structural casing": "93b519fbb999a018577df0f406a82561814ef0be1bc434761d699577a80f4aad",
+          "flange fasteners": "5e224d8b8783624abf68038fb09be8652a6139cd66207d32f25247c09788973c",
+          "rear pressure ring": "cfbcc16ded77a19daa8b588a30bc101b4758f187266712bbe37de3bb1c85e9f7",
+          "swept turbine blades": "672c5fa0d8023dad5021ade152afb687112fa02db23f9a572c4f4bc6234a98d1"
+        }
+      },
+      "Recirculation": {
+        "checks": {
+          "front_flange_to_casing": {
+            "status": "pass",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "numerical_tolerance": 2e-06,
+            "components": [
+              {
+                "component": 0,
+                "first_plane": 0.24015624821186066,
+                "second_plane": 0.24015624821186066,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    3.178720235824585,
+                    0.24015624821186066,
+                    8.742830276489258
+                  ],
+                  "other_point": [
+                    3.178720235824585,
+                    0.24015624821186066,
+                    8.742830276489258
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              }
+            ],
+            "component_count": 1,
+            "seated_components": 1,
+            "maximum_absolute_gap": 0.0
+          },
+          "fasteners_to_flange": {
+            "status": "pass",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "numerical_tolerance": 2e-06,
+            "components": [
+              {
+                "component": 0,
+                "first_plane": 0.20209375023841858,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    3.1596546173095703,
+                    0.20209375023841858,
+                    8.742830276489258
+                  ],
+                  "other_point": [
+                    3.1596546173095703,
+                    0.20209375023841858,
+                    8.742830276489258
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 1,
+                "first_plane": 0.20209375023841858,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    3.124361515045166,
+                    0.20209375023841858,
+                    8.942987442016602
+                  ],
+                  "other_point": [
+                    3.124361515045166,
+                    0.20209375023841858,
+                    8.942987442016602
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 2,
+                "first_plane": 0.20209375023841858,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    3.0227391719818115,
+                    0.20209375023841858,
+                    9.119002342224121
+                  ],
+                  "other_point": [
+                    3.0227391719818115,
+                    0.20209375023841858,
+                    9.119002342224121
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 3,
+                "first_plane": 0.20209375023841858,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    2.867044687271118,
+                    0.20209375023841858,
+                    9.249646186828613
+                  ],
+                  "other_point": [
+                    2.867044687271118,
+                    0.20209375023841858,
+                    9.249646186828613
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 4,
+                "first_plane": 0.20209375023841858,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    2.6760571002960205,
+                    0.20209375023841858,
+                    9.319159507751465
+                  ],
+                  "other_point": [
+                    2.6760571002960205,
+                    0.20209375023841858,
+                    9.319159507751465
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 5,
+                "first_plane": 0.20209375023841858,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    2.4728124141693115,
+                    0.20209375023841858,
+                    9.319159507751465
+                  ],
+                  "other_point": [
+                    2.4728124141693115,
+                    0.20209375023841858,
+                    9.319159507751465
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 6,
+                "first_plane": 0.20209375023841858,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    2.2818245887756348,
+                    0.20209375023841858,
+                    9.249646186828613
+                  ],
+                  "other_point": [
+                    2.2818245887756348,
+                    0.20209375023841858,
+                    9.249646186828613
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 7,
+                "first_plane": 0.20209375023841858,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    2.1261301040649414,
+                    0.20209375023841858,
+                    9.119002342224121
+                  ],
+                  "other_point": [
+                    2.1261301040649414,
+                    0.20209375023841858,
+                    9.119002342224121
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 8,
+                "first_plane": 0.20209375023841858,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    2.024507761001587,
+                    0.20209375023841858,
+                    8.942987442016602
+                  ],
+                  "other_point": [
+                    2.024507761001587,
+                    0.20209375023841858,
+                    8.942987442016602
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 9,
+                "first_plane": 0.20209375023841858,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    1.9892146587371826,
+                    0.20209375023841858,
+                    8.742830276489258
+                  ],
+                  "other_point": [
+                    1.9892146587371826,
+                    0.20209375023841858,
+                    8.742830276489258
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 10,
+                "first_plane": 0.20209375023841858,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    2.024507761001587,
+                    0.20209375023841858,
+                    8.542673110961914
+                  ],
+                  "other_point": [
+                    2.024507761001587,
+                    0.20209375023841858,
+                    8.542673110961914
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 11,
+                "first_plane": 0.20209375023841858,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    2.1261301040649414,
+                    0.20209375023841858,
+                    8.366658210754395
+                  ],
+                  "other_point": [
+                    2.1261301040649414,
+                    0.20209375023841858,
+                    8.366658210754395
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 12,
+                "first_plane": 0.20209375023841858,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    2.2818245887756348,
+                    0.20209375023841858,
+                    8.236015319824219
+                  ],
+                  "other_point": [
+                    2.2818245887756348,
+                    0.20209375023841858,
+                    8.236015319824219
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 13,
+                "first_plane": 0.20209375023841858,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    2.4728124141693115,
+                    0.20209375023841858,
+                    8.16650104522705
+                  ],
+                  "other_point": [
+                    2.4728124141693115,
+                    0.20209375023841858,
+                    8.16650104522705
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 14,
+                "first_plane": 0.20209375023841858,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    2.6760571002960205,
+                    0.20209375023841858,
+                    8.16650104522705
+                  ],
+                  "other_point": [
+                    2.6760571002960205,
+                    0.20209375023841858,
+                    8.16650104522705
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 15,
+                "first_plane": 0.20209375023841858,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    2.867044687271118,
+                    0.20209375023841858,
+                    8.236015319824219
+                  ],
+                  "other_point": [
+                    2.867044687271118,
+                    0.20209375023841858,
+                    8.236015319824219
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 16,
+                "first_plane": 0.20209375023841858,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    3.0227391719818115,
+                    0.20209375023841858,
+                    8.366658210754395
+                  ],
+                  "other_point": [
+                    3.0227391719818115,
+                    0.20209375023841858,
+                    8.366658210754395
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              },
+              {
+                "component": 17,
+                "first_plane": 0.20209375023841858,
+                "second_plane": 0.20209375023841858,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    3.124361515045166,
+                    0.20209375023841858,
+                    8.542673110961914
+                  ],
+                  "other_point": [
+                    3.124361515045166,
+                    0.20209375023841858,
+                    8.542673110961914
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              }
+            ],
+            "component_count": 18,
+            "seated_components": 18,
+            "maximum_absolute_gap": 0.0
+          },
+          "casing_to_rear_ring": {
+            "status": "pass",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "numerical_tolerance": 2e-06,
+            "components": [
+              {
+                "component": 0,
+                "first_plane": 0.43137499690055847,
+                "second_plane": 0.43137499690055847,
+                "signed_gap": 0.0,
+                "status": "pass",
+                "contact": {
+                  "point": [
+                    3.1475472450256348,
+                    0.43137499690055847,
+                    8.742830276489258
+                  ],
+                  "other_point": [
+                    3.1475472450256348,
+                    0.43137499690055847,
+                    8.742830276489258
+                  ],
+                  "distance": 0.0,
+                  "method": "evaluated_vertex_on_mating_triangle"
+                },
+                "reason": "Actual mating surfaces touch"
+              }
+            ],
+            "component_count": 1,
+            "seated_components": 1,
+            "maximum_absolute_gap": 0.0
+          },
+          "blade_rotation_clearance": {
+            "status": "pass",
+            "method": "complete_triangle_radial_envelope",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "center": [
+              2.558847188949585,
+              0.28999999165534973,
+              8.742830276489258
+            ],
+            "rotation_degrees": 360,
+            "maximum_rotating_radius": 0.530700474762375,
+            "minimum_casing_surface_radius": 0.5362123861617207,
+            "clearance_lower_bound": 0.005511911399345704,
+            "numerical_tolerance": 2e-06,
+            "closest_casing_triangle": 558,
+            "interior_witness": null,
+            "scope": "This rotating object and casing only; no guarantee about other scene objects",
+            "casing_boundary_closed": true,
+            "reason": "Every actual casing triangle lies outside the full rotation cylinder"
+          }
+        },
+        "geometry_sha256": {
+          "copper front flange": "ec4c960a5538f168f77e53819146709d4a2509c9abcf0004f31308eedb633dc1",
+          "structural casing": "05adfccb65d3be50f7cce357a22d6b3988af1ea454069211692b8fa3d816b606",
+          "flange fasteners": "bf4a8db1545b597bf104d10e2a8445851b83e0bc97a324013fd55d0b2db10dbc",
+          "rear pressure ring": "ef3c3de9ed9548a232af523fe538ac5786d872ed4f1a79ba3d9265a22ecb697d",
+          "swept turbine blades": "75aba2d993f221961321bded730bf788072bc5021c5a1dc19b74a00eea44a699"
+        }
+      }
+    },
+    "limits": [
+      "Seats establish geometric contact, not bolt preload, strength, sealing or fluid performance.",
+      "Rotation clearance covers each blade assembly against its casing only.",
+      "Other machinery, unnamed joints and aesthetic defects remain outside these declared checks."
+    ]
+  },
+  "preservation": {
+    "status": "pass",
+    "unchanged_objects": 394,
+    "unrelated_changes": [],
+    "permitted_changes": [
+      "Intake flange fasteners",
+      "Intake rear pressure ring",
+      "Intake structural casing",
+      "Recirculation flange fasteners",
+      "Recirculation rear pressure ring",
+      "Recirculation structural casing"
+    ],
+    "output_blend_sha256": "066a39d746c1e56db5b4a40cebb813447c4ac8a85daa65aa5579b80e17bfd01d",
+    "mode": "read_only_comparison_of_saved_scenes"
+  },
+  "output_blend": "/workspace/scratch/3dedfc51faa6/machinery-review/Tide_Engine_joints.blend",
+  "status": "pass",
+  "baseline_unchanged": true,
+  "parent_validation": {
+    "fresh_run_verified": true,
+    "input_and_source_hashes_verified": true
+  },
+  "worker_log": "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/general-modeling/showcase-joints.blender.log"
+}

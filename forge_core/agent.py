@@ -130,6 +130,9 @@ def inspect_document(document) -> dict:
     if "access" in scene.document:
         from .access import inspect_access
         result["access"] = inspect_access(scene)
+    if "modeling" in scene.document:
+        from .modeling import inspect_modeling
+        result["modeling"] = inspect_modeling(scene)
     return _envelope(scene, result)
 
 
@@ -137,20 +140,38 @@ def analyze_document(document, resolution=24) -> dict:
     from .spatial import analyze_scene
     scene = _scene(document)
     result = analyze_scene(scene, resolution=resolution)
+    domains = []
     if "access" in scene.document:
         from .access import analyze_access
-        access = analyze_access(scene)
-        result["spatial_summary"] = result["summary"]
-        result["access"] = access
-        result["results"] = [{**entry, "domain": "spatial"} for entry in result["results"]] + [
-            {**entry, "domain": "access"} for entry in access["results"]]
-        result["summary"] = {key: result["spatial_summary"].get(key, 0) + access["summary"].get(key, 0)
+        domains.append(("access", analyze_access(scene)))
+    if "modeling" in scene.document:
+        from .modeling import analyze_modeling
+        domains.append(("modeling", analyze_modeling(scene)))
+    if domains:
+        result["spatial_summary"] = dict(result["summary"])
+        result["results"] = [{**entry, "domain": "spatial"} for entry in result["results"]]
+    for domain, analysis in domains:
+        result[domain] = analysis
+        result["results"].extend({**entry, "domain": domain} for entry in analysis["results"])
+        result["summary"] = {key: result["summary"].get(key, 0) + analysis["summary"].get(key, 0)
                              for key in ("total", "pass", "fail", "unknown")}
         counts = result["summary"]
         result["status"] = ("fail" if counts["fail"] else "unknown" if counts["unknown"]
                             else "pass" if counts["total"] else "unconstrained")
-        result["limitations"] = list(dict.fromkeys(result["limitations"] + access.get("limitations", [])))
+        result["limitations"] = list(dict.fromkeys(result["limitations"] + analysis.get("limitations", [])))
     return _envelope(scene, result)
+
+
+def construct_document(document, request):
+    """Append named geometry and new intent without rebinding existing parts."""
+    from .construction import construct_document as construct
+    return construct(document, request)
+
+
+def feedback_document(document, resolution=24):
+    """Return actionable measurements and explicit gaps in declared coverage."""
+    from .feedback import feedback_document as feedback
+    return feedback(document, resolution=resolution)
 
 
 def probe_document(document, points) -> dict:
@@ -378,10 +399,92 @@ def tool_definitions() -> list[dict]:
         "require_constraints": {"type": "boolean", "default": False},
         "resolution": {"type": "integer", "minimum": 8, "maximum": 64, "default": 24}},
         "required": ["expected_revision", "operations"]}
+    modeling_name = {"type": "string", "minLength": 1, "maxLength": 160, "pattern": r"\S"}
+    modeling_vector = {"type": "array", "minItems": 3, "maxItems": 3,
+                       "items": {"type": "number", "minimum": -1e9, "maximum": 1e9}}
+    modeling_distance = {"type": "number", "minimum": 0, "maximum": 1e9,
+                         "description": "Finite distance in scene units"}
+    modeling_angle = {"type": "number", "minimum": 0, "maximum": 180,
+                      "description": "Finite angle tolerance in degrees"}
+
+    def feature_schema(kind, description, extra=None, required=()):
+        return {"type": "object", "additionalProperties": False, "description": description,
+                "properties": {"id": {**modeling_name, "description": "New unique modeling feature ID"},
+                               "part": {**modeling_name, "description": "Named assembly part ID, including a part added in this transaction"},
+                               "type": {"const": kind}, **(extra or {})},
+                "required": ["id", "part", "type", *required]}
+
+    side = {"type": "integer", "enum": [-1, 1], "description": "Negative or positive local end/face"}
+    declared = feature_schema(
+        "declared", "Authored datum in the selected part's local frame. It is design intent, not proof of a material surface, opening, contact or physical fit.",
+        {"point": {**modeling_vector, "description": "Authored local point; does not automatically follow changes to internal dimensions"},
+         "direction": {**modeling_vector, "not": {"const": [0, 0, 0]},
+                       "description": "Optional nonzero local direction"},
+         "direction_kind": {"type": "string", "enum": ["axis", "normal"], "default": "axis",
+                            "description": "Requires direction. Axes use the linear transform; normals use its inverse transpose"}},
+        ("point",))
+    declared["anyOf"] = [{"required": ["direction"]}, {"not": {"required": ["direction_kind"]}}]
+    feature_variants = [
+        feature_schema("cylinder_end", "Derived end center, outward normal, shaft axis and section data for one supported local-Y cylinder occurrence. This is not a certified open bore or physical connection.",
+                       {"side": side}, ("side",)),
+        feature_schema("cylinder_axis", "Derived center, local-Y shaft axis and section data for one supported cylinder occurrence. Circular radius is unavailable when the transformed section is elliptical."),
+        feature_schema("box_face", "Derived face center and outward plane normal for one supported box occurrence, recalculated from its current dimensions and transforms.",
+                       {"axis": {"type": "string", "enum": ["x", "y", "z"]}, "side": side}, ("axis", "side")),
+        feature_schema("sphere_center", "Derived center of one supported sphere occurrence. The center is not a surface point."),
+        declared,
+    ]
+
+    def constraint_schema(kind, description, extra):
+        return {"type": "object", "additionalProperties": False, "description": description,
+                "properties": {"id": {**modeling_name, "description": "New unique modeling constraint ID"},
+                               "type": {"const": kind},
+                               "a": {**modeling_name, "description": "Known modeling feature ID"},
+                               "b": {**modeling_name, "description": "Known modeling feature ID distinct from a"},
+                               **extra},
+                "required": ["id", "type", "a", "b", *extra]}
+
+    constraint_variants = [
+        constraint_schema("coincident", "Require the two feature points to coincide within tolerance; this alone does not prove solid contact.",
+                          {"tolerance": modeling_distance}),
+        constraint_schema("distance", "Require feature-point distance within [minimum, maximum]. minimum must not exceed maximum; this is not complete solid-to-solid clearance.",
+                          {"minimum": modeling_distance, "maximum": modeling_distance}),
+        constraint_schema("aligned", "Require feature directions to have the stated angular relationship. Twist and insertion depth can remain unconstrained.",
+                          {"mode": {"type": "string", "enum": ["same", "opposed", "undirected"]},
+                           "angle_tolerance_degrees": modeling_angle}),
+        constraint_schema("coaxial", "Require both anchor-to-opposite-axis distances and the undirected axis angle to meet tolerance. Features need axis directions; face normals alone do not establish shaft axes.",
+                          {"tolerance": modeling_distance, "angle_tolerance_degrees": modeling_angle}),
+        constraint_schema("equal_radius", "Require two supported circular construction sections to have equal radii. This does not establish bore clearance, engagement or physical fit.",
+                          {"tolerance": modeling_distance}),
+    ]
     definitions = [
         ("tide_inspect", "Inspect scene nodes, part IDs, world bounds, intent and revision before editing.", {}, []),
-        ("tide_analyze", "Check declared contact, non_overlap, clearance and access-route constraints. Unknown is not a pass.",
+        ("tide_analyze", "Check declared spatial, access-route and modeling feature constraints. Unknown is not a pass.",
          {"resolution": {"type": "integer", "minimum": 8, "maximum": 64, "default": 24}}, []),
+        ("tide_feedback", "Explain failed/unknown relationships, measurements, guarded translation candidates and undeclared coverage. Does not invent intent or certify the whole design.",
+         {"resolution": {"type": "integer", "minimum": 8, "maximum": 64, "default": 24}}, []),
+        ("tide_construct", "Append new named parts, duplicate parts, and append new modeling features/constraints in a revision-guarded copy. Existing parts and intent are preserved.",
+         {"request": {"type": "object", "additionalProperties": False,
+                      "properties": {
+                          "expected_revision": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                          "operations": {"type": "array", "maxItems": MAX_OPERATIONS, "items": {
+                              "oneOf": [
+                                  {"type": "object", "additionalProperties": False,
+                                   "properties": {"op": {"const": "add_part"}, "id": {"type": "string"},
+                                                  "node": {"type": "object"}, "role": {"type": "string"}},
+                                   "required": ["op", "id", "node"]},
+                                  {"type": "object", "additionalProperties": False,
+                                   "properties": {"op": {"const": "duplicate_part"}, "id": {"type": "string"},
+                                                  "source_part": {"type": "string"}, "delta": vector},
+                                   "required": ["op", "id", "source_part", "delta"]}]}},
+                          "add_features": {"type": "array", "maxItems": 512,
+                                           "description": "Append new uniquely named modeling features; at most 512 total. Derived bindings through Boolean composites or repeated occurrences remain unknown. Declared bindings are authored intent.",
+                                           "items": {"oneOf": feature_variants}},
+                          "add_constraints": {"type": "array", "maxItems": 512,
+                                              "description": "Append new uniquely named datum relationships; at most 512 total. a and b must select distinct existing or newly added feature IDs. Unknown is not a pass.",
+                                              "items": {"oneOf": constraint_variants}},
+                          "require_constraints": {"type": "boolean", "default": False},
+                          "resolution": {"type": "integer", "minimum": 8, "maximum": 64, "default": 24}},
+                      "required": ["expected_revision"]}}, ["request"]),
         ("tide_probe", "Sample the final signed field and material at world positions; magnitudes may be conservative.",
          {"points": {"type": "array", "items": vector, "minItems": 1, "maxItems": MAX_PROBE_POINTS}}, ["points"]),
         ("tide_edit", "Return an atomically edited copy using an expected revision; never writes files or changes constraints.",
@@ -436,6 +539,10 @@ def call_tool(name, arguments):
         result = inspect_document(arguments["scene"])
     elif name == "tide_analyze":
         result = analyze_document(arguments["scene"], arguments.get("resolution", 24))
+    elif name == "tide_feedback":
+        result = feedback_document(arguments["scene"], arguments.get("resolution", 24))
+    elif name == "tide_construct":
+        result = construct_document(arguments["scene"], arguments["request"])
     elif name == "tide_probe":
         result = probe_document(arguments["scene"], arguments["points"])
     elif name == "tide_pick":

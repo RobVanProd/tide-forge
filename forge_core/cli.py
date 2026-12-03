@@ -47,10 +47,11 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     for name, help_text in (("validate", "Validate native graph and resource limits"),
                             ("inspect", "Inspect node paths, named parts and world bounds"),
-                            ("analyze", "Check declared spatial and access constraints; fail/unknown exit 1")):
+                            ("analyze", "Check declared spatial, access and modeling constraints; fail/unknown exit 1"),
+                            ("feedback", "Explain measured errors, correction candidates and coverage gaps")):
         command = sub.add_parser(name, help=help_text)
         command.add_argument("scene")
-        if name == "analyze":
+        if name in ("analyze", "feedback"):
             command.add_argument("--resolution", type=int, default=24)
     export = sub.add_parser("export", help="Extract a CPU mesh with marching cubes")
     export.add_argument("scene")
@@ -65,6 +66,11 @@ def main(argv=None):
     edit.add_argument("transaction", help="JSON expected_revision and operations")
     edit.add_argument("--output", required=True, help="Result scene JSON")
     edit.add_argument("--report", help="Optional transaction/analysis JSON record")
+    construct = sub.add_parser("construct", help="Append named geometry and new modeling intent atomically")
+    construct.add_argument("scene")
+    construct.add_argument("transaction", help="JSON expected_revision, operations and optional new declarations")
+    construct.add_argument("--output", required=True, help="Result scene JSON")
+    construct.add_argument("--report", help="Optional transaction/analysis JSON record")
     preview = sub.add_parser("preview", help="Render a CPU PNG with a reproducible camera")
     preview.add_argument("scene")
     preview.add_argument("--output", required=True)
@@ -91,7 +97,8 @@ def main(argv=None):
     sub.add_parser("mcp", help="Run the stateless MCP tools over stdio")
     args = parser.parse_args(argv)
     from .agent import (AgentError, analyze_document, apply_transaction, inspect_document,
-                        diagnostics_document, pick_document, preview_document, probe_document, tool_definitions)
+                        construct_document, feedback_document, diagnostics_document,
+                        pick_document, preview_document, probe_document, tool_definitions)
     try:
         if args.command == "mcp":
             from .mcp import serve_stdio
@@ -101,19 +108,23 @@ def main(argv=None):
         else:
             scene = Scene.from_dict(load_json(args.scene))
             if args.command == "validate":
+                inspect_document(scene)
                 result = validate_scene(scene)
             elif args.command == "inspect":
                 result = inspect_document(scene)
             elif args.command == "analyze":
                 result = analyze_document(scene, resolution=args.resolution)
+            elif args.command == "feedback":
+                result = feedback_document(scene, resolution=args.resolution)
             elif args.command == "probe":
                 result = probe_document(scene, load_json(args.points))
-            elif args.command == "edit":
+            elif args.command in ("edit", "construct"):
                 if Path(args.output).resolve() == Path(args.transaction).resolve():
                     raise SceneError("Scene output cannot overwrite the transaction file")
                 if args.report and Path(args.report).resolve() in {Path(args.output).resolve(), Path(args.scene).resolve(), Path(args.transaction).resolve()}:
                     raise SceneError("Report output must be separate from scene and transaction files")
-                result = apply_transaction(scene, load_json(args.transaction))
+                apply = construct_document if args.command == "construct" else apply_transaction
+                result = apply(scene, load_json(args.transaction))
                 result["output"] = atomic_write(args.output, json_bytes(result["scene"]))
                 if args.report:
                     atomic_write(args.report, json_bytes(result))
@@ -172,7 +183,7 @@ def main(argv=None):
         print(json.dumps({"error": str(error)}), file=sys.stderr)
         return 2
     print(json.dumps(result, indent=2, allow_nan=False))
-    if args.command == "analyze" and result["status"] in ("fail", "unknown"):
+    if args.command in ("analyze", "feedback") and result["status"] in ("fail", "unknown"):
         return 1
     return 0
 

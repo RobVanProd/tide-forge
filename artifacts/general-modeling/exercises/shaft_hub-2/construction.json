@@ -1,0 +1,72 @@
+{
+  "expected_revision": "904f05d81e8778ee2fef16447a62e9a5f2f147c4495bf475fe4929ae70d7e18f",
+  "operations": [
+    {
+      "op": "add_part",
+      "id": "piece_bed42f",
+      "node": {
+        "type": "difference",
+        "center": [
+          0.30882678251047846,
+          0.2852344171113634,
+          0.20117819843992757
+        ],
+        "children": [
+          {
+            "type": "cylinder",
+            "radius": 0.6601628067589523,
+            "height": 0.5268222612434961,
+            "material": 2
+          },
+          {
+            "type": "cylinder",
+            "radius": 0.2493948381089376,
+            "height": 0.7662869254450853
+          }
+        ],
+        "cut_material": 2
+      },
+      "role": "placed_component"
+    }
+  ],
+  "add_features": [
+    {
+      "id": "anchor_8b220a_datum",
+      "part": "anchor_8b220a",
+      "type": "cylinder_axis"
+    },
+    {
+      "id": "piece_bed42f_datum",
+      "part": "piece_bed42f",
+      "type": "declared",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "direction_kind": "axis"
+    }
+  ],
+  "add_constraints": [
+    {
+      "id": "connection_position",
+      "type": "coincident",
+      "a": "anchor_8b220a_datum",
+      "b": "piece_bed42f_datum",
+      "tolerance": 1e-06
+    },
+    {
+      "id": "common_axis",
+      "type": "coaxial",
+      "a": "anchor_8b220a_datum",
+      "b": "piece_bed42f_datum",
+      "tolerance": 1e-06,
+      "angle_tolerance_degrees": 0.01
+    }
+  ]
+}

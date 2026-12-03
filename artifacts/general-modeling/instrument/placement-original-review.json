@@ -1,0 +1,17 @@
+{
+  "kind": "Assistant inspection of the actual native Cycles images",
+  "images_sha256": {
+    "placement-before-original.png": "159d6d41f99e3b33e9bd4d49bfc335ca0715e134bc6c358794f40b438dec979f",
+    "placement-after-original.png": "312c43691b48c4703321a2b56006b49a22352a7f603fede5242d7d8fe0996402"
+  },
+  "observed_improvement": "The deeper lens seat and rounded objective rim read clearly; the side view exposes the ocular and the rear collar repair.",
+  "remaining_visible_issue": "Scalloped or jagged boundaries remain where brass and teal meet, especially the center saddle and rear collar; the pedestal-to-base boundary also shows finite-grid material aliasing.",
+  "interpretation": "The sampled resolution-128 mesh and centroid material assignment have visible limits. Passing datum checks does not correct this rendering issue.",
+  "native_scene_edited_after_render": false,
+  "further_render_passes": 0,
+  "proof_scope": "Construction-datum placement and preservation only; no physical-fit, optical or general collision certificate.",
+  "original_image_names": {
+    "placement-before-original.png": "before.png",
+    "placement-after-original.png": "after.png"
+  }
+}

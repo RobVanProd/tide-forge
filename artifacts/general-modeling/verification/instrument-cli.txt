@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "named_parts": 13,
+  "before": {
+    "total": 17,
+    "pass": 15,
+    "fail": 2,
+    "unknown": 0
+  },
+  "after": {
+    "total": 17,
+    "pass": 17,
+    "fail": 0,
+    "unknown": 0
+  },
+  "changed_parts": [
+    "rear_collar"
+  ],
+  "rendered": false,
+  "report": "/workspace/scratch/3dedfc51faa6/ci-instrument-check/report.json"
+}

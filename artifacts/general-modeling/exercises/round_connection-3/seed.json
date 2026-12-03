@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "name": "round_connection",
+  "bounds": [
+    [
+      -3,
+      -3,
+      -1.5
+    ],
+    [
+      3,
+      3,
+      3
+    ]
+  ],
+  "materials": [
+    {
+      "name": "Graphite",
+      "color": [
+        0.12,
+        0.21,
+        0.25
+      ],
+      "metallic": 0.65,
+      "roughness": 0.28
+    },
+    {
+      "name": "Copper",
+      "color": [
+        0.81,
+        0.42,
+        0.2
+      ],
+      "metallic": 0.8,
+      "roughness": 0.24
+    },
+    {
+      "name": "Lagoon",
+      "color": [
+        0.12,
+        0.65,
+        0.59
+      ],
+      "metallic": 0.2,
+      "roughness": 0.3
+    },
+    {
+      "name": "Ivory",
+      "color": [
+        0.86,
+        0.83,
+        0.74
+      ],
+      "metallic": 0.0,
+      "roughness": 0.38
+    }
+  ],
+  "root": {
+    "type": "union",
+    "rotation": [
+      0,
+      0,
+      -8.127980237302886
+    ],
+    "scale": 1.078864390950456,
+    "translate": [
+      0.12652398296188244,
+      -0.0358048676766817,
+      0.06381729857908476
+    ],
+    "children": [
+      {
+        "type": "cylinder",
+        "radius": 0.2888234409798358,
+        "height": 0.9598299721547343,
+        "center": [
+          0,
+          -0.47991498607736716,
+          0
+        ],
+        "material": 0
+      }
+    ]
+  },
+  "assembly": {
+    "parts": [
+      {
+        "id": "anchor_190a82",
+        "path": "/root/children/0",
+        "role": "reference"
+      }
+    ],
+    "constraints": []
+  }
+}

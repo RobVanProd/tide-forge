@@ -1,0 +1,26 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tide-forge-studio-checks@0.1.0 test:studio
+> node --test tests/studio_dom.test.cjs
+
+✔ preset selection replaces the scene, resets selection and renders its JSON (195.298817ms)
+✔ inspector edits applied geometry; blank numbers do not mutate it; undo restores it (69.101234ms)
+✔ nested duplication stays in its parent and preserves ancestor transforms (59.424797ms)
+✔ removing the second Boolean child preserves parent transforms and material (73.519854ms)
+▶ local structural edits preserve scenes with part or relationship references
+  ✔ assembly (111.998616ms)
+  ✔ modeling (106.142203ms)
+  ✔ access (69.267011ms)
+✔ local structural edits preserve scenes with part or relationship references (288.951789ms)
+✔ declared scenes retain scalar editing and explicit JSON authoring (77.153331ms)
+✔ bad JSON and a schema rejection leave the applied scene unchanged (77.539009ms)
+✔ opening one-material and omitted-material scenes keeps Add valid (59.066654ms)
+✔ in-flight renders coalesce to the latest scene and clear busy state after failure (89.615444ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1509.048796

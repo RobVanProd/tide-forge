@@ -31,6 +31,10 @@ jobs:
         run: python scripts/showcase_access_benchmark.py --native-only --output artifacts/ci-showcase-access
       - name: Reproduce placement evidence
         run: python scripts/agent_benchmark.py --output artifacts/ci-agent-benchmark
+      - name: Build and repair varied non-stair assemblies
+        run: python scripts/modeling_benchmark.py --variants 2 --no-previews --output artifacts/ci-modeling
+      - name: Construct and repair the native desk instrument
+        run: python scripts/build_feedback_instrument.py --output artifacts/ci-instrument --example-output artifacts/ci-instrument/example.json
       - uses: actions/upload-artifact@v4
         with:
           name: agent-placement-evidence
@@ -38,4 +42,6 @@ jobs:
             artifacts/ci-agent-benchmark
             artifacts/ci-showcase-access
             artifacts/ci-pixel-repair-trial.json
+            artifacts/ci-modeling
+            artifacts/ci-instrument
           retention-days: 14
