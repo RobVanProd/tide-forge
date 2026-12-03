@@ -1,0 +1,38 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tide-forge-studio-checks@0.1.0 test:studio
+> node --test tests/studio_dom.test.cjs
+
+✔ preset selection replaces the scene, resets selection and renders its JSON (150.941573ms)
+✔ inspector edits applied geometry; blank numbers do not mutate it; undo restores it (66.095216ms)
+✔ nested duplication stays in its parent and preserves ancestor transforms (72.314939ms)
+✔ removing the second Boolean child preserves parent transforms and material (61.860265ms)
+▶ local structural edits preserve scenes with part or relationship references
+  ✔ assembly (72.88252ms)
+  ✔ modeling (71.250287ms)
+  ✔ access (76.307728ms)
+✔ local structural edits preserve scenes with part or relationship references (221.278515ms)
+✔ declared scenes retain scalar editing and explicit JSON authoring (77.712016ms)
+✔ bad JSON and a schema rejection leave the applied scene unchanged (66.41378ms)
+✔ opening one-material and omitted-material scenes keeps Add valid (72.911212ms)
+✔ in-flight renders coalesce to the latest scene and clear busy state after failure (95.007169ms)
+✔ Build seeds an undoable named model; profiles, revolves and sweeps call guarded construction (132.268176ms)
+✔ construction errors are readable and atomic; finite input checks consume no undo (92.524253ms)
+✔ late construction results cannot replace a newer scene or an unapplied JSON draft (120.17446ms)
+✔ profile editing replaces only the selected inline profile and preserves named definitions (81.500129ms)
+✔ named duplication and feature/relationship forms preserve identity and call the construction API (124.128558ms)
+✔ feedback shows unknown coverage; rejected guarded repairs preserve the scene and successful repairs undo (90.180627ms)
+✔ surface picking passes the untouched frame and maps letterboxed image pixels; ambiguity keeps selection (86.945362ms)
+✔ glass material controls reject nonfinite/out-of-range values and retain clear preview scope (90.023398ms)
+✔ emission defaults to zero, persists valid strength and rejects values outside the material contract (74.156448ms)
+✔ responsive styles keep construction and numeric controls reachable on narrow screens (1.036802ms)
+✔ late diagnostic and pick replies cannot replace a new view or a newer selection (91.325872ms)
+✔ Inspect explains an ancestor material override without editing a different shared material (62.240992ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2366.698192

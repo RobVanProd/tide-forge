@@ -1,0 +1,496 @@
+{
+  "passed": true,
+  "before_pick": {
+    "api_version": 1,
+    "revision": "4059a9a89afbcda448c23468967fcc39e14ed7e2bbb86592884f4a1143bc6ac8",
+    "status": "hit",
+    "camera": {
+      "position": [
+        5.7,
+        -8.0,
+        5.0
+      ],
+      "target": [
+        0.0,
+        -0.1,
+        0.7
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "fov_y_degrees": 29.0,
+      "projection": "perspective"
+    },
+    "width": 256,
+    "height": 192,
+    "pixel": [
+      132,
+      80
+    ],
+    "backend": "sampled_mesh_bvh",
+    "surface_model": "sampled_native_mesh",
+    "mesh_resolution": 64,
+    "mesh_sha256": "38e53bc586f48d18d5143b6329382a7c9abc06c1b3f54f851058739b63d2012f",
+    "mesh": {
+      "vertices": 2976,
+      "triangles": 5952,
+      "watertight": true,
+      "grid_shape": [
+        64,
+        28,
+        30
+      ],
+      "cell_spacing": [
+        0.0746031746031746,
+        0.07407407407407407,
+        0.07241379310344828
+      ],
+      "cell_diagonal": 0.1276571954197341,
+      "bounds_clipped": false
+    },
+    "coverage": {
+      "status": "complete",
+      "issues": [],
+      "surface_coverage": "complete root mesh, including undeclared geometry",
+      "binding": "Only uniquely owned sampled surfaces receive an editable part"
+    },
+    "part_id": "handle",
+    "part_index": 2,
+    "path": "/root/children/3",
+    "role": "constant circular section on a 3D path",
+    "component_id": null,
+    "component_index": null,
+    "material_index": 2,
+    "depth": 10.011292536814311,
+    "point": [
+      0.34578290281038093,
+      -0.3720201406400401,
+      1.3431898054403897
+    ],
+    "normal": [
+      -0.10657453655804477,
+      -0.839830601709094,
+      -0.5322841615062195
+    ],
+    "triangle_index": 3501,
+    "candidates": [
+      {
+        "part_id": "handle",
+        "path": "/root/children/3",
+        "field_value": -0.004509392005198981,
+        "binding": "declared"
+      }
+    ],
+    "reasons": [],
+    "surface": {
+      "status": "hit",
+      "depth": 10.011292536814311,
+      "point": [
+        0.34578290281038093,
+        -0.3720201406400401,
+        1.3431898054403897
+      ],
+      "triangle_index": 3501,
+      "triangle_count": 1,
+      "normal": [
+        -0.10657453655804477,
+        -0.839830601709094,
+        -0.5322841615062195
+      ],
+      "binding_margin": 0.2553143908394682
+    },
+    "ray": {
+      "origin": [
+        5.7,
+        -8.0,
+        5.0
+      ],
+      "direction": [
+        -0.534817764789179,
+        0.761937565135546,
+        -0.3652685386140202
+      ]
+    },
+    "semantics": {
+      "layout": "top-left origin; [y,x]; normalized pixel-centre camera rays",
+      "scope": "first two-sided intersection of the complete root marching-cubes mesh; no ground, lighting, Blender context or antialiasing",
+      "transparency": "opaque geometry-ID diagnostic, including glass; never a refracted beauty-render ray",
+      "depth": "world ray distance to this sampled mesh; not exact continuous geometry",
+      "normal": "triangle facet normal oriented toward increasing native field by sided probes; not the analytic curved-surface normal",
+      "triangle_id": "one-based ordered mesh face index; zero means absent; pick triangle_index is zero-based",
+      "part_id": "one-based sorted declared part ID; zero means unassigned",
+      "component_id": "always zero: sampled CSG triangles do not assert analytic component identity",
+      "candidate_count": "near-active root coverage leaves; triangle_count separately records nearest triangle ties",
+      "binding": "unique minimum native leaf field with separation greater than twice a grid-cell diagonal; this conservative margin can leave seams ambiguous",
+      "inside": "first forward mesh exit; internal CSG faces are absent from the root mesh",
+      "background": "no intersected triangle in this sampled mesh; does not rule out sub-grid geometry",
+      "numeric": "float64 BVH and triangle intersections; coplanar rays, non-coplanar edge ties and surface origins are unresolved",
+      "error": "Cell spacing reports sampling scale, not a global surface-error bound. Thin features can be omitted. No physical fit or clearance proof."
+    },
+    "work": {
+      "mesh_grid_work": 1827840,
+      "coverage_leaves": 4,
+      "ray_node_tests": 39,
+      "ray_triangle_tests": 12,
+      "rays": 1,
+      "part_and_normal_field_work": 102
+    },
+    "frame_id": "ec2329d8b8317edc9c8fd5ef37cf035aa903e07d2f3659f37be85cf9e0c77183"
+  },
+  "repair_request": {
+    "expected_revision": "4059a9a89afbcda448c23468967fcc39e14ed7e2bbb86592884f4a1143bc6ac8",
+    "operations": [
+      {
+        "op": "translate",
+        "part": "handle",
+        "delta": [
+          0.1499999999999999,
+          -0.08,
+          -0.12
+        ],
+        "space": "world"
+      }
+    ],
+    "require_constraints": true,
+    "resolution": 24
+  },
+  "stale_frame_rejection": {
+    "error": {
+      "code": "stale_revision",
+      "message": "Diagnostic frame belongs to a different scene revision; regenerate diagnostics",
+      "details": {
+        "actual_revision": "dd952f4f2ebf220e660fbe52934f9132e66aa6c69b509da3cf4e4cf2ec3f65a9",
+        "frame_revision": "4059a9a89afbcda448c23468967fcc39e14ed7e2bbb86592884f4a1143bc6ac8"
+      }
+    }
+  },
+  "final_picks": [
+    {
+      "api_version": 1,
+      "revision": "dd952f4f2ebf220e660fbe52934f9132e66aa6c69b509da3cf4e4cf2ec3f65a9",
+      "status": "hit",
+      "camera": {
+        "position": [
+          5.7,
+          -8.0,
+          5.0
+        ],
+        "target": [
+          0.0,
+          -0.1,
+          0.7
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fov_y_degrees": 29.0,
+        "projection": "perspective"
+      },
+      "width": 256,
+      "height": 192,
+      "pixel": [
+        131,
+        115
+      ],
+      "backend": "sampled_mesh_bvh",
+      "surface_model": "sampled_native_mesh",
+      "mesh_resolution": 64,
+      "mesh_sha256": "4c39d7ff4b541ba2a301fffcc89e0b70d24e1b0de4611a8928bbbaea341b2678",
+      "mesh": {
+        "vertices": 2910,
+        "triangles": 5820,
+        "watertight": true,
+        "grid_shape": [
+          64,
+          28,
+          30
+        ],
+        "cell_spacing": [
+          0.0746031746031746,
+          0.07407407407407407,
+          0.07241379310344828
+        ],
+        "cell_diagonal": 0.1276571954197341,
+        "bounds_clipped": false
+      },
+      "coverage": {
+        "status": "complete",
+        "issues": [],
+        "surface_coverage": "complete root mesh, including undeclared geometry",
+        "binding": "Only uniquely owned sampled surfaces receive an editable part"
+      },
+      "part_id": "base",
+      "part_index": 1,
+      "path": "/root/children/0",
+      "role": "display or mounting base",
+      "component_id": null,
+      "component_index": null,
+      "material_index": 0,
+      "depth": 10.728078717936505,
+      "point": [
+        0.1804315069932665,
+        -0.17744128732559616,
+        0.15917240381240916
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "triangle_index": 3111,
+      "candidates": [
+        {
+          "part_id": "base",
+          "path": "/root/children/0",
+          "field_value": -0.0008275961875908455,
+          "binding": "declared"
+        }
+      ],
+      "reasons": [],
+      "surface": {
+        "status": "hit",
+        "depth": 10.728078717936505,
+        "point": [
+          0.1804315069932665,
+          -0.17744128732559616,
+          0.15917240381240916
+        ],
+        "triangle_index": 3111,
+        "triangle_count": 1,
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "binding_margin": 0.2553143908394682
+      },
+      "ray": {
+        "origin": [
+          5.7,
+          -8.0,
+          5.0
+        ],
+        "direction": [
+          -0.5144973893394769,
+          0.7291667891656779,
+          -0.45122968645766065
+        ]
+      },
+      "semantics": {
+        "layout": "top-left origin; [y,x]; normalized pixel-centre camera rays",
+        "scope": "first two-sided intersection of the complete root marching-cubes mesh; no ground, lighting, Blender context or antialiasing",
+        "transparency": "opaque geometry-ID diagnostic, including glass; never a refracted beauty-render ray",
+        "depth": "world ray distance to this sampled mesh; not exact continuous geometry",
+        "normal": "triangle facet normal oriented toward increasing native field by sided probes; not the analytic curved-surface normal",
+        "triangle_id": "one-based ordered mesh face index; zero means absent; pick triangle_index is zero-based",
+        "part_id": "one-based sorted declared part ID; zero means unassigned",
+        "component_id": "always zero: sampled CSG triangles do not assert analytic component identity",
+        "candidate_count": "near-active root coverage leaves; triangle_count separately records nearest triangle ties",
+        "binding": "unique minimum native leaf field with separation greater than twice a grid-cell diagonal; this conservative margin can leave seams ambiguous",
+        "inside": "first forward mesh exit; internal CSG faces are absent from the root mesh",
+        "background": "no intersected triangle in this sampled mesh; does not rule out sub-grid geometry",
+        "numeric": "float64 BVH and triangle intersections; coplanar rays, non-coplanar edge ties and surface origins are unresolved",
+        "error": "Cell spacing reports sampling scale, not a global surface-error bound. Thin features can be omitted. No physical fit or clearance proof."
+      },
+      "work": {
+        "mesh_grid_work": 1827840,
+        "coverage_leaves": 4,
+        "ray_node_tests": 31,
+        "ray_triangle_tests": 17,
+        "rays": 1,
+        "part_and_normal_field_work": 102
+      },
+      "frame_id": "8a8ed5eb29787c2a2bfab64920e50e7b5d4268edce69d118aaa44c3a4417160e"
+    },
+    {
+      "part_id": "left_mount",
+      "status": "no_unique_visible_pixel"
+    },
+    {
+      "part_id": "right_mount",
+      "status": "no_unique_visible_pixel"
+    },
+    {
+      "api_version": 1,
+      "revision": "dd952f4f2ebf220e660fbe52934f9132e66aa6c69b509da3cf4e4cf2ec3f65a9",
+      "status": "hit",
+      "camera": {
+        "position": [
+          5.7,
+          -8.0,
+          5.0
+        ],
+        "target": [
+          0.0,
+          -0.1,
+          0.7
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fov_y_degrees": 29.0,
+        "projection": "perspective"
+      },
+      "width": 256,
+      "height": 192,
+      "pixel": [
+        134,
+        86
+      ],
+      "backend": "sampled_mesh_bvh",
+      "surface_model": "sampled_native_mesh",
+      "mesh_resolution": 64,
+      "mesh_sha256": "4c39d7ff4b541ba2a301fffcc89e0b70d24e1b0de4611a8928bbbaea341b2678",
+      "mesh": {
+        "vertices": 2910,
+        "triangles": 5820,
+        "watertight": true,
+        "grid_shape": [
+          64,
+          28,
+          30
+        ],
+        "cell_spacing": [
+          0.0746031746031746,
+          0.07407407407407407,
+          0.07241379310344828
+        ],
+        "cell_diagonal": 0.1276571954197341,
+        "bounds_clipped": false
+      },
+      "coverage": {
+        "status": "complete",
+        "issues": [],
+        "surface_coverage": "complete root mesh, including undeclared geometry",
+        "binding": "Only uniquely owned sampled surfaces receive an editable part"
+      },
+      "part_id": "handle",
+      "part_index": 2,
+      "path": "/root/children/3",
+      "role": "constant circular section on a 3D path",
+      "component_id": null,
+      "component_index": null,
+      "material_index": 2,
+      "depth": 9.932418721037353,
+      "point": [
+        0.46679312919082694,
+        -0.4498574707039005,
+        1.223515485978627
+      ],
+      "normal": [
+        -0.06056296036036246,
+        -0.7739138432188959,
+        -0.6303883653007465
+      ],
+      "triangle_index": 3456,
+      "candidates": [
+        {
+          "part_id": "handle",
+          "path": "/root/children/3",
+          "field_value": -0.0036099168346905297,
+          "binding": "declared"
+        }
+      ],
+      "reasons": [],
+      "surface": {
+        "status": "hit",
+        "depth": 9.932418721037353,
+        "point": [
+          0.46679312919082694,
+          -0.4498574707039005,
+          1.223515485978627
+        ],
+        "triangle_index": 3456,
+        "triangle_count": 1,
+        "normal": [
+          -0.06056296036036246,
+          -0.7739138432188959,
+          -0.6303883653007465
+        ],
+        "binding_margin": 0.2553143908394682
+      },
+      "ray": {
+        "origin": [
+          5.7,
+          -8.0,
+          5.0
+        ],
+        "direction": [
+          -0.5268814190973427,
+          0.7601514536740709,
+          -0.3802180133649211
+        ]
+      },
+      "semantics": {
+        "layout": "top-left origin; [y,x]; normalized pixel-centre camera rays",
+        "scope": "first two-sided intersection of the complete root marching-cubes mesh; no ground, lighting, Blender context or antialiasing",
+        "transparency": "opaque geometry-ID diagnostic, including glass; never a refracted beauty-render ray",
+        "depth": "world ray distance to this sampled mesh; not exact continuous geometry",
+        "normal": "triangle facet normal oriented toward increasing native field by sided probes; not the analytic curved-surface normal",
+        "triangle_id": "one-based ordered mesh face index; zero means absent; pick triangle_index is zero-based",
+        "part_id": "one-based sorted declared part ID; zero means unassigned",
+        "component_id": "always zero: sampled CSG triangles do not assert analytic component identity",
+        "candidate_count": "near-active root coverage leaves; triangle_count separately records nearest triangle ties",
+        "binding": "unique minimum native leaf field with separation greater than twice a grid-cell diagonal; this conservative margin can leave seams ambiguous",
+        "inside": "first forward mesh exit; internal CSG faces are absent from the root mesh",
+        "background": "no intersected triangle in this sampled mesh; does not rule out sub-grid geometry",
+        "numeric": "float64 BVH and triangle intersections; coplanar rays, non-coplanar edge ties and surface origins are unresolved",
+        "error": "Cell spacing reports sampling scale, not a global surface-error bound. Thin features can be omitted. No physical fit or clearance proof."
+      },
+      "work": {
+        "mesh_grid_work": 1827840,
+        "coverage_leaves": 4,
+        "ray_node_tests": 55,
+        "ray_triangle_tests": 22,
+        "rays": 1,
+        "part_and_normal_field_work": 102
+      },
+      "frame_id": "8a8ed5eb29787c2a2bfab64920e50e7b5d4268edce69d118aaa44c3a4417160e"
+    }
+  ],
+  "attempts": [],
+  "input_revision": "4059a9a89afbcda448c23468967fcc39e14ed7e2bbb86592884f4a1143bc6ac8",
+  "output_revision": "dd952f4f2ebf220e660fbe52934f9132e66aa6c69b509da3cf4e4cf2ec3f65a9",
+  "final_counts": {
+    "background": 45423,
+    "hit": 2610,
+    "ambiguous": 1119,
+    "unknown": 0
+  },
+  "mesh_sha256": "4c39d7ff4b541ba2a301fffcc89e0b70d24e1b0de4611a8928bbbaea341b2678",
+  "frame": {
+    "version": 2,
+    "revision": "dd952f4f2ebf220e660fbe52934f9132e66aa6c69b509da3cf4e4cf2ec3f65a9",
+    "camera": {
+      "position": [
+        5.7,
+        -8.0,
+        5.0
+      ],
+      "target": [
+        0.0,
+        -0.1,
+        0.7
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "fov_y_degrees": 29.0,
+      "projection": "perspective"
+    },
+    "width": 256,
+    "height": 192,
+    "backend": "mesh",
+    "mesh_resolution": 64,
+    "mesh_sha256": "4c39d7ff4b541ba2a301fffcc89e0b70d24e1b0de4611a8928bbbaea341b2678",
+    "id": "8a8ed5eb29787c2a2bfab64920e50e7b5d4268edce69d118aaa44c3a4417160e"
+  }
+}

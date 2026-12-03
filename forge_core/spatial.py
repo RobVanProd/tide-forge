@@ -107,7 +107,7 @@ def _apply_bounds(bounds, matrix, translation):
     return _finite_bounds(lo, hi)
 
 
-def _node_bounds(node, objects, level=0.0):
+def _node_bounds(node, objects, level=0.0, profiles=None):
     """Enclose {p: field(node, p) <= level}, with level >= 0.
 
     Threshold-aware recursion is essential: a conservative distance field under
@@ -142,23 +142,40 @@ def _node_bounds(node, objects, level=0.0):
     else:
         extent = None
 
-    if extent is not None:
+    if kind in ("extrude", "revolve", "sweep"):
+        from .profiles import resolve_profile, validate_path
+        if kind == "sweep":
+            points, _, _, _ = validate_path(node.get("path"), node.get("closed", False))
+            margin = node.get("radius", .1) + local_level
+            bounds = _finite_bounds(points.min(axis=0) - margin, points.max(axis=0) + margin)
+        else:
+            profile = resolve_profile(node.get("profile"), profiles, f"{kind}.profile")
+            lo, hi = profile.points.min(axis=0), profile.points.max(axis=0)
+            if kind == "extrude":
+                half = node.get("height", 1) / 2
+                bounds = _finite_bounds(np.array([lo[0], -half, lo[1]]) - local_level,
+                                        np.array([hi[0], half, hi[1]]) + local_level)
+            else:
+                radius = hi[0]
+                bounds = _finite_bounds(np.array([-radius, lo[1], -radius]) - local_level,
+                                        np.array([radius, hi[1], radius]) + local_level)
+    elif extent is not None:
         bounds = _finite_bounds(-extent, extent)
     elif kind in ("union", "intersection", "smooth_union"):
         children = node["children"]
         child_level = local_level
         if kind == "smooth_union":
             child_level += (len(children) - 1) * node.get("radius", .2) / 4
-        bounds = _join_bounds([_node_bounds(child, objects, child_level) for child in children],
+        bounds = _join_bounds([_node_bounds(child, objects, child_level, profiles) for child in children],
                               intersection=kind == "intersection")
     elif kind == "difference":
-        bounds = _node_bounds(node["children"][0], objects, local_level)
+        bounds = _node_bounds(node["children"][0], objects, local_level, profiles)
     elif kind == "transform":
-        bounds = _node_bounds(node["child"], objects, local_level)
+        bounds = _node_bounds(node["child"], objects, local_level, profiles)
     elif kind in ("instance", "ref"):
-        bounds = _node_bounds(objects[node["ref"]], objects, local_level)
+        bounds = _node_bounds(objects[node["ref"]], objects, local_level, profiles)
     elif kind == "array":
-        bounds = _node_bounds(node["child"], objects, local_level)
+        bounds = _node_bounds(node["child"], objects, local_level, profiles)
         if bounds.kind == "finite":
             count = np.asarray(node.get("count", [2, 1, 1]), float)
             step = np.asarray(node.get("step", [2, 0, 0]), float)
@@ -267,7 +284,7 @@ def _read(scene):
             raise SceneError(f"Duplicate assembly part path: {declaration['path']!r}")
         paths.add(declaration["path"])
         with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
-            bounds = _node_bounds(node, objects)
+            bounds = _node_bounds(node, objects, profiles=scene._profiles)
         part = _Part(id_, declaration["path"], role, node, bounds,
                      bounds.kind == "finite" and _is_axis_box(node, objects))
         parts.append(part)
@@ -379,7 +396,8 @@ def analyze_scene(scene: dict | Scene, resolution: int = 24) -> dict:
     def part_scene(part):
         if part.id not in compiled:
             compiled[part.id] = Scene.from_dict({"version": 1, "bounds": scene.bounds.tolist(),
-                "materials": scene.materials, "objects": scene.document.get("objects", {}), "root": part.node})
+                "materials": scene.materials, "objects": scene.document.get("objects", {}),
+                "profiles": scene.document.get("profiles", {}), "root": part.node})
         return compiled[part.id]
 
     for constraint in constraints:

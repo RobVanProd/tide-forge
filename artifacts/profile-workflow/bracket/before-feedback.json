@@ -1,0 +1,605 @@
+{
+  "api_version": 1,
+  "revision": "7e37c709311cba29a5f3c77651dee949bd4368af3ddc9f44167bb00cfc957e3a",
+  "status": "fail",
+  "scope": "declared_relationships_only",
+  "complete_design_proof": false,
+  "summary": {
+    "total": 3,
+    "pass": 0,
+    "fail": 3,
+    "unknown": 0
+  },
+  "findings": [
+    {
+      "id": "modeling/bracket_seating",
+      "domain": "modeling",
+      "status": "fail",
+      "severity": "error",
+      "constraint": {
+        "id": "bracket_seating",
+        "type": "coincident",
+        "a": "plate_top",
+        "b": "bracket_bottom",
+        "tolerance": 1e-06,
+        "status": "fail",
+        "method": "construction_datum_measurement",
+        "evidence": {
+          "bindings": {
+            "a": "declared_intent",
+            "b": "declared_intent"
+          },
+          "parts": {
+            "a": "base",
+            "b": "bracket"
+          },
+          "solid_contact_proven": false,
+          "solid_clearance_proven": false,
+          "physical_fit_proven": false,
+          "measurement_scope": "Euclidean distance between construction-datum points",
+          "point_a": [
+            0.0,
+            0.0,
+            0.16
+          ],
+          "point_b": [
+            0.13,
+            0.0,
+            0.16
+          ],
+          "distance": 0.13,
+          "allowed_interval": [
+            0.0,
+            1e-06
+          ],
+          "roundoff_allowance": 5.684341886080802e-14,
+          "translation_b_to_a": [
+            -0.13,
+            0.0,
+            0.0
+          ],
+          "translation_candidate_part": "bracket",
+          "translation_candidate_requires_recheck": true
+        },
+        "message": "The declared datum relation exceeds its limits",
+        "domain": "modeling"
+      },
+      "parts": [
+        "base",
+        "bracket"
+      ],
+      "message": "The declared datum relation exceeds its limits"
+    },
+    {
+      "id": "modeling/hole_registration_0",
+      "domain": "modeling",
+      "status": "fail",
+      "severity": "error",
+      "constraint": {
+        "id": "hole_registration_0",
+        "type": "coincident",
+        "a": "fastener_bottom_0",
+        "b": "bracket_hole_0",
+        "tolerance": 1e-06,
+        "status": "fail",
+        "method": "construction_datum_measurement",
+        "evidence": {
+          "bindings": {
+            "a": "geometry_derived",
+            "b": "declared_intent"
+          },
+          "parts": {
+            "a": "fastener_0",
+            "b": "bracket"
+          },
+          "solid_contact_proven": false,
+          "solid_clearance_proven": false,
+          "physical_fit_proven": false,
+          "measurement_scope": "Euclidean distance between construction-datum points",
+          "point_a": [
+            0.92,
+            0.0,
+            0.46
+          ],
+          "point_b": [
+            1.05,
+            0.0,
+            0.45999999999999996
+          ],
+          "distance": 0.13,
+          "allowed_interval": [
+            0.0,
+            1e-06
+          ],
+          "roundoff_allowance": 5.831859190711216e-14,
+          "translation_b_to_a": [
+            -0.13,
+            0.0,
+            5.551115123125783e-17
+          ],
+          "translation_candidate_part": "bracket",
+          "translation_candidate_requires_recheck": true
+        },
+        "message": "The declared datum relation exceeds its limits",
+        "domain": "modeling"
+      },
+      "parts": [
+        "fastener_0",
+        "bracket"
+      ],
+      "message": "The declared datum relation exceeds its limits"
+    },
+    {
+      "id": "modeling/hole_registration_1",
+      "domain": "modeling",
+      "status": "fail",
+      "severity": "error",
+      "constraint": {
+        "id": "hole_registration_1",
+        "type": "coincident",
+        "a": "fastener_bottom_1",
+        "b": "bracket_hole_1",
+        "tolerance": 1e-06,
+        "status": "fail",
+        "method": "construction_datum_measurement",
+        "evidence": {
+          "bindings": {
+            "a": "geometry_derived",
+            "b": "declared_intent"
+          },
+          "parts": {
+            "a": "fastener_1",
+            "b": "bracket"
+          },
+          "solid_contact_proven": false,
+          "solid_clearance_proven": false,
+          "physical_fit_proven": false,
+          "measurement_scope": "Euclidean distance between construction-datum points",
+          "point_a": [
+            2.12,
+            0.0,
+            0.46
+          ],
+          "point_b": [
+            2.25,
+            0.0,
+            0.45999999999999996
+          ],
+          "distance": 0.1299999999999999,
+          "allowed_interval": [
+            0.0,
+            1e-06
+          ],
+          "roundoff_allowance": 1.2282733904934854e-13,
+          "translation_b_to_a": [
+            -0.1299999999999999,
+            0.0,
+            5.551115123125783e-17
+          ],
+          "translation_candidate_part": "bracket",
+          "translation_candidate_requires_recheck": true
+        },
+        "message": "The declared datum relation exceeds its limits",
+        "domain": "modeling"
+      },
+      "parts": [
+        "fastener_1",
+        "bracket"
+      ],
+      "message": "The declared datum relation exceeds its limits"
+    }
+  ],
+  "candidates": [
+    {
+      "finding": "modeling/bracket_seating",
+      "kind": "translation_candidate",
+      "scope": "Addresses this measured point/gap only; all constraints must be rechecked",
+      "request": {
+        "expected_revision": "7e37c709311cba29a5f3c77651dee949bd4368af3ddc9f44167bb00cfc957e3a",
+        "operations": [
+          {
+            "op": "translate",
+            "part": "bracket",
+            "delta": [
+              -0.13,
+              0.0,
+              0.0
+            ],
+            "space": "world"
+          }
+        ],
+        "require_constraints": true,
+        "resolution": 24
+      },
+      "accepted": false
+    },
+    {
+      "finding": "modeling/hole_registration_0",
+      "kind": "translation_candidate",
+      "scope": "Addresses this measured point/gap only; all constraints must be rechecked",
+      "request": {
+        "expected_revision": "7e37c709311cba29a5f3c77651dee949bd4368af3ddc9f44167bb00cfc957e3a",
+        "operations": [
+          {
+            "op": "translate",
+            "part": "bracket",
+            "delta": [
+              -0.13,
+              0.0,
+              5.551115123125783e-17
+            ],
+            "space": "world"
+          }
+        ],
+        "require_constraints": true,
+        "resolution": 24
+      },
+      "accepted": false
+    },
+    {
+      "finding": "modeling/hole_registration_1",
+      "kind": "translation_candidate",
+      "scope": "Addresses this measured point/gap only; all constraints must be rechecked",
+      "request": {
+        "expected_revision": "7e37c709311cba29a5f3c77651dee949bd4368af3ddc9f44167bb00cfc957e3a",
+        "operations": [
+          {
+            "op": "translate",
+            "part": "bracket",
+            "delta": [
+              -0.1299999999999999,
+              0.0,
+              5.551115123125783e-17
+            ],
+            "space": "world"
+          }
+        ],
+        "require_constraints": true,
+        "resolution": 24
+      },
+      "accepted": false
+    }
+  ],
+  "warnings": [
+    {
+      "feature": "plate_top",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "bracket_bottom",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "bracket_hole_0",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "bracket_hole_1",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    }
+  ],
+  "coverage": {
+    "named_parts": 4,
+    "declared_checks": 3,
+    "parts_without_direct_relationships": [],
+    "all_scene_geometry_audited": false
+  },
+  "modeling_features": [
+    {
+      "id": "plate_top",
+      "part": "base",
+      "type": "declared",
+      "declaration": {
+        "id": "plate_top",
+        "part": "base",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.08,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/0",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        0.0,
+        0.16
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 2.842170943040401e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/0",
+        "primitive_path": "/root/children/0",
+        "node_type": "extrude",
+        "references": []
+      }
+    },
+    {
+      "id": "bracket_bottom",
+      "part": "bracket",
+      "type": "declared",
+      "declaration": {
+        "id": "bracket_bottom",
+        "part": "bracket",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/1",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.13,
+        0.0,
+        0.16
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 2.842170943040401e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/1",
+        "primitive_path": "/root/children/1",
+        "node_type": "difference",
+        "references": []
+      }
+    },
+    {
+      "id": "fastener_bottom_0",
+      "part": "fastener_0",
+      "type": "cylinder_end",
+      "declaration": {
+        "id": "fastener_bottom_0",
+        "part": "fastener_0",
+        "type": "cylinder_end",
+        "side": -1
+      },
+      "part_path": "/root/children/2",
+      "status": "resolved",
+      "binding": "geometry_derived",
+      "point": [
+        0.92,
+        0.0,
+        0.46
+      ],
+      "direction": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "direction_kind": "normal",
+      "axis_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.235,
+      "radius_status": "resolved",
+      "cross_section_normal": [
+        0.0,
+        -0.0,
+        1.0
+      ],
+      "solid_contact_proven": false,
+      "cross_section_radii": [
+        0.235,
+        0.235
+      ],
+      "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+      "radius_roundoff": 1.3358203432289883e-14,
+      "circularity_roundoff": 1.3358203432289883e-14,
+      "local_point": [
+        0.0,
+        -0.05,
+        0.0
+      ],
+      "measurement_scope": "Geometry-derived cylinder end construction cross-section; not an opening certificate",
+      "point_roundoff": 2.989688247670815e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/2",
+        "primitive_path": "/root/children/2",
+        "node_type": "cylinder",
+        "references": []
+      }
+    },
+    {
+      "id": "bracket_hole_0",
+      "part": "bracket",
+      "type": "declared",
+      "declaration": {
+        "id": "bracket_hole_0",
+        "part": "bracket",
+        "type": "declared",
+        "point": [
+          0.92,
+          0.0,
+          0.3
+        ]
+      },
+      "part_path": "/root/children/1",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        1.05,
+        0.0,
+        0.45999999999999996
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.92,
+        0.0,
+        0.3
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 2.842170943040401e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/1",
+        "primitive_path": "/root/children/1",
+        "node_type": "difference",
+        "references": []
+      }
+    },
+    {
+      "id": "fastener_bottom_1",
+      "part": "fastener_1",
+      "type": "cylinder_end",
+      "declaration": {
+        "id": "fastener_bottom_1",
+        "part": "fastener_1",
+        "type": "cylinder_end",
+        "side": -1
+      },
+      "part_path": "/root/children/3",
+      "status": "resolved",
+      "binding": "geometry_derived",
+      "point": [
+        2.12,
+        0.0,
+        0.46
+      ],
+      "direction": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "direction_kind": "normal",
+      "axis_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.235,
+      "radius_status": "resolved",
+      "cross_section_normal": [
+        0.0,
+        -0.0,
+        1.0
+      ],
+      "solid_contact_proven": false,
+      "cross_section_radii": [
+        0.235,
+        0.235
+      ],
+      "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+      "radius_roundoff": 1.3358203432289883e-14,
+      "circularity_roundoff": 1.3358203432289883e-14,
+      "local_point": [
+        0.0,
+        -0.05,
+        0.0
+      ],
+      "measurement_scope": "Geometry-derived cylinder end construction cross-section; not an opening certificate",
+      "point_roundoff": 6.197301440180445e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/3",
+        "primitive_path": "/root/children/3",
+        "node_type": "cylinder",
+        "references": []
+      }
+    },
+    {
+      "id": "bracket_hole_1",
+      "part": "bracket",
+      "type": "declared",
+      "declaration": {
+        "id": "bracket_hole_1",
+        "part": "bracket",
+        "type": "declared",
+        "point": [
+          2.12,
+          0.0,
+          0.3
+        ]
+      },
+      "part_path": "/root/children/1",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        2.25,
+        0.0,
+        0.45999999999999996
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        2.12,
+        0.0,
+        0.3
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 6.085432464754409e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/1",
+        "primitive_path": "/root/children/1",
+        "node_type": "difference",
+        "references": []
+      }
+    }
+  ],
+  "limitations": [
+    "Only declared part relations are checked",
+    "Generic checks can remain unknown; sampled misses never certify non-overlap",
+    "Contact includes edge and point touch and does not establish support or stability",
+    "Conservative bounds outside export bounds do not alone prove clipping",
+    "Only declared construction-datum relations are checked; a pass is not whole-scene correctness",
+    "Declared datums are intent, not proof of a surface, hole, connection or occupied material",
+    "Primitive features do not bind through Boolean composites or repeated arrays",
+    "Cylinder end features describe construction cross-sections, not a certified opening or fluid path",
+    "Equal circular radii do not establish bore clearance, engagement, mechanical fit or contact",
+    "Alignment and coaxiality concern datum directions and axes, not complete solid clearance",
+    "Suggested translations require a new guarded edit and rechecking every declared relation",
+    "Only declared relationships are evaluated; this feedback does not infer what an artist intended",
+    "Feature alignment does not establish surface contact, an open bore, physical fit or structural support",
+    "Translation candidates are unaccepted proposals; they may conflict with other constraints",
+    "An angle or point match can leave twist, insertion depth or shape choices undetermined",
+    "Beauty renders, materials and arbitrary undeclared collisions need separate review"
+  ]
+}

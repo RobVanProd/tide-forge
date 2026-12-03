@@ -1,0 +1,100 @@
+{
+  "expected_revision": "9affe549b728644cb5b0bdbd9f6f6c86652e616e8cde8b6fd2944c6328f56a19",
+  "operations": [
+    {
+      "op": "add_part",
+      "id": "vase",
+      "node": {
+        "type": "revolve",
+        "profile": "vase_wall",
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "center": [
+          0.22,
+          0,
+          0.08
+        ],
+        "material": 1
+      },
+      "role": "hollow revolved glass wall"
+    },
+    {
+      "op": "add_part",
+      "id": "rim",
+      "node": {
+        "type": "torus",
+        "major_radius": 0.55,
+        "minor_radius": 0.026,
+        "center": [
+          0,
+          0,
+          3.195
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 2
+      },
+      "role": "brass mouth trim"
+    }
+  ],
+  "add_features": [
+    {
+      "id": "base_top",
+      "part": "base",
+      "type": "cylinder_end",
+      "side": 1
+    },
+    {
+      "id": "vase_bottom",
+      "part": "vase",
+      "type": "declared",
+      "point": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "rim_center",
+      "part": "rim",
+      "type": "declared",
+      "point": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "vase_rim",
+      "part": "vase",
+      "type": "declared",
+      "point": [
+        0,
+        3.115,
+        0
+      ]
+    }
+  ],
+  "add_constraints": [
+    {
+      "id": "vase_seating",
+      "type": "coincident",
+      "a": "base_top",
+      "b": "vase_bottom",
+      "tolerance": 1e-06
+    },
+    {
+      "id": "rim_centering",
+      "type": "coincident",
+      "a": "rim_center",
+      "b": "vase_rim",
+      "tolerance": 1e-06
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "tested_at_utc": "2026-12-03T04:46:39.412467+00:00",
+  "source_sha256": {
+    "forge_core/camera.py": "996d97d0dcc56dac9b38d4bb0131f4bfb96164bb1ad1a3916b6dd5de74b26804",
+    "forge_core/preview.py": "0edd0e5973a95280f71186137d8e69da007269ff60c1874eb3f40f68eb846c6b",
+    "forge_core/cycles_scene.py": "3912c5d35a023e381786f46965b50d5135715bafbc2e637b0a9a99f8ddfc8eb6",
+    "render_cpu.py": "fc586ff5c9ce42209f0fcf9754c7772fed743ae20ddf65b8bdd8806162c98211",
+    "scripts/check_camera_parity.py": "68f8dd0c16956f46992176f7717e0d9a51f3c55b3336ee3a53a27761ad3d0f1a"
+  },
+  "scene_sha256": "9858e685cbc20ae32babcf7bb7b05dcbeb578f9193192b7f47830abfe606482b",
+  "scene": {
+    "version": 1,
+    "name": "Camera parity fixture",
+    "bounds": [
+      [
+        998,
+        1998,
+        2998
+      ],
+      [
+        1002,
+        2002,
+        3002
+      ]
+    ],
+    "materials": [
+      {
+        "color": [
+          0.2,
+          0.7,
+          0.6
+        ]
+      }
+    ],
+    "root": {
+      "type": "box",
+      "size": [
+        2,
+        1.2,
+        1.5
+      ],
+      "center": [
+        1000,
+        2000,
+        3000
+      ],
+      "rotation": [
+        0,
+        0,
+        25
+      ]
+    }
+  },
+  "python_version": "3.12.16",
+  "tolerances": {
+    "direction_l2": 2e-06,
+    "world_origin_l2": 2e-05
+  },
+  "method": "Production Cycles CPU render, reopen saved .blend, compare five pixel rays to shared preview camera",
+  "blender_version": "4.3.2",
+  "cases": [
+    {
+      "name": "top_orthographic_wide",
+      "width": 160,
+      "height": 120,
+      "camera_world": {
+        "position": [
+          1000.0,
+          2000.0,
+          3006.9282032302754
+        ],
+        "target": [
+          1000.0,
+          2000.0,
+          3000.0
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "fov_y_degrees": 38.0,
+        "projection": "orthographic",
+        "ortho_scale": 4.48
+      },
+      "sensor_fit": "VERTICAL",
+      "projection": "ORTHO",
+      "samples": [
+        {
+          "pixel": [
+            0,
+            0
+          ],
+          "direction_error": 0.0,
+          "origin_error": 1.7152692966339878e-07
+        },
+        {
+          "pixel": [
+            159,
+            0
+          ],
+          "direction_error": 0.0,
+          "origin_error": 1.7152692966339878e-07
+        },
+        {
+          "pixel": [
+            0,
+            119
+          ],
+          "direction_error": 0.0,
+          "origin_error": 1.7152692966339878e-07
+        },
+        {
+          "pixel": [
+            159,
+            119
+          ],
+          "direction_error": 0.0,
+          "origin_error": 1.7152692966339878e-07
+        },
+        {
+          "pixel": [
+            80,
+            60
+          ],
+          "direction_error": 0.0,
+          "origin_error": 2.751772184905159e-08
+        }
+      ],
+      "maximum_direction_error": 0.0,
+      "maximum_origin_error": 1.7152692966339878e-07,
+      "render_device": "CPU",
+      "render_samples": 1,
+      "mesh_resolution": 32
+    },
+    {
+      "name": "rolled_perspective_portrait",
+      "width": 120,
+      "height": 160,
+      "camera_world": {
+        "position": [
+          1007.0,
+          1990.0,
+          3007.0
+        ],
+        "target": [
+          1000.0,
+          2000.0,
+          3000.0
+        ],
+        "up": [
+          0.2,
+          0.3,
+          1.0
+        ],
+        "fov_y_degrees": 35.0,
+        "projection": "perspective"
+      },
+      "sensor_fit": "VERTICAL",
+      "projection": "PERSP",
+      "samples": [
+        {
+          "pixel": [
+            0,
+            0
+          ],
+          "direction_error": 1.609944926560879e-07,
+          "origin_error": 2.693407840969677e-07
+        },
+        {
+          "pixel": [
+            119,
+            0
+          ],
+          "direction_error": 1.6215939057712333e-07,
+          "origin_error": 2.693407840969677e-07
+        },
+        {
+          "pixel": [
+            0,
+            159
+          ],
+          "direction_error": 1.3759466417383e-07,
+          "origin_error": 2.693407840969677e-07
+        },
+        {
+          "pixel": [
+            119,
+            159
+          ],
+          "direction_error": 1.4481089867881113e-07,
+          "origin_error": 2.693407840969677e-07
+        },
+        {
+          "pixel": [
+            60,
+            80
+          ],
+          "direction_error": 1.586084229929169e-07,
+          "origin_error": 2.693407840969677e-07
+        }
+      ],
+      "maximum_direction_error": 1.6215939057712333e-07,
+      "maximum_origin_error": 2.693407840969677e-07,
+      "render_device": "CPU",
+      "render_samples": 1,
+      "mesh_resolution": 32
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "expected_revision": "7e37c709311cba29a5f3c77651dee949bd4368af3ddc9f44167bb00cfc957e3a",
+  "operations": [
+    {
+      "op": "translate",
+      "part": "bracket",
+      "delta": [
+        -0.13,
+        0.0,
+        0.0
+      ],
+      "space": "world"
+    }
+  ],
+  "require_constraints": true,
+  "resolution": 24
+}
