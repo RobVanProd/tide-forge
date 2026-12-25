@@ -1,0 +1,338 @@
+{
+ "version": 1,
+ "name": "Slalom fin 42 cm",
+ "bounds": [
+  [
+   -0.315,
+   -0.03,
+   -0.44
+  ],
+  [
+   0.12,
+   0.03,
+   0.05
+  ]
+ ],
+ "materials": [
+  {
+   "name": "Blade",
+   "color": [
+    0.0863,
+    0.0941,
+    0.1059
+   ],
+   "roughness": 0.22,
+   "metallic": 0.0
+  },
+  {
+   "name": "Tip",
+   "color": [
+    0.8471,
+    0.2157,
+    0.1725
+   ],
+   "roughness": 0.3,
+   "metallic": 0.0
+  },
+  {
+   "name": "Head",
+   "color": [
+    0.1686,
+    0.1843,
+    0.2
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0
+  }
+ ],
+ "camera": {
+  "position": [
+   0.5,
+   -1.0,
+   0.1
+  ],
+  "target": [
+   -0.03,
+   0,
+   -0.21
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "projection": "perspective",
+  "fov_y_degrees": 34
+ },
+ "objects": {
+  "blade": {
+   "type": "intersection",
+   "children": [
+    {
+     "type": "transform",
+     "child": {
+      "type": "transform",
+      "child": {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "smooth_union",
+         "radius": 0.0035,
+         "children": [
+          {
+           "type": "difference",
+           "children": [
+            {
+             "type": "sphere",
+             "radius": 60
+            },
+            {
+             "type": "sphere",
+             "radius": 0.339173,
+             "center": [
+              0,
+              0.333232,
+              0
+             ]
+            }
+           ]
+          },
+          {
+           "type": "difference",
+           "children": [
+            {
+             "type": "sphere",
+             "radius": 60
+            },
+            {
+             "type": "sphere",
+             "radius": 0.339173,
+             "center": [
+              0,
+              -0.333232,
+              0
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "scale": [
+       1,
+       1,
+       7.251101
+      ]
+     },
+     "translate": [
+      -0.031603,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      6,
+      0
+     ]
+    },
+    {
+     "type": "plane",
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "offset": 0
+    }
+   ]
+  }
+ },
+ "root": {
+  "type": "union",
+  "children": [
+   {
+    "type": "union",
+    "children": [
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "blade"
+       },
+       {
+        "type": "box",
+        "size": [
+         1,
+         0.2,
+         0.1932
+        ],
+        "center": [
+         0,
+         0,
+         -0.4074
+        ]
+       }
+      ],
+      "material": 1
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "blade"
+       },
+       {
+        "type": "box",
+        "size": [
+         1,
+         0.2,
+         0.0084
+        ],
+        "center": [
+         0,
+         0,
+         -0.2982
+        ]
+       }
+      ],
+      "material": 1
+     },
+     {
+      "type": "ref",
+      "ref": "blade",
+      "material": 0
+     }
+    ]
+   },
+   {
+    "type": "rounded_box",
+    "size": [
+     0.103658,
+     0.0115,
+     0.032
+    ],
+    "center": [
+     -0.027811,
+     0,
+     0.0155
+    ],
+    "material": 2,
+    "radius": 0.003
+   }
+  ]
+ },
+ "assembly": {
+  "parts": [
+   {
+    "id": "blade",
+    "path": "/root/children/0",
+    "role": "fin"
+   },
+   {
+    "id": "head",
+    "path": "/root/children/1",
+    "role": "fin"
+   }
+  ],
+  "constraints": []
+ },
+ "modeling": {
+  "features": [
+   {
+    "id": "root_blade",
+    "part": "blade",
+    "type": "declared",
+    "point": [
+     0,
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "direction_kind": "normal"
+   },
+   {
+    "id": "root_head",
+    "part": "head",
+    "type": "declared",
+    "point": [
+     0.027811,
+     0,
+     -0.0155
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "direction_kind": "normal"
+   }
+  ],
+  "constraints": [
+   {
+    "id": "head_on_root",
+    "type": "coincident",
+    "a": "root_blade",
+    "b": "root_head",
+    "tolerance": 1e-05
+   },
+   {
+    "id": "head_square",
+    "type": "aligned",
+    "a": "root_blade",
+    "b": "root_head",
+    "mode": "opposed",
+    "angle_tolerance_degrees": 0.01
+   }
+  ]
+ },
+ "windsurf": {
+  "kind": "fin",
+  "span": 0.42,
+  "area": 0.0387,
+  "rakeDeg": 6,
+  "rootChord": 0.126412,
+  "meanChord": 0.092143,
+  "thicknessRatio": 0.094,
+  "rootX": [
+   -0.094809,
+   0.031603
+  ],
+  "origin": "root quarter chord on the hull bottom"
+ },
+ "bake": {
+  "parts": [
+   {
+    "name": "blade",
+    "cell": 0.0024,
+    "triangles": [
+     2600,
+     500
+    ],
+    "tolerance": 2e-05,
+    "occlusion": 0.02,
+    "geometry": "blade"
+   },
+   {
+    "name": "head",
+    "cell": 0.0022,
+    "triangles": [
+     300,
+     100
+    ],
+    "tolerance": 5e-05,
+    "occlusion": 0.04
+   }
+  ]
+ }
+}

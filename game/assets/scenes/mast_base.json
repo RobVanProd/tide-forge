@@ -1,0 +1,404 @@
+{
+ "version": 1,
+ "name": "Mast base",
+ "bounds": [
+  [
+   -0.08,
+   -0.05,
+   -0.005
+  ],
+  [
+   0.08,
+   0.05,
+   0.13
+  ]
+ ],
+ "materials": [
+  {
+   "name": "Plate",
+   "color": [
+    0.1137,
+    0.1255,
+    0.1412
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0
+  },
+  {
+   "name": "Steel",
+   "color": [
+    0.7255,
+    0.7451,
+    0.7608
+   ],
+   "roughness": 0.25,
+   "metallic": 0.95
+  },
+  {
+   "name": "Tendon",
+   "color": [
+    0.149,
+    0.1569,
+    0.1686
+   ],
+   "roughness": 0.75,
+   "metallic": 0.0
+  },
+  {
+   "name": "Webbing",
+   "color": [
+    0.2275,
+    0.2471,
+    0.2706
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0
+  }
+ ],
+ "camera": {
+  "position": [
+   0.25,
+   -0.3,
+   0.2
+  ],
+  "target": [
+   0,
+   0,
+   0.045
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "projection": "perspective",
+  "fov_y_degrees": 34
+ },
+ "objects": {},
+ "root": {
+  "type": "union",
+  "children": [
+   {
+    "type": "transform",
+    "child": {
+     "type": "smooth_union",
+     "radius": 0.006,
+     "children": [
+      {
+       "type": "rounded_box",
+       "size": [
+        0.12,
+        0.058,
+        0.012
+       ],
+       "center": [
+        0,
+        0,
+        0.008
+       ],
+       "radius": 0.005
+      },
+      {
+       "type": "cylinder",
+       "radius": 0.03,
+       "height": 0.016,
+       "rotation": [
+        90,
+        0,
+        0
+       ],
+       "center": [
+        0,
+        0,
+        0.01
+       ]
+      }
+     ]
+    },
+    "material": 0
+   },
+   {
+    "type": "transform",
+    "child": {
+     "type": "union",
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 0.011,
+       "height": 0.012,
+       "rotation": [
+        90,
+        0,
+        0
+       ],
+       "center": [
+        0.043,
+        0,
+        0.018
+       ]
+      },
+      {
+       "type": "rounded_box",
+       "size": [
+        0.026,
+        0.006,
+        0.01
+       ],
+       "center": [
+        0.043,
+        0,
+        0.026
+       ],
+       "radius": 0.002
+      }
+     ]
+    },
+    "material": 1
+   },
+   {
+    "type": "transform",
+    "child": {
+     "type": "cylinder",
+     "radius": 0.024,
+     "height": 0.014,
+     "rotation": [
+      90,
+      0,
+      0
+     ],
+     "center": [
+      0,
+      0,
+      0.025
+     ]
+    },
+    "material": 1
+   },
+   {
+    "type": "transform",
+    "child": {
+     "type": "smooth_union",
+     "radius": 0.016,
+     "children": [
+      {
+       "type": "cone",
+       "radius_bottom": 0.0185,
+       "radius_top": 0.0125,
+       "height": 0.034,
+       "center": [
+        0.0,
+        0.0,
+        0.045
+       ],
+       "rotation": [
+        90.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "cone",
+       "radius_bottom": 0.0125,
+       "radius_top": 0.0185,
+       "height": 0.034,
+       "center": [
+        0.0,
+        0.0,
+        0.079
+       ],
+       "rotation": [
+        90.0,
+        0.0,
+        0.0
+       ]
+      }
+     ]
+    },
+    "material": 2
+   },
+   {
+    "type": "transform",
+    "child": {
+     "type": "intersection",
+     "children": [
+      {
+       "type": "torus",
+       "major_radius": 0.032,
+       "minor_radius": 0.0032,
+       "scale": [
+        1,
+        3.8,
+        1.05
+       ],
+       "center": [
+        0,
+        0,
+        0.062
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.2,
+        0.05,
+        0.068
+       ],
+       "center": [
+        0,
+        0,
+        0.062
+       ]
+      }
+     ]
+    },
+    "material": 3
+   }
+  ]
+ },
+ "assembly": {
+  "parts": [
+   {
+    "id": "plate",
+    "path": "/root/children/0",
+    "role": "fitting"
+   },
+   {
+    "id": "knob",
+    "path": "/root/children/1",
+    "role": "fitting"
+   },
+   {
+    "id": "cup",
+    "path": "/root/children/2",
+    "role": "fitting"
+   },
+   {
+    "id": "tendon",
+    "path": "/root/children/3",
+    "role": "fitting"
+   },
+   {
+    "id": "safety_strap",
+    "path": "/root/children/4",
+    "role": "fitting"
+   }
+  ],
+  "constraints": []
+ },
+ "modeling": {
+  "features": [
+   {
+    "id": "cup_axis",
+    "part": "cup",
+    "type": "cylinder_axis"
+   },
+   {
+    "id": "tendon_axis",
+    "part": "tendon",
+    "type": "declared",
+    "point": [
+     0,
+     0,
+     0.062
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "id": "cup_bottom",
+    "part": "cup",
+    "type": "cylinder_end",
+    "side": -1
+   },
+   {
+    "id": "plate_top",
+    "part": "plate",
+    "type": "declared",
+    "point": [
+     0,
+     0,
+     0.018
+    ]
+   }
+  ],
+  "constraints": [
+   {
+    "id": "tendon_on_cup_axis",
+    "type": "coaxial",
+    "a": "cup_axis",
+    "b": "tendon_axis",
+    "tolerance": 1e-05,
+    "angle_tolerance_degrees": 0.01
+   },
+   {
+    "id": "cup_on_plate",
+    "type": "coincident",
+    "a": "cup_bottom",
+    "b": "plate_top",
+    "tolerance": 1e-05
+   }
+  ]
+ },
+ "windsurf": {
+  "kind": "fitting",
+  "jointZ": 0.062,
+  "origin": "on the deck, on the mast track"
+ },
+ "bake": {
+  "parts": [
+   {
+    "name": "plate",
+    "cell": 0.0025,
+    "triangles": [
+     900,
+     200
+    ],
+    "tolerance": 5e-05,
+    "occlusion": 0.04
+   },
+   {
+    "name": "knob",
+    "cell": 0.0016,
+    "triangles": [
+     500,
+     80
+    ],
+    "tolerance": 5e-05,
+    "occlusion": 0.04
+   },
+   {
+    "name": "cup",
+    "cell": 0.0022,
+    "triangles": [
+     400,
+     80
+    ],
+    "tolerance": 5e-05,
+    "occlusion": 0.04
+   },
+   {
+    "name": "tendon",
+    "cell": 0.0022,
+    "triangles": [
+     700,
+     120
+    ],
+    "tolerance": 5e-05,
+    "occlusion": 0.04
+   },
+   {
+    "name": "safety_strap",
+    "cell": 0.0022,
+    "triangles": [
+     700,
+     120
+    ],
+    "tolerance": 5e-05,
+    "occlusion": 0.04
+   }
+  ]
+ }
+}

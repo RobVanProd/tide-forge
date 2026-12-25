@@ -1,0 +1,619 @@
+{
+ "version": 1,
+ "name": "Mast foot",
+ "bounds": [
+  [
+   -0.06,
+   -0.06,
+   0.005
+  ],
+  [
+   0.07,
+   0.06,
+   0.345
+  ]
+ ],
+ "materials": [
+  {
+   "name": "Extension",
+   "color": [
+    0.1373,
+    0.1529,
+    0.1686
+   ],
+   "roughness": 0.35,
+   "metallic": 0.4
+  },
+  {
+   "name": "Steel",
+   "color": [
+    0.7255,
+    0.7451,
+    0.7608
+   ],
+   "roughness": 0.25,
+   "metallic": 0.95
+  },
+  {
+   "name": "Collar",
+   "color": [
+    0.7843,
+    0.2549,
+    0.1843
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0
+  },
+  {
+   "name": "Rope",
+   "color": [
+    0.9137,
+    0.8941,
+    0.8235
+   ],
+   "roughness": 0.85,
+   "metallic": 0.0
+  }
+ ],
+ "camera": {
+  "position": [
+   0.45,
+   -0.5,
+   0.4
+  ],
+  "target": [
+   0,
+   0,
+   0.16
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "projection": "perspective",
+  "fov_y_degrees": 34
+ },
+ "objects": {},
+ "root": {
+  "type": "union",
+  "children": [
+   {
+    "type": "cylinder",
+    "radius": 0.0236,
+    "height": 0.29,
+    "rotation": [
+     90,
+     0,
+     0
+    ],
+    "center": [
+     0,
+     0,
+     0.189
+    ],
+    "material": 0
+   },
+   {
+    "type": "transform",
+    "child": {
+     "type": "difference",
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 60
+      },
+      {
+       "type": "smooth_union",
+       "radius": 0.005,
+       "children": [
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "cylinder",
+           "radius": 0.0295,
+           "height": 0.03,
+           "rotation": [
+            90,
+            0,
+            0
+           ],
+           "center": [
+            0,
+            0,
+            0.045
+           ]
+          }
+         ]
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "cone",
+           "radius_bottom": 0.036,
+           "radius_top": 0.021,
+           "height": 0.07,
+           "center": [
+            0.0,
+            0.0,
+            0.045
+           ],
+           "rotation": [
+            90.0,
+            0.0,
+            0.0
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "material": 1
+   },
+   {
+    "type": "transform",
+    "child": {
+     "type": "difference",
+     "children": [
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "smooth_union",
+         "radius": 0.006,
+         "children": [
+          {
+           "type": "difference",
+           "children": [
+            {
+             "type": "sphere",
+             "radius": 60
+            },
+            {
+             "type": "cylinder",
+             "radius": 0.036,
+             "height": 0.05,
+             "rotation": [
+              90,
+              0,
+              0
+             ],
+             "center": [
+              0,
+              0,
+              0.105
+             ]
+            }
+           ]
+          },
+          {
+           "type": "difference",
+           "children": [
+            {
+             "type": "sphere",
+             "radius": 60
+            },
+            {
+             "type": "box",
+             "size": [
+              0.09,
+              0.062,
+              0.06
+             ],
+             "center": [
+              0,
+              0,
+              0.105
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.004,
+        0.1,
+        0.026
+       ],
+       "center": [
+        0.021,
+        0,
+        0.105
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.004,
+        0.1,
+        0.026
+       ],
+       "center": [
+        -0.021,
+        0,
+        0.105
+       ]
+      }
+     ]
+    },
+    "material": 2
+   },
+   {
+    "type": "transform",
+    "child": {
+     "type": "smooth_union",
+     "radius": 0.004,
+     "children": [
+      {
+       "type": "rounded_box",
+       "size": [
+        0.03,
+        0.02,
+        0.03
+       ],
+       "center": [
+        0.04,
+        0,
+        0.1
+       ],
+       "radius": 0.004
+      },
+      {
+       "type": "rounded_box",
+       "size": [
+        0.018,
+        0.026,
+        0.012
+       ],
+       "center": [
+        0.05,
+        0,
+        0.112
+       ],
+       "radius": 0.003
+      }
+     ]
+    },
+    "material": 2
+   },
+   {
+    "type": "union",
+    "children": [
+     {
+      "type": "cylinder",
+      "radius": 0.013,
+      "height": 0.005,
+      "center": [
+       0.013,
+       0.03,
+       0.105
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "cylinder",
+      "radius": 0.013,
+      "height": 0.005,
+      "center": [
+       0.013,
+       -0.03,
+       0.105
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "cylinder",
+      "radius": 0.013,
+      "height": 0.005,
+      "center": [
+       -0.013,
+       0.03,
+       0.105
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "cylinder",
+      "radius": 0.013,
+      "height": 0.005,
+      "center": [
+       -0.013,
+       -0.03,
+       0.105
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "material": 1
+   },
+   {
+    "type": "union",
+    "children": [
+     {
+      "type": "torus",
+      "major_radius": 0.0262,
+      "minor_radius": 0.0024,
+      "center": [
+       0,
+       0,
+       0.142
+      ],
+      "rotation": [
+       90,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "torus",
+      "major_radius": 0.0262,
+      "minor_radius": 0.0024,
+      "center": [
+       0,
+       0,
+       0.1462
+      ],
+      "rotation": [
+       90,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "torus",
+      "major_radius": 0.0262,
+      "minor_radius": 0.0024,
+      "center": [
+       0,
+       0,
+       0.1504
+      ],
+      "rotation": [
+       90,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "torus",
+      "major_radius": 0.0262,
+      "minor_radius": 0.0024,
+      "center": [
+       0,
+       0,
+       0.1546
+      ],
+      "rotation": [
+       90,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "union",
+      "children": [
+       {
+        "type": "cone",
+        "radius_bottom": 0.0024,
+        "radius_top": 0.0024,
+        "height": 0.088182,
+        "center": [
+         0.05,
+         0.012,
+         0.064
+        ],
+        "rotation": [
+         -86.321948,
+         0.0,
+         -45.0
+        ]
+       },
+       {
+        "type": "sphere",
+        "radius": 0.0024,
+        "center": [
+         0.048,
+         0.01,
+         0.108
+        ]
+       },
+       {
+        "type": "sphere",
+        "radius": 0.0024,
+        "center": [
+         0.052,
+         0.014,
+         0.02
+        ]
+       }
+      ]
+     }
+    ],
+    "material": 3
+   }
+  ]
+ },
+ "assembly": {
+  "parts": [
+   {
+    "id": "tube",
+    "path": "/root/children/0",
+    "role": "fitting"
+   },
+   {
+    "id": "cup",
+    "path": "/root/children/1",
+    "role": "fitting"
+   },
+   {
+    "id": "collar",
+    "path": "/root/children/2",
+    "role": "fitting"
+   },
+   {
+    "id": "cleat",
+    "path": "/root/children/3",
+    "role": "fitting"
+   },
+   {
+    "id": "sheaves",
+    "path": "/root/children/4",
+    "role": "fitting"
+   },
+   {
+    "id": "rope",
+    "path": "/root/children/5",
+    "role": "fitting"
+   }
+  ],
+  "constraints": []
+ },
+ "modeling": {
+  "features": [
+   {
+    "id": "tube_axis",
+    "part": "tube",
+    "type": "cylinder_axis"
+   },
+   {
+    "id": "cup_axis",
+    "part": "cup",
+    "type": "declared",
+    "point": [
+     0,
+     0,
+     0.04
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ]
+   }
+  ],
+  "constraints": [
+   {
+    "id": "tube_in_cup",
+    "type": "coaxial",
+    "a": "tube_axis",
+    "b": "cup_axis",
+    "tolerance": 1e-05,
+    "angle_tolerance_degrees": 0.01
+   }
+  ]
+ },
+ "windsurf": {
+  "kind": "fitting",
+  "origin": "joint centre, rig frame: z up the mast, x toward the clew",
+  "mastStartZ": 0.16,
+  "tubeRadius": 0.0236,
+  "mast": {
+   "radiusBase": 0.0265,
+   "radiusTip": 0.0125
+  },
+  "batten": {
+   "width": 0.011,
+   "thickness": 0.005
+  }
+ },
+ "bake": {
+  "parts": [
+   {
+    "name": "tube",
+    "cell": 0.004,
+    "triangles": [
+     500,
+     80
+    ],
+    "tolerance": 5e-05,
+    "occlusion": 0.04
+   },
+   {
+    "name": "cup",
+    "cell": 0.0024,
+    "triangles": [
+     400,
+     80
+    ],
+    "tolerance": 5e-05,
+    "occlusion": 0.04
+   },
+   {
+    "name": "collar",
+    "cell": 0.0024,
+    "triangles": [
+     900,
+     160
+    ],
+    "tolerance": 5e-05,
+    "occlusion": 0.04
+   },
+   {
+    "name": "cleat",
+    "cell": 0.0018,
+    "triangles": [
+     500,
+     80
+    ],
+    "tolerance": 5e-05,
+    "occlusion": 0.04
+   },
+   {
+    "name": "sheaves",
+    "cell": 0.0016,
+    "triangles": [
+     600,
+     100
+    ],
+    "tolerance": 5e-05,
+    "occlusion": 0.04
+   },
+   {
+    "name": "rope",
+    "cell": 0.0014,
+    "triangles": [
+     1400,
+     200
+    ],
+    "tolerance": 5e-05,
+    "occlusion": 0.04
+   }
+  ]
+ }
+}

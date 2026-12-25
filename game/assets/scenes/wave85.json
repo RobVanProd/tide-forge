@@ -1,0 +1,1739 @@
+{
+ "version": 1,
+ "name": "Wave board 85 L",
+ "bounds": [
+  [
+   -0.05,
+   -0.3375,
+   -0.06
+  ],
+  [
+   2.31,
+   0.3375,
+   0.34
+  ]
+ ],
+ "materials": [
+  {
+   "name": "Deck",
+   "color": [
+    0.9569,
+    0.9451,
+    0.9176
+   ],
+   "roughness": 0.34,
+   "metallic": 0.0
+  },
+  {
+   "name": "Hull bottom",
+   "color": [
+    0.9137,
+    0.9255,
+    0.9255
+   ],
+   "roughness": 0.16,
+   "metallic": 0.0
+  },
+  {
+   "name": "Grip pad",
+   "color": [
+    0.1686,
+    0.1922,
+    0.2196
+   ],
+   "roughness": 0.92,
+   "metallic": 0.0
+  },
+  {
+   "name": "Graphic A",
+   "color": [
+    0.8941,
+    0.3412,
+    0.1804
+   ],
+   "roughness": 0.3,
+   "metallic": 0.0
+  },
+  {
+   "name": "Graphic B",
+   "color": [
+    0.1059,
+    0.1647,
+    0.2039
+   ],
+   "roughness": 0.3,
+   "metallic": 0.0
+  },
+  {
+   "name": "Accent",
+   "color": [
+    0.949,
+    0.6941,
+    0.2039
+   ],
+   "roughness": 0.3,
+   "metallic": 0.0
+  },
+  {
+   "name": "Track",
+   "color": [
+    0.051,
+    0.0588,
+    0.0667
+   ],
+   "roughness": 0.55,
+   "metallic": 0.0
+  },
+  {
+   "name": "Webbing",
+   "color": [
+    0.0824,
+    0.0902,
+    0.102
+   ],
+   "roughness": 0.85,
+   "metallic": 0.0
+  },
+  {
+   "name": "Strap sleeve",
+   "color": [
+    0.8941,
+    0.3412,
+    0.1804
+   ],
+   "roughness": 0.8,
+   "metallic": 0.0
+  },
+  {
+   "name": "Metal",
+   "color": [
+    0.6824,
+    0.7059,
+    0.7216
+   ],
+   "roughness": 0.3,
+   "metallic": 0.9
+  }
+ ],
+ "camera": {
+  "position": [
+   -0.47,
+   -3.0,
+   1.9
+  ],
+  "target": [
+   1.13,
+   0,
+   0.06
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "projection": "perspective",
+  "fov_y_degrees": 38
+ },
+ "objects": {
+  "plan": {
+   "type": "difference",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 60
+    },
+    {
+     "type": "smooth_union",
+     "radius": 0.035,
+     "children": [
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "union",
+         "children": [
+          {
+           "type": "intersection",
+           "children": [
+            {
+             "type": "cylinder",
+             "radius": 1,
+             "height": 6,
+             "scale": [
+              1.292097,
+              1,
+              0.325194
+             ],
+             "rotation": [
+              90,
+              0,
+              0
+             ],
+             "center": [
+              1.12,
+              -0.03,
+              0
+             ]
+            },
+            {
+             "type": "cylinder",
+             "radius": 1,
+             "height": 6,
+             "scale": [
+              1.292097,
+              1,
+              0.325194
+             ],
+             "rotation": [
+              90,
+              0,
+              0
+             ],
+             "center": [
+              1.12,
+              0.03,
+              0
+             ]
+            }
+           ]
+          },
+          {
+           "type": "intersection",
+           "children": [
+            {
+             "type": "cylinder",
+             "radius": 2.946852,
+             "height": 6,
+             "rotation": [
+              90,
+              0,
+              0
+             ],
+             "center": [
+              1.12,
+              -2.651658,
+              0
+             ]
+            },
+            {
+             "type": "cylinder",
+             "radius": 2.946852,
+             "height": 6,
+             "rotation": [
+              90,
+              0,
+              0
+             ],
+             "center": [
+              1.12,
+              2.651658,
+              0
+             ]
+            },
+            {
+             "type": "plane",
+             "normal": [
+              1,
+              0,
+              0
+             ],
+             "offset": 1.12
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "union",
+         "children": [
+          {
+           "type": "plane",
+           "normal": [
+            -1,
+            0,
+            0
+           ],
+           "offset": -0.497284
+          },
+          {
+           "type": "cylinder",
+           "radius": 1,
+           "height": 6,
+           "scale": [
+            0.5,
+            1,
+            0.39
+           ],
+           "rotation": [
+            90,
+            0,
+            0
+           ],
+           "center": [
+            0.497284,
+            0,
+            0
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "top": {
+   "type": "difference",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 60
+    },
+    {
+     "type": "smooth_union",
+     "radius": 0.055,
+     "children": [
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "ref",
+         "ref": "plan"
+        }
+       ]
+      },
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "ellipsoid",
+         "radii": [
+          8.006652,
+          0.707107,
+          0.5
+         ],
+         "center": [
+          1.161258,
+          0,
+          -0.375513
+         ],
+         "rotation": [
+          0,
+          -3.620526,
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bottom": {
+   "type": "intersection",
+   "children": [
+    {
+     "type": "transform",
+     "child": {
+      "type": "union",
+      "children": [
+       {
+        "type": "transform",
+        "child": {
+         "type": "union",
+         "children": [
+          {
+           "type": "cylinder",
+           "radius": 1,
+           "height": 3,
+           "scale": [
+            1.582,
+            1,
+            0.280728
+           ],
+           "center": [
+            0,
+            0,
+            0.280728
+           ]
+          },
+          {
+           "type": "intersection",
+           "children": [
+            {
+             "type": "plane",
+             "normal": [
+              0,
+              0,
+              -1
+             ],
+             "offset": 0.0
+            },
+            {
+             "type": "plane",
+             "normal": [
+              1,
+              0,
+              0
+             ],
+             "offset": 0.0
+            },
+            {
+             "type": "plane",
+             "normal": [
+              -1,
+              0,
+              0
+             ],
+             "offset": 0.5
+            }
+           ]
+          }
+         ]
+        },
+        "rotation": [
+         0,
+         0,
+         9
+        ]
+       },
+       {
+        "type": "cylinder",
+        "radius": 7.2,
+        "height": 3,
+        "center": [
+         -0.5,
+         0,
+         7.2
+        ]
+       },
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "plane",
+          "normal": [
+           0,
+           0,
+           -1
+          ],
+          "offset": 0.0
+         },
+         {
+          "type": "plane",
+          "normal": [
+           1,
+           0,
+           0
+          ],
+          "offset": 0.0
+         },
+         {
+          "type": "plane",
+          "normal": [
+           -1,
+           0,
+           0
+          ],
+          "offset": 0.5
+         }
+        ]
+       }
+      ]
+     },
+     "translate": [
+      0.86,
+      0,
+      0
+     ],
+     "rotation": [
+      2.4,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "transform",
+     "child": {
+      "type": "union",
+      "children": [
+       {
+        "type": "transform",
+        "child": {
+         "type": "union",
+         "children": [
+          {
+           "type": "cylinder",
+           "radius": 1,
+           "height": 3,
+           "scale": [
+            1.582,
+            1,
+            0.280728
+           ],
+           "center": [
+            0,
+            0,
+            0.280728
+           ]
+          },
+          {
+           "type": "intersection",
+           "children": [
+            {
+             "type": "plane",
+             "normal": [
+              0,
+              0,
+              -1
+             ],
+             "offset": 0.0
+            },
+            {
+             "type": "plane",
+             "normal": [
+              1,
+              0,
+              0
+             ],
+             "offset": 0.0
+            },
+            {
+             "type": "plane",
+             "normal": [
+              -1,
+              0,
+              0
+             ],
+             "offset": 0.5
+            }
+           ]
+          }
+         ]
+        },
+        "rotation": [
+         0,
+         0,
+         -9
+        ]
+       },
+       {
+        "type": "cylinder",
+        "radius": 7.2,
+        "height": 3,
+        "center": [
+         -0.5,
+         0,
+         7.2
+        ]
+       },
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "plane",
+          "normal": [
+           0,
+           0,
+           -1
+          ],
+          "offset": 0.0
+         },
+         {
+          "type": "plane",
+          "normal": [
+           1,
+           0,
+           0
+          ],
+          "offset": 0.0
+         },
+         {
+          "type": "plane",
+          "normal": [
+           -1,
+           0,
+           0
+          ],
+          "offset": 0.5
+         }
+        ]
+       }
+      ]
+     },
+     "translate": [
+      0.86,
+      0,
+      0
+     ],
+     "rotation": [
+      -2.4,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "lowered": {
+   "type": "union",
+   "children": [
+    {
+     "type": "ref",
+     "ref": "bottom"
+    },
+    {
+     "type": "transform",
+     "child": {
+      "type": "transform",
+      "child": {
+       "type": "ref",
+       "ref": "bottom"
+      },
+      "translate": [
+       -0.95,
+       0,
+       0
+      ]
+     },
+     "translate": [
+      0.95,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      -5.389312,
+      0
+     ]
+    }
+   ]
+  },
+  "hull": {
+   "type": "intersection",
+   "children": [
+    {
+     "type": "box",
+     "size": [
+      2.3,
+      0.595,
+      0.5
+     ],
+     "center": [
+      1.13,
+      0,
+      0.22
+     ]
+    },
+    {
+     "type": "ref",
+     "ref": "bottom"
+    },
+    {
+     "type": "difference",
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 60
+      },
+      {
+       "type": "smooth_union",
+       "radius": 0.05,
+       "children": [
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "ref",
+           "ref": "top"
+          }
+         ]
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "ref",
+           "ref": "lowered"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "pad_area": {
+   "type": "intersection",
+   "children": [
+    {
+     "type": "difference",
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 60
+      },
+      {
+       "type": "smooth_union",
+       "radius": 0.18,
+       "children": [
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "ref",
+           "ref": "plan"
+          }
+         ]
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "ref",
+           "ref": "plan"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "plane",
+     "normal": [
+      -1,
+      0,
+      0
+     ],
+     "offset": -0.045
+    },
+    {
+     "type": "plane",
+     "normal": [
+      0,
+      0,
+      -1
+     ],
+     "offset": -0.03
+    },
+    {
+     "type": "union",
+     "children": [
+      {
+       "type": "cylinder",
+       "radius": 1,
+       "height": 2,
+       "rotation": [
+        90,
+        0,
+        0
+       ],
+       "scale": [
+        0.645,
+        1,
+        0.359375
+       ],
+       "center": [
+        0.285,
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "difference",
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 60
+      },
+      {
+       "type": "box",
+       "size": [
+        2,
+        0.012,
+        1
+       ],
+       "center": [
+        1.495,
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "difference",
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 60
+      },
+      {
+       "type": "box",
+       "size": [
+        0.012,
+        2,
+        1
+       ],
+       "center": [
+        0.5325,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "root": {
+  "type": "union",
+  "children": [
+   {
+    "type": "union",
+    "children": [
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "hull"
+       },
+       {
+        "type": "box",
+        "size": [
+         0.2,
+         0.03,
+         0.2
+        ],
+        "center": [
+         0.215,
+         0,
+         -0.09
+        ]
+       }
+      ],
+      "material": 6
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "hull"
+       },
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "difference",
+          "children": [
+           {
+            "type": "sphere",
+            "radius": 60
+           },
+           {
+            "type": "transform",
+            "child": {
+             "type": "ref",
+             "ref": "bottom"
+            },
+            "translate": [
+             0,
+             0,
+             0.018
+            ]
+           }
+          ]
+         },
+         {
+          "type": "plane",
+          "normal": [
+           -1,
+           0,
+           0
+          ],
+          "offset": -0.02
+         }
+        ]
+       }
+      ],
+      "material": 1
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "hull"
+       },
+       {
+        "type": "box",
+        "size": [
+         0.21,
+         0.021,
+         1
+        ],
+        "center": [
+         1.26,
+         0,
+         0.5
+        ]
+       }
+      ],
+      "material": 6
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "hull"
+       },
+       {
+        "type": "sphere",
+        "radius": 0.011,
+        "center": [
+         0.843041,
+         0.201264,
+         0.08915
+        ]
+       }
+      ],
+      "material": 9
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "hull"
+       },
+       {
+        "type": "sphere",
+        "radius": 0.011,
+        "center": [
+         0.716959,
+         0.102758,
+         0.08915
+        ]
+       }
+      ],
+      "material": 9
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "hull"
+       },
+       {
+        "type": "sphere",
+        "radius": 0.011,
+        "center": [
+         0.716959,
+         -0.102758,
+         0.08915
+        ]
+       }
+      ],
+      "material": 9
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "hull"
+       },
+       {
+        "type": "sphere",
+        "radius": 0.011,
+        "center": [
+         0.843041,
+         -0.201264,
+         0.08915
+        ]
+       }
+      ],
+      "material": 9
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "hull"
+       },
+       {
+        "type": "sphere",
+        "radius": 0.011,
+        "center": [
+         0.364221,
+         0.011134,
+         0.0672
+        ]
+       }
+      ],
+      "material": 9
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "hull"
+       },
+       {
+        "type": "sphere",
+        "radius": 0.011,
+        "center": [
+         0.205779,
+         -0.011134,
+         0.0672
+        ]
+       }
+      ],
+      "material": 9
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "hull"
+       },
+       {
+        "type": "cylinder",
+        "radius": 0.012,
+        "height": 1,
+        "rotation": [
+         90,
+         0,
+         0
+        ],
+        "center": [
+         1.02,
+         0,
+         0.5
+        ]
+       }
+      ],
+      "material": 6
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "hull"
+       },
+       {
+        "type": "box",
+        "size": [
+         0.055,
+         2,
+         1
+        ],
+        "center": [
+         1.86,
+         0.03,
+         0
+        ],
+        "rotation": [
+         0,
+         0,
+         32
+        ]
+       }
+      ],
+      "material": 4
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "hull"
+       },
+       {
+        "type": "box",
+        "size": [
+         0.1,
+         2,
+         1
+        ],
+        "center": [
+         1.97,
+         0.03,
+         0
+        ],
+        "rotation": [
+         0,
+         0,
+         32
+        ]
+       }
+      ],
+      "material": 3
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "hull"
+       },
+       {
+        "type": "union",
+        "children": [
+         {
+          "type": "box",
+          "size": [
+           0.018,
+           2,
+           1
+          ],
+          "center": [
+           1.62,
+           0.03,
+           0
+          ],
+          "rotation": [
+           0,
+           0,
+           32
+          ]
+         }
+        ]
+       }
+      ],
+      "material": 3
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "hull"
+       },
+       {
+        "type": "plane",
+        "normal": [
+         -1,
+         0,
+         0
+        ],
+        "offset": -2.13
+       }
+      ],
+      "material": 4
+     },
+     {
+      "type": "ref",
+      "ref": "hull",
+      "material": 0
+     }
+    ]
+   },
+   {
+    "type": "intersection",
+    "children": [
+     {
+      "type": "smooth_union",
+      "radius": 0.016,
+      "children": [
+       {
+        "type": "ref",
+        "ref": "hull"
+       },
+       {
+        "type": "ref",
+        "ref": "hull"
+       }
+      ]
+     },
+     {
+      "type": "difference",
+      "children": [
+       {
+        "type": "sphere",
+        "radius": 60
+       },
+       {
+        "type": "transform",
+        "child": {
+         "type": "ref",
+         "ref": "hull"
+        },
+        "translate": [
+         0,
+         0,
+         -0.004
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ref",
+      "ref": "pad_area"
+     }
+    ],
+    "material": 2
+   },
+   {
+    "type": "transform",
+    "child": {
+     "type": "transform",
+     "child": {
+      "type": "union",
+      "children": [
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "torus",
+          "major_radius": 0.08,
+          "minor_radius": 0.0095,
+          "scale": [
+           1,
+           3.9,
+           0.98
+          ]
+         },
+         {
+          "type": "plane",
+          "normal": [
+           0,
+           0,
+           -1
+          ],
+          "offset": -0.012
+         }
+        ],
+        "material": 8
+       },
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "torus",
+          "major_radius": 0.08,
+          "minor_radius": 0.0055,
+          "scale": [
+           1,
+           5.2,
+           0.98
+          ]
+         },
+         {
+          "type": "plane",
+          "normal": [
+           0,
+           0,
+           -1
+          ],
+          "offset": 0.012
+         }
+        ],
+        "material": 7
+       }
+      ]
+     },
+     "rotation": [
+      0,
+      0,
+      38
+     ]
+    },
+    "translate": [
+     0.78,
+     0.152011,
+     0.08915
+    ],
+    "rotation": [
+     -8.874962,
+     -3.78137,
+     0
+    ]
+   },
+   {
+    "type": "transform",
+    "child": {
+     "type": "transform",
+     "child": {
+      "type": "union",
+      "children": [
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "torus",
+          "major_radius": 0.08,
+          "minor_radius": 0.0095,
+          "scale": [
+           1,
+           3.9,
+           0.98
+          ]
+         },
+         {
+          "type": "plane",
+          "normal": [
+           0,
+           0,
+           -1
+          ],
+          "offset": -0.012
+         }
+        ],
+        "material": 8
+       },
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "torus",
+          "major_radius": 0.08,
+          "minor_radius": 0.0055,
+          "scale": [
+           1,
+           5.2,
+           0.98
+          ]
+         },
+         {
+          "type": "plane",
+          "normal": [
+           0,
+           0,
+           -1
+          ],
+          "offset": 0.012
+         }
+        ],
+        "material": 7
+       }
+      ]
+     },
+     "rotation": [
+      0,
+      0,
+      142
+     ]
+    },
+    "translate": [
+     0.78,
+     -0.152011,
+     0.08915
+    ],
+    "rotation": [
+     8.874962,
+     -3.78137,
+     0
+    ]
+   },
+   {
+    "type": "transform",
+    "child": {
+     "type": "transform",
+     "child": {
+      "type": "union",
+      "children": [
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "torus",
+          "major_radius": 0.08,
+          "minor_radius": 0.0095,
+          "scale": [
+           1,
+           3.9,
+           0.98
+          ]
+         },
+         {
+          "type": "plane",
+          "normal": [
+           0,
+           0,
+           -1
+          ],
+          "offset": -0.012
+         }
+        ],
+        "material": 8
+       },
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "torus",
+          "major_radius": 0.08,
+          "minor_radius": 0.0055,
+          "scale": [
+           1,
+           5.2,
+           0.98
+          ]
+         },
+         {
+          "type": "plane",
+          "normal": [
+           0,
+           0,
+           -1
+          ],
+          "offset": 0.012
+         }
+        ],
+        "material": 7
+       }
+      ]
+     },
+     "rotation": [
+      0,
+      0,
+      8
+     ]
+    },
+    "translate": [
+     0.285,
+     0.0,
+     0.0672
+    ],
+    "rotation": [
+     0.0,
+     -4.000986,
+     0
+    ]
+   }
+  ]
+ },
+ "assembly": {
+  "parts": [
+   {
+    "id": "hull",
+    "path": "/root/children/0",
+    "role": "hull"
+   },
+   {
+    "id": "grip_pads",
+    "path": "/root/children/1",
+    "role": "fitting"
+   },
+   {
+    "id": "strap_front_port",
+    "path": "/root/children/2",
+    "role": "fitting"
+   },
+   {
+    "id": "strap_front_starboard",
+    "path": "/root/children/3",
+    "role": "fitting"
+   },
+   {
+    "id": "strap_rear",
+    "path": "/root/children/4",
+    "role": "fitting"
+   }
+  ],
+  "constraints": [
+   {
+    "id": "stance",
+    "type": "clearance",
+    "a": "strap_front_port",
+    "b": "strap_rear",
+    "minimum": 0.15
+   }
+  ]
+ },
+ "modeling": {
+  "features": [
+   {
+    "id": "strap_front_port_seat",
+    "part": "strap_front_port",
+    "type": "declared",
+    "point": [
+     0,
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "direction_kind": "normal"
+   },
+   {
+    "id": "strap_front_port_deck",
+    "part": "hull",
+    "type": "declared",
+    "point": [
+     0.78,
+     0.152011,
+     0.08915
+    ]
+   },
+   {
+    "id": "strap_front_starboard_seat",
+    "part": "strap_front_starboard",
+    "type": "declared",
+    "point": [
+     0,
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "direction_kind": "normal"
+   },
+   {
+    "id": "strap_front_starboard_deck",
+    "part": "hull",
+    "type": "declared",
+    "point": [
+     0.78,
+     -0.152011,
+     0.08915
+    ]
+   },
+   {
+    "id": "strap_rear_seat",
+    "part": "strap_rear",
+    "type": "declared",
+    "point": [
+     0,
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "direction_kind": "normal"
+   },
+   {
+    "id": "strap_rear_deck",
+    "part": "hull",
+    "type": "declared",
+    "point": [
+     0.285,
+     0.0,
+     0.0672
+    ]
+   },
+   {
+    "id": "fin_root",
+    "part": "hull",
+    "type": "declared",
+    "point": [
+     0.235,
+     0,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "direction_kind": "normal"
+   },
+   {
+    "id": "mast_track",
+    "part": "hull",
+    "type": "declared",
+    "point": [
+     1.26,
+     0,
+     0.13165
+    ]
+   }
+  ],
+  "constraints": [
+   {
+    "id": "strap_front_port_on_deck",
+    "type": "coincident",
+    "a": "strap_front_port_seat",
+    "b": "strap_front_port_deck",
+    "tolerance": 1e-05
+   },
+   {
+    "id": "strap_front_starboard_on_deck",
+    "type": "coincident",
+    "a": "strap_front_starboard_seat",
+    "b": "strap_front_starboard_deck",
+    "tolerance": 1e-05
+   },
+   {
+    "id": "strap_rear_on_deck",
+    "type": "coincident",
+    "a": "strap_rear_seat",
+    "b": "strap_rear_deck",
+    "tolerance": 1e-05
+   },
+   {
+    "id": "fin_to_mast",
+    "type": "distance",
+    "a": "fin_root",
+    "b": "mast_track",
+    "minimum": 0.945,
+    "maximum": 1.105
+   }
+  ]
+ },
+ "windsurf": {
+  "kind": "board",
+  "length": 2.26,
+  "beam": 0.575,
+  "volumeLitres": 85.0,
+  "mass": 6.05,
+  "flatRun": 0.86,
+  "vee": 2.4,
+  "finX": 0.235,
+  "fin": {
+   "id": "fin_wave",
+   "span": 0.29,
+   "area": 0.0247,
+   "rakeDeg": 30
+  },
+  "mastX": [
+   1.18,
+   1.34
+  ],
+  "straps": {
+   "front": [
+    0.78,
+    0.165
+   ],
+   "rear": [
+    0.285,
+    0.0
+   ],
+   "frontToeDeg": 52,
+   "rearToeDeg": 82,
+   "drawn": {
+    "strap_front_port": [
+     0.78,
+     0.152011,
+     0.08915
+    ],
+    "strap_front_starboard": [
+     0.78,
+     -0.152011,
+     0.08915
+    ],
+    "strap_rear": [
+     0.285,
+     0.0,
+     0.0672
+    ]
+   }
+  }
+ },
+ "bake": {
+  "hull": "hull",
+  "parts": [
+   {
+    "name": "hull",
+    "geometry": "hull",
+    "cell": 0.008,
+    "triangles": [
+     16000,
+     2600
+    ],
+    "occlusion": 0.05
+   },
+   {
+    "name": "grip_pads",
+    "cell": 0.0045,
+    "triangles": [
+     3600,
+     500
+    ],
+    "occlusion": 0.03,
+    "tolerance": 4e-05,
+    "hidden_by": {
+     "child": 0,
+     "geometry": "hull",
+     "depth": 0.0008
+    }
+   },
+   {
+    "name": "strap_front_port",
+    "cell": 0.004,
+    "triangles": [
+     900,
+     160
+    ],
+    "occlusion": 0.04
+   },
+   {
+    "name": "strap_front_starboard",
+    "cell": 0.004,
+    "triangles": [
+     900,
+     160
+    ],
+    "occlusion": 0.04
+   },
+   {
+    "name": "strap_rear",
+    "cell": 0.004,
+    "triangles": [
+     900,
+     160
+    ],
+    "occlusion": 0.04
+   }
+  ]
+ }
+}
