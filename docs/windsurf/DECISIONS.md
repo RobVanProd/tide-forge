@@ -57,3 +57,11 @@ collapses other edges. The byte test stays as strict as it was. The new files ha
 tables, volumes, masses, part volumes and dimensions, digit for digit; only the drawn triangles differ
 (board surfaces by at most 7 mm, an upper bound that includes 4 mm of sampling distance). No gate
 input changed. Limit: same bytes on x86-64 with AVX2 only. Reverse: take the older files from `c7b64cf`.
+
+**9. Review findings are fixed before the first gate run, by agents who have not seen the gates.**
+Four reviewers tried to break the finished parts and a second set tried to refute them: 23 findings,
+all confirmed. The heaviest is in the force model. The baked boards take their transom from the last
+8 mm of a rounded tail, so the RS:X has 21.6 N of drag at 2 m/s where the calibration sheet has 47 N;
+the tank test missed it because it used the analytic test hull. The refit uses calibration points
+only. No gate value was known to anyone when this was decided, so no gate is burned by it. The reflexes
+of the rider were tuned on the old hull and are checked again on the new one. Reverse: `git revert`.
