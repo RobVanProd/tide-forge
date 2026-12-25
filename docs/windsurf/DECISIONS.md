@@ -89,3 +89,16 @@ throw is chosen by eye and the board does not feel it: physics still sees the sm
 because it reads as a reef wave. The honest alternative is a steeper reef edge (1 in 20 or more would
 plunge), which changes the sea itself and would need the surf-zone checks again. Reverse: do not add
 `surf.js` to the renderer.
+
+**13. The gates run on the merged build before anything is improved further.** The agents who built straight-line
+sailing and the turns have not seen the gates, but their reports (25 December, 12:47 UTC) hold numbers close
+to what some gates measure, and I, who know the gates, have now read them:
+
+- P6: over the hump unaided needs about 9.8 to 10 m/s with 6.0 m2 and 9.3 to 9.4 with 7.0 by the forces alone; the
+  sailor manages 10.5 and 10.
+- M10: pumping makes the board slower at three of four winds tried.
+- M4, M5, M6: the carve gybe on the plane fell in every try (6 of 6) and is switched off.
+
+From here I cannot ask for a change to hull, pumping or gybe without it being informed by that. So these
+gates count as burned for every later build, whatever the first run says, and the first run is made on the
+merged build as it is. P7 and P8 use the same onset and are treated the same way. Reverse: none needed.
