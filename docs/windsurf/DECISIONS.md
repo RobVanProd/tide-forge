@@ -72,3 +72,11 @@ were fitted to these points, so this is a fit and proves nothing about other spe
 honest drag the old reflexes fail more: 35 falls instead of 8 in six runs of 40 s (freeride, 6.0 m2,
 18 kn, bay). The hull stays corrected and the reflexes have to cope; going back to too little drag
 because it sails more easily would be the wrong way round.
+
+**11. The game gets a balance help that is not physics.** Even after tuning the rider falls far too often to be
+fun: in 18 runs of one minute (three venues, 14 to 26 kn, the kit the page suggests, seeds 911 and 912)
+he fell 58 times. `aid` in `game/sim/craft.js` adds capped forces from nowhere that push board, rig and hips
+toward the rider's own plan. With it the same runs give 29 falls. It is on for players, named "Balance
+help" on the setup page, and can be switched off. It is **off** by default in the simulation, so tests and
+gates never sail with it; with `aid` 0 the runs are identical to those before it existed (position
+hashes of two runs compared). Reverse: remove `help()` and `AID`.

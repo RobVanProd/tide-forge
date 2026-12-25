@@ -29,9 +29,10 @@ export class World {
   /**
    * venue: id or venue object; `flat: true` gives still water. swell: null, or {Hs, Tp, dirTo}.
    * speed: m/s at the start; left out, a speed the wind can keep up.
+   * aid: 0 to 1, balance help for a player (AID in craft.js); it is not physics, so it is off unless asked for.
    * kit: from makeKit, or left out for the rule-of-thumb choice for this wind.
    */
-  constructor({ seed = 1, venue = 'bay', U10, windDirTo, gustiness = 1, swell, kit, twa, side, x, y, speed, skill = 1, flat = false, tables } = {}) {
+  constructor({ seed = 1, venue = 'bay', U10, windDirTo, gustiness = 1, swell, kit, twa, side, x, y, speed, skill = 1, flat = false, tables, aid = 0 } = {}) {
     const V = typeof venue === 'string' ? venues[venue] : venue, W = V.defaultWind;
     const U = U10 ?? W.U10, dirTo = windDirTo ?? W.dirTo;
     this.venue = V; this.seed = seed;
@@ -42,7 +43,7 @@ export class World {
     this.t = 0; this.steps = 0;
     this.sea.advance(0);
     this.craft = new Craft({ kit: this.kit, sea: this.sea, wind: this.wind, x: x ?? V.spawn?.x ?? 0, y: y ?? V.spawn?.y ?? 0,
-      heading: wrapPi(dirTo + Math.PI + s * a), side: s, speed: speed ?? startSpeed(this.kit, U, a) });
+      heading: wrapPi(dirTo + Math.PI + s * a), side: s, speed: speed ?? startSpeed(this.kit, U, a), aid });
     this.pilot = new Pilot({ skill });
     this.controls = makeControls();
     this.idle = makeCommand();

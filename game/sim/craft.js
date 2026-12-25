@@ -84,14 +84,19 @@ const solve = (M, b, x, L) => {
   for (let i = N - 1; i >= 0; i--) { let s = x[i]; for (let k = i + 1; k < N; k++) s -= L[N * k + i] * x[k]; x[i] = s; }
 };
 
+// Balance help for the player. NOT PHYSICS and a DESIGN CHOICE: forces from nowhere, as if a hand held board, rig and
+// hips, that push toward the rider's own plan. Stiffness, damping and the most each may give, at aid = 1.
+// With aid = 0 (tests, gates, the switch in the page) none of this runs.
+export const AID = { heel: [600, 120, 180], trim: [300, 150, 150], lean: [500, 80, 160], rake: [200, 60, 100], hips: [300, 160, 140] }; // N m/rad, N m s, N m; hips N/m, N s/m, N
+
 const STILL = { sample(x, y, t, o) { o.z = 0; o.n[0] = o.n[1] = 0; o.n[2] = 1; o.u.fill(0); return o; }, elevation: () => 0 };
 
 export class Craft {
   /**
-   * `vacuum` removes air (tests). `restart` false leaves a fallen rider in the water.
+   * `vacuum` removes air (tests). `restart` false leaves a fallen rider in the water. `aid` 0 to 1: see AID.
    */
-  constructor({ kit, sea, wind, x = 0, y = 0, heading = 0, side = 1, speed = 0, vacuum = false, restart = true, practice = true }) {
-    this.kit = kit; this.sea = sea; this.wind = wind; this.vacuum = vacuum; this.restart = restart;
+  constructor({ kit, sea, wind, x = 0, y = 0, heading = 0, side = 1, speed = 0, vacuum = false, restart = true, practice = true, aid = 0 }) {
+    this.kit = kit; this.sea = sea; this.wind = wind; this.vacuum = vacuum; this.restart = restart; this.aid = aid;
     this.hull = makeHull(kit.board); this.fin = makeFin(kit.fin); this.sail = kit.sail;
     this.hOut = hullOut(); this.fOut = finOut(); this.sOut = sailOut();
     this.t = 0;
@@ -130,7 +135,7 @@ export class Craft {
       aoa: 0, CL: 0, sheetAngle: 0, boomTension: 0, holdFraction: 0, feetLoad: 0, mastRake: 0, mastLean: 0, crash: null,
       // beyond the contract
       hooked: false, feetForce: [0, 0], strapped: 0, yawRate: 0, awBoat: 0, hullDrag: 0, hullSide: 0, drive: 0, sailSide: 0, noseClear: 0, fatigue: 0,
-      grip: 0, handForce: 0, sheetTorque: 0, wettedArea: 0, riderLean: 0, side,
+      grip: 0, handForce: 0, sheetTorque: 0, wettedArea: 0, riderLean: 0, side, aid: 0, // aid: share of the balance help in use
       forces: ['sail', 'boom', 'weight', 'hull', 'fin', 'mastFoot', 'frontFoot', 'rearFoot'].map((name) => ({ name, at: vec(), F: vec() })),
     };
     this.rider.level = this.balancePoint();
@@ -197,6 +202,20 @@ export class Craft {
     const o = cross(vec(), m, aft), cd = Math.cos(sheet), sd = -side * Math.sin(sheet), X = [0, 0, 0];
     for (let i = 0; i < 3; i++) X[i] = cd * aft[i] + sd * o[i];
     fromColumns(this.qr, X, cross(vec(), m, X), m);
+  }
+
+  /** The balance help: see AID. Damping is taken at the end of the step like the other forces. */
+  help(M, b, dt) {
+    const X = this.rider.dev, k = this.rider.k, side = this.rider.side, { cy, sy } = k, a = this.aid; let most = 0;
+    const along = [side * cy, side * sy, 0], over = [-sy, cy, 0], windward = [side * sy, -side * cy, 0];
+    // [first unknown, axis, deviation, rate, which]; the rates of the rig are those of the mast in the level frame.
+    for (const [at, e, x, r, [K, C, top]] of [[WB, along, X[2], X[6], AID.heel], [WB, over, X[1], -X[7], AID.trim], [VH, windward, X[16], X[19], AID.hips],
+      [WR, along, X[10], X[12], AID.lean], [WR, over, X[9], -X[13], AID.rake]]) {
+      const f = -a * (K * x + C * r), g = clamp(f, -a * top, a * top), s = e === over ? -1 : 1; // turning about `over` puts bow and mast down forward
+      most = Math.max(most, Math.abs(g) / top);
+      for (let i = 0; i < 2; i++) { b[at + i] += s * g * e[i]; if (g === f) for (let j = 0; j < 2; j++) M[N * (at + i) + at + j] += dt * a * C * e[i] * e[j]; }
+    }
+    this.info.aid = most;
   }
 
   /** Rotation matrices and the world offsets that hang on them. */
@@ -272,6 +291,7 @@ export class Craft {
 
     // --- forces between the bodies
     rider.control(this, controls, dt);
+    if (this.aid > 0 && this.state === 'sailing' && !rider.down) this.help(M, b, dt); else this.info.aid = 0;
     const { K, L, rhs, du, u } = this;
     for (let i = 0; i < 3; i++) { u[i] = v[i]; u[WB + i] = w[i]; u[WR + i] = wr[i]; u[VH + i] = vh[i]; }
     for (const e of elements) e.held = !e.on ? 0 : NaN;
