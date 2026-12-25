@@ -18,6 +18,10 @@ would spoil it. Reverse: ignore the option.
   and pitch with a guessed mass factor and damping. It now solves with the hull's own added mass
   and damping. The steady state it is judged on does not depend on this; whether it settles does,
   so runs that are still moving are counted and reported.
+* N1 and N2 captured nothing: WebGL 2 forbids indexed draws during transform feedback, the error was
+  not checked, and every venue came back empty. The blind run showed it as "not finite". The capture
+  now takes the grid points and rebuilds the triangles from the mesh's own index list, and stops
+  with an error when it is empty. A control (the sea 0.1 s later) shows that it can see a difference.
 * N3 reads energy from `craft.momenta()`. The definition is the one registered: kinetic plus
   potential energy of board, rig and rider. Water energy is not in it.
 * N7 measures the closed hull solid. The grip pads are drawn as open shells, which enclose no
