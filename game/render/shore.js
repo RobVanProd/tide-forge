@@ -123,7 +123,7 @@ void main() {
   float nl = max(dot(n, uSunDir), 0.0), sh = dist < 60.0 ? shadowAt(vRel, n) : 1.0;
   vec3 col = alb * (uSunColor * nl * sh + mix(ambientRadiance(n), uSkyColor, 0.5) + 0.08 * uSunColor * uSunDir.z);
   // Water left on the sand mirrors the sky; drained sand only a little.
-  vec3 nw = normalize(mix(n, vec3(0.0, 0.0, 1.0), 0.7)); float f = 0.02 + 0.98 * pow(1.0 - max(dot(nw, V), 0.0), 5.0);
+  vec3 nw = normalize(mix(n, vec3(0.0, 0.0, 1.0), 0.7)); float f = 0.02 + 0.98 * pow(clamp(1.0 - dot(nw, V), 0.0, 1.0), 5.0);
   float shine = max(film, wet * 0.35 * smoothstep(1.0, 0.2, p));
   vec3 R = reflect(-V, nw); R.z = abs(R.z);
   col = mix(col, envRadiance(R, 0.12), f * shine);
@@ -242,7 +242,7 @@ in vec3 vRel, vNor; in float vAo; flat in int vMat; out vec4 o; uniform vec4 uMa
 void main() {
   vec3 n = normalize(vNor), V = normalize(-vRel); vec4 m = uMat[vMat]; if (dot(n, V) < 0.0) n = -n;
   if (vMat == uLeaf) m.rgb *= vec3(0.75, 0.42, 0.8); // older leaves than the asset's, to sit with the rest of the grove
-  vec3 col = shadeSurface(m.rgb * mix(0.45, 1.0, vAo), m.a, 0.0, n, V, vRel);
+  vec3 col = shadeSurface(m.rgb * mix(0.45, 1.0, clamp(vAo, 0.0, 1.0)), m.a, 0.0, n, V, vRel); // at an edge vAo is read outside its triangle
   if (vMat == uLeaf) col += 0.35 * m.rgb * uSunColor * max(-dot(n, uSunDir), 0.0); // light through the frond
   o = vec4(aerial(col, vRel), 1.0);
 }`;

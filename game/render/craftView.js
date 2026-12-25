@@ -47,7 +47,7 @@ float noise(vec3 x) {
 void main() {
   vec3 v = normalize(-vRel), n = normalize(vNor);
   if (dot(n, v) < 0.0) n = normalize(n - 1.02 * dot(n, v) * v); // interpolated past the silhouette
-  vec4 m = uMat[vMat]; vec3 c = m.rgb; float r = m.a, metal = uMetal[vMat], ao = vAo;
+  vec4 m = uMat[vMat]; vec3 c = m.rgb; float r = m.a, metal = uMetal[vMat], ao = clamp(vAo, 0.0, 1.0); // at an edge vAo is read outside its triangle
   if (uClass == 1) {
     // Wet gelcoat: a broken film of water over it, duller where it has run off.
     float film = smoothstep(0.35, 0.7, noise(vLocal * vec3(3.0, 9.0, 9.0)) * 0.6 + noise(vLocal * vec3(14.0, 34.0, 34.0)) * 0.4);
@@ -57,7 +57,7 @@ void main() {
   } else if (uClass == 2) { r = mix(r, r * 0.6, uWet); c *= 1.0 - 0.15 * uWet; }
   float nv = clamp(dot(n, v), 0.02, 1.0), nl = dot(n, uSunDir), pl = max(nl, 0.0);
   float sh = nl > -0.25 ? shadowAt(vRel, n) : 0.0;
-  vec3 h = normalize(v + uSunDir); float nh = max(dot(n, h), 0.0), vh = max(dot(v, h), 0.0), a = max(r * r, 0.004), a2 = a * a;
+  vec3 h = normalize(v + uSunDir); float nh = max(dot(n, h), 0.0), vh = clamp(dot(v, h), 0.0, 1.0), a = max(r * r, 0.004), a2 = a * a;
   float d = a2 / (3.14159265 * pow(nh * nh * (a2 - 1.0) + 1.0, 2.0)), k = a * 0.5, g = 1.0 / ((nv * (1.0 - k) + k) * (pl * (1.0 - k) + k));
   vec3 f0 = mix(vec3(0.04), c, metal), f = f0 + (1.0 - f0) * pow(1.0 - vh, 5.0), kd = c * (1.0 - metal);
   vec3 dif = vec3(pl);
@@ -163,7 +163,7 @@ export async function createCraftView(gl, base = './') {
       sail.mastAt(sail.sail.boomHeight, D.boom);
       const water = world.sea?.elevation ? world.sea.elevation(pose.rider.hip[0], pose.rider.hip[1], craft.t ?? info.t) - D.p[2] : null;
       if (state.fresh) { state.motion.reset(); state.fresh = false; }
-      const body = state.body = state.motion.update(craft, { foot: D.joint, q: D.rigQ, boom: D.boom, loop: state.loop }, dt, water);
+      const body = state.body = state.motion.update(craft, { foot: D.joint, q: D.rigQ, boom: D.boom, loop: state.loop, sail }, dt, water);
       twist.set(body.twist);
       const want = state.motion.swim > 0.3 || info.airborne ? 1 : 0.35 + 0.05 * Math.min(info.speed ?? 0, 9);
       state.wet += (want - state.wet) * (1 - Math.exp(-dt / (want > state.wet ? 0.4 : 12)));

@@ -26,6 +26,7 @@ import { SEA_GLSL, WIND_GLSL, uploadSea, uploadWind } from './seaGlsl.js';
 import { LIGHTING_GLSL, uploadLighting } from './lighting.js';
 import { SKY_GLSL } from './sky.js';
 import { FOAM_GLSL, WAVES_GLSL } from './foam.js';
+import { LIP_GLSL } from './breakers.js';
 import { BOTTOM_GLSL } from './shore.js';
 
 // ---- wave maps -------------------------------------------------------------------------------
@@ -236,15 +237,14 @@ const WATER = {
   reef: { add: [0.003, 0.008, 0.022], bb: [0.0032, 0.0038, 0.0048] },
 };
 
-const VS = SEA_GLSL + GUST_GLSL + WAVES_GLSL + /* glsl */`
+const VS = SEA_GLSL + GUST_GLSL + WAVES_GLSL + LIP_GLSL + /* glsl */`
 layout(location=0) in vec2 aGrid; layout(location=1) in vec3 aPatch; // cell 0..16; lattice offset of the patch, level
 uniform mat4 uViewProj;
 uniform vec4 uLattice;  // finest cell, fraction of the camera on the lattice, camera height
-uniform sampler2D uFoamPattern; uniform vec4 uFoamFar, uFoamRoll;
 uniform float uMorph;   // where a level starts to morph, share of its range
 uniform vec4 uReach;    // range of level 0; fade distances of the short tile (y, z) and the long one (z, w)
 out vec2 vQ; out vec3 vRel; out vec4 vSlope;   // slope that is not in the maps, attenuation, gust
-out vec4 vSurf; out vec4 vDepth;               // breaking, intensity, front, swell height; depth, height, wave direction
+out vec4 vSurf; out vec4 vDepth;               // white water of the breaker, intensity, front, swell height; depth, height, wave direction
 void main() {
   float cell = exp2(aPatch.z);
   vec2 g = aPatch.xy + aGrid * cell, q = g * uLattice.x - uLattice.yz;
@@ -258,7 +258,7 @@ void main() {
   if (r > uReach.w) { // no wind sea left in the mesh: only the swell, at a third of the cost
     vec3 c = seaCell(dot(q, uSeaShore.xy)), s = vec3(0.0); int j = int(c.x);
     vec2 row = mix(texelFetch(uSeaTable, ivec2(j, 0), 0).xy, texelFetch(uSeaTable, ivec2(j + 1, 0), 0).xy, c.y);
-    i.depth = row.x; i.att = row.y; i.velocity = vec3(0.0); i.breaking = i.intensity = i.front = i.swellHeight = 0.0; i.waveDir = vec2(0.0);
+    i.depth = row.x; i.att = row.y; i.velocity = vec3(0.0); i.breaking = i.intensity = i.front = i.swellHeight = 0.0; i.waveDir = vec2(0.0); i.run = -1e4; i.speed = 1.0;
     p = vec3(q, row.y * row.y * uSeaChop.x);
     if (uSeaSurf.x > 0.5 && row.x > 0.0) { p.z += seaSwell(q, s, i); extra = s.xy; }
   } else p = seaPositionLod(q, w, i);
@@ -269,14 +269,7 @@ void main() {
     extra = -i.normal.xy / i.normal.z - waveSlope(A, Dxy, i.att).xy;
   }
   vQ = q; vSlope = vec4(extra, i.att, gustAt(q));
-  vSurf = vec4(i.breaking, i.intensity, i.front, i.swellHeight); vDepth = vec4(i.depth, p.z, i.waveDir);
-  if (i.breaking > 0.0) {
-    // White water stands above the wave it rides on, with a steep toe and lumps that move with it.
-    // DESIGN CHOICE: up to about a quarter of the wave height.
-    vec2 l = vec2(dot(q, uFoamFar.yz), dot(q, vec2(-uFoamFar.z, uFoamFar.y))) * uFoamFar.w;
-    float big = textureLod(uFoamPattern, l * vec2(0.5, 0.21) + uFoamRoll.zw, 4.0).g, small = textureLod(uFoamPattern, l * vec2(1.7, 0.8) + uFoamRoll.xy, 3.5).g;
-    p.z += smoothstep(0.03, 0.4, i.breaking) * i.swellHeight * (0.03 + 0.36 * max(big - 0.25, 0.0) + 0.16 * max(small - 0.3, 0.0));
-  }
+  vSurf = vec4(whiteWater(i), i.intensity, i.front, i.swellHeight); vDepth = vec4(i.depth, p.z, i.waveDir);
   // Curvature of the earth with mean refraction: the horizon is where it should be.
   p.z -= dot(p.xy, p.xy) / 14.8e6;
   vRel = vec3(p.xy, p.z - uLattice.w);
@@ -429,7 +422,7 @@ void main() {
   vec3 H = normalize(V + uSunDir); vec2 z = -H.xy / H.z - g;
   vec3 Q = S + vec3(1.2e-5, 1.2e-5, 0.0); float det = Q.x * Q.y - Q.z * Q.z;           // the disc is 0.27 degrees in radius
   float pdf = exp(-0.5 * (z.x * z.x * Q.y + z.y * z.y * Q.x - 2.0 * z.x * z.y * Q.z) / det) / (6.2831853 * sqrt(det));
-  float fs = 0.02 + 0.98 * pow(1.0 - max(dot(V, H), 0.0), 5.0), h2 = H.z * H.z;
+  float fs = 0.02 + 0.98 * pow(clamp(1.0 - dot(V, H), 0.0, 1.0), 5.0), h2 = H.z * H.z; // opposite the sun the product rounds past 1
   vec3 glitter = uSunColor * 3.14159265 * shade * min(fs * pdf / (4.0 * h2 * h2 * flat2 * seen), 60.0);
 
   // --- light from below
@@ -597,9 +590,10 @@ export class Ocean {
     gl.uniform4f(u.uReach, tier.reach * c, d1, d2, d3);
     gl.uniform1f(u.uMorph, (tier.reach + 48) / (2 * tier.reach)); // a finer level overhangs its range by one node: 45 cells
     const cx = Math.cos(wind.dirTo), sx = Math.sin(wind.dirTo), [A, B] = maps.sets, f = (v) => v - Math.floor(v), al = cam[0] * cx + cam[1] * sx, ac = cam[1] * cx - cam[0] * sx;
+    const f4 = (v) => v - 4 * Math.floor(v / 4); // the second layer of caustic() repeats only after four of these tiles
     gl.uniform2f(u.uWind, cx, sx);
     gl.uniform4f(u.uRippleAxes, A.cx, A.cy, B.cx, B.cy);
-    gl.uniform4f(u.uRippleOrigin, f(al * A.cx + ac * A.cy), f(ac * A.cx - al * A.cy), f(al * B.cx + ac * B.cy), f(ac * B.cx - al * B.cy));
+    gl.uniform4f(u.uRippleOrigin, f4(al * A.cx + ac * A.cy), f4(ac * A.cx - al * A.cy), f(al * B.cx + ac * B.cy), f(ac * B.cx - al * B.cy));
     const v = sea.unresolvedSlopeVar, cm = coxMunk(sea.wind.U10), mi = maps.micro;
     gl.uniform4f(u.uMicro, Math.max(mi[0], 2e-5), Math.max(mi[1], 2e-5), v.along - mi[0], v.cross - mi[1]);
     gl.uniform2f(u.uCoxMunk, cm.along, cm.cross);

@@ -8,14 +8,17 @@
 //
 // Channels: R whitecaps, G surf, B wake, A bubbles under the surface.
 //
-// What is drawn: a tiling pattern with a flat histogram is cut at the local amount, so
-// the drawn area fraction equals the amount, whatever the pattern looks like.
+// What is drawn: a tiling pattern with a flat histogram is cut at the local amount, so the drawn
+// area fraction equals the amount, whatever the pattern looks like; for the wake it is 0.85 of the
+// amount. Where the pattern gets smaller than a few pixels its histogram is no longer flat and thin
+// foam is drawn too small: the wake makes up for that, thin whitecaps far away do not.
 //
 // DESIGN CHOICE: patterns, their scales, softness, albedos (0.5-0.9) and bumps, chosen by eye.
-import { clamp } from '../sim/math.js';
+import { clamp, smoothstep } from '../sim/math.js';
 import { G } from '../sim/spectrum.js';
 import { program, texture, textureArray, bindTexture, framebuffer, layerFramebuffer, anisotropy, drawFullscreen, FULLSCREEN_VS } from './gl.js';
 import { SEA_GLSL, uploadSea } from './seaGlsl.js';
+import { LIP_GLSL } from './breakers.js';
 
 /** Reads the slope maps that ocean.js draws (WaveMaps). */
 export const WAVES_GLSL = /* glsl */`
@@ -31,7 +34,7 @@ vec3 waveSlope(vec4 A, float Dxy, float a) {
 
 // CALIBRATION.md: whitecap foam decays in 1.4-4.8 s; the threshold in sea.js is made for 3 s. DESIGN CHOICES:
 // surf and wake times, drift of 2% of the wind.
-const DECAY = { cap: 3, surf: 9, wake: 1.7, air: 6 }, DRIFT = 0.02;
+const DECAY = { cap: 3, surf: 9, wake: 3.5, air: 6 }, DRIFT = 0.02;
 const GRID = { low: [256, [0.25, 1.5, 8]], medium: [512, [0.125, 0.75, 4]], high: [512, [0.125, 0.75, 4]] };
 const PERIOD = 4.4; // m, one repeat of the pattern
 export const LEVELS = 3;
@@ -107,6 +110,7 @@ uniform vec4 uFoamWide;    // the same for the streaks and for foam seen from fa
 uniform float uFoamStreak; // how strongly foam gathers in lines down the wind
 uniform vec4 uFoamFar;     // mean cover beyond the field, travel direction of the roller, its 1 / period
 uniform vec4 uFoamRoll;    // the same pattern carried by the roller, two scales
+uniform vec4 uFoamLace;    // pattern of the foam a breaker leaves, drawn out along its way: 1 / period along and across, origin
 struct FoamSurface { float cover; vec3 albedo; float pattern; vec2 bump; float open; float blur; vec2 churn; };
 vec4 foamField(vec2 q, float dist) {
   float m = max(abs(q.x), abs(q.y)); vec2 dx = dFdx(q), dy = dFdy(q);
@@ -124,6 +128,11 @@ vec4 foamField(vec2 q, float dist) {
 /** Share of a flat-histogram pattern v covered at amount a: its mean over v is a. Bytes stand for the middle
  *  of their 1/256, or the top one would show without any foam. */
 float foamCut(float a, float v, float soft) { v = v * 0.99609375 + 0.001953; float w = min(soft, min(a, 1.0 - a)) + 1e-4; return smoothstep(1.0 - a - w, 1.0 - a + w, v); }
+/** A mixture of two independent flat patterns, made flat again: its distribution function. t = share of the second. */
+float foamMix(float u, float v, float t) {
+  float x = mix(u, v, t), a = min(t, 1.0 - t) + 1e-3, b = 1.0 - a, y = 1.0 - x;
+  return x < a ? x * x / (2.0 * a * b) : x > b ? 1.0 - y * y / (2.0 * a * b) : (2.0 * x - a) / (2.0 * b);
+}
 /** Foam gathers in lines a metre wide and tens of metres long where the wind blows hard. Mean 1. */
 float foamLines(float s) { return 1.0 + uFoamStreak * (2.0 * s - 1.0); }
 FoamSurface foamSurface(vec2 q, vec4 f, float roller, float dist, vec2 dir) {
@@ -134,17 +143,24 @@ FoamSurface foamSurface(vec2 q, vec4 f, float roller, float dist, vec2 dir) {
   vec2 foot = max(abs(dFdx(w)), abs(dFdy(w))); float blur = smoothstep(0.07, 0.3, max(foot.x, foot.y));
   float lines = foamLines(texture(uFoamPattern, w * vec2(0.0625, 0.5) + uFoamWide.xy).r), vary = mix(lines, 1.0, smoothstep(0.3, 1.0, max(foot.x * 0.12, foot.y)));
   float caps = clamp(f.r * vary, 0.0, 1.0), wake = clamp(f.b * mix(vary, 1.0, 0.85), 0.0, 1.0), surf = clamp(f.g, 0.0, 1.0);
-  float cr = foamCut(caps, p.r, 0.10), cb = 0.0;
+  // Near by one sees that the edges are ragged and the patches full of holes. Mixing a finer copy in keeps the area.
+  vec4 k = vec4(0.5); float near = smoothstep(30.0, 6.0, dist);
+  if (wake > 0.004 || (near > 0.0 && caps + surf > 0.004)) k = textureGrad(uFoamPattern, (w + uFoamShift.xy) * 5.0, 5.0 * dFdx(w), 5.0 * dFdy(w));
+  float cr = foamCut(caps, foamMix(p.r, k.r, 0.30 * near), 0.10), cb = 0.0;
   if (blur > 0.0) { // eight times larger patches while those still fill a pixel
     float far = smoothstep(0.5, 2.0, max(foot.x, foot.y));
     cr = mix(cr, mix(foamCut(caps, texture(uFoamPattern, 0.25 * w + uFoamWide.zw).r, 0.2), caps, far), blur);
   }
   o.churn = (p.ba - 0.5) * 0.5 * (0.8 * min(f.b * 2.0, 1.0) + 0.5 * f.a) * (1.0 - blur);
   if (wake > 0.004) { // finer than a breaking wave: the eddies are as small as the board
-    vec4 k = textureGrad(uFoamPattern, (w + uFoamShift.xy) * 5.0, 5.0 * dFdx(w), 5.0 * dFdy(w));
-    cb = mix(0.85 * foamCut(wake, mix(k.r, k.g, 0.4), 0.42), 0.85 * wake, smoothstep(0.024, 0.1, max(foot.x, foot.y)));
+    // A pattern smaller than a few pixels is no longer flat and small amounts would vanish: larger patches take
+    // over, then the bare amount. The footprint counts as the anisotropic filter sees it.
+    float lx = length(dFdx(w)), ly = length(dFdy(w)), px = max(min(lx, ly), 0.125 * max(lx, ly));
+    cb = 0.85 * mix(mix(foamCut(wake, k.r, 0.42), foamCut(wake, p.r, 0.42), smoothstep(0.001, 0.0025, px)), wake, smoothstep(0.0018, 0.008, px));
   }
-  float cg = mix(foamCut(surf, mix(b.r, p.r, 0.35 + 0.3 * surf), 0.14), surf, blur);
+  float lace = b.r;
+  if (surf > 0.004) lace = texture(uFoamPattern, vec2(dot(q, uFoamFar.yz), dot(q, vec2(-uFoamFar.z, uFoamFar.y))) * uFoamLace.xy + uFoamLace.zw + 0.3 * (b.ba - 0.5)).r; // bent by the large pattern, or the streaks would stand in rows
+  float cg = mix(foamCut(surf, foamMix(foamMix(lace, p.r, 0.35 + 0.15 * surf), k.r, 0.22 * near), 0.14), surf, blur);
   o.cover = 1.0 - (1.0 - cr) * (1.0 - cb) * (1.0 - cg);
   o.blur = blur; o.pattern = p.r; o.open = p.g; o.bump = (p.ba - 0.5) * 1.6 * (1.0 - blur);
   o.albedo = vec3(0.70, 0.71, 0.72) * (0.70 + 0.45 * p.g);
@@ -164,7 +180,7 @@ FoamSurface foamSurface(vec2 q, vec4 f, float roller, float dist, vec2 dir) {
 }
 `;
 
-const UPDATE_FS = SEA_GLSL + WAVES_GLSL + /* glsl */`
+const UPDATE_FS = SEA_GLSL + WAVES_GLSL + LIP_GLSL + /* glsl */`
 in vec2 vUv; out vec4 o;
 uniform highp sampler2DArray uPrev; uniform int uLevel;
 uniform vec4 uWindow;     // window centre in texture coordinates, width, 0
@@ -179,7 +195,7 @@ void main() {
   vec2 q = off + uCentre.xy, old = abs(off - uCentre.zw);
   ivec2 c = ivec2(gl_FragCoord.xy); int M = textureSize(uPrev, 0).x - 1;
   vec4 f = texelFetch(uPrev, ivec3(c, uLevel), 0);
-  if (uSeed.y > 0.0) f += uSeed.y * (texelFetch(uPrev, ivec3((c.x + 1) & M, c.y, uLevel), 0) + texelFetch(uPrev, ivec3((c.x - 1) & M, c.y, uLevel), 0)
+  if (uSeed.y > 0.0) f += uSeed.y * vec4(1.0, 1.0, 2.0, 1.0) * (texelFetch(uPrev, ivec3((c.x + 1) & M, c.y, uLevel), 0) + texelFetch(uPrev, ivec3((c.x - 1) & M, c.y, uLevel), 0)
     + texelFetch(uPrev, ivec3(c.x, (c.y + 1) & M, uLevel), 0) + texelFetch(uPrev, ivec3(c.x, (c.y - 1) & M, uLevel), 0) - 4.0 * f);
   f *= uKeep;
   if (max(old.x, old.y) >= 0.5 * uWindow.z) f = vec4(0.0);                 // new to the window
@@ -196,14 +212,14 @@ void main() {
     float Dxy = textureLod(uWaves, vec3(uv.xy, 1.0), 0.0).x + textureLod(uWaves, vec3(uv.zw, 3.0), 0.0).x;
     cap = max(cap, 1.0 - seaStep(uSeaChop.z - uSeaChop.w, uSeaChop.z + uSeaChop.w, waveSlope(A, Dxy, att).z));
   }
-  if (uSeaSurf.x > 0.5 && depth < uSeed.x) { SeaInfo i; i.velocity = vec3(0.0); vec3 s; seaSwell(q, s, i); roll = i.breaking; }
+  if (uSeaSurf.x > 0.5 && depth < uSeed.x) { SeaInfo i; i.velocity = vec3(0.0); vec3 s; seaSwell(q, s, i); roll = whiteWater(i); }
   float wake = 0.0, torn = 0.0;
   if (uTrack[1].y > 0.0) {
     vec2 a = uTrack[0].xy, ab = uTrack[0].zw - a; float l2 = max(dot(ab, ab), 1e-6), h = clamp(dot(q - a, ab) / l2, 0.0, 1.0);
     vec2 r = q - a - ab * h; float d = length(r), px = uWindow.z / float(textureSize(uPrev, 0).x);
     float n = hash(gl_FragCoord.xy + float(uLevel) * 71.0), soft = max(0.08, px * 0.6), w = uTrack[1].x + 0.05 * (n - 0.5);
     float share = min(1.0, 2.0 * uTrack[1].x / px);                          // coarse levels see a thinner share of the texel
-    float rail = exp(-pow((d - w) / soft, 2.0)), mid = smoothstep(w + soft, 0.0, d);
+    float e = (d - w) / soft, rail = exp(-e * e), mid = smoothstep(w + soft, 0.0, d);
     wake = share * uTrack[1].y * max(rail * (0.55 + 0.45 * n), mid * uTrack[1].z * (0.45 + 0.7 * n));
     torn = share * uTrack[1].y * smoothstep(w + 0.2, w - 0.1, d);
   }
@@ -296,7 +312,7 @@ export class Foam {
     this.stretch = 1 + 1.2 * clamp((wind.U10 - 6) / 10, 0, 1);
     this.reset();
   }
-  reset() { for (const l of this.level) l.c = null; this.wake = null; this.primed = false; this.waves.reset(); }
+  reset() { for (const l of this.level) l.c = null; this.wake = null; this.track = []; this.primed = false; this.waves.reset(); }
 
   /** Advance the field to time t. The first call after a reset runs the sea backwards in time for
    *  a few seconds of history, so a new world does not start without whitecaps. */
@@ -308,8 +324,10 @@ export class Foam {
       this.prime?.(t);
     }
     this._wake(frame, t);
-    // One window per frame: the near one every other frame, the wide ones every fourth.
-    const n = this.turn++ & 3; this._step(frame, n & 1 ? 0 : n >> 1 ? 2 : 1, t, this.track);
+    // One window per frame: the near one every other frame, the wide ones every fourth. After a gap in the drawing
+    // all of them at once, or each would catch up in a frame of its own and be seen to jump.
+    const n = this.turn++ & 3, due = n & 1 ? 0 : n >> 1 ? 2 : 1;
+    for (let l = 0; l < LEVELS; l++) if (l === due || t - this.level[l].t > 0.5) this._step(frame, l, t, this.track);
     const gl = this.gl;
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.array); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); gl.bindTexture(gl.TEXTURE_2D_ARRAY, null);
     if (this.track.length > 6) this.track.splice(0, this.track.length - 6);
@@ -322,8 +340,8 @@ export class Foam {
     this.sea.elevation(b.p[0], b.p[1], t);
     const p = [this.sea.p0x ?? b.p[0], this.sea.p0y ?? b.p[1]], v = info.speed ?? 0, on = !info.airborne && wet > 0.03 && up > 0.3;
     const last = this.wake, jump = last && Math.hypot(p[0] - last.p[0], p[1] - last.p[1]) > 8;
-    // DESIGN CHOICE: strength grows with the power lost to the water, taken as speed squared, and saturates at 9 m/s.
-    if (last && !jump && on && last.on && t > last.t) this.track.push({ a: last.p, b: p, t0: last.t, t1: t, w: 0.4 * (frame.table?.tail ?? 0.42), s: clamp((v / 9) ** 2 * 0.95, 0, 0.85), mid: 0.7 });
+    // DESIGN CHOICE: next to nothing at walking pace, a white trail from planing speed on, full at 7 m/s.
+    if (last && !jump && on && last.on && t > last.t) this.track.push({ a: last.p, b: p, t0: last.t, t1: t, w: 0.4 * (frame.table?.tail ?? 0.42), s: 0.95 * smoothstep(1.5, 7, v), mid: 0.9 });
     // The hull presses the water down along its wetted length; the centre of that is ahead of the tail.
     const moved = last && !jump && t > last.t, l = 0.5 * wet, hx = 1 - 2 * (y * y + z * z), hy = 2 * (x * y + w * z), push = on ? -0.015 - 0.015 * clamp(v / 8, 0, 1) : 0;
     this.waves.update(frame.camPos, t, moved && on && last.on ? { a: [last.p[0] + hx * l, last.p[1] + hy * l], b: [p[0] + hx * l, p[1] + hy * l], w: 0.24, push } : null);
@@ -344,8 +362,8 @@ export class Foam {
     gl.uniform4f(u.uWindow, wrap(c[0] / N), wrap(c[1] / N), W, 0);
     const o = fresh ? [1e7, 0] : [(L.c[0] - c[0]) * cell, (L.c[1] - c[1]) * cell];
     gl.uniform4f(u.uCentre, c[0] * cell - fx, c[1] * cell - fy, o[0], o[1]);
-    // Foam spreads by turbulence, 0.03 m2/s; breaking needs a depth below about twice the largest wave. DESIGN CHOICES.
-    gl.uniform4f(u.uSeed, 2.6 * (this.sea.Hs.swell || 0) + 1, n === 0 ? Math.min(0.2, 0.03 * dt / (cell * cell)) : 0, 0, 0);
+    // Foam spreads by turbulence, 0.03 m2/s, the trail of the board twice as fast; breaking needs a depth below about twice the largest wave. DESIGN CHOICES.
+    gl.uniform4f(u.uSeed, 2.6 * (this.sea.Hs.swell || 0) + 1, n === 0 ? Math.min(0.12, 0.03 * dt / (cell * cell)) : 0, 0, 0);
     // DESIGN CHOICE: breaking crests run at 0.7 of the speed of the spectral peak, sampled every 0.4 m.
     const run = (0.7 * G / this.sea.windSea.wp) * dt, many = clamp(Math.ceil(run / 0.4), 1, 6), w = this.wind.dirTo;
     gl.uniform3f(u.uRun, (run / many) * Math.cos(w), (run / many) * Math.sin(w), many);
@@ -380,6 +398,9 @@ export class Foam {
     // Rollers travel near sqrt(g d) with d about 2.5 m; one speed for all of them, DESIGN CHOICE.
     gl.uniform4f(u.uFoamFar, this.sea.whitecap?.cover ?? 0, dx, dy, k);
     const l = (cam[0] * dx + cam[1] * dy - 5 * t) * k, m = (cam[1] * dx - cam[0] * dy) * k;
+    // DESIGN CHOICE: the foam a breaker leaves lies in streaks 1.8 times as long as they are wide, along its way.
+    const along = x * dx + y * dy, across = y * dx - x * dy;
+    gl.uniform4f(u.uFoamLace ?? null, 1 / 11.5, 1 / 6.4, f(along / 11.5), f(across / 6.4));
     gl.uniform4f(u.uFoamRoll ?? null, f(l * 1.7), f(m * 0.8), f(l * 0.5), f(m * 0.21));
   }
 

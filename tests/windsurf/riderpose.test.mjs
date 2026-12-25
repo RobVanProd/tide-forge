@@ -52,10 +52,10 @@ class Mock {
     Object.assign(info, { state: a.state ?? 'sailing', speed: a.speed ?? 9, heading: yaw, course: yaw, boomTension: a.tension ?? 350, hooked: a.hooked ?? true, strapped: st > 0.98 ? 1 : 0, airborne: false, aws: 11, yawRate: 0 });
     return this;
   }
-  draw(dt = 1 / 60) {
+  draw(dt = 1 / 60, water = 0) {
     const { pose, info } = this; this.mesh.update({ ...pose.sail, aws: info.aws, dt });
     this.foot = qrot([0, 0, 0], pose.board.q, [this.kit.mast.x, 0, this.deck.z + 0.06]); this.boom = this.mesh.mastAt(this.kit.sail.boomHeight, [0, 0, 0]);
-    return this.motion.update(this, { foot: this.foot, q: pose.rig.q, boom: this.boom, loop: this.loop }, dt, 0);
+    return this.motion.update(this, { foot: this.foot, q: pose.rig.q, boom: this.boom, loop: this.loop, sail: this.mesh }, dt, water);
   }
   settle(a, n = 90) { this.set(a); for (let i = 0; i < n; i++) this.draw(); return this.motion.body; }
 }
@@ -290,4 +290,27 @@ test('drawing a real craft leaves the simulation bit for bit unchanged', async (
   assert.deepEqual(a.craft.pose, b.craft.pose); assert.deepEqual(a.craft.info, b.craft.info);
   assert.ok(miss < 0.06, `a foot ${miss} m off the board`); assert.ok(v < 30, `a joint moved at ${v.toFixed(1)} m/s against the hips`);
   t.diagnostic(`rider, sail pose and spray: ${(ms / n).toFixed(3)} ms a frame; fastest joint ${v.toFixed(1)} m/s; largest miss of a foot while sailing ${miss.toFixed(3)} m`);
+});
+
+test('a fallen rider swims beside his sail with his head out of the water, and never holds still', async (t) => {
+  let W; try { W = await import('../../game/sim/world.js'); } catch (e) { return t.skip(`no world: ${e.message}`); }
+  const { makeCommand } = await import('../../game/sim/pilot.js');
+  // Four provoked falls. Counted from 0.75 s after the fall, when the splash is over, until he takes the rig to start.
+  const FALLS = [['bay', 24, 'freeride115', 6, 1, 12, { sheet: 0, rake: 1, edge: 1, weight: -1 }], ['bay', 24, 'slalom125', 7, -1, 13, { sheet: 1, rake: -1, edge: -1, weight: 1 }], ['reef', 26, 'wave85', 4.7, -1, 19, { sheet: 1, rake: -1, edge: 0, weight: 1 }], ['bay', 14, 'rsx', 8.5, 1, 26, { sheet: 0, rake: 0, edge: 1, weight: 0 }]];
+  let n = 0, under = 0, inSail = 0; const P = [0, 0, 0], Q = [0, 0, 0];
+  for (const [venue, kn, board, sail, side, seed, override] of FALLS) {
+    const w = new W.World({ venue, U10: kn * 0.5144, seed, side, twa: 1.75, kit: W.kitFor({ board, sail, rider: 80 }, TABLES) }), c = makeCommand(), k = new Mock(board, sail); c.twa = 1.75; c.side = side;
+    k.kit = w.craft.kit; k.motion = new RiderMotion(RIDER.skeleton, k.kit); k.info = w.craft.info; let since = 0; const lean = [];
+    for (let i = 0; i < 60 * 20 && !(since > 0 && w.craft.info.state !== 'fallen'); i++) {
+      c.override = i > 180 && !since ? override : null; w.step(c); k.pose = w.craft.pose; const o = w.craft.pose.board.p, h = w.craft.pose.rider.hip;
+      const body = k.draw(1 / 60, w.sea.elevation(h[0], h[1], w.craft.t) - o[2]); if (w.craft.info.state !== 'fallen') continue;
+      sound(body, `${board} fallen`, k.motion.sk); if (++since < 45) continue;
+      n++; lean.push(Math.acos(clamp(body.trunk[2], -1, 1)) / DEG); if (body.eye[2] + o[2] < w.sea.elevation(body.eye[0] + o[0], body.eye[1] + o[1], w.craft.t)) under++;
+      let near = 9; for (let v = 0; v <= 24; v++) for (let u = 0; u <= 12; u++) { k.mesh.point(u / 12, v / 24, P); qrot(Q, k.pose.rig.q, P); for (let j = 0; j < 3; j++) Q[j] += k.foot[j]; for (const b of ['pelvis', 'chest', 'head']) near = Math.min(near, dist(Q, body.p[I[b]])); }
+      if (near < 0.12) inSail++;
+    }
+    assert.ok(lean.length > 30, `${board}: no fall to look at`); const m = lean.reduce((a, b) => a + b) / lean.length; assert.ok(m < 35, `${board}: leans ${m.toFixed(0)} degrees`); assert.ok(Math.max(...lean) - Math.min(...lean) > 4, `${board}: holds still`);
+  }
+  t.diagnostic(`${n} frames of four falls: eyes under water in ${under}, trunk or head within 0.12 m of the cloth in ${inSail}`);
+  assert.ok(under < 0.1 * n, `eyes under water in ${under} of ${n} frames`); assert.ok(inSail < 0.1 * n, `in the sail in ${inSail} of ${n} frames`);
 });

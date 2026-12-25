@@ -13,6 +13,9 @@
 // Cost per call: 36 texel fetches for the wind sea, 4 for the profile, 38 for a swell. For far
 // water pass weights below 1 to seaPositionLod to fade a tile whose waves are
 // smaller than the mesh or the pixel, and add seaTileSlopeVar to the roughness.
+//
+// The table texture is the table of sea.js plus a few rows made from it here: where a wave of each
+// height begins to break (surfOnsets). They only serve the picture; `run` and `speed` in SeaInfo come from them.
 import { MAX_SWELL } from '../sim/sea.js';
 
 export const SEA_GLSL = /* glsl */`
@@ -28,6 +31,8 @@ struct SeaInfo {
   float swellHeight;// local crest-to-trough height of the swell, m
   vec2 waveDir;     // travel direction of the swell
   float att;        // wind-sea attenuation by depth and fetch
+  float run;        // way the crest this point belongs to has gone since it began to break, m; negative = still to go, below -1000 never
+  float speed;      // speed of the crest, m/s
 };
 uniform highp sampler2D uSeaA;      // tiles stacked in y, frames n and n+1: h, Dx, Dy
 uniform highp sampler2D uSeaB;
@@ -90,6 +95,14 @@ float seaDepth(vec2 q) {
   return mix(texelFetch(uSeaTable, ivec2(j, 0), 0).x, texelFetch(uSeaTable, ivec2(j + 1, 0), 0).x, c.y);
 }
 
+// Angle of a vector to 0.0003, the same with every driver.
+float seaAngle(vec2 v) {
+  vec2 a = abs(v); float q = min(a.x, a.y) / max(max(a.x, a.y), 1e-12), z = q * q, r = ((-0.0464964749 * z + 0.15931422) * z - 0.327622764) * z * q + q;
+  if (a.y > a.x) r = 1.57079637 - r;
+  if (v.x < 0.0) r = 3.14159274 - r;
+  return v.y < 0.0 ? -r : r;
+}
+
 // Swell height and gradient (x, y, t) at a displaced offset p.
 float seaSwell(vec2 p, out vec3 grad, inout SeaInfo info) {
   float r = p.y * uSeaShore.x - p.x * uSeaShore.y;
@@ -128,9 +141,18 @@ float seaSwell(vec2 p, out vec3 grad, inout SeaInfo info) {
   info.intensity = P.y; info.swellHeight = 2.0 * R * A;
   float toe = 0.6 - 1.4 * sqrt(P.y);
   info.breaking = P.y * seaStep(-0.35, 0.05, info.front) * seaStep(toe - 0.25, toe + 0.25, w);
-  float kr = mix(r0.w, r1.w, u), sr = clamp(uSeaTime.w / kr, -1.0, 1.0), cr = sqrt(1.0 - sr * sr);
+  // Neighbouring heights break a few metres apart: in between lies in between. Farther apart they mean different waves.
+  int lv = int(l), at = 1 + M + nH;
+  float on0 = texelFetch(uSeaTable, ivec2(j, at + (lv >> 2)), 0)[lv & 3], on1 = texelFetch(uSeaTable, ivec2(j, at + ((lv + 1) >> 2)), 0)[(lv + 1) & 3];
+  float kr = mix(r0.w, r1.w, u), lean = p1 / sqrt(top * top + e * e * p1 * p1), hold = sqrt(max(1.0 - lean * lean, 0.0));
+  // Phase since the crest, which is where front = 0: the angle of (c, s) less the two of the crest.
+  vec2 rise = vec2(top, e * p1), z1 = vec2(c * rise.x + s * rise.y, s * rise.x - c * rise.y);
+  float lead = seaAngle(vec2(z1.x * hold + z1.y * lean, z1.y * hold - z1.x * lean));
+  if (lead < -1.5) lead += 6.2831853;                     // the water in front of a crest up to and past the trough is its own
+  info.run = cell.x + u + cell.z - lead / kr - (abs(on0 - on1) < 40.0 ? mix(on0, on1, v) : v < 0.5 ? on0 : on1);
+  float sr = clamp(uSeaTime.w / kr, -1.0, 1.0), cr = sqrt(1.0 - sr * sr);
   info.waveDir = vec2(cr * uSeaShore.x - sr * uSeaShore.y, cr * uSeaShore.y + sr * uSeaShore.x);
-  float eta = R * A * w, speed = uSeaTime.z / kr;
+  float eta = R * A * w, speed = uSeaTime.z / kr; info.speed = speed;
   float along = eta * 9.81 / speed * (1.0 - info.breaking) + speed * info.breaking;
   info.velocity.xy = info.velocity.xy * (1.0 - info.breaking) + along * info.waveDir;
   return eta;
@@ -155,7 +177,7 @@ vec3 seaPositionLod(vec2 q, vec2 weight, out SeaInfo info) {
   float zt = a * dt.x - dot(g, rate);
   info.velocity = vec3(rate * uSeaChop.y, 0.0);
   info.jacobian = J; info.att = a;
-  info.breaking = info.intensity = info.front = info.swellHeight = 0.0; info.waveDir = vec2(0.0);
+  info.breaking = info.intensity = info.front = info.swellHeight = 0.0; info.waveDir = vec2(0.0); info.run = -1e4; info.speed = 1.0;
   info.depth = seaDepth(pos.xy);
   if (uSeaSurf.x > 0.5 && info.depth > 0.0) {
     vec3 s;
@@ -192,6 +214,23 @@ float windGust(vec2 q) {
   return max(1.0 + uWindGust.x * g, 0.05) * uWindGust.y;
 }
 `;
+
+const onsets = new WeakMap(); // sea.gpu -> rows
+/** Where a wave begins to break, read off the breaking intensity in the table of the sea: for every node of s and every
+ *  height level the table coordinate of the start of the breaking it is in, or of the next one it will meet; 1e4 = none.
+ *  Four levels to a texel. */
+export function surfOnsets(gpu) {
+  if (onsets.has(gpu)) return onsets.get(gpu);
+  const { data: T, width: n } = gpu.table, L = gpu.heightLevels, M = gpu.swellCount, rows = Math.ceil(L / 4), out = new Float32Array(4 * n * rows).fill(1e4);
+  for (let l = 0; l < L; l++) {
+    const Q = (i) => T[4 * ((1 + M + l) * n + i) + 1], put = (i, v) => { out[4 * ((l >> 2) * n + i) + (l & 3)] = v; };
+    let next = 1e4;
+    for (let i = n - 1; i >= 0; i--) { if (Q(i) > 0 && !(i && Q(i - 1) > 0)) next = i - 0.5; if (!(Q(i) > 0)) put(i, next); }
+    for (let i = 0, on = 0; i < n; i++) if (Q(i) > 0) { if (!(i && Q(i - 1) > 0)) on = i - 0.5; put(i, on); }
+  }
+  const o = { data: out, rows, at: (i, l) => out[4 * ((l >> 2) * n + i) + (l & 3)] };
+  onsets.set(gpu, o); return o;
+}
 
 const caches = new WeakMap(); // gl -> { sea, wind } textures
 const lookups = new WeakMap(); // raw WebGLProgram -> uniform locations
@@ -231,7 +270,8 @@ export function uploadSea(gl, prog, sea, { origin = [0, 0], t = sea.t, unit = 8 
     if (c.table) gl.deleteTexture(c.table);
     c.sea = sea; c.frames.clear();
     gl.activeTexture(gl.TEXTURE0 + unit + 2);
-    c.table = floatTexture(gl, g.table.width, g.table.height, g.table.data);
+    const more = surfOnsets(g), all = new Float32Array(g.table.data.length + more.data.length); all.set(g.table.data); all.set(more.data, g.table.data.length);
+    c.table = floatTexture(gl, g.table.width, g.table.height + more.rows, all);
   }
   const s = g.state(t, origin[0], origin[1], c.state);
   const bind = (at, frame, name) => {

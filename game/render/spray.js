@@ -36,7 +36,7 @@ export class SprayPool {
     const F = () => new Float64Array(max);
     this.x = F(); this.y = F(); this.z = F(); this.vx = F(); this.vy = F(); this.vz = F();
     this.age = F(); this.life = F(); this.size = F(); this.mass = F(); this.water = F(); this.kind = new Uint8Array(max); this.seed = F();
-    this.debt = {}; this.last = null; this.wind = [0, 0, 0]; this.fall = 0; this.dry = 0;
+    this.debt = {}; this.last = null; this.wind = [0, 0, 0]; this.fall = 0; this.dry = 0; this.surf = 1;
   }
   clear() { this.n = 0; this.last = null; this.fall = 0; this.dry = 0; this.debt = {}; }
 
@@ -163,7 +163,8 @@ export class SprayPool {
     }
   }
 
-  /** Crests near the camera that are breaking give off spindrift in a wind, and a falling lip throws drops. */
+  /** Crests near the camera that are breaking give off spindrift in a wind, and a falling lip throws drops.
+   *  `surf` = share of the latter that is left to this pool: surf.js draws the spray of the breaker itself, except at low quality. */
   fromSea(sea, camera, t, dt) {
     const r = this.random, s = this._s ??= {}, W = this.wind, U = Math.hypot(W[0], W[1]), look = Math.ceil(24 * this.max / COUNT.medium * Math.min(dt * 60, 3));
     for (let k = 0; k < look; k++) {
@@ -173,7 +174,7 @@ export class SprayPool {
       const lip = clamp(s.breaking ?? 0, 0, 1), crest = clamp((s.foam ?? 0) - 0.55, 0, 0.45) / 0.45, u = s.u, n = s.n;
       // Tearing of crests sets in near 9 m/s at ten metres and grows fast. DESIGN CHOICE for the slope.
       const tear = crest * clamp((U - 6.5) / 9, 0, 1) ** 1.5;
-      if (lip > 0.45 && r() < lip * 0.8) {
+      if (lip > 0.45 && r() < lip * 0.8 * this.surf) {
         const d = s.waveDir, c = s.waveSpeed || 4, h = s.waveHeight || 1, m = 2 + Math.floor(3 * r());
         for (let j = 0; j < m; j++) { const g = r(), up = Math.sqrt(2 * G * h * (0.10 + 0.35 * r()));
           this.add(g < 0.45 ? KIND.sheet : g < 0.75 ? KIND.drops : KIND.mist, x + 0.5 * (r() - 0.5), y + 0.5 * (r() - 0.5), s.z + 0.05, d[0] * c * (0.8 + 0.3 * r()), d[1] * c * (0.8 + 0.3 * r()), up, 0.06 + 0.08 * r(), 0.16 + 0.22 * r(), s.z); }
@@ -206,7 +207,7 @@ void main() {
 }`;
 const FS = LIGHTING_GLSL + /* glsl */`
 in vec2 vUv, vCell; in vec3 vRel; in float vTau, vErode, vWater, vShade; flat in float vKind; out vec4 outColor;
-uniform sampler2D uAtlas, uDepth; uniform vec2 uSize; uniform vec2 uNear; uniform float uSoft;
+uniform sampler2D uAtlas; uniform highp sampler2D uDepth; uniform vec2 uSize; uniform vec2 uNear; uniform float uSoft;
 void main() {
   float m = texture(uAtlas, vCell + clamp(vUv, 0.012, 0.988) * 0.5).r;
   // A sheet tears as it goes: thin parts open first.
@@ -260,7 +261,7 @@ export function createSpray(gl) {
     update(w, dt) {
       const t = w.craft?.t ?? w.t ?? 0;
       if (w !== world || t < time - 1e-6) { world = w; pool = null; }
-      time = t; pool ??= new SprayPool(COUNT[view.quality ?? 'medium'], w.seed ?? 1);
+      time = t; if (!pool) { pool = new SprayPool(COUNT[view.quality ?? 'medium'], w.seed ?? 1); pool.surf = view.quality === 'low' ? 1 : 0.15; }
       pool.update(w, dt, seen ? cam : null);
     },
     quality: 'medium',

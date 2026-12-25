@@ -297,7 +297,7 @@ void main() {
   col += c.color * front * 0.9 + c.through * back * 0.75;
   // Glossy film on both faces.
   vec3 h = normalize(v + uSunDir); float nh = max(dot(n, h), 0.0), nv = clamp(dot(n, v), 0.02, 1.0), a = max(c.rough * c.rough, 0.006), a2 = a * a;
-  float d = a2 / pow(nh * nh * (a2 - 1.0) + 1.0, 2.0), f = 0.04 + 0.96 * pow(1.0 - max(dot(v, h), 0.0), 5.0), fe = 0.045 + (1.0 - c.rough) * 0.75 * pow(1.0 - nv, 5.0);
+  float d = a2 / pow(nh * nh * (a2 - 1.0) + 1.0, 2.0), f = 0.04 + 0.96 * pow(clamp(1.0 - dot(v, h), 0.0, 1.0), 5.0), fe = 0.045 + (1.0 - c.rough) * 0.75 * pow(1.0 - nv, 5.0);
   vec3 spec = nl > 0.0 ? uSunColor * nl * sh * f * d * 0.25 / max(nv, 0.2) : vec3(0.0);
   spec += fe * ambientRadiance(reflect(-v, n)) * (1.0 - 0.5 * c.rough);
   if (window) { float al = clamp(c.alpha + fe, 0.0, 0.9); outColor = vec4(col * c.alpha + spec, al); }

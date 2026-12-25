@@ -1,7 +1,7 @@
 // Owns the frame: targets, the order of passes, and the state every view starts from.
 //
 //   wave maps -> foam field -> clouds -> shadow -> shore -> opaque views -> sky -> copy of colour and
-//   depth -> ocean -> transparent views -> resolve -> bloom, tone map, (FXAA)
+//   depth -> ocean -> breaking waves -> transparent views -> resolve -> bloom, tone map, (FXAA)
 //
 // The sky is drawn after the opaque views (same picture, less overdraw). Views find: depth test on,
 // depth writes on, no blending, no culling, the target bound and the viewport set; they may leave any
@@ -12,6 +12,7 @@ import { forgetSea } from './seaGlsl.js';
 import { Sky, sunDirection, TIMES_OF_DAY } from './sky.js';
 import { Ocean, WaveMaps, GustMap } from './ocean.js';
 import { Foam } from './foam.js';
+import { Surf } from './surf.js';
 import { Shore } from './shore.js';
 import { Post } from './post.js';
 
@@ -54,8 +55,9 @@ export class Renderer {
     // Slopes, foam and radiance all live in half-float targets; bytes cannot hold them, so say it instead of drawing nonsense.
     if (!caps.half) throw new Error('This graphics driver cannot draw into floating-point textures, which the sea needs.');
     this.sky = new Sky(gl, caps, this.quality); this.maps = new WaveMaps(gl, caps); this.gusts = new GustMap(gl, caps); this.foam = new Foam(gl, caps, this.quality);
-    this.ocean = new Ocean(gl, caps, this.quality); this.shore = new Shore(gl, caps, this.shore?.files); this.post = new Post(gl, caps);
-    this.foam.prime = (t) => this.maps.update(t);
+    this.ocean = new Ocean(gl, caps, this.quality); this.surf = new Surf(gl, caps, this.quality); this.shore = new Shore(gl, caps, this.shore?.files); this.post = new Post(gl, caps);
+    // The foam runs the maps through its history; the light net drawn for this frame stays valid, or the first picture would lack it.
+    this.foam.prime = (t) => { const { lit } = this.maps; this.maps.update(t); this.maps.lit = lit; };
     this._shadowMap();
   }
   /** After a lost context every GL object is gone. Views that offer restore(gl) are rebuilt; the others are dropped. */
@@ -102,7 +104,7 @@ export class Renderer {
   setQuality(q) {
     if (!TIERS[q] || q === this.quality) return;
     this.quality = q; this.frame.quality = q;
-    this.sky.setQuality(q); this.foam.setQuality(q); this.ocean.setQuality(q);
+    this.sky.setQuality(q); this.foam.setQuality(q); this.ocean.setQuality(q); this.surf.setQuality(q);
     this._shadowMap(); if (this.width) this._targets();
   }
   resize(cssW, cssH, dpr = 1) {
@@ -126,6 +128,7 @@ export class Renderer {
     this.gusts.setWind(wind);
     this.ocean.setWorld(sea, wind, this.maps, this.gusts, this.sky.light);
     this.foam.setWorld(sea, wind, this.maps);
+    this.surf.setWorld(sea, wind, this.ocean);
     this.shore.setWorld(sea, wind);
     this.frame.light = { ...this.sky.light }; this.baseExposure = this.sky.light.exposure; this.glare = 1;
   }
@@ -188,6 +191,7 @@ export class Renderer {
     F.opaqueColor = T.copy; F.opaqueDepth = T.copyDepth;
     main();
     const patches = this.ocean.draw(F, this.foam, this.sky, this.shore);
+    this._defaults(); this.surf.draw(F, this.foam, this.sky);
     this._pass('drawTransparent', F);
     if (T.sceneFb) {
       gl.bindFramebuffer(gl.READ_FRAMEBUFFER, T.mainFb); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, T.sceneFb);
@@ -196,7 +200,7 @@ export class Renderer {
     }
     this.post.run(T.scene, F.light.exposure, F.light.white);
     gl.bindVertexArray(null); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    const S = this.stats; S.ms = performance.now() - begin; S.patches = patches; S.waterTriangles = patches * 512;
+    const S = this.stats; S.ms = performance.now() - begin; S.patches = patches; S.waterTriangles = patches * 512; S.surfTriangles = this.surf.stats.triangles; S.puffs = this.surf.stats.puffs;
   }
 
   /** Drawn area fraction of whitecaps in water deeper than `depth` near the camera. For tests: it stalls the
@@ -210,7 +214,8 @@ const timeOf = (w) => w.craft?.t ?? w.craft?.info?.t ?? w.t ?? w.sea.t;
 function boardOf(w) {
   const k = w.craft?.kit ?? w.kit, b = k?.board, table = b?.stations ? b : b?.table ?? k?.table ?? null;
   if (!table?.stations?.length) return null;
-  return { stations: table.stations, tail: 2 * (table.stations[Math.min(1, table.stations.length - 1)].halfBeam || 0.2) };
+  // Width of the tail where the water leaves it: 0.3 m ahead of the tip, for the outline is almost closed at the tip itself.
+  return { stations: table.stations, tail: 2 * ((table.stations.find((s) => s.x >= 0.3) ?? table.stations.at(-1)).halfBeam || 0.2) };
 }
 /** Inverse of proj * view for a rotation-only view, in closed form: the general inverse loses the far
  *  plane to rounding at this depth range. */

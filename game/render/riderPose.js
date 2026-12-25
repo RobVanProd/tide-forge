@@ -419,6 +419,7 @@ export function makeBoomLoop(arm, end = Infinity) {
 // ---- motion -----------------------------------------------------------------------------------
 
 const STEP_TIME = 0.4, SWAP_TIME = 0.55, REACH_TIME = 0.4, CLIMB_TIME = 0.6; // s; letting go takes a limb as long as reaching. DESIGN CHOICES
+const STROKE = 4.4, AFLOAT = 0.42; // rad/s of a swimmer's arms; m from his hips up to the water. DESIGN CHOICES
 
 export class RiderMotion {
   /** kit: from makeKit (rider.height, table, straps are read). */
@@ -428,7 +429,7 @@ export class RiderMotion {
     this.goal = goalOut(); this.body = bodyOut();
     this.reset();
   }
-  reset() { this.fresh = true; this.time = 0; }
+  reset() { this.fresh = true; this.time = 0; this.off = [0, 0]; this.dive = 0; this.slick = []; }
 
   /** The drawn strap for a foot; the load point of the simulation lies further out on some boards. */
   strap(which, y) {
@@ -439,13 +440,14 @@ export class RiderMotion {
 
   /**
    * craft: { pose, info }. rig: { foot:[3] relative to the board origin, world axes; q; boom:[x, y, z] of the
-   * boom head in the rig frame; loop }. water: height of the sea at the hips relative to the board
-   * origin, or null. Everything written to this.body is relative to the board origin, world axes.
+   * boom head in the rig frame; loop; sail: the SailMesh a fallen rider keeps out of, may be left out }. water:
+   * height of the sea at the hips relative to the board origin, or null. Everything written to this.body is relative to the board origin, world axes.
    */
   update(craft, rig, dt, water = null) {
     const { pose, info } = craft, B = pose.board, P = pose.rider, { sk, goal } = this;
     const h = [P.hip[0] - B.p[0], P.hip[1] - B.p[1], P.hip[2] - B.p[2]];
-    if (this.fresh || Math.hypot(h[0] - this.hip[0], h[1] - this.hip[1], h[2] - this.hip[2]) > 1.2) this.begin(craft, h);
+    this.aside(h, craft, rig, clamp(dt, 0, 0.1), water);
+    if (this.fresh || Math.hypot(h[0] - this.hip[0], h[1] - this.hip[1], h[2] - this.hip[2]) > 1.2) { h[0] -= this.off[0]; h[1] -= this.off[1]; this.off = [0, 0]; this.dive = 0; this.begin(craft, h); }
     dt = clamp(dt, 0, 0.1); this.time += dt;
     const side = pose.sail.side < 0 ? -1 : 1, state = P.state === 'fallen' || P.state === 'waterstart' ? P.state : info.state ?? P.state;
     if (state !== this.state) { this.state = state; this.since = 0; } else this.since += dt;
@@ -477,6 +479,10 @@ export class RiderMotion {
     const fa = yawOf + this.face, F = goal.face; F[0] = Math.cos(fa); F[1] = Math.sin(fa); F[2] = 0;
     goal.turn = -0.42 * Math.sin(this.face) * (1 - this.swim);
 
+    // Height of the water above the hips. He follows it a little late, in world height: the board heaves in its own time.
+    if (water === null) this.water = this.sea = null;
+    else { const z = water + B.p[2]; this.sea = this.sea === null ? z : this.sea + (z - this.sea) * ease(dt, 0.06); this.water = this.sea - B.p[2] - this.hip[2]; }
+
     // ---- how hard he hangs
     const mass = this.kit.rider?.mass ?? 80, tension = (info.boomTension ?? 300) / (mass * 9.81);
     const hooked = info.hooked ?? tension > 0.25;
@@ -498,11 +504,13 @@ export class RiderMotion {
     for (let i = 0; i < 3; i++) t[i] = 0.32 * legUp[i] + (i === 2 ? 0.72 : 0) + F[i] * (0.42 * crouch * (1 - this.pull) + 0.05 - 0.16 * this.pull * (1 - out));
     t[0] += 0.012 * Math.sin(1.7 * T); t[1] += 0.012 * Math.sin(1.31 * T + 1);
     norm(t, t);
-    // In the water: half upright, chest toward the gear, head clear of the surface.
-    const float = [0.62 * F[0] + 0.03 * Math.sin(2.1 * T), 0.62 * F[1], 0.78]; norm(float, float);
+    // In the water: nearly upright, chest toward the gear, rolling and nodding with the strokes.
+    const st = STROKE * T, roll = 0.20 * Math.sin(st), nod = 0.24 + 0.10 * Math.sin(2 * st + 0.6), float = [nod * F[0] - roll * F[1], nod * F[1] + roll * F[0], 1]; norm(float, float);
     mix3(t, t, float, Math.max(w, start ? this.wet * 0.6 : 0)); norm(t, t);
     G[0] = H[0]; G[1] = H[1]; G[2] = H[2];
-    if (water !== null && w > 0) G[2] += w * (0.05 * Math.sin(2.3 * T)); // treading water
+    // Treading water he floats with the chin just clear and goes up and down with the waves; the simulated point may lie deeper or higher.
+    if (this.water !== null && w > 0) G[2] += w * (this.water - AFLOAT * sk.scale + 0.03 * Math.sin(2 * st));
+    G[2] -= this.dive;
 
     // ---- eyes on the way ahead, into the turn, at the rig while it is being raised
     const course = info.speed > 2 ? wrapPi((info.course ?? heading) - yawOf) : 0;
@@ -516,11 +524,55 @@ export class RiderMotion {
     return this.body;
   }
 
+  /**
+   * The simulated rider is a point without a body and lies under or in the fallen sail as often as not. The drawn
+   * one moves sideways out of it (changes `h`): to the nearest water free of sail and board, rather ahead of the mast, and
+   * dives under the cloth on his way. While the rig is lifted he keeps off the cloth, on the side he will sail on.
+   * Distances, speeds and costs are DESIGN CHOICES.
+   */
+  aside(h, craft, rig, dt, water) {
+    const { pose } = craft, state = pose.rider.state, down = state === 'fallen', start = state === 'waterstart';
+    const k = this.sk.scale, R = 0.36 * k, off = this.off, want = [0, 0], near = this.slick; // near: the cloth at the height of his body
+    let deep = 0; near.length = 0;
+    if ((down || start) && rig.sail && water !== null) {
+      const z = Math.max(h[2], water - AFLOAT * k), lo = z - 0.95 * k, hi = z + 0.72 * k, P = V(), v = V();
+      const cloth = this.cloth ??= Array.from({ length: 77 }, V);
+      for (let n = 0; n < 77; n++) {
+        const o = cloth[n]; rig.sail.point((n % 7) / 6, Math.floor(n / 7) / 10, P); qrot(o, rig.q, P);
+        for (let i = 0; i < 3; i++) o[i] += rig.foot[i];
+        if (o[2] > lo && o[2] < hi) near.push(o);
+      }
+      const L = this.table.length ?? 2.5, W = 0.5 * (this.table.beam ?? 0.7) + 0.2, q = rig.q, side = pose.sail.side < 0 ? -1 : 1;
+      const tilt = side * 2 * (q[2] * q[3] + q[0] * q[1]), under = tilt < -0.5; // tilt: 0 with the sail upright, -1 when it lies flat on his side of it
+      /** What a place costs beside the way there; Infinity where the sail or the board is. */
+      const cost = (x, y) => {
+        for (const o of near) if ((o[0] - x) ** 2 + (o[1] - y) ** 2 < R * R) return Infinity;
+        v[0] = x - rig.foot[0]; v[1] = y - rig.foot[1]; v[2] = z - rig.foot[2]; qrotInv(P, q, v);
+        const ahead = P[0] < -0.8 * R;
+        if (start) return ahead ? 0 : under || side * P[1] > 0.8 * R ? 0.4 : Infinity;
+        v[0] = x; v[1] = y; v[2] = 0; qrotInv(P, pose.board.q, v);
+        return P[0] > -0.3 && P[0] < L + 0.2 && Math.abs(P[1]) < W ? Infinity : ahead ? 0 : 0.4;
+      };
+      let best = cost(h[0], h[1]) === Infinity ? Infinity : 0;
+      for (let r = 0.1; r < Math.min(best, 3); r += 0.1) for (let i = 0; i < 24; i++) {
+        const x = r * Math.cos((i * TAU) / 24), y = r * Math.sin((i * TAU) / 24), c = r + (start ? 0.5 : 1) * Math.hypot(x - off[0], y - off[1]); // under the cloth he does not turn round halfway
+        if (c >= best) continue;
+        const all = c + cost(h[0] + x, h[1] + y);
+        if (all < best) { best = all; want[0] = x; want[1] = y; }
+      }
+      const up = start ? 1 - smoothstep(0, 0.45, h[2] - water) : 1; want[0] *= up; want[1] *= up;
+      for (const o of near) if (o[2] > z && (o[0] - h[0] - off[0]) ** 2 + (o[1] - h[1] - off[1]) ** 2 < 0.6 * R * R) deep = Math.max(deep, (hi + 0.12 - o[2]) * smoothstep(0.4, 0.7, Math.abs(tilt)));
+    }
+    const x = want[0] - off[0], y = want[1] - off[1], far = Math.hypot(x, y), step = Math.min(far * ease(dt, 0.12), 2.6 * dt) / Math.max(far, 1e-9);
+    off[0] += x * step; off[1] += y * step; h[0] += off[0]; h[1] += off[1];
+    this.dive += clamp((deep - this.dive) * ease(dt, 0.08), -3 * dt, 3 * dt);
+  }
+
   begin(craft, h) {
     const { pose, info } = craft, side = pose.sail.side < 0 ? -1 : 1;
     this.fresh = false; this.body.mem.fresh = true; this.hip = [...h]; this.side = side; this.state = null; this.since = 9; this.turned = 9; this.tacking = false;
     this.face = side * 62 * DEG; this.pull = 0.5; this.hook = info.hooked ? 1 : 0; this.swim = pose.rider.state === 'fallen' ? 1 : 0; this.wet = 0;
-    this.toward = 0.7; this.look = 0; this.dip = -0.12; this.near = {}; this.at = [0, 1, 2, 3].map(() => [NaN, 0, 0]);
+    this.toward = 0.7; this.look = 0; this.dip = -0.12; this.near = {}; this.water = this.sea = null; this.at = [0, 1, 2, 3].map(() => [NaN, 0, 0]);
     this.foot = [0, 1].map(() => ({ p: null, toe: 0, from: V(), toe0: 0, u: 1, lift: 0, on: this.swim ? 0 : 1, up: !this.swim }));
     this.hand = [0, 1].map(() => ({ s: null, from: 0, u: 1, on: this.swim ? 0 : 1, lift: 0 }));
   }
@@ -634,9 +686,15 @@ export class RiderMotion {
   }
   /** Sculling in the water, or arms out for balance. */
   freeHand(n, g, w) {
-    const F = this.goal.face, s = n ? -1 : 1, k = this.sk.scale, a = 4.4 * this.time + n * 1.9;
+    const F = this.goal.face, s = n ? -1 : 1, k = this.sk.scale, a = STROKE * this.time + n * 1.9;
     const fwd = 0.40 + 0.10 * Math.cos(a), out = s * (0.34 + 0.13 * Math.sin(a)), up = lerp(0.42, 0.20, this.swim) + 0.04 * Math.sin(2 * a);
     const p = [this.hip[0] + k * (F[0] * fwd - F[1] * out), this.hip[1] + k * (F[1] * fwd + F[0] * out), this.hip[2] + k * up];
+    if (this.water !== null && this.swim > 0) { // swimming: round and round, forward above the water and back below it
+      const q = this.swim, r = 0.5 + 0.5 * Math.sin(a), reach = q * k * 0.16 * Math.cos(a);
+      p[0] += reach * F[0]; p[1] += reach * F[1]; p[2] = lerp(p[2], this.hip[2] + this.water - this.dive - 0.10 + 0.26 * r, q);
+      let near = 0; for (const o of this.slick) near = Math.max(near, 0.30 - Math.hypot(o[0] - p[0], o[1] - p[1]));
+      const x = this.hip[0] - p[0], y = this.hip[1] - p[1], l = Math.hypot(x, y), back = (q * clamp(1.3 * near, 0, Math.max(l - 0.36 * k, 0))) / Math.max(l, 0.1); p[0] += x * back; p[1] += y * back; // short strokes beside the sail
+    }
     // Palms down, thumbs inward.
     const axis = [F[1] * s, -F[0] * s, 0];
     swingTo(g.p, p, g.p, this.joint(this.sk.arms[n].up, n, 0.42), [0.7 * F[0] - s * F[1], 0.7 * F[1] + s * F[0], -0.2], 1 - w); mix3(g.axis, g.axis, axis, w); norm(g.axis, g.axis);
