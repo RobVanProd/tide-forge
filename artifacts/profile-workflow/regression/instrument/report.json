@@ -1,0 +1,84 @@
+{
+  "status": "pass",
+  "title": "Meridian desk telescope",
+  "scope": "Authored construction exercise and deterministic feedback-driven correction; no new model success-rate trial",
+  "named_parts": 13,
+  "construction_operations": 12,
+  "before": {
+    "total": 17,
+    "pass": 15,
+    "fail": 2,
+    "unknown": 0
+  },
+  "after": {
+    "total": 17,
+    "pass": 17,
+    "fail": 0,
+    "unknown": 0
+  },
+  "changed_parts": [
+    "rear_collar"
+  ],
+  "unchanged_parts": 12,
+  "constraints_and_other_scene_data_preserved": true,
+  "input_revision": "0507da9d621db881abdf343de3cdfbbb5c3cc357e3eeab8554feaa5c069d7fba",
+  "output_revision": "e0df8602d9b3c226192a8769162c54a1eb5816fb594dc02f77258380905d3bc4",
+  "repair": {
+    "policy": "Rank public feedback candidates by failed-part incidence; try fully guarded translations",
+    "fixture_part_name_lookup": false,
+    "target_coordinates_hardcoded": false,
+    "attempts": 1,
+    "transaction": "repair-request.json"
+  },
+  "feature_coverage": {
+    "features": 27,
+    "resolved_features": 27,
+    "unknown_features": 0,
+    "declared_intent_features": 23
+  },
+  "feedback_coverage": {
+    "named_parts": 13,
+    "declared_checks": 17,
+    "parts_without_direct_relationships": [],
+    "all_scene_geometry_audited": false
+  },
+  "complete_design_proof": false,
+  "limits": [
+    "Most interfaces are explicitly declared construction datums on CSG parts; datum coincidence is not proof of an occupied surface",
+    "The analytic box pixel backend does not cover these curved/Boolean solids; the separate mesh backend is explicitly sampled",
+    "Undeclared collisions, physical contact, optical behavior, fabrication fit and stability are not certified",
+    "The lens is an opaque reflective display disk; this example does not exercise the available glass transmission controls",
+    "Cycles receives a resolution-128 sampled mesh; thin features and sharp edges have discretization error",
+    "Bounded material refinement reduces triangle-label seams but finite probes cannot prove every material boundary; interpolated smooth normals do not promise pixel-identical shading",
+    "The repair is a deterministic policy applied to one authored fault, not an LLM reliability benchmark"
+  ],
+  "rendered": false,
+  "source_sha256": {
+    "scripts/build_feedback_instrument.py": "b9d87d1e386f970754b132b8b3bd68644a29e69eb748f17c6d43eaaa9ad62d46",
+    "forge_core/core.py": "38bc13e669a0dd276cc495538377095190085ce0ccb9a480f4c6480c96e5ab5b",
+    "forge_core/agent.py": "f307ecb45fbad7b29c05b56ca2e3d59e37e24ba5191f1ccedcbb6b29282f207c",
+    "forge_core/construction.py": "a1aa2b9f15cc77814f680e5fe59085b35cd27f1be3ad91681efb7c9c414aa929",
+    "forge_core/modeling.py": "972c79077c7106f30ae3a71e0a4cb9428f9f9d967c3382b6ea895e10df71796d",
+    "forge_core/feedback.py": "89ee7ce92f1a5b3a3a250f0e1bbf3f512d04fc8b52338dabdeb1e38a67dcdc68",
+    "render_cpu.py": "fc586ff5c9ce42209f0fcf9754c7772fed743ae20ddf65b8bdd8806162c98211",
+    "forge_core/cycles_scene.py": "3912c5d35a023e381786f46965b50d5135715bafbc2e637b0a9a99f8ddfc8eb6",
+    "forge_core/material_mesh.py": "0afedd00e7b06a4b8f74953272c18f02200fe19f2aafb5b6f472e0401d1aafae"
+  },
+  "artifact_sha256": {
+    "after-feedback.json": "9c1f2e31e15223de9d6dc213323548d1f08c90a20251a7139a18114bddf6b3d5",
+    "after-inspection.json": "10b86e797fd686cfeed35d360b4bc3ffff061ac66581b075a3b3aab07f21d3a2",
+    "after-scene.json": "1b11a39330850dbec027ea4a06f7bcc9ffdfa59d7acc818369119e0961f39b13",
+    "before-feedback.json": "53bd7331c553c7c794ba038d516c8748fbf639899f30dc1965cddc4f8d759d0d",
+    "before-inspection.json": "029bd756040d55a0a391855b9e93169407dc5fbcb10b6f8ea58c4097928107e8",
+    "before-scene.json": "0f80d93c20910f5164f41eeec6942dd2f78313f09378af38c7c2be21d0dc6ae8",
+    "camera.json": "5d677eb17e9966b271315614e4830212fea0f2dbcab3674735bacb07b11fdd76",
+    "construction-request.json": "f1d4ef922aa6b78480efa6e11184b84f07e6220297c1864e6738456c024b0ae6",
+    "construction-result.json": "7b4bf85d663bd36af4ef35e32ca4fdc0c82f42f70a724c698b526f8a2931f0c4",
+    "example.json": "1b11a39330850dbec027ea4a06f7bcc9ffdfa59d7acc818369119e0961f39b13",
+    "repair-attempts.json": "09614ff8ee0e01bb1d52df257ee73655d18c5bf3532d6dc545d973d0b54f1e4b",
+    "repair-request.json": "814b5d052e0bab5bcc41a1a24f367766c220b4f45dff1ebaa9638ea79387b1a1",
+    "repair-result.json": "5562fdf74c4f37f5170851e19196bcbe63885312d04abec3b0e2348e8175f31c",
+    "seed.json": "368c2f9811423c1043cc7c8782fe7c4bc6d2d2a6e3400b2f731adb650cb9554c"
+  },
+  "example_sha256": "1b11a39330850dbec027ea4a06f7bcc9ffdfa59d7acc818369119e0961f39b13"
+}

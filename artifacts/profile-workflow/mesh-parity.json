@@ -1,0 +1,277 @@
+{
+  "status": "unknown",
+  "created_utc": "2026-12-03T04:45:18.414124+00:00",
+  "scope": "First opaque intersections with the exact extracted root mesh imported into Blender; no rendered-image decoding",
+  "limitations": [
+    "Tests sampled-mesh ray/depth/facet-normal agreement, not exact continuous geometry",
+    "Part attribution uses native field probes and is not independently certified by this Blender reference",
+    "Unknown/ambiguous pixels remain unverified and prevent an overall pass",
+    "Blender BVH uses float32 coordinates; depth/normal tolerances and observed vertex rounding are reported",
+    "No glass refraction, full-scene context, load, fit or clearance certification"
+  ],
+  "source_sha256": {
+    "scripts/check_mesh_diagnostic_parity.py": "67f63619582279b4cc3db208a05839265d15a0bcb1e4f56332cd782bbd2ae59a",
+    "forge_core/mesh_diagnostics.py": "5e1b70f4d71fb8328256d213dbc1c458e8dbb14e115d7396d53e92f15eaeb464",
+    "forge_core/core.py": "38bc13e669a0dd276cc495538377095190085ce0ccb9a480f4c6480c96e5ab5b",
+    "forge_core/profiles.py": "9456c8a9096622f722bc65a6c5b1da3c95dcc625f51c06d22d5c1c38d0a6cb8b",
+    "forge_core/camera.py": "996d97d0dcc56dac9b38d4bb0131f4bfb96164bb1ad1a3916b6dd5de74b26804",
+    "forge_core/agent.py": "f307ecb45fbad7b29c05b56ca2e3d59e37e24ba5191f1ccedcbb6b29282f207c"
+  },
+  "studies": [
+    {
+      "scene": "examples/profile_vase.json",
+      "scene_sha256": "e2025160d852129dabe0c336e581f6796b00d83b65c559c163dc2d1663d91853",
+      "revision": "c33e4ee041840a71d4851b987b92d5577b847897ba333496f603c2f9758bacc4",
+      "frame": {
+        "version": 2,
+        "revision": "c33e4ee041840a71d4851b987b92d5577b847897ba333496f603c2f9758bacc4",
+        "camera": {
+          "position": [
+            3.811664843231553,
+            -8.538129248838677,
+            6.706397593065649
+          ],
+          "target": [
+            0.0,
+            0.0,
+            1.675
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "fov_y_degrees": 38.0,
+          "projection": "perspective"
+        },
+        "width": 128,
+        "height": 96,
+        "backend": "mesh",
+        "mesh_resolution": 64,
+        "mesh_sha256": "a4060d1594bdd73c4c434cc394ef77af4cbf95871bc6cc4b7ea2601ec030503d",
+        "id": "275bbfd97438fa5f47e657443edab18dc28ff36db10354de1f5e9be4a75bde07"
+      },
+      "mesh": {
+        "vertices": 17214,
+        "triangles": 34424,
+        "watertight": true,
+        "grid_shape": [
+          59,
+          59,
+          64
+        ],
+        "cell_spacing": [
+          0.06206896551724138,
+          0.06206896551724138,
+          0.0626984126984127
+        ],
+        "cell_diagonal": 0.10787123766630972,
+        "bounds_clipped": false
+      },
+      "binding_status_counts": {
+        "background": 10994,
+        "hit": 1086,
+        "ambiguous": 208,
+        "unknown": 0
+      },
+      "comparison": {
+        "status": "unknown",
+        "tested_subset_status": "pass",
+        "coverage_status": "unknown",
+        "pixels": 12288,
+        "tested_pixels": 12080,
+        "tested_hit_pixels": 1086,
+        "ambiguous_pixels": 208,
+        "unknown_pixels": 0,
+        "mismatched_pixels": 0,
+        "mismatches_by_kind": {
+          "hit_or_background": 0,
+          "invalid_hit_data": 0,
+          "depth": 0,
+          "facet_normal": 0
+        },
+        "maximum_depth_error": 9.621651127389441e-06,
+        "maximum_normal_error": 5.1935315454885544e-05,
+        "depth_absolute_tolerance": 2e-05,
+        "normal_l2_tolerance": 0.0005,
+        "mismatch_pixel_indices": []
+      },
+      "reference": {
+        "backend": "Blender evaluated mesh / mathutils.BVHTree",
+        "blender_version": "4.3.2",
+        "world_vertex_max_rounding": 4.768371586472142e-08,
+        "triangle_topology_unchanged": true
+      }
+    },
+    {
+      "scene": "examples/profile_handle.json",
+      "scene_sha256": "15b4413b06b8748c540c34be8bba993568fbee7e6cf09105334a81156ef53449",
+      "revision": "dd952f4f2ebf220e660fbe52934f9132e66aa6c69b509da3cf4e4cf2ec3f65a9",
+      "frame": {
+        "version": 2,
+        "revision": "dd952f4f2ebf220e660fbe52934f9132e66aa6c69b509da3cf4e4cf2ec3f65a9",
+        "camera": {
+          "position": [
+            2.5773727738769874,
+            -5.873315013484451,
+            4.252132061517623
+          ],
+          "target": [
+            0.0,
+            -0.10000000000000003,
+            0.85
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "fov_y_degrees": 38.0,
+          "projection": "perspective"
+        },
+        "width": 128,
+        "height": 96,
+        "backend": "mesh",
+        "mesh_resolution": 64,
+        "mesh_sha256": "4c39d7ff4b541ba2a301fffcc89e0b70d24e1b0de4611a8928bbbaea341b2678",
+        "id": "32e5b56cd7dd1a6f7cd33516146e7da6832bb1dcb1f62f80e78b37657448b12b"
+      },
+      "mesh": {
+        "vertices": 2910,
+        "triangles": 5820,
+        "watertight": true,
+        "grid_shape": [
+          64,
+          28,
+          30
+        ],
+        "cell_spacing": [
+          0.0746031746031746,
+          0.07407407407407407,
+          0.07241379310344828
+        ],
+        "cell_diagonal": 0.1276571954197341,
+        "bounds_clipped": false
+      },
+      "binding_status_counts": {
+        "background": 11027,
+        "hit": 886,
+        "ambiguous": 375,
+        "unknown": 0
+      },
+      "comparison": {
+        "status": "unknown",
+        "tested_subset_status": "pass",
+        "coverage_status": "unknown",
+        "pixels": 12288,
+        "tested_pixels": 11913,
+        "tested_hit_pixels": 886,
+        "ambiguous_pixels": 375,
+        "unknown_pixels": 0,
+        "mismatched_pixels": 0,
+        "mismatches_by_kind": {
+          "hit_or_background": 0,
+          "invalid_hit_data": 0,
+          "depth": 0,
+          "facet_normal": 0
+        },
+        "maximum_depth_error": 4.275453953539454e-06,
+        "maximum_normal_error": 5.02654027246913e-07,
+        "depth_absolute_tolerance": 2e-05,
+        "normal_l2_tolerance": 0.0005,
+        "mismatch_pixel_indices": []
+      },
+      "reference": {
+        "backend": "Blender evaluated mesh / mathutils.BVHTree",
+        "blender_version": "4.3.2",
+        "world_vertex_max_rounding": 5.364418020903372e-08,
+        "triangle_topology_unchanged": true
+      }
+    },
+    {
+      "scene": "examples/profile_bracket.json",
+      "scene_sha256": "c536522149b9c3fe2298643276cfe4156511b379aebcadd52a2da84f19137f9d",
+      "revision": "ef80b10241c8251ccba33511ee2085ab3af34d9bfc49c53d4b0e46820f478a06",
+      "frame": {
+        "version": 2,
+        "revision": "ef80b10241c8251ccba33511ee2085ab3af34d9bfc49c53d4b0e46820f478a06",
+        "camera": {
+          "position": [
+            4.534752310217273,
+            -7.021845174886692,
+            5.5878730494868005
+          ],
+          "target": [
+            1.4000000000000001,
+            0.0,
+            1.45
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "fov_y_degrees": 38.0,
+          "projection": "perspective"
+        },
+        "width": 128,
+        "height": 96,
+        "backend": "mesh",
+        "mesh_resolution": 64,
+        "mesh_sha256": "500bf12ecf34390d308be25f2186323b195738c387f893d5d01d78909488b7c9",
+        "id": "5029d9c2408b54f09feb59fdb08abeeb3f76d7de5ec5a503d3812ffab697699b"
+      },
+      "mesh": {
+        "vertices": 5448,
+        "triangles": 10892,
+        "watertight": true,
+        "grid_shape": [
+          64,
+          38,
+          52
+        ],
+        "cell_spacing": [
+          0.06507936507936508,
+          0.06486486486486487,
+          0.06470588235294118
+        ],
+        "cell_diagonal": 0.11238160732140794,
+        "bounds_clipped": false
+      },
+      "binding_status_counts": {
+        "background": 11072,
+        "hit": 758,
+        "ambiguous": 458,
+        "unknown": 0
+      },
+      "comparison": {
+        "status": "unknown",
+        "tested_subset_status": "pass",
+        "coverage_status": "unknown",
+        "pixels": 12288,
+        "tested_pixels": 11830,
+        "tested_hit_pixels": 758,
+        "ambiguous_pixels": 458,
+        "unknown_pixels": 0,
+        "mismatched_pixels": 0,
+        "mismatches_by_kind": {
+          "hit_or_background": 0,
+          "invalid_hit_data": 0,
+          "depth": 0,
+          "facet_normal": 0
+        },
+        "maximum_depth_error": 4.017707826875494e-06,
+        "maximum_normal_error": 4.6857103130937196e-07,
+        "depth_absolute_tolerance": 2e-05,
+        "normal_l2_tolerance": 0.0005,
+        "mismatch_pixel_indices": []
+      },
+      "reference": {
+        "backend": "Blender evaluated mesh / mathutils.BVHTree",
+        "blender_version": "4.3.2",
+        "world_vertex_max_rounding": 9.536743172944284e-08,
+        "triangle_topology_unchanged": true
+      }
+    }
+  ]
+}

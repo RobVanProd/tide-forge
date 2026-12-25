@@ -1,0 +1,1641 @@
+{
+  "api_version": 1,
+  "revision": "0507da9d621db881abdf343de3cdfbbb5c3cc357e3eeab8554feaa5c069d7fba",
+  "status": "fail",
+  "scope": "declared_relationships_only",
+  "complete_design_proof": false,
+  "summary": {
+    "total": 17,
+    "pass": 15,
+    "fail": 2,
+    "unknown": 0
+  },
+  "findings": [
+    {
+      "id": "modeling/rear_body_seating",
+      "domain": "modeling",
+      "status": "fail",
+      "severity": "error",
+      "constraint": {
+        "id": "rear_body_seating",
+        "type": "coincident",
+        "a": "barrel_rear",
+        "b": "rear_center",
+        "tolerance": 1e-05,
+        "status": "fail",
+        "method": "construction_datum_measurement",
+        "evidence": {
+          "bindings": {
+            "a": "declared_intent",
+            "b": "declared_intent"
+          },
+          "parts": {
+            "a": "barrel",
+            "b": "rear_collar"
+          },
+          "solid_contact_proven": false,
+          "solid_clearance_proven": false,
+          "physical_fit_proven": false,
+          "measurement_scope": "Euclidean distance between construction-datum points",
+          "point_a": [
+            0.0,
+            1.4554435894139948,
+            1.8871171566004983
+          ],
+          "point_b": [
+            0.23,
+            1.4554435894139948,
+            2.0471171566004984
+          ],
+          "distance": 0.2801785145224381,
+          "allowed_interval": [
+            0.0,
+            1e-05
+          ],
+          "roundoff_allowance": 1.3563640222359473e-13,
+          "translation_b_to_a": [
+            -0.23,
+            0.0,
+            -0.16000000000000014
+          ],
+          "translation_candidate_part": "rear_collar",
+          "translation_candidate_requires_recheck": true
+        },
+        "message": "The declared datum relation exceeds its limits",
+        "domain": "modeling"
+      },
+      "parts": [
+        "barrel",
+        "rear_collar"
+      ],
+      "message": "The declared datum relation exceeds its limits"
+    },
+    {
+      "id": "modeling/ocular_seating",
+      "domain": "modeling",
+      "status": "fail",
+      "severity": "error",
+      "constraint": {
+        "id": "ocular_seating",
+        "type": "coincident",
+        "a": "ocular_inlet",
+        "b": "rear_outlet",
+        "tolerance": 1e-05,
+        "status": "fail",
+        "method": "construction_datum_measurement",
+        "evidence": {
+          "bindings": {
+            "a": "declared_intent",
+            "b": "declared_intent"
+          },
+          "parts": {
+            "a": "eyepiece",
+            "b": "rear_collar"
+          },
+          "solid_contact_proven": false,
+          "solid_clearance_proven": false,
+          "physical_fit_proven": false,
+          "measurement_scope": "Euclidean distance between construction-datum points",
+          "point_a": [
+            0.0,
+            1.5524731620415944,
+            1.8629249670405317
+          ],
+          "point_b": [
+            0.23,
+            1.5524731620415944,
+            2.022924967040532
+          ],
+          "distance": 0.2801785145224381,
+          "allowed_interval": [
+            0.0,
+            1e-05
+          ],
+          "roundoff_allowance": 1.4502820531704817e-13,
+          "translation_b_to_a": [
+            -0.23,
+            0.0,
+            -0.16000000000000014
+          ],
+          "translation_candidate_part": "rear_collar",
+          "translation_candidate_requires_recheck": true
+        },
+        "message": "The declared datum relation exceeds its limits",
+        "domain": "modeling"
+      },
+      "parts": [
+        "eyepiece",
+        "rear_collar"
+      ],
+      "message": "The declared datum relation exceeds its limits"
+    }
+  ],
+  "candidates": [
+    {
+      "finding": "modeling/rear_body_seating",
+      "kind": "translation_candidate",
+      "scope": "Addresses this measured point/gap only; all constraints must be rechecked",
+      "request": {
+        "expected_revision": "0507da9d621db881abdf343de3cdfbbb5c3cc357e3eeab8554feaa5c069d7fba",
+        "operations": [
+          {
+            "op": "translate",
+            "part": "rear_collar",
+            "delta": [
+              -0.23,
+              0.0,
+              -0.16000000000000014
+            ],
+            "space": "world"
+          }
+        ],
+        "require_constraints": true,
+        "resolution": 24
+      },
+      "accepted": false
+    },
+    {
+      "finding": "modeling/ocular_seating",
+      "kind": "translation_candidate",
+      "scope": "Addresses this measured point/gap only; all constraints must be rechecked",
+      "request": {
+        "expected_revision": "0507da9d621db881abdf343de3cdfbbb5c3cc357e3eeab8554feaa5c069d7fba",
+        "operations": [
+          {
+            "op": "translate",
+            "part": "rear_collar",
+            "delta": [
+              -0.23,
+              0.0,
+              -0.16000000000000014
+            ],
+            "space": "world"
+          }
+        ],
+        "require_constraints": true,
+        "resolution": 24
+      },
+      "accepted": false
+    }
+  ],
+  "warnings": [
+    {
+      "feature": "base_bottom",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "base_top",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "trim_top",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "yoke_foot",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "yoke_pivot",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "saddle_center",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "saddle_axis",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "barrel_center",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "barrel_front",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "barrel_rear",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "barrel_axis",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "front_center",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "front_axis",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "lens_seat",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "rear_center",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "rear_axis",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "rear_outlet",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "ocular_inlet",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "ocular_axis",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "ocular_band_seat",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "band_center",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "pins_center",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "knobs_center",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    }
+  ],
+  "coverage": {
+    "named_parts": 13,
+    "declared_checks": 17,
+    "parts_without_direct_relationships": [],
+    "all_scene_geometry_audited": false
+  },
+  "modeling_features": [
+    {
+      "id": "base_bottom",
+      "part": "base",
+      "type": "declared",
+      "declaration": {
+        "id": "base_bottom",
+        "part": "base",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.0,
+          -0.15
+        ]
+      },
+      "part_path": "/root/children/0",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        0.0,
+        0.13999999999999999
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.0,
+        -0.15
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 2.842170943040401e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/0",
+        "primitive_path": "/root/children/0",
+        "node_type": "rounded_box",
+        "references": []
+      }
+    },
+    {
+      "id": "base_top",
+      "part": "base",
+      "type": "declared",
+      "declaration": {
+        "id": "base_top",
+        "part": "base",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.0,
+          0.15
+        ]
+      },
+      "part_path": "/root/children/0",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        0.0,
+        0.43999999999999995
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.0,
+        0.15
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 2.842170943040401e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/0",
+        "primitive_path": "/root/children/0",
+        "node_type": "rounded_box",
+        "references": []
+      }
+    },
+    {
+      "id": "trim_top",
+      "part": "base_trim",
+      "type": "declared",
+      "declaration": {
+        "id": "trim_top",
+        "part": "base_trim",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.0,
+          0.06
+        ]
+      },
+      "part_path": "/root/children/1",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        0.0,
+        0.14
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.0,
+        0.06
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 2.842170943040401e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/1",
+        "primitive_path": "/root/children/1",
+        "node_type": "rounded_box",
+        "references": []
+      }
+    },
+    {
+      "id": "pedestal_bottom",
+      "part": "pedestal",
+      "type": "cylinder_end",
+      "declaration": {
+        "id": "pedestal_bottom",
+        "part": "pedestal",
+        "type": "cylinder_end",
+        "side": -1
+      },
+      "part_path": "/root/children/2",
+      "status": "resolved",
+      "binding": "geometry_derived",
+      "point": [
+        0.0,
+        0.0,
+        0.43999999999999995
+      ],
+      "direction": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "direction_kind": "normal",
+      "axis_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.28,
+      "radius_status": "resolved",
+      "cross_section_normal": [
+        0.0,
+        -0.0,
+        1.0
+      ],
+      "solid_contact_proven": false,
+      "cross_section_radii": [
+        0.28,
+        0.28
+      ],
+      "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+      "radius_roundoff": 1.5916157281026246e-14,
+      "circularity_roundoff": 1.5916157281026246e-14,
+      "local_point": [
+        0.0,
+        -0.505,
+        0.0
+      ],
+      "measurement_scope": "Geometry-derived cylinder end construction cross-section; not an opening certificate",
+      "point_roundoff": 2.842170943040401e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/2",
+        "primitive_path": "/root/children/2",
+        "node_type": "cylinder",
+        "references": []
+      }
+    },
+    {
+      "id": "pedestal_top",
+      "part": "pedestal",
+      "type": "cylinder_end",
+      "declaration": {
+        "id": "pedestal_top",
+        "part": "pedestal",
+        "type": "cylinder_end",
+        "side": 1
+      },
+      "part_path": "/root/children/2",
+      "status": "resolved",
+      "binding": "geometry_derived",
+      "point": [
+        0.0,
+        0.0,
+        1.45
+      ],
+      "direction": [
+        0.0,
+        -0.0,
+        1.0
+      ],
+      "direction_kind": "normal",
+      "axis_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.28,
+      "radius_status": "resolved",
+      "cross_section_normal": [
+        0.0,
+        -0.0,
+        1.0
+      ],
+      "solid_contact_proven": false,
+      "cross_section_radii": [
+        0.28,
+        0.28
+      ],
+      "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+      "radius_roundoff": 1.5916157281026246e-14,
+      "circularity_roundoff": 1.5916157281026246e-14,
+      "local_point": [
+        0.0,
+        0.505,
+        0.0
+      ],
+      "measurement_scope": "Geometry-derived cylinder end construction cross-section; not an opening certificate",
+      "point_roundoff": 2.842170943040401e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/2",
+        "primitive_path": "/root/children/2",
+        "node_type": "cylinder",
+        "references": []
+      }
+    },
+    {
+      "id": "yoke_foot",
+      "part": "yoke",
+      "type": "declared",
+      "declaration": {
+        "id": "yoke_foot",
+        "part": "yoke",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.0,
+          -0.5
+        ]
+      },
+      "part_path": "/root/children/3",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        0.0,
+        1.45
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.0,
+        -0.5
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 5.5422333389287813e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/3",
+        "primitive_path": "/root/children/3",
+        "node_type": "union",
+        "references": []
+      }
+    },
+    {
+      "id": "yoke_pivot",
+      "part": "yoke",
+      "type": "declared",
+      "declaration": {
+        "id": "yoke_pivot",
+        "part": "yoke",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      "part_path": "/root/children/3",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        0.0,
+        2.25
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.0,
+        0.3
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 5.5422333389287813e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/3",
+        "primitive_path": "/root/children/3",
+        "node_type": "union",
+        "references": []
+      }
+    },
+    {
+      "id": "saddle_center",
+      "part": "saddle",
+      "type": "declared",
+      "declaration": {
+        "id": "saddle_center",
+        "part": "saddle",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/10",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        0.0,
+        2.25
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 6.394884621840902e-14,
+      "direction_roundoff_degrees": 6.513775987637284e-12,
+      "source": {
+        "part_path": "/root/children/10",
+        "primitive_path": "/root/children/10",
+        "node_type": "difference",
+        "references": []
+      }
+    },
+    {
+      "id": "saddle_axis",
+      "part": "saddle",
+      "type": "declared",
+      "declaration": {
+        "id": "saddle_axis",
+        "part": "saddle",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "direction_kind": "axis"
+      },
+      "part_path": "/root/children/10",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        0.0,
+        2.25
+      ],
+      "direction": [
+        0.0,
+        0.9702957262759966,
+        -0.2419218955996679
+      ],
+      "direction_kind": "axis",
+      "axis_direction": [
+        0.0,
+        0.9702957262759966,
+        -0.2419218955996679
+      ],
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 6.394884621840902e-14,
+      "direction_roundoff_degrees": 6.513775987637284e-12,
+      "source": {
+        "part_path": "/root/children/10",
+        "primitive_path": "/root/children/10",
+        "node_type": "difference",
+        "references": []
+      }
+    },
+    {
+      "id": "barrel_center",
+      "part": "barrel",
+      "type": "declared",
+      "declaration": {
+        "id": "barrel_center",
+        "part": "barrel",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/4",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        0.0,
+        2.25
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 6.394884621840902e-14,
+      "direction_roundoff_degrees": 6.513775987637284e-12,
+      "source": {
+        "part_path": "/root/children/4",
+        "primitive_path": "/root/children/4",
+        "node_type": "difference",
+        "references": []
+      }
+    },
+    {
+      "id": "barrel_front",
+      "part": "barrel",
+      "type": "declared",
+      "declaration": {
+        "id": "barrel_front",
+        "part": "barrel",
+        "type": "declared",
+        "point": [
+          0.0,
+          -1.5,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/4",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        -1.4554435894139948,
+        2.6128828433995017
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        -1.5,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 6.394884621840902e-14,
+      "direction_roundoff_degrees": 6.513775987637284e-12,
+      "source": {
+        "part_path": "/root/children/4",
+        "primitive_path": "/root/children/4",
+        "node_type": "difference",
+        "references": []
+      }
+    },
+    {
+      "id": "barrel_rear",
+      "part": "barrel",
+      "type": "declared",
+      "declaration": {
+        "id": "barrel_rear",
+        "part": "barrel",
+        "type": "declared",
+        "point": [
+          0.0,
+          1.5,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/4",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        1.4554435894139948,
+        1.8871171566004983
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 6.394884621840902e-14,
+      "direction_roundoff_degrees": 6.513775987637284e-12,
+      "source": {
+        "part_path": "/root/children/4",
+        "primitive_path": "/root/children/4",
+        "node_type": "difference",
+        "references": []
+      }
+    },
+    {
+      "id": "barrel_axis",
+      "part": "barrel",
+      "type": "declared",
+      "declaration": {
+        "id": "barrel_axis",
+        "part": "barrel",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "direction_kind": "axis"
+      },
+      "part_path": "/root/children/4",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        0.0,
+        2.25
+      ],
+      "direction": [
+        0.0,
+        0.9702957262759966,
+        -0.2419218955996679
+      ],
+      "direction_kind": "axis",
+      "axis_direction": [
+        0.0,
+        0.9702957262759966,
+        -0.2419218955996679
+      ],
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 6.394884621840902e-14,
+      "direction_roundoff_degrees": 6.513775987637284e-12,
+      "source": {
+        "part_path": "/root/children/4",
+        "primitive_path": "/root/children/4",
+        "node_type": "difference",
+        "references": []
+      }
+    },
+    {
+      "id": "front_center",
+      "part": "front_collar",
+      "type": "declared",
+      "declaration": {
+        "id": "front_center",
+        "part": "front_collar",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/5",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        -1.4554435894139948,
+        2.6128828433995017
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 8.50064431518859e-14,
+      "direction_roundoff_degrees": 6.513775987637284e-12,
+      "source": {
+        "part_path": "/root/children/5",
+        "primitive_path": "/root/children/5",
+        "node_type": "difference",
+        "references": []
+      }
+    },
+    {
+      "id": "front_axis",
+      "part": "front_collar",
+      "type": "declared",
+      "declaration": {
+        "id": "front_axis",
+        "part": "front_collar",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "direction_kind": "axis"
+      },
+      "part_path": "/root/children/5",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        -1.4554435894139948,
+        2.6128828433995017
+      ],
+      "direction": [
+        0.0,
+        0.9702957262759966,
+        -0.2419218955996679
+      ],
+      "direction_kind": "axis",
+      "axis_direction": [
+        0.0,
+        0.9702957262759966,
+        -0.2419218955996679
+      ],
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 8.50064431518859e-14,
+      "direction_roundoff_degrees": 6.513775987637284e-12,
+      "source": {
+        "part_path": "/root/children/5",
+        "primitive_path": "/root/children/5",
+        "node_type": "difference",
+        "references": []
+      }
+    },
+    {
+      "id": "lens_seat",
+      "part": "front_collar",
+      "type": "declared",
+      "declaration": {
+        "id": "lens_seat",
+        "part": "front_collar",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.02,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/5",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        -1.436037674888475,
+        2.6080444054875085
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 8.50064431518859e-14,
+      "direction_roundoff_degrees": 6.513775987637284e-12,
+      "source": {
+        "part_path": "/root/children/5",
+        "primitive_path": "/root/children/5",
+        "node_type": "difference",
+        "references": []
+      }
+    },
+    {
+      "id": "lens_back",
+      "part": "lens_disk",
+      "type": "cylinder_end",
+      "declaration": {
+        "id": "lens_back",
+        "part": "lens_disk",
+        "type": "cylinder_end",
+        "side": 1
+      },
+      "part_path": "/root/children/6",
+      "status": "resolved",
+      "binding": "geometry_derived",
+      "point": [
+        0.0,
+        -1.4360376748884747,
+        2.608044405487508
+      ],
+      "direction": [
+        0.0,
+        0.9702957262759964,
+        -0.24192189559966787
+      ],
+      "direction_kind": "normal",
+      "axis_direction": [
+        0.0,
+        0.9702957262759966,
+        -0.2419218955996679
+      ],
+      "radius": 0.52,
+      "radius_status": "resolved",
+      "cross_section_normal": [
+        0.0,
+        0.9702957262759964,
+        -0.24192189559966787
+      ],
+      "solid_contact_proven": false,
+      "cross_section_radii": [
+        0.52,
+        0.52
+      ],
+      "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+      "radius_roundoff": 2.955857780762017e-14,
+      "circularity_roundoff": 2.955857780762017e-14,
+      "local_point": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "measurement_scope": "Geometry-derived cylinder end construction cross-section; not an opening certificate",
+      "point_roundoff": 8.539598453303038e-14,
+      "direction_roundoff_degrees": 6.513775987637284e-12,
+      "source": {
+        "part_path": "/root/children/6",
+        "primitive_path": "/root/children/6",
+        "node_type": "cylinder",
+        "references": []
+      }
+    },
+    {
+      "id": "lens_axis",
+      "part": "lens_disk",
+      "type": "cylinder_axis",
+      "declaration": {
+        "id": "lens_axis",
+        "part": "lens_disk",
+        "type": "cylinder_axis"
+      },
+      "part_path": "/root/children/6",
+      "status": "resolved",
+      "binding": "geometry_derived",
+      "point": [
+        0.0,
+        -1.4748495039395146,
+        2.617721281311495
+      ],
+      "direction": [
+        0.0,
+        0.9702957262759966,
+        -0.2419218955996679
+      ],
+      "direction_kind": "axis",
+      "axis_direction": [
+        0.0,
+        0.9702957262759966,
+        -0.2419218955996679
+      ],
+      "radius": 0.52,
+      "radius_status": "resolved",
+      "cross_section_normal": [
+        0.0,
+        0.9702957262759964,
+        -0.24192189559966787
+      ],
+      "solid_contact_proven": false,
+      "cross_section_radii": [
+        0.52,
+        0.52
+      ],
+      "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+      "radius_roundoff": 2.955857780762017e-14,
+      "circularity_roundoff": 2.955857780762017e-14,
+      "local_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measurement_scope": "Geometry-derived cylinder axis",
+      "point_roundoff": 8.539598453303038e-14,
+      "direction_roundoff_degrees": 6.513775987637284e-12,
+      "source": {
+        "part_path": "/root/children/6",
+        "primitive_path": "/root/children/6",
+        "node_type": "cylinder",
+        "references": []
+      }
+    },
+    {
+      "id": "rear_center",
+      "part": "rear_collar",
+      "type": "declared",
+      "declaration": {
+        "id": "rear_center",
+        "part": "rear_collar",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/7",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.23,
+        1.4554435894139948,
+        2.0471171566004984
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 7.168755600518573e-14,
+      "direction_roundoff_degrees": 6.513775987637284e-12,
+      "source": {
+        "part_path": "/root/children/7",
+        "primitive_path": "/root/children/7",
+        "node_type": "difference",
+        "references": []
+      }
+    },
+    {
+      "id": "rear_axis",
+      "part": "rear_collar",
+      "type": "declared",
+      "declaration": {
+        "id": "rear_axis",
+        "part": "rear_collar",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "direction_kind": "axis"
+      },
+      "part_path": "/root/children/7",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.23,
+        1.4554435894139948,
+        2.0471171566004984
+      ],
+      "direction": [
+        0.0,
+        0.9702957262759966,
+        -0.2419218955996679
+      ],
+      "direction_kind": "axis",
+      "axis_direction": [
+        0.0,
+        0.9702957262759966,
+        -0.2419218955996679
+      ],
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 7.168755600518573e-14,
+      "direction_roundoff_degrees": 6.513775987637284e-12,
+      "source": {
+        "part_path": "/root/children/7",
+        "primitive_path": "/root/children/7",
+        "node_type": "difference",
+        "references": []
+      }
+    },
+    {
+      "id": "rear_outlet",
+      "part": "rear_collar",
+      "type": "declared",
+      "declaration": {
+        "id": "rear_outlet",
+        "part": "rear_collar",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.1,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/7",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.23,
+        1.5524731620415944,
+        2.022924967040532
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 7.168755600518573e-14,
+      "direction_roundoff_degrees": 6.513775987637284e-12,
+      "source": {
+        "part_path": "/root/children/7",
+        "primitive_path": "/root/children/7",
+        "node_type": "difference",
+        "references": []
+      }
+    },
+    {
+      "id": "ocular_inlet",
+      "part": "eyepiece",
+      "type": "declared",
+      "declaration": {
+        "id": "ocular_inlet",
+        "part": "eyepiece",
+        "type": "declared",
+        "point": [
+          0.0,
+          -0.32,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/8",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        1.5524731620415944,
+        1.8629249670405317
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        -0.32,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 7.334064931186244e-14,
+      "direction_roundoff_degrees": 6.513775987637284e-12,
+      "source": {
+        "part_path": "/root/children/8",
+        "primitive_path": "/root/children/8",
+        "node_type": "difference",
+        "references": []
+      }
+    },
+    {
+      "id": "ocular_axis",
+      "part": "eyepiece",
+      "type": "declared",
+      "declaration": {
+        "id": "ocular_axis",
+        "part": "eyepiece",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "direction_kind": "axis"
+      },
+      "part_path": "/root/children/8",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        1.8629677944499132,
+        1.785509960448638
+      ],
+      "direction": [
+        0.0,
+        0.9702957262759966,
+        -0.2419218955996679
+      ],
+      "direction_kind": "axis",
+      "axis_direction": [
+        0.0,
+        0.9702957262759966,
+        -0.2419218955996679
+      ],
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 7.334064931186244e-14,
+      "direction_roundoff_degrees": 6.513775987637284e-12,
+      "source": {
+        "part_path": "/root/children/8",
+        "primitive_path": "/root/children/8",
+        "node_type": "difference",
+        "references": []
+      }
+    },
+    {
+      "id": "ocular_band_seat",
+      "part": "eyepiece",
+      "type": "declared",
+      "declaration": {
+        "id": "ocular_band_seat",
+        "part": "eyepiece",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.16,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/8",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        2.0182151106540727,
+        1.746802457152691
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 7.334064931186244e-14,
+      "direction_roundoff_degrees": 6.513775987637284e-12,
+      "source": {
+        "part_path": "/root/children/8",
+        "primitive_path": "/root/children/8",
+        "node_type": "difference",
+        "references": []
+      }
+    },
+    {
+      "id": "band_center",
+      "part": "eyepiece_band",
+      "type": "declared",
+      "declaration": {
+        "id": "band_center",
+        "part": "eyepiece_band",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/9",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        2.0182151106540727,
+        1.746802457152691
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 7.586260079666162e-14,
+      "direction_roundoff_degrees": 6.513775987637284e-12,
+      "source": {
+        "part_path": "/root/children/9",
+        "primitive_path": "/root/children/9",
+        "node_type": "difference",
+        "references": []
+      }
+    },
+    {
+      "id": "pins_center",
+      "part": "pivot_pins",
+      "type": "declared",
+      "declaration": {
+        "id": "pins_center",
+        "part": "pivot_pins",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/11",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        0.0,
+        2.25
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 6.394884621840902e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/11",
+        "primitive_path": "/root/children/11",
+        "node_type": "union",
+        "references": []
+      }
+    },
+    {
+      "id": "knobs_center",
+      "part": "knobs",
+      "type": "declared",
+      "declaration": {
+        "id": "knobs_center",
+        "part": "knobs",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/12",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        0.0,
+        0.0,
+        2.25
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 6.394884621840902e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/12",
+        "primitive_path": "/root/children/12",
+        "node_type": "union",
+        "references": []
+      }
+    }
+  ],
+  "limitations": [
+    "Only declared part relations are checked",
+    "Generic checks can remain unknown; sampled misses never certify non-overlap",
+    "Contact includes edge and point touch and does not establish support or stability",
+    "Conservative bounds outside export bounds do not alone prove clipping",
+    "Only declared construction-datum relations are checked; a pass is not whole-scene correctness",
+    "Declared datums are intent, not proof of a surface, hole, connection or occupied material",
+    "Primitive features do not bind through Boolean composites or repeated arrays",
+    "Cylinder end features describe construction cross-sections, not a certified opening or fluid path",
+    "Equal circular radii do not establish bore clearance, engagement, mechanical fit or contact",
+    "Alignment and coaxiality concern datum directions and axes, not complete solid clearance",
+    "Suggested translations require a new guarded edit and rechecking every declared relation",
+    "Only declared relationships are evaluated; this feedback does not infer what an artist intended",
+    "Feature alignment does not establish surface contact, an open bore, physical fit or structural support",
+    "Translation candidates are unaccepted proposals; they may conflict with other constraints",
+    "An angle or point match can leave twist, insertion depth or shape choices undetermined",
+    "Beauty renders, materials and arbitrary undeclared collisions need separate review"
+  ]
+}

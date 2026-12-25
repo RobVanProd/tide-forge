@@ -2,12 +2,15 @@
 
 [Project home](../README.md) · [Agent API](AGENT_TOOLS.md) · [Actual-scene audit](SHOWCASE_REVIEW.md)
 
-**The interface supports complete native box assemblies.** Recorded tests compare
-resolved camera rays against actual Blender triangles, and a separate agent
-trial connects a picked pixel to a guarded repair. Boundary ambiguity and
-full-context limits remain explicit in the [verification records](#recorded-mesh-comparison).
+**Two backends are available:** the original analytic backend for complete native
+box assemblies, and `backend="mesh"` for a sampled curved/Boolean surface.
+The latter extracts the whole root, retains occluders and binds version-2 frames
+to the mesh digest and resolution. Boundary ambiguity and unknown coverage stay
+explicit. See [profiles and curved inspection](PROFILES_AND_SURFACES.md#curved-surface-pixel-picking)
+for the new contract and [the historical box records](#recorded-mesh-comparison)
+for their separate scope.
 
-The [completion verification record](../artifacts/visual-diagnostics/completion/verification.json)
+The historical [v0.4 completion record](../artifacts/visual-diagnostics/completion/verification.json)
 records 241 passing Python tests with warnings treated as errors, seven passing
 DOM tests, the recorded repair replay and fresh Blender comparisons after the
 interior-origin verifier fix. It explicitly sets `complete_visual_proof: false`.
@@ -56,20 +59,28 @@ Load the NPZ with `numpy.load(path, allow_pickle=False)`. Arrays use row-major
 | Array | Shape and type | Meaning |
 | --- | --- | --- |
 | `part_id` | `(height, width)`, int32 | One-based index into the explicit `parts` mapping |
-| `component_id` | `(height, width)`, int32 | One-based index into the explicit `components` mapping |
-| `candidate_count` | `(height, width)`, uint16 | Number of tied components, not number of tied faces |
+| `component_id` | `(height, width)`, int32 | Analytic: one-based `components` index. Mesh: always zero; no analytic component identity is claimed |
+| `candidate_count` | `(height, width)`, uint16 | Analytic: tied components. Mesh: root coverage leaves within the ownership margin |
 | `status` | `(height, width)`, uint8 | 0 background, 1 hit, 2 ambiguous, 3 unknown |
 | `depth` | `(height, width)`, float64 | Normalized world-ray distance; NaN for background or unknown |
 | `normal` | `(height, width, 3)`, float64 | Outward geometric world normal; NaN unless status is hit |
 
-Part indices follow sorted part IDs. Component records give their parent part,
+The mesh backend additionally supplies `triangle_id` (one-based ordered face
+index), `triangle_count`, `surface_depth` and `surface_normal`. These separate
+sampled surface evidence from part attribution; a visible surface can have
+unresolved ownership. Mesh `pick` returns zero-based `triangle_index` and null
+component identity. Consult the surface's own status and reasons before using it.
+
+Part indices follow sorted part IDs. Analytic component records give their parent part,
 zero-based component index within that part and material index. Zero in an ID
 buffer means no assigned component; consult the status to distinguish why.
 
-Ambiguous pixels can have finite depth and representative nonzero IDs. Those IDs
+Analytic ambiguous pixels can have finite depth and representative nonzero IDs. Those IDs
 select the first tied component deterministically and **do not identify a unique
 surface**. Use `pick` to inspect all candidates. An edge or grazing hit can be
 ambiguous with only one component, because its surface normal is not unique.
+Mesh ambiguity withholds the unique part index and ordinary normal; triangle
+and optional `surface_*` evidence retain their separately stated scope.
 
 ### Depth and normals
 
@@ -113,10 +124,14 @@ A frame binds the scene revision, resolved camera, image dimensions and frame ha
 
 After any scene edit, regenerate the diagnostics before picking again. A stale frame must not silently select new geometry using old image coordinates. The same rule applies when changing the camera or resolution.
 
-The frame contains exactly `version`, `revision`, `camera`, `width`, `height` and
-`id`. A stale revision returns `stale_revision`; a changed frame checksum returns
+An analytic version-1 frame contains exactly `version`, `revision`, `camera`,
+`width`, `height` and `id`. A mesh version-2 frame adds `backend`,
+`mesh_resolution` and `mesh_sha256`. A stale revision returns `stale_revision`;
+a changed frame checksum returns
 `invalid_frame`. The tool recalculates the ray and intersection rather than
 reading display colors or trusting a saved buffer.
+Mesh picking also recomputes the ordered surface digest; changed extraction
+identity returns `stale_mesh` even when the native document is unchanged.
 
 The frame hash makes the identity of the frame reproducible. It is not a substitute for checking the current scene revision, and it is not an authorization or security credential.
 
@@ -184,7 +199,8 @@ The tools join the existing stateless agent interface:
 | `tide_pick` | Consume the scene, saved frame and integer pixel to return geometric hit evidence |
 
 `tide_diagnostics` accepts the full `scene`, optional `camera` or `view`, optional
-`width`/`height`, and a `channel` that defaults to `parts`. `tide_pick` requires
+`width`/`height`, a `channel` that defaults to `parts`, `backend` (`analytic` or
+`mesh`) and `mesh_resolution` (default 64). `tide_pick` requires
 `scene`, the unchanged `frame` object from that response, and `pixel: [x, y]`.
 
 Discover the exact request schemas through `tools/list`, or print the local schemas:
@@ -210,6 +226,7 @@ graph and loopback protections also apply. See the [HTTP contract](AGENT_TOOLS.m
 | Public Python, CLI, HTTP and MCP diagnostic frames | Width 64–960, height 64–720, at most 480,000 pixels |
 | Direct diagnostic kernel | Each dimension 1–2,048; at most 1,048,576 pixels |
 | Box work | At most 4,096 components and 67,108,864 ray-box tests |
+| Mesh work | 16–128 longest-axis grid points; 200,000 triangles; 64 million grid × primitive work; 32 million triangle tests; 16 million hierarchy-node tests; additional ownership budgets |
 | Agent scene | At most 512 KiB of compact JSON; existing native graph/assembly limits also apply |
 | CLI JSON input | 1 MiB per file, except `pick --frame` allows an 8 MiB diagnostic manifest |
 

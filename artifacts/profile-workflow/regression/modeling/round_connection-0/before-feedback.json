@@ -1,0 +1,307 @@
+{
+  "api_version": 1,
+  "revision": "6c36b191080714419a98680bc84e06a6dff800d05d3ddec0e9c6e8c32094d3c6",
+  "status": "fail",
+  "scope": "declared_relationships_only",
+  "complete_design_proof": false,
+  "summary": {
+    "total": 4,
+    "pass": 2,
+    "fail": 2,
+    "unknown": 0
+  },
+  "findings": [
+    {
+      "id": "modeling/connection_position",
+      "domain": "modeling",
+      "status": "fail",
+      "severity": "error",
+      "constraint": {
+        "id": "connection_position",
+        "type": "coincident",
+        "a": "anchor_8f42d9_datum",
+        "b": "piece_c45e4e_datum",
+        "tolerance": 1e-06,
+        "status": "fail",
+        "method": "construction_datum_measurement",
+        "evidence": {
+          "bindings": {
+            "a": "geometry_derived",
+            "b": "geometry_derived"
+          },
+          "parts": {
+            "a": "anchor_8f42d9",
+            "b": "piece_c45e4e"
+          },
+          "solid_contact_proven": false,
+          "solid_clearance_proven": false,
+          "physical_fit_proven": false,
+          "measurement_scope": "Euclidean distance between construction-datum points",
+          "point_a": [
+            -0.1867727415944759,
+            -0.13556563206052796,
+            0.041950882463774826
+          ],
+          "point_b": [
+            0.16836641177396797,
+            0.06539314274961427,
+            0.27298183925716296
+          ],
+          "distance": 0.4689174238875294,
+          "allowed_interval": [
+            0.0,
+            1e-06
+          ],
+          "roundoff_allowance": 5.684341886080802e-14,
+          "translation_b_to_a": [
+            -0.35513915336844387,
+            -0.20095877481014224,
+            -0.23103095679338814
+          ],
+          "translation_candidate_part": "piece_c45e4e",
+          "translation_candidate_requires_recheck": true
+        },
+        "message": "The declared datum relation exceeds its limits",
+        "domain": "modeling"
+      },
+      "parts": [
+        "anchor_8f42d9",
+        "piece_c45e4e"
+      ],
+      "message": "The declared datum relation exceeds its limits"
+    },
+    {
+      "id": "modeling/common_axis",
+      "domain": "modeling",
+      "status": "fail",
+      "severity": "error",
+      "constraint": {
+        "id": "common_axis",
+        "type": "coaxial",
+        "a": "anchor_8f42d9_datum",
+        "b": "piece_c45e4e_datum",
+        "angle_tolerance_degrees": 0.01,
+        "tolerance": 1e-06,
+        "status": "fail",
+        "method": "construction_datum_measurement",
+        "evidence": {
+          "bindings": {
+            "a": "geometry_derived",
+            "b": "geometry_derived"
+          },
+          "parts": {
+            "a": "anchor_8f42d9",
+            "b": "piece_c45e4e"
+          },
+          "solid_contact_proven": false,
+          "solid_clearance_proven": false,
+          "physical_fit_proven": false,
+          "measurement_scope": "Both datum points against the opposite infinite axis, plus undirected axis angle; no engagement or clearance proof",
+          "point_a": [
+            -0.1867727415944759,
+            -0.13556563206052796,
+            0.041950882463774826
+          ],
+          "point_b": [
+            0.16836641177396797,
+            0.06539314274961427,
+            0.27298183925716296
+          ],
+          "axis_a": [
+            0.32411280211928495,
+            0.9460184414177057,
+            0.0
+          ],
+          "axis_b": [
+            0.32411280211928495,
+            0.9460184414177057,
+            0.0
+          ],
+          "a_to_b_axis_distance": 0.35598712540854466,
+          "b_to_a_axis_distance": 0.35598712540854466,
+          "maximum_axis_distance": 0.35598712540854466,
+          "angle_degrees": 0.0,
+          "distance_roundoff_allowance": 1.6346289700948758e-13,
+          "angle_roundoff_allowance_degrees": 1.3027551975274565e-11
+        },
+        "message": "The declared datum relation exceeds its limits",
+        "domain": "modeling"
+      },
+      "parts": [
+        "anchor_8f42d9",
+        "piece_c45e4e"
+      ],
+      "message": "The declared datum relation exceeds its limits"
+    }
+  ],
+  "candidates": [
+    {
+      "finding": "modeling/connection_position",
+      "kind": "translation_candidate",
+      "scope": "Addresses this measured point/gap only; all constraints must be rechecked",
+      "request": {
+        "expected_revision": "6c36b191080714419a98680bc84e06a6dff800d05d3ddec0e9c6e8c32094d3c6",
+        "operations": [
+          {
+            "op": "translate",
+            "part": "piece_c45e4e",
+            "delta": [
+              -0.35513915336844387,
+              -0.20095877481014224,
+              -0.23103095679338814
+            ],
+            "space": "world"
+          }
+        ],
+        "require_constraints": true,
+        "resolution": 24
+      },
+      "accepted": false
+    }
+  ],
+  "warnings": [],
+  "coverage": {
+    "named_parts": 2,
+    "declared_checks": 4,
+    "parts_without_direct_relationships": [],
+    "all_scene_geometry_audited": false
+  },
+  "modeling_features": [
+    {
+      "id": "anchor_8f42d9_datum",
+      "part": "anchor_8f42d9",
+      "type": "cylinder_end",
+      "declaration": {
+        "id": "anchor_8f42d9_datum",
+        "part": "anchor_8f42d9",
+        "type": "cylinder_end",
+        "side": 1
+      },
+      "part_path": "/root/children/0",
+      "status": "resolved",
+      "binding": "geometry_derived",
+      "point": [
+        -0.1867727415944759,
+        -0.13556563206052796,
+        0.041950882463774826
+      ],
+      "direction": [
+        0.324112802119285,
+        0.9460184414177057,
+        0.0
+      ],
+      "direction_kind": "normal",
+      "axis_direction": [
+        0.32411280211928495,
+        0.9460184414177057,
+        0.0
+      ],
+      "radius": 0.27282207943332404,
+      "radius_status": "resolved",
+      "cross_section_normal": [
+        0.324112802119285,
+        0.9460184414177057,
+        0.0
+      ],
+      "solid_contact_proven": false,
+      "cross_section_radii": [
+        0.2728220794333241,
+        0.27282207943332404
+      ],
+      "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+      "radius_roundoff": 1.5508139735705077e-14,
+      "circularity_roundoff": 1.5508139735705077e-14,
+      "local_point": [
+        0.0,
+        0.5774889712077055,
+        0.0
+      ],
+      "measurement_scope": "Geometry-derived cylinder end construction cross-section; not an opening certificate",
+      "point_roundoff": 2.842170943040401e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/0",
+        "primitive_path": "/root/children/0",
+        "node_type": "cylinder",
+        "references": []
+      }
+    },
+    {
+      "id": "piece_c45e4e_datum",
+      "part": "piece_c45e4e",
+      "type": "cylinder_end",
+      "declaration": {
+        "id": "piece_c45e4e_datum",
+        "part": "piece_c45e4e",
+        "type": "cylinder_end",
+        "side": -1
+      },
+      "part_path": "/root/children/1",
+      "status": "resolved",
+      "binding": "geometry_derived",
+      "point": [
+        0.16836641177396797,
+        0.06539314274961427,
+        0.27298183925716296
+      ],
+      "direction": [
+        -0.324112802119285,
+        -0.9460184414177057,
+        0.0
+      ],
+      "direction_kind": "normal",
+      "axis_direction": [
+        0.32411280211928495,
+        0.9460184414177057,
+        0.0
+      ],
+      "radius": 0.27282207943332404,
+      "radius_status": "resolved",
+      "cross_section_normal": [
+        0.324112802119285,
+        0.9460184414177057,
+        0.0
+      ],
+      "solid_contact_proven": false,
+      "cross_section_radii": [
+        0.2728220794333241,
+        0.27282207943332404
+      ],
+      "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+      "radius_roundoff": 1.5508139735705077e-14,
+      "circularity_roundoff": 1.5508139735705077e-14,
+      "local_point": [
+        0.0,
+        -0.5774889712077055,
+        0.0
+      ],
+      "measurement_scope": "Geometry-derived cylinder end construction cross-section; not an opening certificate",
+      "point_roundoff": 2.842170943040401e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/1",
+        "primitive_path": "/root/children/1",
+        "node_type": "cylinder",
+        "references": []
+      }
+    }
+  ],
+  "limitations": [
+    "Only declared part relations are checked",
+    "Generic checks can remain unknown; sampled misses never certify non-overlap",
+    "Contact includes edge and point touch and does not establish support or stability",
+    "Conservative bounds outside export bounds do not alone prove clipping",
+    "Only declared construction-datum relations are checked; a pass is not whole-scene correctness",
+    "Declared datums are intent, not proof of a surface, hole, connection or occupied material",
+    "Primitive features do not bind through Boolean composites or repeated arrays",
+    "Cylinder end features describe construction cross-sections, not a certified opening or fluid path",
+    "Equal circular radii do not establish bore clearance, engagement, mechanical fit or contact",
+    "Alignment and coaxiality concern datum directions and axes, not complete solid clearance",
+    "Suggested translations require a new guarded edit and rechecking every declared relation",
+    "Only declared relationships are evaluated; this feedback does not infer what an artist intended",
+    "Feature alignment does not establish surface contact, an open bore, physical fit or structural support",
+    "Translation candidates are unaccepted proposals; they may conflict with other constraints",
+    "An angle or point match can leave twist, insertion depth or shape choices undetermined",
+    "Beauty renders, materials and arbitrary undeclared collisions need separate review"
+  ]
+}

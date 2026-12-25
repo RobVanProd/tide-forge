@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "method": "Identical native scene with only transmission/IOR changed; actual saved Blender shader sockets reopened",
+  "source_sha256": {
+    "scripts/check_glass_transmission.py": "261d3c2d4b9d6bd05cbd8548d73b32a5afd0b06c84e443706167ba8c1cc9163b",
+    "examples/profile_vase.json": "e2025160d852129dabe0c336e581f6796b00d83b65c559c163dc2d1663d91853",
+    "forge_core/core.py": "38bc13e669a0dd276cc495538377095190085ce0ccb9a480f4c6480c96e5ab5b",
+    "forge_core/profiles.py": "9456c8a9096622f722bc65a6c5b1da3c95dcc625f51c06d22d5c1c38d0a6cb8b",
+    "forge_core/camera.py": "996d97d0dcc56dac9b38d4bb0131f4bfb96164bb1ad1a3916b6dd5de74b26804",
+    "forge_core/materials.py": "e4125c1c4b339a66b71968277da967a72c6eae0154515c2ce39b8e2a0c05dd08",
+    "forge_core/material_mesh.py": "0afedd00e7b06a4b8f74953272c18f02200fe19f2aafb5b6f472e0401d1aafae",
+    "forge_core/cycles_scene.py": "3912c5d35a023e381786f46965b50d5135715bafbc2e637b0a9a99f8ddfc8eb6",
+    "render_cpu.py": "fc586ff5c9ce42209f0fcf9754c7772fed743ae20ddf65b8bdd8806162c98211"
+  },
+  "samples": 96,
+  "bounce_policy": "The production bridge uses max/transmission 8/4 for opaque scenes and 12/8 when transmission is present. The two transmitting controls share the same limits.",
+  "limits": [
+    "This verifies render-bridge behavior, not physical optical accuracy or fabrication tolerances",
+    "No volume absorption or spectral dispersion model is provided",
+    "The vase is a sampled mesh of a polygonal wall section; images retain finite-sample noise"
+  ],
+  "blender_version": "4.3.2",
+  "cases": [
+    {
+      "name": "opaque",
+      "sockets": {
+        "transmission": 0.0,
+        "ior": 1.4600000381469727,
+        "roughness": 0.06499999761581421
+      },
+      "device": "CPU",
+      "engine": "CYCLES",
+      "transmission_bounces": 4,
+      "max_bounces": 8
+    },
+    {
+      "name": "transmitting",
+      "sockets": {
+        "transmission": 1.0,
+        "ior": 1.0,
+        "roughness": 0.06499999761581421
+      },
+      "device": "CPU",
+      "engine": "CYCLES",
+      "transmission_bounces": 8,
+      "max_bounces": 12
+    },
+    {
+      "name": "refracting",
+      "sockets": {
+        "transmission": 1.0,
+        "ior": 1.4600000381469727,
+        "roughness": 0.06499999761581421
+      },
+      "device": "CPU",
+      "engine": "CYCLES",
+      "transmission_bounces": 8,
+      "max_bounces": 12
+    }
+  ],
+  "comparison": {
+    "roi_xyxy": [
+      80,
+      85,
+      304,
+      310
+    ],
+    "channel_range": [
+      0,
+      255
+    ],
+    "opaque_to_transmitting_mean_absolute_difference": 68.23161375661375,
+    "transmitting_to_refracting_mean_absolute_difference": 46.25558862433862
+  },
+  "image_sha256": {
+    "opaque": "beac0abdc9a43b417e1433390edc15abb659449406259fd3334cce2f736e3276",
+    "transmitting": "26710d5193bffd105a33c2a9e361cc2fb0ee17b80f6c61ce3d4d9a03541f61f1",
+    "refracting": "6a5850bbc7bb1d3e007dfba373eccf264458ed9344829ff7b3b63e424dea1e6e"
+  }
+}

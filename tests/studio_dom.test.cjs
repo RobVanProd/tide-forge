@@ -39,7 +39,7 @@ async function makeStudio(t) {
   const {window} = dom;
   const document = window.document;
   const calls = [], draws = [], pending = [];
-  const controls = {defer:false, failNext:false, active:0, maxActive:0};
+  const controls = {defer:false, failNext:false, active:0, maxActive:0, handlers:{}};
   let urlCounter = 0;
   const nativeTimeout = window.setTimeout.bind(window);
   window.setTimeout = (fn, delay, ...args) => nativeTimeout(fn, Math.min(delay, 8), ...args);
@@ -62,6 +62,7 @@ async function makeStudio(t) {
   window.fetch = async (url, options={}) => {
     const payload = options.body ? JSON.parse(options.body) : null;
     calls.push({url,payload});
+    if (controls.handlers[url]) return controls.handlers[url](payload);
     if (url==='/api/presets') return {ok:true,json:async () => clone(fixtures)};
     if (url==='/api/validate') {
       if (!payload.scene || !payload.scene.root || payload.scene.version===99) {
@@ -85,6 +86,29 @@ async function makeStudio(t) {
       return imageResponse();
     }
     if (url==='/api/export') return {ok:true,text:async () => 'v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n'};
+    if (url==='/api/inspect') return jsonResponse({revision:'fixture-current-revision',parts:clone(payload.scene.assembly?.parts||[])});
+    if (url==='/api/construct') {
+      const scene=clone(payload.scene);
+      scene.assembly ||= {parts:[],constraints:[]};
+      for (const operation of payload.request.operations||[]) {
+        let node=operation.node?clone(operation.node):null;
+        if (operation.op==='duplicate_part') {
+          const source=scene.assembly.parts.find(p=>p.id===operation.source_part);
+          node=clone(atPointer(scene,source.path));
+          node.translate=operation.delta.map((d,i)=>d+(node.translate||node.center||[0,0,0])[i]);
+          delete node.center;
+        }
+        const index=scene.root.children.length;
+        scene.root.children.push(node);
+        scene.assembly.parts.push({id:operation.id,path:'/root/children/'+index,...(operation.role?{role:operation.role}:{})});
+      }
+      if (payload.request.add_features||payload.request.add_constraints) {
+        scene.modeling ||= {features:[],constraints:[]};
+        scene.modeling.features.push(...clone(payload.request.add_features||[]));
+        scene.modeling.constraints.push(...clone(payload.request.add_constraints||[]));
+      }
+      return jsonResponse({applied:true,scene,revision:'fixture-next-revision'});
+    }
     throw Error(`Unexpected fixture endpoint: ${url}`);
   };
   window.eval(source);
@@ -102,6 +126,17 @@ async function makeStudio(t) {
   };
   return {window,document,byId,scene,click,idle,apply,calls,draws,pending,controls,errors};
 }
+
+function jsonResponse(value) {return {ok:true,json:async()=>clone(value)};}
+function atPointer(document,pointer) {return pointer.split('/').slice(1).reduce((node,key)=>node[key],document);}
+function namedScene() {
+  const scene=clone(fixtures[0].scene);
+  scene.root={type:'union',children:[{type:'box',size:[1,1,1],material:0}]};
+  scene.assembly={parts:[{id:'base',path:'/root/children/0',role:'support'}],constraints:[]};
+  return scene;
+}
+function change(app,id,value) {app.byId(id).value=String(value);app.byId(id).dispatchEvent(new app.window.Event('change',{bubbles:true}));}
+async function actionDone(app,label) {await waitFor(()=>app.byId('build-status').textContent.includes(label),label);await pause(12);}
 
 test('preset selection replaces the scene, resets selection and renders its JSON', async t => {
   const app = await makeStudio(t);
@@ -311,4 +346,234 @@ test('in-flight renders coalesce to the latest scene and clear busy state after 
   app.click('render-btn'); await pause(12); await app.idle();
   assert.equal(app.byId('error').hidden,true);
   assert.equal(app.errors.length,0,app.errors.join('\n'));
+});
+
+test('Build seeds an undoable named model; profiles, revolves and sweeps call guarded construction', async t => {
+  const app=await makeStudio(t),original=app.scene();
+  app.click('new-btn');
+  assert.equal(app.byId('build-panel').hidden,false);
+  assert.equal(app.byId('construct-btn').disabled,true,'nonunion presets must not be silently regrouped');
+  app.byId('part-id').value='bracket';
+  app.click('new-model-btn');
+  await actionDone(app,'Started model with bracket');
+  const seeded=app.scene();
+  assert.equal(seeded.root.type,'union');
+  assert.equal(seeded.root.children[0].type,'extrude');
+  assert.equal(seeded.root.children[0].profile.points.length,6);
+  assert.deepEqual(seeded.assembly.parts,[{id:'bracket',path:'/root/children/0',role:'body'}]);
+  assert.ok(seeded.bounds.flat().every(Number.isFinite));
+  assert.equal(app.byId('construct-btn').disabled,false);
+  app.click('undo-btn');
+  assert.deepEqual(app.scene(),original);
+  await app.apply(seeded);
+  change(app,'build-kind','revolve');
+  app.byId('part-id').value='vase';
+  const point=app.byId('sketch').querySelector('[data-point="1"]');
+  point.dispatchEvent(new app.window.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
+  app.click('construct-btn');
+  await actionDone(app,'Added vase');
+  let call=app.calls.filter(call=>call.url==='/api/construct').at(-1);
+  assert.equal(call.payload.request.expected_revision,'fixture-current-revision');
+  assert.equal(call.payload.request.require_constraints,false);
+  assert.equal(call.payload.request.operations[0].node.type,'revolve');
+  assert.equal(call.payload.request.operations[0].node.profile.points[1][0],.75);
+  assert.deepEqual(call.payload.request.operations[0].node.rotation,[90,0,0]);
+  assert.deepEqual(app.scene().root.children[0],seeded.root.children[0]);
+  assert.deepEqual(app.scene().assembly.parts[0],seeded.assembly.parts[0]);
+  assert.equal(app.byId('node-path').textContent,'root.children[1]');
+  change(app,'build-kind','sweep');
+  app.byId('part-id').value='handle';
+  app.byId('build-radius').value='.12';
+  const yInput=app.byId('sketch-points').querySelector('[aria-label="Point 2 Y"]');
+  yInput.value='.35';yInput.dispatchEvent(new app.window.Event('change',{bubbles:true}));
+  app.click('construct-btn');await actionDone(app,'Added handle');
+  call=app.calls.filter(call=>call.url==='/api/construct').at(-1);
+  assert.equal(call.payload.request.operations[0].node.path[1][1],.35);
+  assert.equal(call.payload.request.operations[0].node.radius,.12);
+  assert.equal(call.payload.request.operations[0].node.closed,false);
+  assert.equal(app.scene().assembly.parts.at(-1).path,'/root/children/2');
+  app.click('undo-btn');
+  assert.equal(app.scene().root.children.length,2);
+  assert.equal(app.errors.length,0,app.errors.join('\n'));
+});
+
+test('construction errors are readable and atomic; finite input checks consume no undo', async t => {
+  const app=await makeStudio(t),original=app.scene(),scene=namedScene();
+  await app.apply(scene);
+  app.controls.handlers['/api/construct']=()=>({ok:false,json:async()=>({error:{code:'stale_revision',message:'Fixture stale revision; inspect again.'}})});
+  app.click('build-tab');app.byId('part-id').value='failed_part';app.click('construct-btn');
+  await actionDone(app,'Fixture stale revision');
+  assert.deepEqual(app.scene(),scene);
+  assert.match(app.byId('error').textContent,/Fixture stale revision/);
+  assert.equal(app.byId('construct-btn').disabled,false,'a rejected request recovers the form');
+  const calls=app.calls.length;
+  app.byId('build-height').value='';app.click('construct-btn');
+  await pause(12);
+  assert.equal(app.calls.length,calls);
+  assert.deepEqual(app.scene(),scene);
+  assert.match(app.byId('error').textContent,/Enter a number/);
+  app.click('undo-btn');
+  assert.deepEqual(app.scene(),original,'failure must not insert a history entry');
+});
+
+test('late construction results cannot replace a newer scene or an unapplied JSON draft', async t => {
+  const app=await makeStudio(t);await app.apply(namedScene());
+  let finish;
+  app.controls.handlers['/api/construct']=payload=>new Promise(resolve=>{finish=()=>resolve(jsonResponse({applied:true,scene:{...payload.scene,marker:'old response'}}));});
+  app.click('construct-btn');await waitFor(()=>finish,'construction pending');
+  app.document.querySelector('[data-id="bloom"]').click();const newer=app.scene();
+  finish();await actionDone(app,'late result was discarded');
+  assert.deepEqual(app.scene(),newer);
+  await app.apply(namedScene());finish=null;app.click('construct-btn');await waitFor(()=>finish,'second construction pending');
+  const draft=JSON.stringify({...app.scene(),draft:'keep this'});
+  app.byId('json-editor').value=draft;app.byId('json-editor').dispatchEvent(new app.window.Event('input',{bubbles:true}));
+  finish();await pause(20);
+  assert.equal(app.byId('json-editor').value,draft,'the unapplied editor contents are retained');
+  assert.equal(app.byId('new-model-btn').disabled,false);
+});
+
+test('profile editing replaces only the selected inline profile and preserves named definitions', async t => {
+  const app=await makeStudio(t),scene=namedScene();
+  scene.profiles={outline:{points:[[.3,-1],[.8,-1],[.8,1],[.3,1]]}};
+  scene.root.children[0]={type:'revolve',profile:'outline',material:0,rotation:[90,0,0]};
+  await app.apply(scene);app.document.querySelectorAll('.tree-node')[1].click();app.click('edit-profile-btn');
+  assert.equal(app.byId('build-panel').hidden,false);
+  assert.equal(app.byId('edit-sketch-actions').hidden,false);
+  const coordinate=app.byId('sketch-points').querySelector('[aria-label="Point 2 R"]');coordinate.value='1.1';coordinate.dispatchEvent(new app.window.Event('change',{bubbles:true}));
+  app.controls.handlers['/api/edit']=payload=>{
+    assert.equal(payload.request.expected_revision,'fixture-current-revision');
+    assert.equal(payload.request.operations[0].path,'/root/children/0');
+    const revised=clone(payload.scene);Object.assign(revised.root.children[0],payload.request.operations[0].values);return jsonResponse({applied:true,scene:revised});
+  };
+  app.click('apply-profile-btn');await actionDone(app,'Sketch updated');
+  assert.equal(app.scene().root.children[0].profile.points[1][0],1.1);
+  assert.deepEqual(app.scene().profiles,scene.profiles);
+  assert.deepEqual(app.scene().root.children[0].rotation,[90,0,0]);
+  app.click('undo-btn');assert.deepEqual(app.scene(),scene);
+});
+
+test('named duplication and feature/relationship forms preserve identity and call the construction API', async t => {
+  const app=await makeStudio(t);await app.apply(namedScene());
+  app.byId('duplicate-id').value='mount';app.click('construct-duplicate-btn');await actionDone(app,'Added mount');
+  const duplicate=app.calls.filter(call=>call.url==='/api/construct').at(-1).payload.request.operations[0];
+  assert.deepEqual(duplicate,{op:'duplicate_part',id:'mount',source_part:'base',delta:[1,0,0]});
+  assert.deepEqual(app.scene().assembly.parts.map(part=>part.id),['base','mount']);
+  app.click('check-tab');app.byId('feature-id').value='base_datum';app.click('feature-add-btn');await actionDone(app,'Design intent added');
+  app.byId('feature-id').value='mount_face';app.byId('feature-part').value='mount';change(app,'feature-type','box_face');change(app,'feature-axis','z');change(app,'feature-side','1');
+  app.byId('build-status').textContent='';app.click('feature-add-btn');await actionDone(app,'Design intent added');
+  assert.deepEqual(app.scene().modeling.features[1],{id:'mount_face',part:'mount',type:'box_face',side:1,axis:'z'});
+  app.byId('constraint-id').value='seat';app.byId('constraint-tolerance').value='.002';app.byId('build-status').textContent='';app.click('constraint-add-btn');await actionDone(app,'Design intent added');
+  assert.deepEqual(app.scene().modeling.constraints[0],{id:'seat',a:'base_datum',b:'mount_face',type:'coincident',tolerance:.002});
+});
+
+test('feedback shows unknown coverage; rejected guarded repairs preserve the scene and successful repairs undo', async t => {
+  const app=await makeStudio(t),scene=namedScene();await app.apply(scene);
+  const candidate={finding:'modeling/seat',accepted:false,scope:'This point only; every check must pass.',request:{expected_revision:'feedback-revision',require_constraints:true,operations:[{op:'translate',part:'base',delta:[0,0,.25],space:'world'}]}};
+  const feedback={status:'unknown',summary:{total:2,pass:0,fail:1,unknown:1},coverage:{named_parts:1,declared_checks:2,parts_without_direct_relationships:['base']},findings:[{id:'modeling/seat',status:'fail',message:'Anchors are separated.',constraint:{evidence:{translation_b_to_a:[0,0,.25]}}}],candidates:[candidate],limitations:['Only declared relationships.']};
+  app.controls.handlers['/api/feedback']=()=>jsonResponse(feedback);
+  app.click('feedback-btn');await waitFor(()=>app.byId('feedback-results').querySelector('.repair-btn'),'feedback candidate');
+  assert.match(app.byId('feedback-results').textContent,/unknown/);
+  assert.match(app.byId('feedback-results').textContent,/Whole-scene design proof: no/);
+  assert.match(app.byId('feedback-results').textContent,/No direct relationship: base/);
+  app.controls.handlers['/api/edit']=payload=>{
+    assert.deepEqual(payload.request,candidate.request,'candidate revision and strict gate must be passed unchanged');
+    return {ok:false,json:async()=>({error:{message:'Every declared constraint must pass.'}})};
+  };
+  app.byId('feedback-results').querySelector('.repair-btn').click();await actionDone(app,'Every declared constraint');assert.deepEqual(app.scene(),scene);
+  app.controls.handlers['/api/edit']=payload=>{const revised=clone(payload.scene);revised.root.children[0].translate=[0,0,.25];return jsonResponse({applied:true,scene:revised});};
+  app.byId('feedback-results').querySelector('.repair-btn').click();await actionDone(app,'Guarded repair applied');
+  assert.deepEqual(app.scene().root.children[0].translate,[0,0,.25]);app.click('undo-btn');assert.deepEqual(app.scene(),scene);
+});
+
+test('surface picking passes the untouched frame and maps letterboxed image pixels; ambiguity keeps selection', async t => {
+  const app=await makeStudio(t);await app.apply(namedScene());
+  const frame={version:2,revision:'frame-revision',camera:{position:[4,3,2],target:[0,0,0],up:[0,0,1],fov_y_degrees:45,projection:'perspective'},width:256,height:192,backend:'mesh',mesh_resolution:64,mesh_sha256:'surface-hash',id:'frame-id'};
+  app.controls.handlers['/api/diagnostics']=payload=>{assert.equal(payload.backend,'mesh');assert.equal(payload.mesh_resolution,64);return jsonResponse({frame,image:{mime_type:'image/png',data:'fixture'}});};
+  app.controls.handlers['/api/pick']=payload=>{assert.deepEqual(payload.frame,frame);return jsonResponse({status:'hit',part_id:'base',path:'/root/children/0',triangle_index:7,surface_model:'sampled_native_mesh'});};
+  change(app,'view-mode','parts');await waitFor(()=>app.byId('render-status').textContent==='Surface ready','diagnostic ready');
+  const canvas=app.byId('preview');canvas.getBoundingClientRect=()=>({left:10,top:20,width:512,height:480});
+  function clickPixel(clientX,clientY){canvas.dispatchEvent(new app.window.MouseEvent('pointerdown',{clientX,clientY,bubbles:true}));canvas.dispatchEvent(new app.window.MouseEvent('pointerup',{clientX,clientY,bubbles:true}));}
+  clickPixel(266,260);await waitFor(()=>app.byId('pick-status').textContent.startsWith('Selected base'),'picked named part');
+  const pick=app.calls.filter(call=>call.url==='/api/pick').at(-1);
+  assert.deepEqual(pick.payload.pixel,[128,96]);assert.equal(app.byId('node-path').textContent,'root.children[0]');
+  const count=app.calls.filter(call=>call.url==='/api/pick').length;
+  clickPixel(266,30);await pause(12);assert.equal(app.calls.filter(call=>call.url==='/api/pick').length,count,'letterbox is outside the source image');
+  app.controls.handlers['/api/pick']=()=>jsonResponse({status:'ambiguous',part_id:null,path:null});
+  clickPixel(270,260);await waitFor(()=>app.byId('pick-status').textContent.startsWith('Ambiguous'),'ambiguous pick');
+  assert.equal(app.byId('node-path').textContent,'root.children[0]');
+  app.controls.handlers['/api/pick']=()=>jsonResponse({status:'background',part_id:null,path:null,reasons:[]});
+  clickPixel(270,260);await waitFor(()=>app.byId('pick-status').textContent==='No surface at this pixel.','background pick');
+  assert.equal(app.byId('node-path').textContent,'root.children[0]');
+  app.controls.handlers['/api/pick']=()=>jsonResponse({status:'unknown',part_id:null,path:null,reasons:['undeclared_geometry']});
+  clickPixel(270,260);await waitFor(()=>app.byId('pick-status').textContent.includes('undeclared geometry'),'unknown reason');
+  assert.equal(app.byId('node-path').textContent,'root.children[0]');
+  app.click('iso-btn');clickPixel(270,260);assert.equal(app.calls.filter(call=>call.url==='/api/pick').length,count+3,'camera change invalidates frame immediately');
+});
+
+test('glass material controls reject nonfinite/out-of-range values and retain clear preview scope', async t => {
+  const app=await makeStudio(t);await app.apply(namedScene());app.document.querySelectorAll('.tree-node')[1].click();
+  change(app,'material-transmission','.9');assert.equal(app.scene().materials[0].transmission,.9);
+  change(app,'material-ior','1.52');assert.equal(app.scene().materials[0].ior,1.52);
+  const before=app.scene();change(app,'material-ior','5');assert.deepEqual(app.scene(),before);assert.match(app.byId('error').textContent,/between 1 and 4/);
+  change(app,'material-transmission','');assert.deepEqual(app.scene(),before);
+  assert.match(app.byId('node-fields').textContent,/solid preview stays opaque/);
+  assert.match(app.byId('node-fields').textContent,/Cycles final renders/);
+});
+
+test('emission defaults to zero, persists valid strength and rejects values outside the material contract', async t => {
+  const app=await makeStudio(t);await app.apply(namedScene());app.document.querySelectorAll('.tree-node')[1].click();
+  assert.equal(app.byId('material-emission').value,'0');
+  change(app,'material-emission','12.5');assert.equal(app.scene().materials[0].emission,12.5);
+  await pause(12);await app.idle();
+  assert.equal(app.calls.filter(call=>call.url==='/api/render').at(-1).payload.scene.materials[0].emission,12.5);
+  const before=app.scene();
+  for(const value of ['101','-1']){
+    change(app,'material-emission',value);assert.deepEqual(app.scene(),before);assert.match(app.byId('error').textContent,/between 0 and 100/);
+  }
+  change(app,'material-emission','');assert.deepEqual(app.scene(),before);
+  app.click('undo-btn');assert.equal(app.scene().materials[0].emission,undefined,'rejected values consume no undo entries');
+});
+
+test('responsive styles keep construction and numeric controls reachable on narrow screens', () => {
+  const css=fs.readFileSync(path.join(root,'studio/style.css'),'utf8');
+  assert.match(css,/@media\(max-width:580px\)/);
+  assert.match(css,/\.tool-panel\{overflow:visible;flex:initial;max-height:none/);
+  assert.match(css,/\.topbar\{height:auto;min-height:65px;flex-wrap:wrap/);
+  assert.match(css,/\.tool-panel input,\.tool-panel select\{font-size:16px/);
+  assert.match(css,/\[hidden\]\{display:none!important\}/);
+  for(const id of ['build-tab','check-tab','json-tab'])assert.match(html,new RegExp('id="'+id+'"[^>]+aria-controls='));
+});
+
+test('late diagnostic and pick replies cannot replace a new view or a newer selection', async t => {
+  const app=await makeStudio(t);await app.apply(namedScene());
+  const frame={version:2,revision:'surface',camera:{},width:256,height:192,backend:'mesh',mesh_resolution:64,mesh_sha256:'mesh',id:'frame'};
+  let diagnosticFinish;
+  app.controls.handlers['/api/diagnostics']=()=>new Promise(resolve=>{diagnosticFinish=()=>resolve(jsonResponse({frame,image:{mime_type:'image/png',data:'old-surface'}}));});
+  change(app,'view-mode','parts');await waitFor(()=>diagnosticFinish,'diagnostic in flight');
+  const drawCount=app.draws.length;change(app,'view-mode','solid');diagnosticFinish();await app.idle();
+  assert.equal(app.draws.length,drawCount+1,'only the newer solid image is drawn');
+  assert.ok(!app.draws.some(src=>src.includes('old-surface')));
+  app.controls.handlers['/api/diagnostics']=()=>jsonResponse({frame,image:{mime_type:'image/png',data:'new-surface'}});
+  change(app,'view-mode','parts');await waitFor(()=>app.byId('render-status').textContent==='Surface ready','fresh diagnostic');
+  let pickFinish;
+  app.controls.handlers['/api/pick']=()=>new Promise(resolve=>{pickFinish=()=>resolve(jsonResponse({status:'hit',part_id:'base',path:'/root/children/0',triangle_index:1}));});
+  const canvas=app.byId('preview');canvas.getBoundingClientRect=()=>({left:0,top:0,width:256,height:192});
+  canvas.dispatchEvent(new app.window.MouseEvent('pointerdown',{clientX:128,clientY:96,bubbles:true}));canvas.dispatchEvent(new app.window.MouseEvent('pointerup',{clientX:128,clientY:96,bubbles:true}));
+  await waitFor(()=>pickFinish,'pick in flight');app.document.querySelectorAll('.tree-node')[0].click();pickFinish();await pause(12);
+  assert.equal(app.byId('node-path').textContent,'root','an explicit tree selection wins over a delayed pick');
+  app.byId('inspect-tab').dispatchEvent(new app.window.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
+  assert.equal(app.byId('build-panel').hidden,false);assert.equal(app.document.activeElement.id,'build-tab');
+});
+
+test('Inspect explains an ancestor material override without editing a different shared material', async t => {
+  const app=await makeStudio(t),scene=namedScene();scene.root.material=1;
+  await app.apply(scene);app.document.querySelectorAll('.tree-node')[1].click();
+  assert.match(app.byId('node-fields').textContent,/\/root overrides this node’s visible surface/);
+  const before=clone(app.scene().materials[1]);
+  change(app,'material-emission','4');
+  assert.equal(app.scene().materials[0].emission,4);
+  assert.deepEqual(app.scene().materials[1],before,'local material controls must not silently target an ancestor');
+  app.click('material-ancestor-btn');
+  assert.equal(app.byId('node-path').textContent,'root');
+  assert.equal(app.byId('material-ancestor-btn'),null);
 });

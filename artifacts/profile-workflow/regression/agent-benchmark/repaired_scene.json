@@ -1,0 +1,729 @@
+{
+  "version": 1,
+  "name": "Agent stair assembly \u2014 placement benchmark",
+  "units": "metres",
+  "description": "Eight 0.18 m rises with 0.30 m runs; landing and base contact checks. This is a geometry benchmark, not a load-rated stair design.",
+  "bounds": [
+    [
+      -1.5,
+      -0.6,
+      -0.45
+    ],
+    [
+      1.5,
+      4.2,
+      2.85
+    ]
+  ],
+  "materials": [
+    {
+      "name": "Warm porcelain",
+      "color": [
+        0.86,
+        0.84,
+        0.77
+      ],
+      "roughness": 0.31,
+      "metallic": 0.04
+    },
+    {
+      "name": "Lagoon landing",
+      "color": [
+        0.08,
+        0.53,
+        0.49
+      ],
+      "roughness": 0.28,
+      "metallic": 0.12
+    },
+    {
+      "name": "Copper guard",
+      "color": [
+        0.75,
+        0.4,
+        0.21
+      ],
+      "roughness": 0.3,
+      "metallic": 0.75
+    },
+    {
+      "name": "Slate base",
+      "color": [
+        0.2,
+        0.26,
+        0.3
+      ],
+      "roughness": 0.48,
+      "metallic": 0.08
+    }
+  ],
+  "root": {
+    "type": "union",
+    "children": [
+      {
+        "type": "box",
+        "name": "base",
+        "size": [
+          2.2,
+          4.0,
+          0.2
+        ],
+        "center": [
+          0,
+          1.75,
+          -0.1
+        ],
+        "material": 3
+      },
+      {
+        "type": "box",
+        "name": "step_01",
+        "size": [
+          1.4,
+          0.3,
+          0.18
+        ],
+        "center": [
+          0,
+          0.15,
+          0.09
+        ],
+        "material": 0
+      },
+      {
+        "type": "box",
+        "name": "step_02",
+        "size": [
+          1.4,
+          0.3,
+          0.36
+        ],
+        "center": [
+          0,
+          0.45,
+          0.18
+        ],
+        "material": 0
+      },
+      {
+        "type": "box",
+        "name": "step_03",
+        "size": [
+          1.4,
+          0.3,
+          0.54
+        ],
+        "center": [
+          0,
+          0.75,
+          0.27
+        ],
+        "material": 0
+      },
+      {
+        "type": "box",
+        "name": "step_04",
+        "size": [
+          1.4,
+          0.3,
+          0.72
+        ],
+        "material": 0,
+        "translate": [
+          0.0,
+          1.05,
+          0.36
+        ]
+      },
+      {
+        "type": "box",
+        "name": "step_05",
+        "size": [
+          1.4,
+          0.3,
+          0.9
+        ],
+        "center": [
+          0,
+          1.35,
+          0.45
+        ],
+        "material": 0
+      },
+      {
+        "type": "box",
+        "name": "step_06",
+        "size": [
+          1.4,
+          0.3,
+          1.08
+        ],
+        "center": [
+          0,
+          1.65,
+          0.54
+        ],
+        "material": 0
+      },
+      {
+        "type": "box",
+        "name": "step_07",
+        "size": [
+          1.4,
+          0.3,
+          1.26
+        ],
+        "center": [
+          0,
+          1.95,
+          0.63
+        ],
+        "material": 0
+      },
+      {
+        "type": "box",
+        "name": "step_08",
+        "size": [
+          1.4,
+          0.3,
+          1.44
+        ],
+        "center": [
+          0,
+          2.25,
+          0.72
+        ],
+        "material": 0
+      },
+      {
+        "type": "box",
+        "name": "landing",
+        "size": [
+          1.9,
+          1.0,
+          0.18
+        ],
+        "material": 1,
+        "translate": [
+          0.0,
+          2.9,
+          1.35
+        ]
+      },
+      {
+        "type": "box",
+        "name": "post_left_near",
+        "size": [
+          0.16,
+          0.2,
+          1.26
+        ],
+        "center": [
+          -0.68,
+          2.55,
+          0.63
+        ],
+        "material": 2
+      },
+      {
+        "type": "box",
+        "name": "post_left_far",
+        "size": [
+          0.16,
+          0.2,
+          1.26
+        ],
+        "center": [
+          -0.68,
+          3.22,
+          0.63
+        ],
+        "material": 2
+      },
+      {
+        "type": "box",
+        "name": "post_right_near",
+        "size": [
+          0.16,
+          0.2,
+          1.26
+        ],
+        "center": [
+          0.68,
+          2.55,
+          0.63
+        ],
+        "material": 2
+      },
+      {
+        "type": "box",
+        "name": "post_right_far",
+        "size": [
+          0.16,
+          0.2,
+          1.26
+        ],
+        "center": [
+          0.68,
+          3.22,
+          0.63
+        ],
+        "material": 2
+      },
+      {
+        "type": "box",
+        "name": "guard_left_near",
+        "size": [
+          0.07,
+          0.07,
+          0.9
+        ],
+        "center": [
+          -0.84,
+          2.51,
+          1.89
+        ],
+        "material": 2
+      },
+      {
+        "type": "box",
+        "name": "guard_left_far",
+        "size": [
+          0.07,
+          0.07,
+          0.9
+        ],
+        "center": [
+          -0.84,
+          3.29,
+          1.89
+        ],
+        "material": 2
+      },
+      {
+        "type": "box",
+        "name": "guard_left_rail",
+        "size": [
+          0.09,
+          0.95,
+          0.09
+        ],
+        "center": [
+          -0.84,
+          2.9,
+          2.34
+        ],
+        "material": 2
+      },
+      {
+        "type": "box",
+        "name": "guard_right_near",
+        "size": [
+          0.07,
+          0.07,
+          0.9
+        ],
+        "center": [
+          0.84,
+          2.51,
+          1.89
+        ],
+        "material": 2
+      },
+      {
+        "type": "box",
+        "name": "guard_right_far",
+        "size": [
+          0.07,
+          0.07,
+          0.9
+        ],
+        "center": [
+          0.84,
+          3.29,
+          1.89
+        ],
+        "material": 2
+      },
+      {
+        "type": "box",
+        "name": "guard_right_rail",
+        "size": [
+          0.09,
+          0.95,
+          0.09
+        ],
+        "center": [
+          0.84,
+          2.9,
+          2.34
+        ],
+        "material": 2
+      },
+      {
+        "type": "box",
+        "name": "guard_rear_rail",
+        "size": [
+          1.77,
+          0.09,
+          0.09
+        ],
+        "center": [
+          0,
+          3.29,
+          2.34
+        ],
+        "material": 2
+      }
+    ]
+  },
+  "assembly": {
+    "parts": [
+      {
+        "id": "base",
+        "path": "/root/children/0",
+        "role": "base slab"
+      },
+      {
+        "id": "step_01",
+        "path": "/root/children/1",
+        "role": "stair block"
+      },
+      {
+        "id": "step_02",
+        "path": "/root/children/2",
+        "role": "stair block"
+      },
+      {
+        "id": "step_03",
+        "path": "/root/children/3",
+        "role": "stair block"
+      },
+      {
+        "id": "step_04",
+        "path": "/root/children/4",
+        "role": "stair block"
+      },
+      {
+        "id": "step_05",
+        "path": "/root/children/5",
+        "role": "stair block"
+      },
+      {
+        "id": "step_06",
+        "path": "/root/children/6",
+        "role": "stair block"
+      },
+      {
+        "id": "step_07",
+        "path": "/root/children/7",
+        "role": "stair block"
+      },
+      {
+        "id": "step_08",
+        "path": "/root/children/8",
+        "role": "stair block"
+      },
+      {
+        "id": "landing",
+        "path": "/root/children/9",
+        "role": "landing slab"
+      },
+      {
+        "id": "post_left_near",
+        "path": "/root/children/10",
+        "role": "landing post"
+      },
+      {
+        "id": "post_left_far",
+        "path": "/root/children/11",
+        "role": "landing post"
+      },
+      {
+        "id": "post_right_near",
+        "path": "/root/children/12",
+        "role": "landing post"
+      },
+      {
+        "id": "post_right_far",
+        "path": "/root/children/13",
+        "role": "landing post"
+      },
+      {
+        "id": "guard_left_near",
+        "path": "/root/children/14",
+        "role": "decorative guard upright"
+      },
+      {
+        "id": "guard_left_far",
+        "path": "/root/children/15",
+        "role": "decorative guard upright"
+      },
+      {
+        "id": "guard_left_rail",
+        "path": "/root/children/16",
+        "role": "decorative guard rail"
+      },
+      {
+        "id": "guard_right_near",
+        "path": "/root/children/17",
+        "role": "decorative guard upright"
+      },
+      {
+        "id": "guard_right_far",
+        "path": "/root/children/18",
+        "role": "decorative guard upright"
+      },
+      {
+        "id": "guard_right_rail",
+        "path": "/root/children/19",
+        "role": "decorative guard rail"
+      },
+      {
+        "id": "guard_rear_rail",
+        "path": "/root/children/20",
+        "role": "decorative guard rail"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "step_01_base_contact",
+        "type": "contact",
+        "a": "step_01",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_02_base_contact",
+        "type": "contact",
+        "a": "step_02",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_01_step_02_non_overlap",
+        "type": "non_overlap",
+        "a": "step_01",
+        "b": "step_02",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_01_step_02_contact",
+        "type": "contact",
+        "a": "step_01",
+        "b": "step_02",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_03_base_contact",
+        "type": "contact",
+        "a": "step_03",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_02_step_03_non_overlap",
+        "type": "non_overlap",
+        "a": "step_02",
+        "b": "step_03",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_02_step_03_contact",
+        "type": "contact",
+        "a": "step_02",
+        "b": "step_03",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_04_base_contact",
+        "type": "contact",
+        "a": "step_04",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_03_step_04_non_overlap",
+        "type": "non_overlap",
+        "a": "step_03",
+        "b": "step_04",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_03_step_04_contact",
+        "type": "contact",
+        "a": "step_03",
+        "b": "step_04",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_05_base_contact",
+        "type": "contact",
+        "a": "step_05",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_04_step_05_non_overlap",
+        "type": "non_overlap",
+        "a": "step_04",
+        "b": "step_05",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_04_step_05_contact",
+        "type": "contact",
+        "a": "step_04",
+        "b": "step_05",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_06_base_contact",
+        "type": "contact",
+        "a": "step_06",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_05_step_06_non_overlap",
+        "type": "non_overlap",
+        "a": "step_05",
+        "b": "step_06",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_05_step_06_contact",
+        "type": "contact",
+        "a": "step_05",
+        "b": "step_06",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_07_base_contact",
+        "type": "contact",
+        "a": "step_07",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_06_step_07_non_overlap",
+        "type": "non_overlap",
+        "a": "step_06",
+        "b": "step_07",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_06_step_07_contact",
+        "type": "contact",
+        "a": "step_06",
+        "b": "step_07",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_08_base_contact",
+        "type": "contact",
+        "a": "step_08",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_07_step_08_non_overlap",
+        "type": "non_overlap",
+        "a": "step_07",
+        "b": "step_08",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "step_07_step_08_contact",
+        "type": "contact",
+        "a": "step_07",
+        "b": "step_08",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "top_step_landing_non_overlap",
+        "type": "non_overlap",
+        "a": "step_08",
+        "b": "landing",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "top_step_landing_contact",
+        "type": "contact",
+        "a": "step_08",
+        "b": "landing",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "post_left_near_base_contact",
+        "type": "contact",
+        "a": "post_left_near",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_post_left_near_contact",
+        "type": "contact",
+        "a": "landing",
+        "b": "post_left_near",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "stair_post_left_near_clearance",
+        "type": "clearance",
+        "a": "step_08",
+        "b": "post_left_near",
+        "minimum": 0.04
+      },
+      {
+        "id": "post_left_far_base_contact",
+        "type": "contact",
+        "a": "post_left_far",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_post_left_far_contact",
+        "type": "contact",
+        "a": "landing",
+        "b": "post_left_far",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "post_right_near_base_contact",
+        "type": "contact",
+        "a": "post_right_near",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_post_right_near_contact",
+        "type": "contact",
+        "a": "landing",
+        "b": "post_right_near",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "stair_post_right_near_clearance",
+        "type": "clearance",
+        "a": "step_08",
+        "b": "post_right_near",
+        "minimum": 0.04
+      },
+      {
+        "id": "post_right_far_base_contact",
+        "type": "contact",
+        "a": "post_right_far",
+        "b": "base",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_post_right_far_contact",
+        "type": "contact",
+        "a": "landing",
+        "b": "post_right_far",
+        "tolerance": 1e-06
+      }
+    ]
+  }
+}

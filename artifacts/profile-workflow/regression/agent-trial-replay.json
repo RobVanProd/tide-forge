@@ -1,0 +1,20 @@
+{
+  "result": "pass",
+  "description": "Replay of recorded agent decisions, not a fresh model evaluation",
+  "before": {
+    "total": 34,
+    "pass": 25,
+    "fail": 9,
+    "unknown": 0
+  },
+  "after": {
+    "total": 34,
+    "pass": 34,
+    "fail": 0,
+    "unknown": 0
+  },
+  "unaffected_parts_preserved": 18,
+  "reference_probe_points": 10000,
+  "maximum_reference_field_error": 1.2490009027033011e-15,
+  "expected_file_sha256": "a3918396bb7b7ffc55b378875f23f6fe48eb0da413e39cd256075f1e629c12b0"
+}

@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "name": "round_connection",
+  "bounds": [
+    [
+      -3,
+      -3,
+      -1.5
+    ],
+    [
+      3,
+      3,
+      3
+    ]
+  ],
+  "materials": [
+    {
+      "name": "Graphite",
+      "color": [
+        0.12,
+        0.21,
+        0.25
+      ],
+      "metallic": 0.65,
+      "roughness": 0.28
+    },
+    {
+      "name": "Copper",
+      "color": [
+        0.81,
+        0.42,
+        0.2
+      ],
+      "metallic": 0.8,
+      "roughness": 0.24
+    },
+    {
+      "name": "Lagoon",
+      "color": [
+        0.12,
+        0.65,
+        0.59
+      ],
+      "metallic": 0.2,
+      "roughness": 0.3
+    },
+    {
+      "name": "Ivory",
+      "color": [
+        0.86,
+        0.83,
+        0.74
+      ],
+      "metallic": 0.0,
+      "roughness": 0.38
+    }
+  ],
+  "root": {
+    "type": "union",
+    "rotation": [
+      0,
+      0,
+      7.0259460079347775
+    ],
+    "scale": 0.9400089354397755,
+    "translate": [
+      0.15278309475180996,
+      0.1919207509615427,
+      0.14113556351539017
+    ],
+    "children": [
+      {
+        "type": "cylinder",
+        "radius": 0.367175915669393,
+        "height": 1.0883274280918855,
+        "center": [
+          0,
+          -0.5441637140459428,
+          0
+        ],
+        "material": 0
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.367175915669393,
+        "height": 1.0883274280918855,
+        "material": 1,
+        "translate": [
+          -2.7755575615628914e-17,
+          0.5441637140459425,
+          0.0
+        ]
+      }
+    ]
+  },
+  "assembly": {
+    "parts": [
+      {
+        "id": "anchor_3c1854",
+        "path": "/root/children/0",
+        "role": "reference"
+      },
+      {
+        "id": "piece_e6c037",
+        "path": "/root/children/1",
+        "role": "placed_component"
+      }
+    ],
+    "constraints": []
+  },
+  "modeling": {
+    "features": [
+      {
+        "id": "anchor_3c1854_datum",
+        "part": "anchor_3c1854",
+        "type": "cylinder_end",
+        "side": 1
+      },
+      {
+        "id": "piece_e6c037_datum",
+        "part": "piece_e6c037",
+        "type": "cylinder_end",
+        "side": -1
+      }
+    ],
+    "constraints": [
+      {
+        "id": "connection_position",
+        "type": "coincident",
+        "a": "anchor_3c1854_datum",
+        "b": "piece_e6c037_datum",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "end_direction",
+        "type": "aligned",
+        "a": "anchor_3c1854_datum",
+        "b": "piece_e6c037_datum",
+        "mode": "opposed",
+        "angle_tolerance_degrees": 0.01
+      },
+      {
+        "id": "common_axis",
+        "type": "coaxial",
+        "a": "anchor_3c1854_datum",
+        "b": "piece_e6c037_datum",
+        "tolerance": 1e-06,
+        "angle_tolerance_degrees": 0.01
+      },
+      {
+        "id": "section_radius",
+        "type": "equal_radius",
+        "a": "anchor_3c1854_datum",
+        "b": "piece_e6c037_datum",
+        "tolerance": 1e-06
+      }
+    ]
+  }
+}

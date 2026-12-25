@@ -1,0 +1,23 @@
+[
+  {
+    "finding": "modeling/ocular_seating",
+    "status": "accepted",
+    "request": {
+      "expected_revision": "0507da9d621db881abdf343de3cdfbbb5c3cc357e3eeab8554feaa5c069d7fba",
+      "operations": [
+        {
+          "op": "translate",
+          "part": "rear_collar",
+          "delta": [
+            -0.23,
+            0.0,
+            -0.16000000000000014
+          ],
+          "space": "world"
+        }
+      ],
+      "require_constraints": true,
+      "resolution": 24
+    }
+  }
+]

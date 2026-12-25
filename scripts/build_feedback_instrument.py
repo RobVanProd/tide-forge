@@ -265,9 +265,9 @@ def build(output, example_output):
             "feedback_coverage": after_feedback["coverage"],
             "complete_design_proof": False,
             "limits": ["Most interfaces are explicitly declared construction datums on CSG parts; datum coincidence is not proof of an occupied surface",
-                       "The native exact pixel diagnostic backend does not cover these curved/Boolean solids",
+                       "The analytic box pixel backend does not cover these curved/Boolean solids; the separate mesh backend is explicitly sampled",
                        "Undeclared collisions, physical contact, optical behavior, fabrication fit and stability are not certified",
-                       "The lens is an opaque reflective display disk; the native material bridge does not expose glass transmission",
+                       "The lens is an opaque reflective display disk; this example does not exercise the available glass transmission controls",
                        "Cycles receives a resolution-128 sampled mesh; thin features and sharp edges have discretization error",
                        "Bounded material refinement reduces triangle-label seams but finite probes cannot prove every material boundary; interpolated smooth normals do not promise pixel-identical shading",
                        "The repair is a deterministic policy applied to one authored fault, not an LLM reliability benchmark"]}

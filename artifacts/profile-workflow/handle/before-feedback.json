@@ -1,0 +1,621 @@
+{
+  "api_version": 1,
+  "revision": "4059a9a89afbcda448c23468967fcc39e14ed7e2bbb86592884f4a1143bc6ac8",
+  "status": "fail",
+  "scope": "declared_relationships_only",
+  "complete_design_proof": false,
+  "summary": {
+    "total": 4,
+    "pass": 2,
+    "fail": 2,
+    "unknown": 0
+  },
+  "findings": [
+    {
+      "id": "modeling/handle_left_seating",
+      "domain": "modeling",
+      "status": "fail",
+      "severity": "error",
+      "constraint": {
+        "id": "handle_left_seating",
+        "type": "coincident",
+        "a": "left_seat",
+        "b": "handle_left",
+        "tolerance": 1e-06,
+        "status": "fail",
+        "method": "construction_datum_measurement",
+        "evidence": {
+          "bindings": {
+            "a": "declared_intent",
+            "b": "declared_intent"
+          },
+          "parts": {
+            "a": "left_mount",
+            "b": "handle"
+          },
+          "solid_contact_proven": false,
+          "solid_clearance_proven": false,
+          "physical_fit_proven": false,
+          "measurement_scope": "Euclidean distance between construction-datum points",
+          "point_a": [
+            -1.5,
+            0.0,
+            0.28
+          ],
+          "point_b": [
+            -1.65,
+            0.08,
+            0.4
+          ],
+          "distance": 0.20808652046684806,
+          "allowed_interval": [
+            0.0,
+            1e-06
+          ],
+          "roundoff_allowance": 8.649978025584072e-14,
+          "translation_b_to_a": [
+            0.1499999999999999,
+            -0.08,
+            -0.12
+          ],
+          "translation_candidate_part": "handle",
+          "translation_candidate_requires_recheck": true
+        },
+        "message": "The declared datum relation exceeds its limits",
+        "domain": "modeling"
+      },
+      "parts": [
+        "left_mount",
+        "handle"
+      ],
+      "message": "The declared datum relation exceeds its limits"
+    },
+    {
+      "id": "modeling/handle_right_seating",
+      "domain": "modeling",
+      "status": "fail",
+      "severity": "error",
+      "constraint": {
+        "id": "handle_right_seating",
+        "type": "coincident",
+        "a": "right_seat",
+        "b": "handle_right",
+        "tolerance": 1e-06,
+        "status": "fail",
+        "method": "construction_datum_measurement",
+        "evidence": {
+          "bindings": {
+            "a": "declared_intent",
+            "b": "declared_intent"
+          },
+          "parts": {
+            "a": "right_mount",
+            "b": "handle"
+          },
+          "solid_contact_proven": false,
+          "solid_clearance_proven": false,
+          "physical_fit_proven": false,
+          "measurement_scope": "Euclidean distance between construction-datum points",
+          "point_a": [
+            1.5,
+            0.0,
+            0.28
+          ],
+          "point_b": [
+            1.35,
+            0.08,
+            0.4
+          ],
+          "distance": 0.20808652046684806,
+          "allowed_interval": [
+            0.0,
+            1e-06
+          ],
+          "roundoff_allowance": 8.649978025584072e-14,
+          "translation_b_to_a": [
+            0.1499999999999999,
+            -0.08,
+            -0.12
+          ],
+          "translation_candidate_part": "handle",
+          "translation_candidate_requires_recheck": true
+        },
+        "message": "The declared datum relation exceeds its limits",
+        "domain": "modeling"
+      },
+      "parts": [
+        "right_mount",
+        "handle"
+      ],
+      "message": "The declared datum relation exceeds its limits"
+    }
+  ],
+  "candidates": [
+    {
+      "finding": "modeling/handle_left_seating",
+      "kind": "translation_candidate",
+      "scope": "Addresses this measured point/gap only; all constraints must be rechecked",
+      "request": {
+        "expected_revision": "4059a9a89afbcda448c23468967fcc39e14ed7e2bbb86592884f4a1143bc6ac8",
+        "operations": [
+          {
+            "op": "translate",
+            "part": "handle",
+            "delta": [
+              0.1499999999999999,
+              -0.08,
+              -0.12
+            ],
+            "space": "world"
+          }
+        ],
+        "require_constraints": true,
+        "resolution": 24
+      },
+      "accepted": false
+    },
+    {
+      "finding": "modeling/handle_right_seating",
+      "kind": "translation_candidate",
+      "scope": "Addresses this measured point/gap only; all constraints must be rechecked",
+      "request": {
+        "expected_revision": "4059a9a89afbcda448c23468967fcc39e14ed7e2bbb86592884f4a1143bc6ac8",
+        "operations": [
+          {
+            "op": "translate",
+            "part": "handle",
+            "delta": [
+              0.1499999999999999,
+              -0.08,
+              -0.12
+            ],
+            "space": "world"
+          }
+        ],
+        "require_constraints": true,
+        "resolution": 24
+      },
+      "accepted": false
+    }
+  ],
+  "warnings": [
+    {
+      "feature": "plate_left",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "plate_right",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "left_seat",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "right_seat",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "handle_left",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    },
+    {
+      "feature": "handle_right",
+      "code": "declared_intent_only",
+      "message": "This feature describes intent and does not prove a material surface exists"
+    }
+  ],
+  "coverage": {
+    "named_parts": 4,
+    "declared_checks": 4,
+    "parts_without_direct_relationships": [],
+    "all_scene_geometry_audited": false
+  },
+  "modeling_features": [
+    {
+      "id": "plate_left",
+      "part": "base",
+      "type": "declared",
+      "declaration": {
+        "id": "plate_left",
+        "part": "base",
+        "type": "declared",
+        "point": [
+          -1.5,
+          0.06,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/0",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        -1.5,
+        0.0,
+        0.16
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        -1.5,
+        0.06,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 4.2666656565405e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/0",
+        "primitive_path": "/root/children/0",
+        "node_type": "extrude",
+        "references": []
+      }
+    },
+    {
+      "id": "plate_right",
+      "part": "base",
+      "type": "declared",
+      "declaration": {
+        "id": "plate_right",
+        "part": "base",
+        "type": "declared",
+        "point": [
+          1.5,
+          0.06,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/0",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        1.5,
+        0.0,
+        0.16
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        1.5,
+        0.06,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 4.2666656565405e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/0",
+        "primitive_path": "/root/children/0",
+        "node_type": "extrude",
+        "references": []
+      }
+    },
+    {
+      "id": "left_bottom",
+      "part": "left_mount",
+      "type": "cylinder_end",
+      "declaration": {
+        "id": "left_bottom",
+        "part": "left_mount",
+        "type": "cylinder_end",
+        "side": -1
+      },
+      "part_path": "/root/children/1",
+      "status": "resolved",
+      "binding": "geometry_derived",
+      "point": [
+        -1.5,
+        0.0,
+        0.16
+      ],
+      "direction": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "direction_kind": "normal",
+      "axis_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.32,
+      "radius_status": "resolved",
+      "cross_section_normal": [
+        0.0,
+        -0.0,
+        1.0
+      ],
+      "solid_contact_proven": false,
+      "cross_section_radii": [
+        0.32,
+        0.32
+      ],
+      "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+      "radius_roundoff": 1.8189894035458565e-14,
+      "circularity_roundoff": 1.8189894035458565e-14,
+      "local_point": [
+        0.0,
+        -0.07,
+        0.0
+      ],
+      "measurement_scope": "Geometry-derived cylinder end construction cross-section; not an opening certificate",
+      "point_roundoff": 4.313082198753777e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/1",
+        "primitive_path": "/root/children/1",
+        "node_type": "cylinder",
+        "references": []
+      }
+    },
+    {
+      "id": "right_bottom",
+      "part": "right_mount",
+      "type": "cylinder_end",
+      "declaration": {
+        "id": "right_bottom",
+        "part": "right_mount",
+        "type": "cylinder_end",
+        "side": -1
+      },
+      "part_path": "/root/children/2",
+      "status": "resolved",
+      "binding": "geometry_derived",
+      "point": [
+        1.5,
+        0.0,
+        0.16
+      ],
+      "direction": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "direction_kind": "normal",
+      "axis_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": 0.32,
+      "radius_status": "resolved",
+      "cross_section_normal": [
+        0.0,
+        -0.0,
+        1.0
+      ],
+      "solid_contact_proven": false,
+      "cross_section_radii": [
+        0.32,
+        0.32
+      ],
+      "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+      "radius_roundoff": 1.8189894035458565e-14,
+      "circularity_roundoff": 1.8189894035458565e-14,
+      "local_point": [
+        0.0,
+        -0.07,
+        0.0
+      ],
+      "measurement_scope": "Geometry-derived cylinder end construction cross-section; not an opening certificate",
+      "point_roundoff": 4.313082198753777e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/2",
+        "primitive_path": "/root/children/2",
+        "node_type": "cylinder",
+        "references": []
+      }
+    },
+    {
+      "id": "left_seat",
+      "part": "left_mount",
+      "type": "declared",
+      "declaration": {
+        "id": "left_seat",
+        "part": "left_mount",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.05,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/1",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        -1.5,
+        0.0,
+        0.28
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 4.313082198753777e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/1",
+        "primitive_path": "/root/children/1",
+        "node_type": "cylinder",
+        "references": []
+      }
+    },
+    {
+      "id": "right_seat",
+      "part": "right_mount",
+      "type": "declared",
+      "declaration": {
+        "id": "right_seat",
+        "part": "right_mount",
+        "type": "declared",
+        "point": [
+          0.0,
+          0.05,
+          0.0
+        ]
+      },
+      "part_path": "/root/children/2",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        1.5,
+        0.0,
+        0.28
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 4.313082198753777e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/2",
+        "primitive_path": "/root/children/2",
+        "node_type": "cylinder",
+        "references": []
+      }
+    },
+    {
+      "id": "handle_left",
+      "part": "handle",
+      "type": "declared",
+      "declaration": {
+        "id": "handle_left",
+        "part": "handle",
+        "type": "declared",
+        "point": [
+          -1.5,
+          -0.0,
+          0.28
+        ]
+      },
+      "part_path": "/root/children/3",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        -1.65,
+        0.08,
+        0.4
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        -1.5,
+        -0.0,
+        0.28
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 4.336895826830294e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/3",
+        "primitive_path": "/root/children/3",
+        "node_type": "sweep",
+        "references": []
+      }
+    },
+    {
+      "id": "handle_right",
+      "part": "handle",
+      "type": "declared",
+      "declaration": {
+        "id": "handle_right",
+        "part": "handle",
+        "type": "declared",
+        "point": [
+          1.5,
+          -0.0,
+          0.28
+        ]
+      },
+      "part_path": "/root/children/3",
+      "status": "resolved",
+      "binding": "declared_intent",
+      "point": [
+        1.35,
+        0.08,
+        0.4
+      ],
+      "direction": null,
+      "direction_kind": null,
+      "axis_direction": null,
+      "radius": null,
+      "radius_status": "not_applicable",
+      "cross_section_normal": null,
+      "solid_contact_proven": false,
+      "local_point": [
+        1.5,
+        -0.0,
+        0.28
+      ],
+      "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+      "point_roundoff": 4.336895826830294e-14,
+      "direction_roundoff_degrees": 6.513775987637282e-12,
+      "source": {
+        "part_path": "/root/children/3",
+        "primitive_path": "/root/children/3",
+        "node_type": "sweep",
+        "references": []
+      }
+    }
+  ],
+  "limitations": [
+    "Only declared part relations are checked",
+    "Generic checks can remain unknown; sampled misses never certify non-overlap",
+    "Contact includes edge and point touch and does not establish support or stability",
+    "Conservative bounds outside export bounds do not alone prove clipping",
+    "Only declared construction-datum relations are checked; a pass is not whole-scene correctness",
+    "Declared datums are intent, not proof of a surface, hole, connection or occupied material",
+    "Primitive features do not bind through Boolean composites or repeated arrays",
+    "Cylinder end features describe construction cross-sections, not a certified opening or fluid path",
+    "Equal circular radii do not establish bore clearance, engagement, mechanical fit or contact",
+    "Alignment and coaxiality concern datum directions and axes, not complete solid clearance",
+    "Suggested translations require a new guarded edit and rechecking every declared relation",
+    "Only declared relationships are evaluated; this feedback does not infer what an artist intended",
+    "Feature alignment does not establish surface contact, an open bore, physical fit or structural support",
+    "Translation candidates are unaccepted proposals; they may conflict with other constraints",
+    "An angle or point match can leave twist, insertion depth or shape choices undetermined",
+    "Beauty renders, materials and arbitrary undeclared collisions need separate review"
+  ]
+}

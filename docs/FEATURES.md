@@ -1,8 +1,9 @@
 # Tide Forge: implemented features and engineering roadmap
 
 Tide Forge is an original, early CPU solid modeler. It has an editable scene
-graph, a local browser editor, CPU field previews, exact box diagnostics and pixel
-picking, mesh export, and a bridge to Blender Cycles for offline CPU path tracing.
+graph, polygon construction tools, a local browser editor, CPU field previews,
+analytic box and sampled curved-surface pixel picking, mesh export, and a bridge
+to Blender Cycles for offline CPU path tracing and glass transmission.
 It does not reproduce the full
 MagicaCSG beta feature set.
 
@@ -15,6 +16,12 @@ repository does not provide its modeling/rendering engine source.
 
 ## What runs now
 
+- **Profile construction and curved inspection:** validated simple polygons,
+  centered extrusions, full 360-degree revolves and constant-radius circular
+  sweeps along 3D polylines. Inspection reports local profile/path measurements.
+  A whole-root sampled mesh backend exposes part IDs, facet normals, depth and
+  version-2 pixel frames with mesh identity. See the [vase, handle and bracket
+  workflow](PROFILES_AND_SURFACES.md). Numeric and ownership ties stay unresolved.
 - **Construction and modeling feedback:** append named primitives or complete
   Boolean subtrees while preserving existing part identity; measure derived
   cylinder ends/axes, box faces, sphere centers and explicitly declared datums.
@@ -44,14 +51,18 @@ repository does not provide its modeling/rendering engine source.
   [showcase verification](SHOWCASE_ACCESS.md). Physical intent remains explicit.
 - **Local editor:** a scene tree, parameter inspector, JSON editing, undo,
   primitive creation/duplication, project-file opening/saving, camera controls,
-  four starting scenes, and OBJ export. Local structural controls refuse scenes
+  seven starting scenes, and OBJ export. Build/Check tabs add named construction,
+  profile/path sketch editing, intent forms, measured feedback and explicit
+  guarded repairs. Curved diagnostic viewport modes support click-to-select.
+  Local structural controls refuse scenes
   with assembly/modeling/access metadata to protect part identity; use the
-  construction API to append parts to those scenes.
+  construction interface to append parts to those scenes.
 - **CPU preview:** NumPy evaluates signed fields and marches rays. Local shading,
   approximate ambient occlusion and specular highlights make geometry readable.
   It is not a path tracer and does not simulate bounced light.
 - **Geometry kernel:** sphere, box, rounded box, cylinder, capped cone/frustum,
-  torus, ellipsoid and plane; union, intersection, difference and smooth union;
+  torus, ellipsoid and plane; polygon extrusion/revolution and circular polyline
+  sweeps; union, intersection, difference and smooth union;
   translation, rotation and positive scale; nested grid arrays and named graph
   references.
 - **CPU export:** marching cubes converts a sampled field to triangles. The CLI
@@ -63,8 +74,10 @@ repository does not provide its modeling/rendering engine source.
   receives the original field's material at its centroid. The bridge preserves
   the original smooth normals through midpoint interpolation. This reduces
   material aliasing without changing the native model or repairing geometric
-  sampling errors. Metallic, roughness and emission values
-  are available in the material JSON. Color triples use sRGB, matching the
+  sampling errors. Metallic, roughness, emission, dielectric transmission and
+  index of refraction are validated in the material JSON and exposed in Studio.
+  The fast preview remains opaque; volume absorption and dispersion are absent.
+  Color triples use sRGB, matching the
   editor's color picker; the Cycles bridge converts them to linear light.
   CPU OpenImageDenoise runs when the chosen
   Blender build includes it; otherwise the bridge records a clean fallback to
@@ -89,7 +102,7 @@ generic pressure-vessel scene demonstrates the complete native JSON → CPU mesh
 | Multiple projects | **File workflow only** | JSON files can be opened and saved. The editor holds one active scene; it has no project tabs, asset manager or dependency-aware multi-project workspace. |
 | Mesh SDF | **Not implemented** | Mesh export does not imply mesh-to-field import. No robust sign classification or distance sampling from triangle meshes exists yet. |
 | Helix SDF | **Not implemented** | No native helix node. Bespoke showcase curves do not count as an implementation of this feature. |
-| Sweep SDF | **Not implemented** | No arbitrary cross-section or curve sweep node. Accurate closest-point queries, framing, taper and end caps remain substantial kernel work. |
+| Sweep SDF | **Circular polyline sweep** | Constant-radius capsule union along a finite 3D path, with rounded ends and joins. Arbitrary sections, spline paths, framing and taper remain future work. |
 | Glyphs SDF | **Not implemented** | No font-outline import, shaping, extrusion or glyph-distance kernel. |
 | SVG SDF | **Not implemented** | No SVG importer or vector-path fill/Boolean engine. |
 | Instanced CSG SDF | **References only** | Named CSG references can be reused semantically. Their evaluations are expanded; no shared-volume instancing or automatic acceleration is claimed. |
@@ -98,13 +111,13 @@ generic pressure-vessel scene demonstrates the complete native JSON → CPU mesh
 | Variable fillet high-quality Bezier | **Not implemented** | No Bezier-distance solver or variable-radius Bezier sweep. |
 | High-quality ellipsoid | **Exact surface, bounded field** | The ellipsoid's zero surface is correct. The field scales a normalized sphere by the smallest radius, yielding a conservative distance bound rather than the exact Euclidean distance. This can require more ray steps for elongated shapes. |
 | Subgroup Boolean | **Implemented** | Arbitrarily nested union, intersection, difference and smooth-union groups, within explicit depth/work limits. |
-| 2D subgroup SDF | **Not implemented** | No dedicated 2D field kernel, 2D subgroup Boolean operations or general extrusion system. |
-| Advanced revolve/array transform | **Limited primitives/arrays** | Cylinder, cone and torus plus grid arrays work. A general profile-revolve operation and advanced array transforms remain future work. |
+| 2D subgroup SDF | **Simple polygon profiles** | Validated polygon distance fields and centered extrusion work. Polygon holes use 3D Boolean cuts; 2D subgroup Booleans and imported curves are absent. |
+| Advanced revolve/array transform | **Full profile revolution / grid arrays** | A simple radius/Y polygon revolves 360 degrees around local Y. Partial-angle revolves and advanced array transforms remain future work. |
 | Advanced mirror transform | **Not implemented** | Scales must be positive. General reflections are not equivalent to rotations and are not supported in this release. |
 | Groove/chamfer/avoid blend | **Basic Boolean/smooth blend only** | Subtraction can form a groove, and smooth union blends fields. There are no dedicated chamfer, groove-profile or avoid-blend operators. |
 | Advanced cone mode | **Basic capped cone/frustum** | A circular cone or frustum with independent end radii and height has an exact distance field. Specialized cone profiles and advanced editing modes are absent. |
 | Dual materials | **Material selection only** | Per-node material IDs, group overrides and a subtraction cut material work. A surface receives one selected material; there is no continuous dual-material blending or layered scattering model. |
-| Scattering materials | **Not exposed** | The native material schema/bridge supports color, roughness, metallic and emission. It does not expose subsurface or participating-medium scattering. Blender's wider capabilities do not automatically become Tide Forge features. |
+| Scattering materials | **Surface transmission only** | Native color, roughness, metallic, emission, dielectric transmission and IOR reach Cycles. Subsurface, absorption and participating-medium scattering are not exposed. |
 | Mesh export | **Implemented, sampled** | CPU marching cubes and OBJ/STL/PLY/GLB export. Resolution controls geometric approximation; sharp edges and thin structures can soften or disappear. Export rejects surfaces touching the supplied bounds by default. |
 
 ## Distance fields: the precision distinction
@@ -114,7 +127,8 @@ sign inside the solid. A signed implicit field need only have the correct sign
 and zero surface. Tide Forge deliberately distinguishes them:
 
 1. Its sphere, box, rounded box, cylinder, ordinary ring torus, plane and capped
-   cone/frustum use exact primitive distance formulas.
+   cone/frustum use exact primitive distance formulas. Simple polygon extrusion
+   and full revolution also use exact local distances to their authored surfaces.
 2. Rigid transforms and uniform scaling preserve distance semantics.
 3. Nonuniform scaling uses the smallest scale factor to give a conservative
    bound. Ellipsoids use the same principle.
@@ -153,8 +167,13 @@ evaluated-triangle audit repairs and checks turbine seating and full-rotation
 casing clearance. These are additional scoped tools; exact pixel picking still
 does not cover arbitrary curves.
 
-Next, extend pixel diagnostics to curved geometry, add collision/witness overlays,
-profile/revolve/sweep tools and load-path checks. Scene light/material controls and render jobs
+Version 0.6 adds sampled curved picking, polygon extrusion/revolution, circular
+polyline sweeps, glass transmission and Build/Check interface controls. It also
+fixes enclosed-cavity mesh orientation. Three native studies exercise construction,
+measured repair, pixel selection and rendering together.
+
+Next, add spline and arbitrary-section paths, partial revolves, collision/witness
+overlays and load-path checks. Scene lighting controls and render jobs
 should use the same revision/camera provenance. The current analytical tests
 establish only their declared geometric relationships; they do not establish
 that a scene is physically plausible.

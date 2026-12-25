@@ -1,0 +1,870 @@
+{
+  "api_version": 1,
+  "revision": "c33e4ee041840a71d4851b987b92d5577b847897ba333496f603c2f9758bacc4",
+  "parts": [
+    {
+      "id": "base",
+      "path": "/root/children/0",
+      "role": "display or mounting base",
+      "bounds": [
+        [
+          -1.48,
+          -1.48,
+          -0.08
+        ],
+        [
+          1.48,
+          1.48,
+          0.08
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    },
+    {
+      "id": "vase",
+      "path": "/root/children/1",
+      "role": "hollow revolved glass wall",
+      "bounds": [
+        [
+          -1.18,
+          -1.18,
+          0.08
+        ],
+        [
+          1.18,
+          1.18,
+          3.23
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    },
+    {
+      "id": "rim",
+      "path": "/root/children/2",
+      "role": "brass mouth trim",
+      "bounds": [
+        [
+          -0.5760000000000001,
+          -0.5760000000000001,
+          3.169
+        ],
+        [
+          0.5760000000000001,
+          0.5760000000000001,
+          3.2209999999999996
+        ]
+      ],
+      "bounds_kind": "finite",
+      "exact_box": false
+    }
+  ],
+  "constraints": [],
+  "warnings": [],
+  "coordinate_system": "right handed; Z up; scene units",
+  "bounds_semantics": "conservative enclosures, exact for axis-aligned boxes",
+  "nodes": [
+    {
+      "path": "/root",
+      "type": "union",
+      "parameters": {
+        "type": "union"
+      },
+      "editable_fields": [
+        "center",
+        "material",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/0",
+      "type": "cylinder",
+      "parameters": {
+        "type": "cylinder",
+        "radius": 1.48,
+        "height": 0.16,
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 0
+      },
+      "editable_fields": [
+        "center",
+        "height",
+        "material",
+        "radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    },
+    {
+      "path": "/root/children/1",
+      "type": "revolve",
+      "parameters": {
+        "type": "revolve",
+        "profile": "vase_wall",
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 1,
+        "translate": [
+          0.0,
+          0.0,
+          0.08
+        ]
+      },
+      "editable_fields": [
+        "center",
+        "material",
+        "profile",
+        "rotation",
+        "scale",
+        "translate"
+      ],
+      "construction_geometry": {
+        "type": "revolve",
+        "frame": "operator local coordinates before node and ancestor transforms",
+        "profile": {
+          "name": "vase_wall",
+          "vertices": 34,
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.79,
+              0.0
+            ],
+            [
+              0.88,
+              0.1
+            ],
+            [
+              0.99,
+              0.3
+            ],
+            [
+              1.1,
+              0.58
+            ],
+            [
+              1.17,
+              0.88
+            ],
+            [
+              1.18,
+              1.12
+            ],
+            [
+              1.14,
+              1.38
+            ],
+            [
+              1.04,
+              1.62
+            ],
+            [
+              0.89,
+              1.85
+            ],
+            [
+              0.72,
+              2.06
+            ],
+            [
+              0.57,
+              2.25
+            ],
+            [
+              0.48,
+              2.44
+            ],
+            [
+              0.45,
+              2.64
+            ],
+            [
+              0.46,
+              2.84
+            ],
+            [
+              0.51,
+              3.02
+            ],
+            [
+              0.55,
+              3.09
+            ],
+            [
+              0.55,
+              3.15
+            ],
+            [
+              0.43,
+              3.15
+            ],
+            [
+              0.4,
+              3.02
+            ],
+            [
+              0.35,
+              2.84
+            ],
+            [
+              0.34,
+              2.64
+            ],
+            [
+              0.37,
+              2.44
+            ],
+            [
+              0.46,
+              2.25
+            ],
+            [
+              0.61,
+              2.06
+            ],
+            [
+              0.78,
+              1.85
+            ],
+            [
+              0.93,
+              1.62
+            ],
+            [
+              1.03,
+              1.38
+            ],
+            [
+              1.07,
+              1.12
+            ],
+            [
+              1.06,
+              0.88
+            ],
+            [
+              0.99,
+              0.58
+            ],
+            [
+              0.88,
+              0.3
+            ],
+            [
+              0.8,
+              0.18
+            ],
+            [
+              0.0,
+              0.18
+            ]
+          ],
+          "closure": "implicit",
+          "bounds": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.18,
+              3.15
+            ]
+          ],
+          "area": 0.4850500000000006,
+          "perimeter": 8.588148928132256,
+          "centroid": [
+            0.6828677455932375,
+            1.1632604886094222
+          ],
+          "scope": "Simple polygon in its authored local 2D coordinates; no holes or curved segments"
+        },
+        "surface_approximation": "Native polygon segments; mesh export adds its separate grid approximation",
+        "profile_coordinates": [
+          "radius",
+          "Y"
+        ],
+        "axis": "Y",
+        "angle_degrees": 360,
+        "local_volume": 2.08114805337056,
+        "local_surface_area": 38.0920019233958,
+        "field_semantics": "Euclidean signed distance to the full revolved polygon, excluding internal axis edges"
+      }
+    },
+    {
+      "path": "/root/children/2",
+      "type": "torus",
+      "parameters": {
+        "type": "torus",
+        "major_radius": 0.55,
+        "minor_radius": 0.026,
+        "center": [
+          0,
+          0,
+          3.195
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 2
+      },
+      "editable_fields": [
+        "center",
+        "major_radius",
+        "material",
+        "minor_radius",
+        "rotation",
+        "scale",
+        "translate"
+      ]
+    }
+  ],
+  "geometry": {
+    "valid": true,
+    "version": 1,
+    "node_count": 4,
+    "primitive_work": 36,
+    "materials": 5,
+    "bounds": [
+      [
+        -1.8,
+        -1.8,
+        -0.3
+      ],
+      [
+        1.8,
+        1.8,
+        3.65
+      ]
+    ]
+  },
+  "profiles": {
+    "named": [
+      {
+        "name": "vase_wall",
+        "vertices": 34,
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.79,
+            0.0
+          ],
+          [
+            0.88,
+            0.1
+          ],
+          [
+            0.99,
+            0.3
+          ],
+          [
+            1.1,
+            0.58
+          ],
+          [
+            1.17,
+            0.88
+          ],
+          [
+            1.18,
+            1.12
+          ],
+          [
+            1.14,
+            1.38
+          ],
+          [
+            1.04,
+            1.62
+          ],
+          [
+            0.89,
+            1.85
+          ],
+          [
+            0.72,
+            2.06
+          ],
+          [
+            0.57,
+            2.25
+          ],
+          [
+            0.48,
+            2.44
+          ],
+          [
+            0.45,
+            2.64
+          ],
+          [
+            0.46,
+            2.84
+          ],
+          [
+            0.51,
+            3.02
+          ],
+          [
+            0.55,
+            3.09
+          ],
+          [
+            0.55,
+            3.15
+          ],
+          [
+            0.43,
+            3.15
+          ],
+          [
+            0.4,
+            3.02
+          ],
+          [
+            0.35,
+            2.84
+          ],
+          [
+            0.34,
+            2.64
+          ],
+          [
+            0.37,
+            2.44
+          ],
+          [
+            0.46,
+            2.25
+          ],
+          [
+            0.61,
+            2.06
+          ],
+          [
+            0.78,
+            1.85
+          ],
+          [
+            0.93,
+            1.62
+          ],
+          [
+            1.03,
+            1.38
+          ],
+          [
+            1.07,
+            1.12
+          ],
+          [
+            1.06,
+            0.88
+          ],
+          [
+            0.99,
+            0.58
+          ],
+          [
+            0.88,
+            0.3
+          ],
+          [
+            0.8,
+            0.18
+          ],
+          [
+            0.0,
+            0.18
+          ]
+        ],
+        "closure": "implicit",
+        "bounds": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.18,
+            3.15
+          ]
+        ],
+        "area": 0.4850500000000006,
+        "perimeter": 8.588148928132256,
+        "centroid": [
+          0.6828677455932375,
+          1.1632604886094222
+        ],
+        "scope": "Simple polygon in its authored local 2D coordinates; no holes or curved segments"
+      }
+    ],
+    "limits": {
+      "max_named_profiles": 128,
+      "max_profile_vertices": 256,
+      "max_total_named_vertices": 4096,
+      "max_path_points": 128
+    },
+    "limitations": [
+      "Profiles are simple polygons; curved segments and holes are not inferred",
+      "Revolution is full 360 degrees around local Y",
+      "Sweep sections are constant-radius circles on a 3D polyline with rounded ends/joins",
+      "Measurements use local operator coordinates; transformed/Boolean assemblies need separate analysis"
+    ]
+  },
+  "material_parameters": [
+    {
+      "index": 0,
+      "color": [
+        0.045,
+        0.27,
+        0.25
+      ],
+      "roughness": 0.26,
+      "metallic": 0.3,
+      "emission": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "index": 1,
+      "color": [
+        0.83,
+        0.98,
+        0.95
+      ],
+      "roughness": 0.065,
+      "metallic": 0.0,
+      "emission": 0.0,
+      "transmission": 1.0,
+      "ior": 1.46
+    },
+    {
+      "index": 2,
+      "color": [
+        0.83,
+        0.61,
+        0.28
+      ],
+      "roughness": 0.25,
+      "metallic": 0.82,
+      "emission": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "index": 3,
+      "color": [
+        0.47,
+        0.57,
+        0.63
+      ],
+      "roughness": 0.31,
+      "metallic": 0.76,
+      "emission": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    {
+      "index": 4,
+      "color": [
+        0.075,
+        0.09,
+        0.11
+      ],
+      "roughness": 0.28,
+      "metallic": 0.65,
+      "emission": 0.0,
+      "transmission": 0.0,
+      "ior": 1.5
+    }
+  ],
+  "render_scope": {
+    "preview": "opaque solid-shading preview; no transmission or refracted rays",
+    "cycles": "native materials support transmission and index of refraction",
+    "diagnostics": "opaque first geometry surface, including glass; never a refracted beauty-render pick"
+  },
+  "coordinates": {
+    "up": "Z",
+    "length": "scene units (no implied physical scale)",
+    "rotation": "XYZ degrees; local-to-parent Rz @ Ry @ Rx",
+    "primitive_axis": "cylinder, cone, torus and revolve: local Y; extrusion along local Y",
+    "size": "full box dimensions",
+    "field": "negative inside"
+  },
+  "modeling": {
+    "features": [
+      {
+        "id": "base_top",
+        "part": "base",
+        "type": "cylinder_end",
+        "declaration": {
+          "id": "base_top",
+          "part": "base",
+          "type": "cylinder_end",
+          "side": 1
+        },
+        "part_path": "/root/children/0",
+        "status": "resolved",
+        "binding": "geometry_derived",
+        "point": [
+          0.0,
+          0.0,
+          0.08
+        ],
+        "direction": [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        "direction_kind": "normal",
+        "axis_direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "radius": 1.48,
+        "radius_status": "resolved",
+        "cross_section_normal": [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        "solid_contact_proven": false,
+        "cross_section_radii": [
+          1.48,
+          1.48
+        ],
+        "radius_scope": "Transformed local-Y construction cross-section; not a bore or fit certificate",
+        "radius_roundoff": 8.412825991399586e-14,
+        "circularity_roundoff": 8.412825991399586e-14,
+        "local_point": [
+          0.0,
+          0.08,
+          0.0
+        ],
+        "measurement_scope": "Geometry-derived cylinder end construction cross-section; not an opening certificate",
+        "point_roundoff": 2.842170943040401e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/0",
+          "primitive_path": "/root/children/0",
+          "node_type": "cylinder",
+          "references": []
+        }
+      },
+      {
+        "id": "vase_bottom",
+        "part": "vase",
+        "type": "declared",
+        "declaration": {
+          "id": "vase_bottom",
+          "part": "vase",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "part_path": "/root/children/1",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          0.0,
+          0.08
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 2.842170943040401e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/1",
+          "primitive_path": "/root/children/1",
+          "node_type": "revolve",
+          "references": []
+        }
+      },
+      {
+        "id": "rim_center",
+        "part": "rim",
+        "type": "declared",
+        "declaration": {
+          "id": "rim_center",
+          "part": "rim",
+          "type": "declared",
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "part_path": "/root/children/2",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          0.0,
+          3.195
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 9.08073616301408e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/2",
+          "primitive_path": "/root/children/2",
+          "node_type": "torus",
+          "references": []
+        }
+      },
+      {
+        "id": "vase_rim",
+        "part": "vase",
+        "type": "declared",
+        "declaration": {
+          "id": "vase_rim",
+          "part": "vase",
+          "type": "declared",
+          "point": [
+            0.0,
+            3.115,
+            0.0
+          ]
+        },
+        "part_path": "/root/children/1",
+        "status": "resolved",
+        "binding": "declared_intent",
+        "point": [
+          0.0,
+          0.0,
+          3.1950000000000003
+        ],
+        "direction": null,
+        "direction_kind": null,
+        "axis_direction": null,
+        "radius": null,
+        "radius_status": "not_applicable",
+        "cross_section_normal": null,
+        "solid_contact_proven": false,
+        "local_point": [
+          0.0,
+          3.115,
+          0.0
+        ],
+        "measurement_scope": "Declared datum in the selected node's local coordinates before its own transform; no material or surface binding",
+        "point_roundoff": 8.853362487570849e-14,
+        "direction_roundoff_degrees": 6.513775987637282e-12,
+        "source": {
+          "part_path": "/root/children/1",
+          "primitive_path": "/root/children/1",
+          "node_type": "revolve",
+          "references": []
+        }
+      }
+    ],
+    "constraints": [
+      {
+        "id": "vase_seating",
+        "type": "coincident",
+        "a": "base_top",
+        "b": "vase_bottom",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "rim_centering",
+        "type": "coincident",
+        "a": "rim_center",
+        "b": "vase_rim",
+        "tolerance": 1e-06
+      }
+    ],
+    "warnings": [
+      {
+        "feature": "vase_bottom",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "rim_center",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      },
+      {
+        "feature": "vase_rim",
+        "code": "declared_intent_only",
+        "message": "This feature describes intent and does not prove a material surface exists"
+      }
+    ],
+    "coordinate_system": "World coordinates; scene units; angles in degrees",
+    "coverage": {
+      "features": 4,
+      "resolved_features": 4,
+      "unknown_features": 0,
+      "declared_intent_features": 3
+    },
+    "limits": {
+      "max_features": 512,
+      "max_constraints": 512,
+      "max_binding_steps": 16384,
+      "max_world_magnitude": 1000000000000.0
+    },
+    "work": {
+      "binding_steps": 6
+    },
+    "limitations": [
+      "Only declared construction-datum relations are checked; a pass is not whole-scene correctness",
+      "Declared datums are intent, not proof of a surface, hole, connection or occupied material",
+      "Primitive features do not bind through Boolean composites or repeated arrays",
+      "Cylinder end features describe construction cross-sections, not a certified opening or fluid path",
+      "Equal circular radii do not establish bore clearance, engagement, mechanical fit or contact",
+      "Alignment and coaxiality concern datum directions and axes, not complete solid clearance",
+      "Suggested translations require a new guarded edit and rechecking every declared relation"
+    ]
+  }
+}

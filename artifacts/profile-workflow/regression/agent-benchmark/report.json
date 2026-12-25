@@ -1,0 +1,288 @@
+{
+  "benchmark": "agent_stairs_v1",
+  "description": "Replayable, task-specific tool policy; not a general autonomous-agent success-rate evaluation.",
+  "result": "pass",
+  "source_revision": "46ef44086ada366903599e720684c45520073502502f9dec96294cc8f7f146ed",
+  "repaired_revision": "35e46e33974d109f8071040a0e9d70359e91be1d4ccbabd512d46db9798eef54",
+  "parts": 21,
+  "constraints": 34,
+  "before": {
+    "total": 34,
+    "pass": 28,
+    "fail": 6,
+    "unknown": 0
+  },
+  "after": {
+    "total": 34,
+    "pass": 34,
+    "fail": 0,
+    "unknown": 0
+  },
+  "detected_failure_ids": [
+    "landing_post_left_near_contact",
+    "landing_post_right_near_contact",
+    "step_03_step_04_contact",
+    "step_03_step_04_non_overlap",
+    "step_04_step_05_contact",
+    "top_step_landing_contact"
+  ],
+  "repair_operations": [
+    {
+      "op": "translate",
+      "part": "step_04",
+      "delta": [
+        0,
+        0.12,
+        0
+      ],
+      "space": "world"
+    },
+    {
+      "op": "translate",
+      "part": "landing",
+      "delta": [
+        0,
+        -0.3500000000000001,
+        0
+      ],
+      "space": "world"
+    }
+  ],
+  "independent_checks": {
+    "unaffected_nodes_preserved": 19,
+    "reference_probe_points": 9150,
+    "maximum_reference_field_error": 0.0
+  },
+  "renders": [
+    {
+      "file": "before_iso.png",
+      "view": "iso",
+      "state": "before",
+      "sha256": "10cc13e63a9a17eb303dc8bd3c9b80aeb696127fd79fdb206178f2a68e675326",
+      "bytes": 43471,
+      "camera": {
+        "position": [
+          3.925559850123027,
+          -6.99325406427558,
+          6.381739002162395
+        ],
+        "target": [
+          0.0,
+          1.8,
+          1.2
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fov_y_degrees": 38.0,
+        "projection": "perspective"
+      },
+      "revision": "46ef44086ada366903599e720684c45520073502502f9dec96294cc8f7f146ed"
+    },
+    {
+      "file": "after_iso.png",
+      "view": "iso",
+      "state": "after",
+      "sha256": "e4c38cff49137b40b07a60508f6fc7532d20c6e1d2156210bb64d59bbd935cb8",
+      "bytes": 43121,
+      "camera": {
+        "position": [
+          3.925559850123027,
+          -6.99325406427558,
+          6.381739002162395
+        ],
+        "target": [
+          0.0,
+          1.8,
+          1.2
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fov_y_degrees": 38.0,
+        "projection": "perspective"
+      },
+      "revision": "35e46e33974d109f8071040a0e9d70359e91be1d4ccbabd512d46db9798eef54"
+    },
+    {
+      "file": "before_right.png",
+      "view": "right",
+      "state": "before",
+      "sha256": "26a41d799c73e6625f267f4d4869973f06a06c21837613401796f62c4cb921a6",
+      "bytes": 4110,
+      "camera": {
+        "position": [
+          6.552098900352466,
+          1.8,
+          1.2
+        ],
+        "target": [
+          0.0,
+          1.8,
+          1.2
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fov_y_degrees": 38.0,
+        "projection": "orthographic",
+        "ortho_scale": 4.032000000000001
+      },
+      "revision": "46ef44086ada366903599e720684c45520073502502f9dec96294cc8f7f146ed"
+    },
+    {
+      "file": "after_right.png",
+      "view": "right",
+      "state": "after",
+      "sha256": "bc78e13d4117041e5c9779d887c57abb1728ec4e94de0295457b8afbd2546d3f",
+      "bytes": 4223,
+      "camera": {
+        "position": [
+          6.552098900352466,
+          1.8,
+          1.2
+        ],
+        "target": [
+          0.0,
+          1.8,
+          1.2
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fov_y_degrees": 38.0,
+        "projection": "orthographic",
+        "ortho_scale": 4.032000000000001
+      },
+      "revision": "35e46e33974d109f8071040a0e9d70359e91be1d4ccbabd512d46db9798eef54"
+    },
+    {
+      "file": "before_front.png",
+      "view": "front",
+      "state": "before",
+      "sha256": "56297194294e6984d206fc0bd8b444382222472ad1259daa0c13ca17a6bed712",
+      "bytes": 5550,
+      "camera": {
+        "position": [
+          0.0,
+          -4.7520989003524665,
+          1.2
+        ],
+        "target": [
+          0.0,
+          1.8,
+          1.2
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fov_y_degrees": 38.0,
+        "projection": "orthographic",
+        "ortho_scale": 3.6960000000000006
+      },
+      "revision": "46ef44086ada366903599e720684c45520073502502f9dec96294cc8f7f146ed"
+    },
+    {
+      "file": "after_front.png",
+      "view": "front",
+      "state": "after",
+      "sha256": "13e084757ac165a3124643c835adf5a30c0edaa038ca49e94c5053e31dac065a",
+      "bytes": 5386,
+      "camera": {
+        "position": [
+          0.0,
+          -4.7520989003524665,
+          1.2
+        ],
+        "target": [
+          0.0,
+          1.8,
+          1.2
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fov_y_degrees": 38.0,
+        "projection": "orthographic",
+        "ortho_scale": 3.6960000000000006
+      },
+      "revision": "35e46e33974d109f8071040a0e9d70359e91be1d4ccbabd512d46db9798eef54"
+    },
+    {
+      "file": "before_top.png",
+      "view": "top",
+      "state": "before",
+      "sha256": "f38decadea2f35caf4a71a6fa1c7dbce7ef6c3643b4a373348c09192e10081b2",
+      "bytes": 10753,
+      "camera": {
+        "position": [
+          0.0,
+          1.8,
+          7.7520989003524665
+        ],
+        "target": [
+          0.0,
+          1.8,
+          1.2
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "fov_y_degrees": 38.0,
+        "projection": "orthographic",
+        "ortho_scale": 5.376000000000001
+      },
+      "revision": "46ef44086ada366903599e720684c45520073502502f9dec96294cc8f7f146ed"
+    },
+    {
+      "file": "after_top.png",
+      "view": "top",
+      "state": "after",
+      "sha256": "cbf02f4c5a348ccf99edee12cf7633b82b1659f983fce69facf200c3421a466b",
+      "bytes": 10346,
+      "camera": {
+        "position": [
+          0.0,
+          1.8,
+          7.7520989003524665
+        ],
+        "target": [
+          0.0,
+          1.8,
+          1.2
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "fov_y_degrees": 38.0,
+        "projection": "orthographic",
+        "ortho_scale": 5.376000000000001
+      },
+      "revision": "35e46e33974d109f8071040a0e9d70359e91be1d4ccbabd512d46db9798eef54"
+    }
+  ],
+  "comparison": "comparison.png",
+  "limits": [
+    "Only the 34 explicitly declared relationships are checked.",
+    "All constrained parts in this fixture are axis-aligned boxes.",
+    "Contact means geometric touch; it does not certify load support or safety.",
+    "The repair policy knows which part should lie between its neighbors.",
+    "These are NumPy CPU previews, not path-traced Cycles renders."
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-W",
+        "error",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 32.818,
+      "log_sha256": "ccbf077741c50938f723e5222d41dc369c2638a8c1e0e738e2a5949232d42f3c",
+      "tests": 383,
+      "evidence": "python-tests.txt"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "test:studio"
+      ],
+      "exit_code": 0,
+      "seconds": 2.583,
+      "log_sha256": "48e5fc6e1f9c74dd4cdaf63c75ea2eefff048d3d6380888e559972ba7928460d",
+      "tests": 24,
+      "evidence": "studio-tests.txt"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/replay_agent_trial.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.193,
+      "log_sha256": "1c962230dbf1630929fc2ffec5b4000e8e6fae35a6115bc9fe83f90597a5d1ab"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/replay_pixel_repair_trial.py",
+        "--output",
+        "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/regression/pixel-repair.json"
+      ],
+      "exit_code": 0,
+      "seconds": 5.974,
+      "log_sha256": "e2797cf60db6b548832ba69773aca742348e040c4c9387d05f782a493af6b53c"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/showcase_access_benchmark.py",
+        "--native-only",
+        "--output",
+        "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/regression/showcase-access"
+      ],
+      "exit_code": 0,
+      "seconds": 1.855,
+      "log_sha256": "5a0148be382472f1caa592cd1f7a35e7becdd39eac081cc3d10adc9221282b98"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/agent_benchmark.py",
+        "--output",
+        "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/regression/agent-benchmark"
+      ],
+      "exit_code": 0,
+      "seconds": 21.321,
+      "log_sha256": "f64297baa827392acfde385049c64040ce5435d6f39ca48b5daaf5207795532d"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/modeling_benchmark.py",
+        "--variants",
+        "2",
+        "--no-previews",
+        "--output",
+        "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/regression/modeling"
+      ],
+      "exit_code": 0,
+      "seconds": 0.366,
+      "log_sha256": "fc648c49cdfb13d59fc46ae00e319a19479fee9acd34dccbd9d6ba3bdddfec25"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/build_feedback_instrument.py",
+        "--output",
+        "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/regression/instrument",
+        "--example-output",
+        "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/regression/instrument/example.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.464,
+      "log_sha256": "66c768ac80d9498ece0b03588cbf408ccc65a8f2fd9acf95092fdc54d9f425c6",
+      "note": "Rechecked after correcting historical material-limit wording"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/inspect_profile_studies.py"
+      ],
+      "exit_code": 0,
+      "seconds": 11.154,
+      "log_sha256": "d5449fd9736b9ae0b08c0820597a65a7161db2f70a38765334e5fa20d7430ef5"
+    }
+  ],
+  "passed": true,
+  "complete": true
+}

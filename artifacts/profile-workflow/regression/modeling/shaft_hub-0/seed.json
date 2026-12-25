@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "name": "shaft_hub",
+  "bounds": [
+    [
+      -3,
+      -3,
+      -1.5
+    ],
+    [
+      3,
+      3,
+      3
+    ]
+  ],
+  "materials": [
+    {
+      "name": "Graphite",
+      "color": [
+        0.12,
+        0.21,
+        0.25
+      ],
+      "metallic": 0.65,
+      "roughness": 0.28
+    },
+    {
+      "name": "Copper",
+      "color": [
+        0.81,
+        0.42,
+        0.2
+      ],
+      "metallic": 0.8,
+      "roughness": 0.24
+    },
+    {
+      "name": "Lagoon",
+      "color": [
+        0.12,
+        0.65,
+        0.59
+      ],
+      "metallic": 0.2,
+      "roughness": 0.3
+    },
+    {
+      "name": "Ivory",
+      "color": [
+        0.86,
+        0.83,
+        0.74
+      ],
+      "metallic": 0.0,
+      "roughness": 0.38
+    }
+  ],
+  "root": {
+    "type": "union",
+    "rotation": [
+      0,
+      0,
+      -28.000724849038328
+    ],
+    "scale": 1.0931785447354685,
+    "translate": [
+      0.18347503392539222,
+      0.09081726940603924,
+      0.12671870184896195
+    ],
+    "children": [
+      {
+        "type": "cylinder",
+        "radius": 0.13090138027495665,
+        "height": 1.6869324424468761,
+        "material": 1
+      }
+    ]
+  },
+  "assembly": {
+    "parts": [
+      {
+        "id": "anchor_c0b429",
+        "path": "/root/children/0",
+        "role": "reference"
+      }
+    ],
+    "constraints": []
+  }
+}

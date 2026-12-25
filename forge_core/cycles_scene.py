@@ -64,10 +64,11 @@ def main():
     scene.cycles.seed = 1729
     scene.cycles.use_adaptive_sampling = True
     scene.cycles.adaptive_threshold = .025
-    scene.cycles.max_bounces = 8
+    has_transmission = any(material.get('transmission', 0) > 0 for material in config['materials'])
+    scene.cycles.max_bounces = 12 if has_transmission else 8
     scene.cycles.diffuse_bounces = 3
     scene.cycles.glossy_bounces = 4
-    scene.cycles.transmission_bounces = 4
+    scene.cycles.transmission_bounces = 8 if has_transmission else 4
     scene.cycles.sample_clamp_indirect = 8
     # The installed system Blender can lack OIDN entirely. Detect that instead
     # of requesting a nonexistent denoiser and failing at the end of rendering.
@@ -117,6 +118,7 @@ def main():
     mesh.update()
     obj = bpy.data.objects.new(str(config['scene_name']), mesh)
     bpy.context.collection.objects.link(obj)
+    surface_parameters = []
     for index, source_material in enumerate(config['materials']):
         material = bpy.data.materials.new(str(source_material.get('name', f'Material {index}')))
         material.use_nodes = True
@@ -128,9 +130,20 @@ def main():
         rgb = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in srgb]
         shader.inputs['Base Color'].default_value = (*rgb, 1)
         shader.inputs['Metallic'].default_value = material_number(source_material, 'metallic', 0, 0, 1)
-        shader.inputs['Roughness'].default_value = material_number(source_material, 'roughness', .32, .02, 1)
+        shader.inputs['Roughness'].default_value = material_number(source_material, 'roughness', .32, 0, 1)
+        shader.inputs['Transmission Weight'].default_value = material_number(source_material, 'transmission', 0, 0, 1)
+        shader.inputs['IOR'].default_value = material_number(source_material, 'ior', 1.5, 1, 4)
         shader.inputs['Emission Color'].default_value = (*rgb, 1)
         shader.inputs['Emission Strength'].default_value = material_number(source_material, 'emission', 0, 0, 100)
+        surface_parameters.append({
+            'index': index, 'name': material.name,
+            'base_color_linear': list(shader.inputs['Base Color'].default_value[:3]),
+            'roughness': shader.inputs['Roughness'].default_value,
+            'metallic': shader.inputs['Metallic'].default_value,
+            'transmission': shader.inputs['Transmission Weight'].default_value,
+            'ior': shader.inputs['IOR'].default_value,
+            'emission': shader.inputs['Emission Strength'].default_value,
+        })
         mesh.materials.append(material)
     if np.any(face_material < 0) or np.any(face_material >= len(mesh.materials)):
         raise ValueError('Face material indices exceed the material list')
@@ -258,6 +271,10 @@ def main():
         'camera_sensor_fit': camera_data.sensor_fit,
         'material_assignment': 'Scene field winner at each triangle centroid; one material per face',
         'material_color_space': 'Scene colors are sRGB; converted to linear light for Cycles',
+        'surface_parameters': surface_parameters,
+        'transmission_model': 'Principled BSDF dielectric transmission and refraction; no volume absorption',
+        'max_bounces': scene.cycles.max_bounces,
+        'transmission_bounces': scene.cycles.transmission_bounces,
         'geometry_method': 'CPU sampled implicit field; marching cubes',
         'seed': 1729,
     })

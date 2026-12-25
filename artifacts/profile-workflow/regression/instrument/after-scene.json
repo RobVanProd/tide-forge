@@ -1,0 +1,1158 @@
+{
+  "version": 1,
+  "name": "Meridian desk telescope",
+  "bounds": [
+    [
+      -2.0,
+      -2.4,
+      -0.1
+    ],
+    [
+      2.0,
+      2.8,
+      3.5
+    ]
+  ],
+  "materials": [
+    {
+      "name": "Slate enamel",
+      "color": [
+        0.075,
+        0.13,
+        0.17
+      ],
+      "metallic": 0.35,
+      "roughness": 0.3
+    },
+    {
+      "name": "Teal barrel enamel",
+      "color": [
+        0.06,
+        0.46,
+        0.42
+      ],
+      "metallic": 0.35,
+      "roughness": 0.23
+    },
+    {
+      "name": "Brushed brass",
+      "color": [
+        0.8,
+        0.6,
+        0.29
+      ],
+      "metallic": 0.86,
+      "roughness": 0.24
+    },
+    {
+      "name": "Dark ocular",
+      "color": [
+        0.055,
+        0.065,
+        0.08
+      ],
+      "metallic": 0.35,
+      "roughness": 0.26
+    },
+    {
+      "name": "Reflective lens disk",
+      "color": [
+        0.035,
+        0.18,
+        0.22
+      ],
+      "metallic": 0.82,
+      "roughness": 0.11
+    },
+    {
+      "name": "Grip",
+      "color": [
+        0.085,
+        0.095,
+        0.11
+      ],
+      "metallic": 0.08,
+      "roughness": 0.42
+    }
+  ],
+  "camera": {
+    "position": [
+      7.8,
+      -5.3,
+      4.5
+    ],
+    "target": [
+      0,
+      0.3,
+      1.45
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "projection": "perspective",
+    "fov_y_degrees": 25
+  },
+  "root": {
+    "type": "union",
+    "children": [
+      {
+        "type": "rounded_box",
+        "size": [
+          3.3,
+          2.3,
+          0.3
+        ],
+        "radius": 0.13,
+        "center": [
+          0,
+          0,
+          0.29
+        ],
+        "material": 0
+      },
+      {
+        "type": "rounded_box",
+        "size": [
+          3.45,
+          2.45,
+          0.12
+        ],
+        "radius": 0.055,
+        "center": [
+          0,
+          0,
+          0.08
+        ],
+        "material": 2
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.28,
+        "height": 1.01,
+        "material": 2,
+        "center": [
+          0,
+          0,
+          0.945
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "union",
+        "center": [
+          0,
+          0,
+          1.95
+        ],
+        "material": 0,
+        "children": [
+          {
+            "type": "rounded_box",
+            "size": [
+              1.8,
+              0.38,
+              0.2
+            ],
+            "radius": 0.08,
+            "center": [
+              0,
+              0,
+              -0.5
+            ]
+          },
+          {
+            "type": "rounded_box",
+            "size": [
+              0.18,
+              0.38,
+              1.2
+            ],
+            "radius": 0.08,
+            "center": [
+              -0.82,
+              0,
+              0.1
+            ]
+          },
+          {
+            "type": "rounded_box",
+            "size": [
+              0.18,
+              0.38,
+              1.2
+            ],
+            "radius": 0.08,
+            "center": [
+              0.82,
+              0,
+              0.1
+            ]
+          }
+        ]
+      },
+      {
+        "type": "difference",
+        "material": 1,
+        "center": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "rotation": [
+          -14.0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "type": "union",
+            "children": [
+              {
+                "type": "cylinder",
+                "radius": 0.54,
+                "height": 3.0,
+                "material": 1
+              },
+              {
+                "type": "cylinder",
+                "radius": 0.58,
+                "height": 2.92,
+                "material": 1
+              },
+              {
+                "type": "torus",
+                "major_radius": 0.54,
+                "minor_radius": 0.03999999999999998,
+                "center": [
+                  0,
+                  -1.46,
+                  0
+                ],
+                "material": 1
+              },
+              {
+                "type": "torus",
+                "major_radius": 0.54,
+                "minor_radius": 0.03999999999999998,
+                "center": [
+                  0,
+                  1.46,
+                  0
+                ],
+                "material": 1
+              }
+            ]
+          },
+          {
+            "type": "cylinder",
+            "radius": 0.5,
+            "height": 3.3,
+            "material": 1
+          }
+        ]
+      },
+      {
+        "type": "difference",
+        "material": 2,
+        "center": [
+          0.0,
+          -1.4554435894139948,
+          2.6128828433995017
+        ],
+        "rotation": [
+          -14.0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "type": "union",
+            "children": [
+              {
+                "type": "cylinder",
+                "radius": 0.595,
+                "height": 0.4,
+                "material": 2
+              },
+              {
+                "type": "cylinder",
+                "radius": 0.65,
+                "height": 0.29000000000000004,
+                "material": 2
+              },
+              {
+                "type": "torus",
+                "major_radius": 0.595,
+                "minor_radius": 0.055,
+                "center": [
+                  0,
+                  -0.14500000000000002,
+                  0
+                ],
+                "material": 2
+              },
+              {
+                "type": "torus",
+                "major_radius": 0.595,
+                "minor_radius": 0.055,
+                "center": [
+                  0,
+                  0.14500000000000002,
+                  0
+                ],
+                "material": 2
+              }
+            ]
+          },
+          {
+            "type": "cylinder",
+            "radius": 0.495,
+            "height": 0.7,
+            "material": 2
+          }
+        ]
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.52,
+        "height": 0.08,
+        "material": 4,
+        "center": [
+          0.0,
+          -1.4748495039395146,
+          2.617721281311495
+        ],
+        "rotation": [
+          -14.0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "difference",
+        "material": 2,
+        "rotation": [
+          -14.0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "type": "union",
+            "children": [
+              {
+                "type": "cylinder",
+                "radius": 0.565,
+                "height": 0.34,
+                "material": 2
+              },
+              {
+                "type": "cylinder",
+                "radius": 0.62,
+                "height": 0.23000000000000004,
+                "material": 2
+              },
+              {
+                "type": "torus",
+                "major_radius": 0.565,
+                "minor_radius": 0.055,
+                "center": [
+                  0,
+                  -0.11500000000000002,
+                  0
+                ],
+                "material": 2
+              },
+              {
+                "type": "torus",
+                "major_radius": 0.565,
+                "minor_radius": 0.055,
+                "center": [
+                  0,
+                  0.11500000000000002,
+                  0
+                ],
+                "material": 2
+              }
+            ]
+          },
+          {
+            "type": "cylinder",
+            "radius": 0.255,
+            "height": 0.64,
+            "material": 2
+          }
+        ],
+        "translate": [
+          0.0,
+          1.4554435894139948,
+          1.8871171566004983
+        ]
+      },
+      {
+        "type": "difference",
+        "material": 3,
+        "center": [
+          0.0,
+          1.8629677944499132,
+          1.785509960448638
+        ],
+        "rotation": [
+          -14.0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "type": "union",
+            "children": [
+              {
+                "type": "cylinder",
+                "radius": 0.225,
+                "height": 0.64,
+                "material": 3
+              },
+              {
+                "type": "cylinder",
+                "radius": 0.27,
+                "height": 0.55,
+                "material": 3
+              },
+              {
+                "type": "torus",
+                "major_radius": 0.225,
+                "minor_radius": 0.04500000000000001,
+                "center": [
+                  0,
+                  -0.275,
+                  0
+                ],
+                "material": 3
+              },
+              {
+                "type": "torus",
+                "major_radius": 0.225,
+                "minor_radius": 0.04500000000000001,
+                "center": [
+                  0,
+                  0.275,
+                  0
+                ],
+                "material": 3
+              }
+            ]
+          },
+          {
+            "type": "cylinder",
+            "radius": 0.18,
+            "height": 0.94,
+            "material": 3
+          }
+        ]
+      },
+      {
+        "type": "difference",
+        "material": 2,
+        "center": [
+          0.0,
+          2.0182151106540727,
+          1.746802457152691
+        ],
+        "rotation": [
+          -14.0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "type": "union",
+            "children": [
+              {
+                "type": "cylinder",
+                "radius": 0.2912,
+                "height": 0.12,
+                "material": 2
+              },
+              {
+                "type": "cylinder",
+                "radius": 0.32,
+                "height": 0.0624,
+                "material": 2
+              },
+              {
+                "type": "torus",
+                "major_radius": 0.2912,
+                "minor_radius": 0.0288,
+                "center": [
+                  0,
+                  -0.0312,
+                  0
+                ],
+                "material": 2
+              },
+              {
+                "type": "torus",
+                "major_radius": 0.2912,
+                "minor_radius": 0.0288,
+                "center": [
+                  0,
+                  0.0312,
+                  0
+                ],
+                "material": 2
+              }
+            ]
+          },
+          {
+            "type": "cylinder",
+            "radius": 0.25,
+            "height": 0.42,
+            "material": 2
+          }
+        ]
+      },
+      {
+        "type": "difference",
+        "material": 2,
+        "center": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "rotation": [
+          -14.0,
+          0,
+          0
+        ],
+        "children": [
+          {
+            "type": "union",
+            "children": [
+              {
+                "type": "cylinder",
+                "radius": 0.625,
+                "height": 0.28,
+                "material": 2
+              },
+              {
+                "type": "cylinder",
+                "radius": 0.68,
+                "height": 0.17000000000000004,
+                "material": 2
+              },
+              {
+                "type": "torus",
+                "major_radius": 0.625,
+                "minor_radius": 0.055,
+                "center": [
+                  0,
+                  -0.08500000000000002,
+                  0
+                ],
+                "material": 2
+              },
+              {
+                "type": "torus",
+                "major_radius": 0.625,
+                "minor_radius": 0.055,
+                "center": [
+                  0,
+                  0.08500000000000002,
+                  0
+                ],
+                "material": 2
+              }
+            ]
+          },
+          {
+            "type": "cylinder",
+            "radius": 0.56,
+            "height": 0.5800000000000001,
+            "material": 2
+          }
+        ]
+      },
+      {
+        "type": "union",
+        "center": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "material": 2,
+        "children": [
+          {
+            "type": "cylinder",
+            "radius": 0.13,
+            "height": 0.3,
+            "material": 2,
+            "center": [
+              -0.77,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              90
+            ]
+          },
+          {
+            "type": "cylinder",
+            "radius": 0.13,
+            "height": 0.3,
+            "material": 2,
+            "center": [
+              0.77,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              90
+            ]
+          }
+        ]
+      },
+      {
+        "type": "union",
+        "center": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "material": 5,
+        "children": [
+          {
+            "type": "cylinder",
+            "radius": 0.21,
+            "height": 0.16,
+            "material": 5,
+            "center": [
+              -0.99,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              90
+            ]
+          },
+          {
+            "type": "cylinder",
+            "radius": 0.21,
+            "height": 0.16,
+            "material": 5,
+            "center": [
+              0.99,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              90
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "assembly": {
+    "parts": [
+      {
+        "id": "base",
+        "path": "/root/children/0",
+        "role": "instrument base"
+      },
+      {
+        "id": "base_trim",
+        "path": "/root/children/1",
+        "role": "brass plinth trim"
+      },
+      {
+        "id": "pedestal",
+        "path": "/root/children/2",
+        "role": "upright mount"
+      },
+      {
+        "id": "yoke",
+        "path": "/root/children/3",
+        "role": "fork mount"
+      },
+      {
+        "id": "barrel",
+        "path": "/root/children/4",
+        "role": "hollow telescope barrel"
+      },
+      {
+        "id": "front_collar",
+        "path": "/root/children/5",
+        "role": "objective collar"
+      },
+      {
+        "id": "lens_disk",
+        "path": "/root/children/6",
+        "role": "reflective lens placeholder"
+      },
+      {
+        "id": "rear_collar",
+        "path": "/root/children/7",
+        "role": "rear adapter collar"
+      },
+      {
+        "id": "eyepiece",
+        "path": "/root/children/8",
+        "role": "hollow ocular tube"
+      },
+      {
+        "id": "eyepiece_band",
+        "path": "/root/children/9",
+        "role": "ocular trim band"
+      },
+      {
+        "id": "saddle",
+        "path": "/root/children/10",
+        "role": "barrel mounting ring"
+      },
+      {
+        "id": "pivot_pins",
+        "path": "/root/children/11",
+        "role": "paired trunnion pins"
+      },
+      {
+        "id": "knobs",
+        "path": "/root/children/12",
+        "role": "paired tilt grips"
+      }
+    ],
+    "constraints": []
+  },
+  "notes": {
+    "design": "Brass and teal desktop observatory instrument",
+    "units": "arbitrary scene units",
+    "lens": "Reflective display disk; no glass transmission or optical model",
+    "intent": "Construction datums place components; the declared checks do not certify solid contact or strength"
+  },
+  "modeling": {
+    "features": [
+      {
+        "id": "base_bottom",
+        "part": "base",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          -0.15
+        ]
+      },
+      {
+        "id": "base_top",
+        "part": "base",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0.15
+        ]
+      },
+      {
+        "id": "trim_top",
+        "part": "base_trim",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0.06
+        ]
+      },
+      {
+        "id": "pedestal_bottom",
+        "part": "pedestal",
+        "type": "cylinder_end",
+        "side": -1
+      },
+      {
+        "id": "pedestal_top",
+        "part": "pedestal",
+        "type": "cylinder_end",
+        "side": 1
+      },
+      {
+        "id": "yoke_foot",
+        "part": "yoke",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          -0.5
+        ]
+      },
+      {
+        "id": "yoke_pivot",
+        "part": "yoke",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0.3
+        ]
+      },
+      {
+        "id": "saddle_center",
+        "part": "saddle",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "saddle_axis",
+        "part": "saddle",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "direction_kind": "axis"
+      },
+      {
+        "id": "barrel_center",
+        "part": "barrel",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "barrel_front",
+        "part": "barrel",
+        "type": "declared",
+        "point": [
+          0,
+          -1.5,
+          0
+        ]
+      },
+      {
+        "id": "barrel_rear",
+        "part": "barrel",
+        "type": "declared",
+        "point": [
+          0,
+          1.5,
+          0
+        ]
+      },
+      {
+        "id": "barrel_axis",
+        "part": "barrel",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "direction_kind": "axis"
+      },
+      {
+        "id": "front_center",
+        "part": "front_collar",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "front_axis",
+        "part": "front_collar",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "direction_kind": "axis"
+      },
+      {
+        "id": "lens_seat",
+        "part": "front_collar",
+        "type": "declared",
+        "point": [
+          0,
+          0.02,
+          0
+        ]
+      },
+      {
+        "id": "lens_back",
+        "part": "lens_disk",
+        "type": "cylinder_end",
+        "side": 1
+      },
+      {
+        "id": "lens_axis",
+        "part": "lens_disk",
+        "type": "cylinder_axis"
+      },
+      {
+        "id": "rear_center",
+        "part": "rear_collar",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "rear_axis",
+        "part": "rear_collar",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "direction_kind": "axis"
+      },
+      {
+        "id": "rear_outlet",
+        "part": "rear_collar",
+        "type": "declared",
+        "point": [
+          0,
+          0.1,
+          0
+        ]
+      },
+      {
+        "id": "ocular_inlet",
+        "part": "eyepiece",
+        "type": "declared",
+        "point": [
+          0,
+          -0.32,
+          0
+        ]
+      },
+      {
+        "id": "ocular_axis",
+        "part": "eyepiece",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "direction_kind": "axis"
+      },
+      {
+        "id": "ocular_band_seat",
+        "part": "eyepiece",
+        "type": "declared",
+        "point": [
+          0,
+          0.16,
+          0
+        ]
+      },
+      {
+        "id": "band_center",
+        "part": "eyepiece_band",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "pins_center",
+        "part": "pivot_pins",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "knobs_center",
+        "part": "knobs",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "plinth_stack",
+        "type": "coincident",
+        "a": "trim_top",
+        "b": "base_bottom",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "pedestal_seat",
+        "type": "coincident",
+        "a": "base_top",
+        "b": "pedestal_bottom",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "fork_mount",
+        "type": "coincident",
+        "a": "pedestal_top",
+        "b": "yoke_foot",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "saddle_mount",
+        "type": "coincident",
+        "a": "yoke_pivot",
+        "b": "saddle_center",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "barrel_centering",
+        "type": "coincident",
+        "a": "saddle_center",
+        "b": "barrel_center",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "barrel_direction",
+        "type": "aligned",
+        "a": "saddle_axis",
+        "b": "barrel_axis",
+        "mode": "same",
+        "angle_tolerance_degrees": 0.01
+      },
+      {
+        "id": "objective_collar",
+        "type": "coincident",
+        "a": "barrel_front",
+        "b": "front_center",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "objective_direction",
+        "type": "aligned",
+        "a": "barrel_axis",
+        "b": "front_axis",
+        "mode": "same",
+        "angle_tolerance_degrees": 0.01
+      },
+      {
+        "id": "lens_seating",
+        "type": "coincident",
+        "a": "lens_seat",
+        "b": "lens_back",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "lens_direction",
+        "type": "aligned",
+        "a": "barrel_axis",
+        "b": "lens_axis",
+        "mode": "same",
+        "angle_tolerance_degrees": 0.01
+      },
+      {
+        "id": "rear_body_seating",
+        "type": "coincident",
+        "a": "barrel_rear",
+        "b": "rear_center",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "rear_direction",
+        "type": "aligned",
+        "a": "barrel_axis",
+        "b": "rear_axis",
+        "mode": "same",
+        "angle_tolerance_degrees": 0.01
+      },
+      {
+        "id": "ocular_seating",
+        "type": "coincident",
+        "a": "ocular_inlet",
+        "b": "rear_outlet",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "ocular_direction",
+        "type": "aligned",
+        "a": "barrel_axis",
+        "b": "ocular_axis",
+        "mode": "same",
+        "angle_tolerance_degrees": 0.01
+      },
+      {
+        "id": "ocular_band",
+        "type": "coincident",
+        "a": "ocular_band_seat",
+        "b": "band_center",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "trunnion_centering",
+        "type": "coincident",
+        "a": "saddle_center",
+        "b": "pins_center",
+        "tolerance": 1e-05
+      },
+      {
+        "id": "grip_centering",
+        "type": "coincident",
+        "a": "pins_center",
+        "b": "knobs_center",
+        "tolerance": 1e-05
+      }
+    ]
+  }
+}

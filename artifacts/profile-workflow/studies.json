@@ -1,0 +1,1343 @@
+{
+  "scope": "Three authored construction and feedback exercises, not an LLM success-rate benchmark",
+  "studies": {
+    "vase": {
+      "name": "Aster \u2014 revolved glass vase",
+      "status": "pass",
+      "revision": "c33e4ee041840a71d4851b987b92d5577b847897ba333496f603c2f9758bacc4",
+      "named_parts": 3,
+      "repaired_part": "vase",
+      "before": {
+        "total": 2,
+        "pass": 0,
+        "fail": 2,
+        "unknown": 0
+      },
+      "after": {
+        "total": 2,
+        "pass": 2,
+        "fail": 0,
+        "unknown": 0
+      },
+      "unrelated_geometry_and_intent_preserved": true,
+      "operators": [
+        {
+          "path": "/root/children/1",
+          "type": "revolve",
+          "frame": "operator local coordinates before node and ancestor transforms",
+          "profile": {
+            "name": "vase_wall",
+            "vertices": 34,
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.79,
+                0.0
+              ],
+              [
+                0.88,
+                0.1
+              ],
+              [
+                0.99,
+                0.3
+              ],
+              [
+                1.1,
+                0.58
+              ],
+              [
+                1.17,
+                0.88
+              ],
+              [
+                1.18,
+                1.12
+              ],
+              [
+                1.14,
+                1.38
+              ],
+              [
+                1.04,
+                1.62
+              ],
+              [
+                0.89,
+                1.85
+              ],
+              [
+                0.72,
+                2.06
+              ],
+              [
+                0.57,
+                2.25
+              ],
+              [
+                0.48,
+                2.44
+              ],
+              [
+                0.45,
+                2.64
+              ],
+              [
+                0.46,
+                2.84
+              ],
+              [
+                0.51,
+                3.02
+              ],
+              [
+                0.55,
+                3.09
+              ],
+              [
+                0.55,
+                3.15
+              ],
+              [
+                0.43,
+                3.15
+              ],
+              [
+                0.4,
+                3.02
+              ],
+              [
+                0.35,
+                2.84
+              ],
+              [
+                0.34,
+                2.64
+              ],
+              [
+                0.37,
+                2.44
+              ],
+              [
+                0.46,
+                2.25
+              ],
+              [
+                0.61,
+                2.06
+              ],
+              [
+                0.78,
+                1.85
+              ],
+              [
+                0.93,
+                1.62
+              ],
+              [
+                1.03,
+                1.38
+              ],
+              [
+                1.07,
+                1.12
+              ],
+              [
+                1.06,
+                0.88
+              ],
+              [
+                0.99,
+                0.58
+              ],
+              [
+                0.88,
+                0.3
+              ],
+              [
+                0.8,
+                0.18
+              ],
+              [
+                0.0,
+                0.18
+              ]
+            ],
+            "closure": "implicit",
+            "bounds": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.18,
+                3.15
+              ]
+            ],
+            "area": 0.4850500000000006,
+            "perimeter": 8.588148928132256,
+            "centroid": [
+              0.6828677455932375,
+              1.1632604886094222
+            ],
+            "scope": "Simple polygon in its authored local 2D coordinates; no holes or curved segments"
+          },
+          "surface_approximation": "Native polygon segments; mesh export adds its separate grid approximation",
+          "profile_coordinates": [
+            "radius",
+            "Y"
+          ],
+          "axis": "Y",
+          "angle_degrees": 360,
+          "local_volume": 2.08114805337056,
+          "local_surface_area": 38.0920019233958,
+          "field_semantics": "Euclidean signed distance to the full revolved polygon, excluding internal axis edges"
+        }
+      ],
+      "mesh": {
+        "resolution": 96,
+        "vertices": 38872,
+        "triangles": 77740,
+        "watertight": true,
+        "signed_volume": 3.184228803670711,
+        "winding_consistent": true
+      },
+      "render": {
+        "output": "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/vase/render.png",
+        "width": 960,
+        "height": 720,
+        "camera": {
+          "position": [
+            6.7,
+            -9.0,
+            5.5
+          ],
+          "target": [
+            0.0,
+            0.0,
+            1.55
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "fov_y_degrees": 29.0,
+          "projection": "perspective"
+        },
+        "camera_source": "scene",
+        "samples": 512,
+        "threads": 8,
+        "resolution": 160,
+        "denoise_requested": true,
+        "save_blend": null,
+        "scene_name": "Aster \u2014 revolved glass vase",
+        "source_file": "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/vase/scene.json",
+        "source_sha256": "e2025160d852129dabe0c336e581f6796b00d83b65c559c163dc2d1663d91853",
+        "node_count": 4,
+        "primitive_work": 36,
+        "vertices": 124284,
+        "triangles": 248564,
+        "watertight": true,
+        "base_vertex_count": 108976,
+        "material_refinement": {
+          "method": "adaptive_conforming_material_subdivision",
+          "status": "bounded_approximation",
+          "stopping_reason": "level_limit",
+          "levels_requested": 3,
+          "levels_completed": 3,
+          "base_vertices": 108976,
+          "base_triangles": 217948,
+          "vertices": 124284,
+          "triangles": 248564,
+          "sampled_boundary_metric": "Area of faces with a vertex material different from their centroid label; finite probes are not an exhaustive boundary proof",
+          "initial_mixed_faces": 1116,
+          "initial_mixed_area": 0.3049601566001664,
+          "remaining_mixed_faces": 8662,
+          "remaining_mixed_area": 0.03724004220473079,
+          "base_surface_area": 49.17558505424327,
+          "refined_surface_area": 49.175585054243264,
+          "added_material_samples": 1818442,
+          "added_primitive_evaluations": 65463912,
+          "max_triangles": 750000,
+          "max_sample_points": 2000000,
+          "max_primitive_evaluations": 128000000,
+          "coordinate_precision_relative_tolerance": 1e-10,
+          "geometry_changed": false,
+          "base_vertices_preserved": true,
+          "conforming_shared_edges": true,
+          "complete_material_boundary_proof": false,
+          "normal_policy": "Interpolate the renderer's original smooth vertex normals through midpoint ancestry",
+          "history": [
+            {
+              "level": 1,
+              "faces_before": 217948,
+              "faces_after": 222412,
+              "sampled_mixed_faces_before": 1116,
+              "split_edges": 2232
+            },
+            {
+              "level": 2,
+              "faces_before": 222412,
+              "faces_after": 231180,
+              "sampled_mixed_faces_before": 2192,
+              "split_edges": 4384
+            },
+            {
+              "level": 3,
+              "faces_before": 231180,
+              "faces_after": 248564,
+              "sampled_mixed_faces_before": 4346,
+              "split_edges": 8692
+            }
+          ],
+          "limitations": [
+            "The original sampled piecewise-linear geometry is retained within floating-point precision, including any silhouette or thin-feature errors",
+            "Insufficient coordinate precision stops refinement before an imbalanced or collapsed midpoint split",
+            "A small material island can evade finite vertex, midpoint and centroid probes",
+            "Material labels remain one per final triangle; unresolved seams retain finite tessellation error",
+            "Native material sampling determines all labels, including Boolean cuts, overrides and first-child ties"
+          ]
+        },
+        "mesh_seconds": 10.0762,
+        "backend": "Blender Cycles",
+        "blender_version": "4.3.2",
+        "device": "CPU",
+        "denoiser": "disabled",
+        "smooth_normal_policy": "Original Blender smooth vertex normals interpolated through conforming midpoint splits",
+        "denoise_fallback_reason": "This Blender build has no OpenImageDenoise support; rendered without denoising",
+        "denoising_use_gpu": false,
+        "render_seconds": 52.2102,
+        "blender_total_seconds": 53.0956,
+        "normalized_render_scale": 3.0211480748800197,
+        "normalized_render_origin": [
+          -9.238719944626439e-08,
+          -9.238719944626439e-08,
+          1.5749999925494196
+        ],
+        "original_bounds": [
+          [
+            -1.4799479424953461,
+            -1.4799479424953461,
+            -0.07999998629093169
+          ],
+          [
+            1.4799477577209472,
+            1.4799477577209472,
+            3.2299999713897707
+          ]
+        ],
+        "camera_position": [
+          20.24169158935547,
+          -27.190332412719727,
+          11.858006477355957
+        ],
+        "camera_world": {
+          "position": [
+            6.7,
+            -9.0,
+            5.5
+          ],
+          "target": [
+            0.0,
+            0.0,
+            1.55
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "fov_y_degrees": 29.0,
+          "projection": "perspective"
+        },
+        "camera_sensor_fit": "VERTICAL",
+        "material_assignment": "Scene field winner at each triangle centroid; one material per face",
+        "material_color_space": "Scene colors are sRGB; converted to linear light for Cycles",
+        "surface_parameters": [
+          {
+            "index": 0,
+            "name": "Deep teal enamel",
+            "base_color_linear": [
+              0.0035010159481316805,
+              0.059253521263599396,
+              0.05087608844041824
+            ],
+            "roughness": 0.25999999046325684,
+            "metallic": 0.30000001192092896,
+            "transmission": 0.0,
+            "ior": 1.5,
+            "emission": 0.0
+          },
+          {
+            "index": 1,
+            "name": "Pale sea glass",
+            "base_color_linear": [
+              0.6559306979179382,
+              0.9551045894622803,
+              0.8900054097175598
+            ],
+            "roughness": 0.06499999761581421,
+            "metallic": 0.0,
+            "transmission": 1.0,
+            "ior": 1.4600000381469727,
+            "emission": 0.0
+          },
+          {
+            "index": 2,
+            "name": "Satin brass",
+            "base_color_linear": [
+              0.6559306979179382,
+              0.33034372329711914,
+              0.06372379511594772
+            ],
+            "roughness": 0.25,
+            "metallic": 0.8199999928474426,
+            "transmission": 0.0,
+            "ior": 1.5,
+            "emission": 0.0
+          },
+          {
+            "index": 3,
+            "name": "Brushed alloy",
+            "base_color_linear": [
+              0.1873166710138321,
+              0.2846466898918152,
+              0.3546920716762543
+            ],
+            "roughness": 0.3100000023841858,
+            "metallic": 0.7599999904632568,
+            "transmission": 0.0,
+            "ior": 1.5,
+            "emission": 0.0
+          },
+          {
+            "index": 4,
+            "name": "Graphite",
+            "base_color_linear": [
+              0.006571403704583645,
+              0.00854038167744875,
+              0.011645430698990822
+            ],
+            "roughness": 0.2800000011920929,
+            "metallic": 0.6499999761581421,
+            "transmission": 0.0,
+            "ior": 1.5,
+            "emission": 0.0
+          }
+        ],
+        "transmission_model": "Principled BSDF dielectric transmission and refraction; no volume absorption",
+        "max_bounces": 12,
+        "transmission_bounces": 8,
+        "geometry_method": "CPU sampled implicit field; marching cubes",
+        "seed": 1729,
+        "total_seconds": 65.427,
+        "log_file": "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/vase/render.log",
+        "output_bytes": 822925
+      }
+    },
+    "handle": {
+      "name": "Arc \u2014 swept cabinet handle",
+      "status": "pass",
+      "revision": "dd952f4f2ebf220e660fbe52934f9132e66aa6c69b509da3cf4e4cf2ec3f65a9",
+      "named_parts": 4,
+      "repaired_part": "handle",
+      "before": {
+        "total": 4,
+        "pass": 2,
+        "fail": 2,
+        "unknown": 0
+      },
+      "after": {
+        "total": 4,
+        "pass": 4,
+        "fail": 0,
+        "unknown": 0
+      },
+      "unrelated_geometry_and_intent_preserved": true,
+      "operators": [
+        {
+          "path": "/root/children/0",
+          "type": "extrude",
+          "frame": "operator local coordinates before node and ancestor transforms",
+          "profile": {
+            "name": "mount_plate",
+            "vertices": 8,
+            "points": [
+              [
+                -2.0,
+                -0.44
+              ],
+              [
+                -1.89,
+                -0.55
+              ],
+              [
+                1.89,
+                -0.55
+              ],
+              [
+                2.0,
+                -0.44
+              ],
+              [
+                2.0,
+                0.44
+              ],
+              [
+                1.89,
+                0.55
+              ],
+              [
+                -1.89,
+                0.55
+              ],
+              [
+                -2.0,
+                0.44
+              ]
+            ],
+            "closure": "implicit",
+            "bounds": [
+              [
+                -2.0,
+                -0.55
+              ],
+              [
+                2.0,
+                0.55
+              ]
+            ],
+            "area": 4.3758,
+            "perimeter": 9.942253967444161,
+            "centroid": [
+              4.440892098500626e-16,
+              0.0
+            ],
+            "scope": "Simple polygon in its authored local 2D coordinates; no holes or curved segments"
+          },
+          "surface_approximation": "Native polygon segments; mesh export adds its separate grid approximation",
+          "profile_coordinates": [
+            "X",
+            "Z"
+          ],
+          "axis": "Y",
+          "height": 0.12,
+          "local_volume": 0.525096,
+          "local_surface_area": 9.944670476093298,
+          "field_semantics": "Euclidean signed distance before nonuniform transforms"
+        },
+        {
+          "path": "/root/children/3",
+          "type": "sweep",
+          "frame": "operator local coordinates before node and ancestor transforms",
+          "section": "circle",
+          "radius": 0.15,
+          "path_points": [
+            [
+              -1.5,
+              -0.0,
+              0.28
+            ],
+            [
+              -1.48716729,
+              -0.04698943,
+              0.42357881
+            ],
+            [
+              -1.44888874,
+              -0.09317486,
+              0.56470095
+            ],
+            [
+              -1.3858193,
+              -0.13776604,
+              0.70095178
+            ],
+            [
+              -1.29903811,
+              -0.18,
+              0.83
+            ],
+            [
+              -1.19003001,
+              -0.21915411,
+              0.94963757
+            ],
+            [
+              -1.06066017,
+              -0.25455844,
+              1.05781746
+            ],
+            [
+              -0.91314214,
+              -0.2856072,
+              1.15268867
+            ],
+            [
+              -0.75,
+              -0.31176915,
+              1.23262794
+            ],
+            [
+              -0.57402515,
+              -0.33259663,
+              1.29626749
+            ],
+            [
+              -0.38822857,
+              -0.3477333,
+              1.34251841
+            ],
+            [
+              -0.19578929,
+              -0.35692015,
+              1.37058935
+            ],
+            [
+              0.0,
+              -0.36,
+              1.38
+            ],
+            [
+              0.19578929,
+              -0.35692015,
+              1.37058935
+            ],
+            [
+              0.38822857,
+              -0.3477333,
+              1.34251841
+            ],
+            [
+              0.57402515,
+              -0.33259663,
+              1.29626749
+            ],
+            [
+              0.75,
+              -0.31176915,
+              1.23262794
+            ],
+            [
+              0.91314214,
+              -0.2856072,
+              1.15268867
+            ],
+            [
+              1.06066017,
+              -0.25455844,
+              1.05781746
+            ],
+            [
+              1.19003001,
+              -0.21915411,
+              0.94963757
+            ],
+            [
+              1.29903811,
+              -0.18,
+              0.83
+            ],
+            [
+              1.3858193,
+              -0.13776604,
+              0.70095178
+            ],
+            [
+              1.44888874,
+              -0.09317486,
+              0.56470095
+            ],
+            [
+              1.48716729,
+              -0.04698943,
+              0.42357881
+            ],
+            [
+              1.5,
+              -0.0,
+              0.28
+            ]
+          ],
+          "path_segments": 24,
+          "path_length": 4.188621388424268,
+          "closed": false,
+          "end_and_join_style": "rounded capsule union",
+          "field_semantics": "Exact outside the capsule union; conservative distance magnitude inside overlapping capsules",
+          "surface_approximation": "The authored path is piecewise linear, not an inferred Bezier curve",
+          "local_volume_upper_bound": 0.6353682056949097
+        }
+      ],
+      "mesh": {
+        "resolution": 96,
+        "vertices": 6754,
+        "triangles": 13508,
+        "watertight": true,
+        "signed_volume": 0.8916427599843448,
+        "winding_consistent": true
+      },
+      "render": {
+        "output": "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/handle/render.png",
+        "width": 960,
+        "height": 720,
+        "camera": {
+          "position": [
+            5.7,
+            -8.0,
+            5.0
+          ],
+          "target": [
+            0.0,
+            -0.1,
+            0.7
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "fov_y_degrees": 29.0,
+          "projection": "perspective"
+        },
+        "camera_source": "scene",
+        "samples": 128,
+        "threads": 8,
+        "resolution": 160,
+        "denoise_requested": true,
+        "save_blend": null,
+        "scene_name": "Arc \u2014 swept cabinet handle",
+        "source_file": "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/handle/scene.json",
+        "source_sha256": "15b4413b06b8748c540c34be8bba993568fbee7e6cf09105334a81156ef53449",
+        "node_count": 5,
+        "primitive_work": 34,
+        "vertices": 23278,
+        "triangles": 46556,
+        "watertight": true,
+        "base_vertex_count": 18938,
+        "material_refinement": {
+          "method": "adaptive_conforming_material_subdivision",
+          "status": "bounded_approximation",
+          "stopping_reason": "level_limit",
+          "levels_requested": 3,
+          "levels_completed": 3,
+          "base_vertices": 18938,
+          "base_triangles": 37876,
+          "vertices": 23278,
+          "triangles": 46556,
+          "sampled_boundary_metric": "Area of faces with a vertex material different from their centroid label; finite probes are not an exhaustive boundary proof",
+          "initial_mixed_faces": 315,
+          "initial_mixed_area": 0.11843011679487,
+          "remaining_mixed_faces": 2433,
+          "remaining_mixed_area": 0.014619786851934258,
+          "base_surface_area": 13.964415909066165,
+          "refined_surface_area": 13.964415909066167,
+          "added_material_samples": 324188,
+          "added_primitive_evaluations": 11022392,
+          "max_triangles": 750000,
+          "max_sample_points": 2000000,
+          "max_primitive_evaluations": 128000000,
+          "coordinate_precision_relative_tolerance": 1e-10,
+          "geometry_changed": false,
+          "base_vertices_preserved": true,
+          "conforming_shared_edges": true,
+          "complete_material_boundary_proof": false,
+          "normal_policy": "Interpolate the renderer's original smooth vertex normals through midpoint ancestry",
+          "history": [
+            {
+              "level": 1,
+              "faces_before": 37876,
+              "faces_after": 39136,
+              "sampled_mixed_faces_before": 315,
+              "split_edges": 630
+            },
+            {
+              "level": 2,
+              "faces_before": 39136,
+              "faces_after": 41616,
+              "sampled_mixed_faces_before": 620,
+              "split_edges": 1240
+            },
+            {
+              "level": 3,
+              "faces_before": 41616,
+              "faces_after": 46556,
+              "sampled_mixed_faces_before": 1235,
+              "split_edges": 2470
+            }
+          ],
+          "limitations": [
+            "The original sampled piecewise-linear geometry is retained within floating-point precision, including any silhouette or thin-feature errors",
+            "Insufficient coordinate precision stops refinement before an imbalanced or collapsed midpoint split",
+            "A small material island can evade finite vertex, midpoint and centroid probes",
+            "Material labels remain one per final triangle; unresolved seams retain finite tessellation error",
+            "Native material sampling determines all labels, including Boolean cuts, overrides and first-child ties"
+          ]
+        },
+        "mesh_seconds": 2.6778,
+        "backend": "Blender Cycles",
+        "blender_version": "4.3.2",
+        "device": "CPU",
+        "denoiser": "disabled",
+        "smooth_normal_policy": "Original Blender smooth vertex normals interpolated through conforming midpoint splits",
+        "denoise_fallback_reason": "This Blender build has no OpenImageDenoise support; rendered without denoising",
+        "denoising_use_gpu": false,
+        "render_seconds": 18.0164,
+        "blender_total_seconds": 18.2822,
+        "normalized_render_scale": 2.500000055879356,
+        "normalized_render_origin": [
+          -5.066394814789987e-08,
+          -5.9604645663569045e-09,
+          0.7846922755241394
+        ],
+        "original_bounds": [
+          [
+            -2.0000000059604646,
+            -0.5499999880790711,
+            0.04000000953674315
+          ],
+          [
+            1.9999999046325683,
+            0.549999976158142,
+            1.5293845415115357
+          ]
+        ],
+        "camera_position": [
+          14.25,
+          -20.0,
+          10.538269996643066
+        ],
+        "camera_world": {
+          "position": [
+            5.7,
+            -8.0,
+            5.0
+          ],
+          "target": [
+            0.0,
+            -0.1,
+            0.7
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "fov_y_degrees": 29.0,
+          "projection": "perspective"
+        },
+        "camera_sensor_fit": "VERTICAL",
+        "material_assignment": "Scene field winner at each triangle centroid; one material per face",
+        "material_color_space": "Scene colors are sRGB; converted to linear light for Cycles",
+        "surface_parameters": [
+          {
+            "index": 0,
+            "name": "Deep teal enamel",
+            "base_color_linear": [
+              0.0035010159481316805,
+              0.059253521263599396,
+              0.05087608844041824
+            ],
+            "roughness": 0.25999999046325684,
+            "metallic": 0.30000001192092896,
+            "transmission": 0.0,
+            "ior": 1.5,
+            "emission": 0.0
+          },
+          {
+            "index": 1,
+            "name": "Pale sea glass",
+            "base_color_linear": [
+              0.6559306979179382,
+              0.9551045894622803,
+              0.8900054097175598
+            ],
+            "roughness": 0.06499999761581421,
+            "metallic": 0.0,
+            "transmission": 1.0,
+            "ior": 1.4600000381469727,
+            "emission": 0.0
+          },
+          {
+            "index": 2,
+            "name": "Satin brass",
+            "base_color_linear": [
+              0.6559306979179382,
+              0.33034372329711914,
+              0.06372379511594772
+            ],
+            "roughness": 0.25,
+            "metallic": 0.8199999928474426,
+            "transmission": 0.0,
+            "ior": 1.5,
+            "emission": 0.0
+          },
+          {
+            "index": 3,
+            "name": "Brushed alloy",
+            "base_color_linear": [
+              0.1873166710138321,
+              0.2846466898918152,
+              0.3546920716762543
+            ],
+            "roughness": 0.3100000023841858,
+            "metallic": 0.7599999904632568,
+            "transmission": 0.0,
+            "ior": 1.5,
+            "emission": 0.0
+          },
+          {
+            "index": 4,
+            "name": "Graphite",
+            "base_color_linear": [
+              0.006571403704583645,
+              0.00854038167744875,
+              0.011645430698990822
+            ],
+            "roughness": 0.2800000011920929,
+            "metallic": 0.6499999761581421,
+            "transmission": 0.0,
+            "ior": 1.5,
+            "emission": 0.0
+          }
+        ],
+        "transmission_model": "Principled BSDF dielectric transmission and refraction; no volume absorption",
+        "max_bounces": 12,
+        "transmission_bounces": 8,
+        "geometry_method": "CPU sampled implicit field; marching cubes",
+        "seed": 1729,
+        "total_seconds": 23.3047,
+        "log_file": "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/handle/render.log",
+        "output_bytes": 802776
+      }
+    },
+    "bracket": {
+      "name": "Angle \u2014 extruded mounting bracket",
+      "status": "pass",
+      "revision": "ef80b10241c8251ccba33511ee2085ab3af34d9bfc49c53d4b0e46820f478a06",
+      "named_parts": 4,
+      "repaired_part": "bracket",
+      "before": {
+        "total": 3,
+        "pass": 0,
+        "fail": 3,
+        "unknown": 0
+      },
+      "after": {
+        "total": 3,
+        "pass": 3,
+        "fail": 0,
+        "unknown": 0
+      },
+      "unrelated_geometry_and_intent_preserved": true,
+      "operators": [
+        {
+          "path": "/root/children/0",
+          "type": "extrude",
+          "frame": "operator local coordinates before node and ancestor transforms",
+          "profile": {
+            "name": "mount_plate",
+            "vertices": 8,
+            "points": [
+              [
+                -0.25,
+                -0.72
+              ],
+              [
+                -0.12,
+                -0.85
+              ],
+              [
+                2.93,
+                -0.85
+              ],
+              [
+                3.05,
+                -0.73
+              ],
+              [
+                3.05,
+                0.73
+              ],
+              [
+                2.93,
+                0.85
+              ],
+              [
+                -0.12,
+                0.85
+              ],
+              [
+                -0.25,
+                0.72
+              ]
+            ],
+            "closure": "implicit",
+            "bounds": [
+              [
+                -0.25,
+                -0.85
+              ],
+              [
+                3.05,
+                0.85
+              ]
+            ],
+            "area": 5.5786999999999995,
+            "perimeter": 9.707106781186546,
+            "centroid": [
+              1.4007113963229187,
+              -1.1102230246251565e-16
+            ],
+            "scope": "Simple polygon in its authored local 2D coordinates; no holes or curved segments"
+          },
+          "surface_approximation": "Native polygon segments; mesh export adds its separate grid approximation",
+          "profile_coordinates": [
+            "X",
+            "Z"
+          ],
+          "axis": "Y",
+          "height": 0.16,
+          "local_volume": 0.8925919999999999,
+          "local_surface_area": 12.710537084989847,
+          "field_semantics": "Euclidean signed distance before nonuniform transforms"
+        },
+        {
+          "path": "/root/children/1/children/0",
+          "type": "extrude",
+          "frame": "operator local coordinates before node and ancestor transforms",
+          "profile": {
+            "name": "bracket_section",
+            "vertices": 7,
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                2.8,
+                0.0
+              ],
+              [
+                2.8,
+                0.3
+              ],
+              [
+                0.38,
+                0.3
+              ],
+              [
+                0.3,
+                0.38
+              ],
+              [
+                0.3,
+                2.55
+              ],
+              [
+                0.0,
+                2.55
+              ]
+            ],
+            "closure": "implicit",
+            "bounds": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                2.8,
+                2.55
+              ]
+            ],
+            "area": 1.5181999999999998,
+            "perimeter": 10.653137084989847,
+            "centroid": [
+              0.8419808545207043,
+              0.7172443244192686
+            ],
+            "scope": "Simple polygon in its authored local 2D coordinates; no holes or curved segments"
+          },
+          "surface_approximation": "Native polygon segments; mesh export adds its separate grid approximation",
+          "profile_coordinates": [
+            "X",
+            "Z"
+          ],
+          "axis": "Y",
+          "height": 1.1,
+          "local_volume": 1.6700199999999998,
+          "local_surface_area": 14.754850793488831,
+          "field_semantics": "Euclidean signed distance before nonuniform transforms"
+        }
+      ],
+      "mesh": {
+        "resolution": 96,
+        "vertices": 12416,
+        "triangles": 24828,
+        "watertight": true,
+        "signed_volume": 2.471715960627631,
+        "winding_consistent": true
+      },
+      "render": {
+        "output": "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/bracket/render.png",
+        "width": 960,
+        "height": 720,
+        "camera": {
+          "position": [
+            6.6,
+            -8.0,
+            5.4
+          ],
+          "target": [
+            1.2,
+            0.0,
+            1.1
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "fov_y_degrees": 29.0,
+          "projection": "perspective"
+        },
+        "camera_source": "scene",
+        "samples": 128,
+        "threads": 8,
+        "resolution": 160,
+        "denoise_requested": true,
+        "save_blend": null,
+        "scene_name": "Angle \u2014 extruded mounting bracket",
+        "source_file": "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/bracket/scene.json",
+        "source_sha256": "c536522149b9c3fe2298643276cfe4156511b379aebcadd52a2da84f19137f9d",
+        "node_count": 10,
+        "primitive_work": 21,
+        "vertices": 53355,
+        "triangles": 106706,
+        "watertight": true,
+        "base_vertex_count": 35434,
+        "material_refinement": {
+          "method": "adaptive_conforming_material_subdivision",
+          "status": "bounded_approximation",
+          "stopping_reason": "level_limit",
+          "levels_requested": 3,
+          "levels_completed": 3,
+          "base_vertices": 35434,
+          "base_triangles": 70864,
+          "vertices": 53355,
+          "triangles": 106706,
+          "sampled_boundary_metric": "Area of faces with a vertex material different from their centroid label; finite probes are not an exhaustive boundary proof",
+          "initial_mixed_faces": 1271,
+          "initial_mixed_area": 0.25298764751492053,
+          "remaining_mixed_faces": 10239,
+          "remaining_mixed_area": 0.031715555653660354,
+          "base_surface_area": 22.431325759080487,
+          "refined_surface_area": 22.431325759080487,
+          "added_material_samples": 653931,
+          "added_primitive_evaluations": 13732551,
+          "max_triangles": 750000,
+          "max_sample_points": 2000000,
+          "max_primitive_evaluations": 128000000,
+          "coordinate_precision_relative_tolerance": 1e-10,
+          "geometry_changed": false,
+          "base_vertices_preserved": true,
+          "conforming_shared_edges": true,
+          "complete_material_boundary_proof": false,
+          "normal_policy": "Interpolate the renderer's original smooth vertex normals through midpoint ancestry",
+          "history": [
+            {
+              "level": 1,
+              "faces_before": 70864,
+              "faces_after": 75960,
+              "sampled_mixed_faces_before": 1275,
+              "split_edges": 2548
+            },
+            {
+              "level": 2,
+              "faces_before": 75960,
+              "faces_after": 86238,
+              "sampled_mixed_faces_before": 2571,
+              "split_edges": 5139
+            },
+            {
+              "level": 3,
+              "faces_before": 86238,
+              "faces_after": 106706,
+              "sampled_mixed_faces_before": 5117,
+              "split_edges": 10234
+            }
+          ],
+          "limitations": [
+            "The original sampled piecewise-linear geometry is retained within floating-point precision, including any silhouette or thin-feature errors",
+            "Insufficient coordinate precision stops refinement before an imbalanced or collapsed midpoint split",
+            "A small material island can evade finite vertex, midpoint and centroid probes",
+            "Material labels remain one per final triangle; unresolved seams retain finite tessellation error",
+            "Native material sampling determines all labels, including Boolean cuts, overrides and first-child ties"
+          ]
+        },
+        "mesh_seconds": 4.134,
+        "backend": "Blender Cycles",
+        "blender_version": "4.3.2",
+        "device": "CPU",
+        "denoiser": "disabled",
+        "smooth_normal_policy": "Original Blender smooth vertex normals interpolated through conforming midpoint splits",
+        "denoise_fallback_reason": "This Blender build has no OpenImageDenoise support; rendered without denoising",
+        "denoising_use_gpu": false,
+        "render_seconds": 18.9888,
+        "blender_total_seconds": 19.3021,
+        "normalized_render_scale": 3.0303029919896685,
+        "normalized_render_origin": [
+          1.4000000268220902,
+          -2.682209010451686e-08,
+          1.3550000444054602
+        ],
+        "original_bounds": [
+          [
+            -0.24999999403953554,
+            -0.8500000059604644,
+            2.980232227667301e-09
+          ],
+          [
+            3.050000047683716,
+            0.8499999523162842,
+            2.7100000858306883
+          ]
+        ],
+        "camera_position": [
+          15.757575035095215,
+          -24.24242401123047,
+          12.257575035095215
+        ],
+        "camera_world": {
+          "position": [
+            6.6,
+            -8.0,
+            5.4
+          ],
+          "target": [
+            1.2,
+            0.0,
+            1.1
+          ],
+          "up": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "fov_y_degrees": 29.0,
+          "projection": "perspective"
+        },
+        "camera_sensor_fit": "VERTICAL",
+        "material_assignment": "Scene field winner at each triangle centroid; one material per face",
+        "material_color_space": "Scene colors are sRGB; converted to linear light for Cycles",
+        "surface_parameters": [
+          {
+            "index": 0,
+            "name": "Deep teal enamel",
+            "base_color_linear": [
+              0.0035010159481316805,
+              0.059253521263599396,
+              0.05087608844041824
+            ],
+            "roughness": 0.25999999046325684,
+            "metallic": 0.30000001192092896,
+            "transmission": 0.0,
+            "ior": 1.5,
+            "emission": 0.0
+          },
+          {
+            "index": 1,
+            "name": "Pale sea glass",
+            "base_color_linear": [
+              0.6559306979179382,
+              0.9551045894622803,
+              0.8900054097175598
+            ],
+            "roughness": 0.06499999761581421,
+            "metallic": 0.0,
+            "transmission": 1.0,
+            "ior": 1.4600000381469727,
+            "emission": 0.0
+          },
+          {
+            "index": 2,
+            "name": "Satin brass",
+            "base_color_linear": [
+              0.6559306979179382,
+              0.33034372329711914,
+              0.06372379511594772
+            ],
+            "roughness": 0.25,
+            "metallic": 0.8199999928474426,
+            "transmission": 0.0,
+            "ior": 1.5,
+            "emission": 0.0
+          },
+          {
+            "index": 3,
+            "name": "Brushed alloy",
+            "base_color_linear": [
+              0.1873166710138321,
+              0.2846466898918152,
+              0.3546920716762543
+            ],
+            "roughness": 0.3100000023841858,
+            "metallic": 0.7599999904632568,
+            "transmission": 0.0,
+            "ior": 1.5,
+            "emission": 0.0
+          },
+          {
+            "index": 4,
+            "name": "Graphite",
+            "base_color_linear": [
+              0.006571403704583645,
+              0.00854038167744875,
+              0.011645430698990822
+            ],
+            "roughness": 0.2800000011920929,
+            "metallic": 0.6499999761581421,
+            "transmission": 0.0,
+            "ior": 1.5,
+            "emission": 0.0
+          }
+        ],
+        "transmission_model": "Principled BSDF dielectric transmission and refraction; no volume absorption",
+        "max_bounces": 12,
+        "transmission_bounces": 8,
+        "geometry_method": "CPU sampled implicit field; marching cubes",
+        "seed": 1729,
+        "total_seconds": 25.0044,
+        "log_file": "/workspace/scratch/3dedfc51faa6/tide-forge/artifacts/profile-workflow/bracket/render.log",
+        "output_bytes": 778538
+      }
+    }
+  },
+  "rendered": true,
+  "limits": [
+    "Datum relationships do not certify physical fit, contact, strength or whole-scene clearance",
+    "Profiles are polygons; circular sweeps use polyline capsules with rounded ends and joins",
+    "Native meshes sample a bounded grid; thin features can be lost below its spacing",
+    "Interactive solid preview is opaque; final Cycles renders use dielectric transmission"
+  ],
+  "source_sha256": {
+    "scripts/build_profile_studies.py": "88529913b23106a3ffa4808e1985930e7891588e8ebbc5d0727f0214c045bd30",
+    "forge_core/core.py": "38bc13e669a0dd276cc495538377095190085ce0ccb9a480f4c6480c96e5ab5b",
+    "forge_core/profiles.py": "9456c8a9096622f722bc65a6c5b1da3c95dcc625f51c06d22d5c1c38d0a6cb8b",
+    "forge_core/agent.py": "f307ecb45fbad7b29c05b56ca2e3d59e37e24ba5191f1ccedcbb6b29282f207c",
+    "forge_core/construction.py": "a1aa2b9f15cc77814f680e5fe59085b35cd27f1be3ad91681efb7c9c414aa929",
+    "forge_core/modeling.py": "972c79077c7106f30ae3a71e0a4cb9428f9f9d967c3382b6ea895e10df71796d",
+    "forge_core/feedback.py": "89ee7ce92f1a5b3a3a250f0e1bbf3f512d04fc8b52338dabdeb1e38a67dcdc68",
+    "forge_core/materials.py": "e4125c1c4b339a66b71968277da967a72c6eae0154515c2ce39b8e2a0c05dd08",
+    "forge_core/cycles_scene.py": "3912c5d35a023e381786f46965b50d5135715bafbc2e637b0a9a99f8ddfc8eb6",
+    "forge_core/camera.py": "996d97d0dcc56dac9b38d4bb0131f4bfb96164bb1ad1a3916b6dd5de74b26804",
+    "forge_core/spatial.py": "0be31b671caa448b94535923e5211eacd7bc5ba40574741a368e8156cf91627e",
+    "forge_core/material_mesh.py": "0afedd00e7b06a4b8f74953272c18f02200fe19f2aafb5b6f472e0401d1aafae",
+    "forge_core/cli.py": "1e84646adabfc13d48b6ed37981b7353b880d3c113bcfd408990f1fb85a06656",
+    "forge_core/__init__.py": "c14568ae3bda1bab686b98a88c8d979d2a8c36c37579049e2cc31c0a05615472",
+    "render_cpu.py": "fc586ff5c9ce42209f0fcf9754c7772fed743ae20ddf65b8bdd8806162c98211"
+  }
+}

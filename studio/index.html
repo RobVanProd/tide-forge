@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tide Forge — CPU solid studio</title>
+  <title>Tide Forge — Modeling studio</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="/" aria-label="Tide Forge home"><span class="brandmark">◒</span><span>TIDE <b>FORGE</b><small>IMPLICIT SOLID STUDIO</small></span></a>
   <div class="project-label"><span class="project-dot"></span><span id="project-name">Bore study</span><span class="local-tag">LOCAL PROJECT</span></div>
-  <div class="top-actions"><button id="open-btn" class="quiet">Open</button><button id="save-btn" class="quiet">Save JSON</button><button id="export-btn" class="outlined">Export mesh <span>↗</span></button></div>
+  <div class="top-actions"><button id="new-btn" class="quiet">New model</button><button id="open-btn" class="quiet">Open</button><button id="save-btn" class="quiet">Save JSON</button><button id="export-btn" class="outlined">Export mesh <span>↗</span></button></div>
   <input id="open-file" type="file" accept=".json,application/json" hidden>
 </header>
 <main class="workspace">
   <aside class="library-panel">
     <div class="panel-head"><span class="eyebrow">YOUR WORKSPACE</span><span class="version">01</span></div>
     <h1>Solid ideas.</h1><p class="intro">Build a shape. Change its rules.<br>Keep every step editable.</p>
-    <div class="section-label">STARTING POINTS <span>04</span></div>
+    <div class="section-label">STARTING POINTS <span id="preset-count">00</span></div>
     <div id="presets" class="presets"></div>
     <div class="section-label scene-label">SCENE TREE <button id="undo-btn" title="Undo last edit">↶</button></div>
     <div id="tree" class="scene-tree"></div>
@@ -25,16 +25,49 @@
     <div class="local-note"><span class="status-dot"></span><div><b>Runs on your CPU</b><p>Local Python. Editable solids.<br>No account or GPU required.</p></div></div>
   </aside>
   <section class="stage-panel" aria-label="3D model preview">
-    <div class="stage-toolbar"><div><span class="view-dot"></span><span>PERSPECTIVE</span><span class="toolbar-separator">/</span><span class="muted">Z UP</span></div><div class="camera-controls"><button id="front-btn" title="Front view">Front</button><button id="iso-btn" title="Three-quarter perspective view">3/4</button><button id="reset-btn" title="Reset camera">↺</button></div></div>
+    <div class="stage-toolbar"><div class="view-mode"><label for="view-mode" class="sr-only">Viewport display</label><select id="view-mode"><option value="solid">Solid preview</option><option value="parts">Surface · part IDs</option><option value="normals">Surface · normals</option><option value="depth">Surface · depth</option><option value="status">Surface · certainty</option></select><label for="mesh-resolution" class="sr-only">Diagnostic mesh resolution</label><select id="mesh-resolution" title="Grid samples along the longest axis for surface diagnostics" hidden><option value="32">Grid 32</option><option value="48">Grid 48</option><option value="64" selected>Grid 64</option><option value="96">Grid 96</option><option value="128">Grid 128</option></select></div><div class="camera-controls"><button id="front-btn" title="Front view">Front</button><button id="iso-btn" title="Three-quarter perspective view">3/4</button><button id="reset-btn" title="Reset camera">↺</button></div></div>
     <div class="viewport" id="viewport"><canvas id="preview" aria-label="CPU-rendered solid, drag to orbit and scroll to zoom"></canvas><div class="view-title"><span class="eyebrow">MATERIAL STUDY</span><h2 id="view-title">Bore study</h2><p id="view-subtitle">Three cuts. One continuous solid.</p></div><div id="busy" class="busy"><span></span>Tracing on CPU</div><div class="axis-gizmo" aria-hidden="true"><b>Z</b><i>Y</i><em>X</em></div><div class="view-instructions"><span>↔ Drag to orbit</span><span>↕ Scroll to zoom</span></div><div id="error" class="error" role="alert" hidden></div></div>
     <div class="render-strip"><div><span class="status-dot"></span><b id="render-status">Preparing scene</b><span id="render-details">320 × 240 · CPU preview</span></div><div><button id="render-btn" class="quiet">Render preview</button><button id="refine-btn" class="primary">Refine view <span>↗</span></button></div></div>
-    <div class="stage-foot"><span>CSG + SIGNED DISTANCE FIELDS</span><span>CPU ray marching · Shaded preview</span></div>
+    <div class="stage-foot"><span id="pick-status" role="status">Drag to orbit. Choose a surface view to pick named parts.</span><span id="surface-note">Solid preview · Glass refraction requires Cycles</span></div>
   </section>
   <aside class="inspector-panel">
-    <div class="tabbar"><button id="inspect-tab" class="active">Inspector</button><button id="json-tab">Scene JSON <span>{ }</span></button></div>
+    <div class="tabbar" role="tablist" aria-label="Model tools"><button id="inspect-tab" class="active" role="tab" aria-selected="true" aria-controls="inspector">Inspect</button><button id="build-tab" role="tab" aria-selected="false" aria-controls="build-panel">Build</button><button id="check-tab" role="tab" aria-selected="false" aria-controls="check-panel">Check</button><button id="json-tab" role="tab" aria-selected="false" aria-controls="json-panel">JSON</button></div>
     <section id="inspector"><div class="inspector-title"><span class="eyebrow">SELECTED NODE</span><h2 id="node-title">Difference</h2><p id="node-path">root</p></div><div id="node-fields"></div><div class="node-actions"><button id="duplicate-btn" class="outlined">Duplicate</button><button id="delete-btn" class="quiet danger">Remove</button></div><div class="tip"><span>↳</span><p><b>Geometry is a recipe.</b><br>Select a node to change its dimensions. Use Scene JSON for nested operations and named instances.</p></div></section>
-    <section id="json-panel" hidden><p class="json-help">The complete, portable scene. Edit any parameter, then apply it. Bounds define the visible and exported volume; expand them when shapes move beyond it.</p><textarea id="json-editor" spellcheck="false" aria-label="Editable scene JSON"></textarea><div class="json-actions"><button id="format-btn" class="quiet">Format</button><button id="apply-btn" class="primary">Apply changes</button></div><small>Ctrl / ⌘ + Enter to apply · Ctrl / ⌘ + S to save</small></section>
-    <div class="inspector-footer"><span class="tiny-mark">◒</span><span>TIDE FORGE <small>0.1 / LOCAL EDITION</small></span></div>
+    <section id="build-panel" class="tool-panel" role="tabpanel" aria-labelledby="build-tab" hidden>
+      <div class="inspector-title"><span class="eyebrow">NAMED CONSTRUCTION</span><h2>Build a part.</h2><p>Sketch a section, choose its motion, and keep its identity.</p></div>
+      <p id="construction-context" class="context-note"></p>
+      <form id="build-form" novalidate>
+        <div class="form-row"><label>Part ID<input id="part-id" value="new_part" maxlength="96" autocomplete="off"></label><label>Role<input id="part-role" value="body" maxlength="96" autocomplete="off"></label></div>
+        <label class="form-label">Construction<select id="build-kind"><option value="extrude">Extrude · section + depth</option><option value="revolve">Revolve · section around Y</option><option value="sweep">Sweep · round section on path</option><option value="box">Box</option><option value="rounded_box">Rounded box</option><option value="sphere">Sphere</option><option value="cylinder">Cylinder</option><option value="torus">Torus</option></select></label>
+        <div id="sketch-panel">
+          <div class="sketch-toolbar"><b id="sketch-title">Section · X / Z</b><button id="sketch-fit" type="button" class="quiet">Fit</button><button id="sketch-reset" type="button" class="quiet">Reset</button></div>
+          <svg id="sketch" viewBox="0 0 280 200" role="group" aria-label="Editable section points; select a point and use arrow keys to move it"></svg>
+          <p id="sketch-help" class="form-help"></p>
+          <div id="sketch-points" class="point-table"></div>
+          <div class="form-row compact"><button id="point-add" type="button" class="outlined">＋ Point</button><button id="point-remove" type="button" class="quiet">Remove point</button><span id="point-count"></span></div>
+        </div>
+        <div id="shape-parameters"></div>
+        <div class="form-label">Position · root-local XYZ<div id="build-position" class="vector-fields"></div></div>
+        <div class="form-label">Rotation · XYZ degrees<div id="build-rotation" class="vector-fields"></div></div>
+        <label class="form-label">Material<select id="build-material"></select></label>
+        <label class="checkbox-label"><input id="construction-gate" type="checkbox"> Require all declared checks to pass</label>
+        <div class="tool-actions"><button id="construct-btn" class="primary" type="submit">Add named part</button><button id="new-model-btn" class="outlined" type="button">Start new model</button></div>
+        <p class="form-help">New model starts with this part in its own union. Undo returns to your previous scene.</p>
+        <div id="edit-sketch-actions" hidden><button id="apply-profile-btn" class="outlined" type="button">Apply sketch to selected node</button><p class="form-help">Writes an inline copy on this node. Shared profile definitions stay separate.</p></div>
+      </form>
+      <details class="tool-section"><summary>Duplicate a named part</summary><label class="form-label">Source<select id="duplicate-source"></select></label><label class="form-label">New part ID<input id="duplicate-id" value="part_copy" autocomplete="off"></label><div class="form-label">World displacement · XYZ<div id="duplicate-delta" class="vector-fields"></div></div><button id="construct-duplicate-btn" class="outlined">Duplicate named part</button><p class="form-help">The copy has a new identity. Connections are not copied.</p></details>
+      <button id="expand-bounds-btn" class="quiet full-width">Expand bounds around named parts</button><p class="form-help">Bounds clip preview and export. Expand them after moving or adding parts beyond the working volume.</p>
+      <p id="build-status" class="tool-status" role="status"></p>
+    </section>
+    <section id="check-panel" class="tool-panel" role="tabpanel" aria-labelledby="check-tab" hidden>
+      <div class="inspector-title"><span class="eyebrow">DECLARED DESIGN INTENT</span><h2>Check the result.</h2><p>Measure the connections you define, and review the limits.</p></div>
+      <details class="tool-section" open><summary>Add a feature</summary><form id="feature-form" novalidate><label class="form-label">Feature ID<input id="feature-id" value="datum" autocomplete="off"></label><label class="form-label">Part<select id="feature-part"></select></label><label class="form-label">Feature<select id="feature-type"><option value="declared">Declared local datum</option><option value="cylinder_end">Cylinder end</option><option value="cylinder_axis">Cylinder axis</option><option value="box_face">Box face</option><option value="sphere_center">Sphere center</option></select></label><div id="feature-options"></div><button id="feature-add-btn" type="submit" class="outlined">Add feature</button></form></details>
+      <details class="tool-section"><summary>Add a relationship</summary><form id="constraint-form" novalidate><label class="form-label">Relationship ID<input id="constraint-id" value="connection" autocomplete="off"></label><label class="form-label">Relationship<select id="constraint-type"><option value="coincident">Coincident points</option><option value="distance">Point distance</option><option value="aligned">Direction alignment</option><option value="coaxial">Common axis</option><option value="equal_radius">Equal circular radius</option></select></label><div class="form-row"><label>Feature A<select id="constraint-a"></select></label><label>Feature B<select id="constraint-b"></select></label></div><div id="constraint-options"></div><button id="constraint-add-btn" type="submit" class="outlined">Add relationship</button></form></details>
+      <p class="form-help">A declared point is design intent. A point or axis match does not prove contact, bore fit, clearance, or strength.</p>
+      <button id="feedback-btn" class="primary full-width">Review declared checks</button><div id="feedback-results" aria-live="polite"><p class="context-note">Run a review to see measured failures, unknowns and coverage gaps.</p></div>
+    </section>
+    <section id="json-panel" role="tabpanel" aria-labelledby="json-tab" hidden><p class="json-help">The complete, portable scene. Edit any parameter, then apply it. Bounds define the visible and exported volume; expand them when shapes move beyond it.</p><textarea id="json-editor" spellcheck="false" aria-label="Editable scene JSON"></textarea><div class="json-actions"><button id="format-btn" class="quiet">Format</button><button id="apply-btn" class="primary">Apply changes</button></div><small>Ctrl / ⌘ + Enter to apply · Ctrl / ⌘ + S to save</small></section>
+    <div class="inspector-footer"><span class="tiny-mark">◒</span><span>TIDE FORGE <small>CONSTRUCTION / LOCAL EDITION</small></span></div>
   </aside>
 </main>
 <div id="toast" class="toast" role="status" hidden></div>

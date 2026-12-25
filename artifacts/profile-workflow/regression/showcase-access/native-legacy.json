@@ -1,0 +1,4243 @@
+{
+  "version": 1,
+  "name": "Tide Engine \u2014 legacy access diagnostic enclosures",
+  "units": "scene units; one scene unit represents three metres",
+  "bounds": [
+    [
+      -5.0,
+      -2.6,
+      0.35
+    ],
+    [
+      7.7,
+      -0.3,
+      5.15
+    ]
+  ],
+  "materials": [
+    {
+      "name": "Blue black steel",
+      "showcase_key": "dark_metal",
+      "color": [
+        0.16007763053951615,
+        0.21802099551831694,
+        0.22658293452509176
+      ],
+      "metallic": 0.82,
+      "roughness": 0.31
+    },
+    {
+      "name": "Machined champagne bronze",
+      "showcase_key": "bronze",
+      "color": [
+        0.7797062195032237,
+        0.6180314235705168,
+        0.4030274746728496
+      ],
+      "metallic": 0.87,
+      "roughness": 0.25
+    },
+    {
+      "name": "Warm inspection light",
+      "showcase_key": "warm_light",
+      "color": [
+        0.9776915620885503,
+        0.7220273554858574,
+        0.3810918585155354
+      ],
+      "emission": 3.5,
+      "roughness": 0.3
+    }
+  ],
+  "root": {
+    "type": "union",
+    "children": [
+      {
+        "type": "union",
+        "children": [
+          {
+            "type": "box",
+            "center": [
+              2.8562499999999997,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              2.96875,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              3.08125,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              3.1937499999999996,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              3.30625,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              3.4187499999999997,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              3.53125,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              3.64375,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              3.7562499999999996,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              3.86875,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              3.9812499999999997,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              4.09375,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              4.20625,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              4.31875,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              4.43125,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              4.543749999999999,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              4.65625,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              4.76875,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              4.88125,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              4.99375,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              5.106249999999999,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              5.21875,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              5.33125,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              5.44375,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              5.55625,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              5.668749999999999,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              5.78125,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              5.89375,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              6.00625,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              6.11875,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              6.231249999999999,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              6.34375,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              6.45625,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              6.56875,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              6.68125,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              6.793749999999999,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              6.90625,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              7.01875,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              7.13125,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              7.2437499999999995,
+              -0.74,
+              4.28
+            ],
+            "size": [
+              0.082125,
+              0.48,
+              0.035
+            ],
+            "material": 0
+          }
+        ],
+        "name": "upper_deck"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.05,
+          -0.9848,
+          4.245
+        ],
+        "size": [
+          4.5,
+          0.056,
+          0.056
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_edge_front"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.05,
+          -0.9848,
+          4.470000000000001
+        ],
+        "size": [
+          4.5,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_rail_front_0_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.05,
+          -0.9848,
+          4.640000000000001
+        ],
+        "size": [
+          4.5,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_rail_front_0_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.8,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_front_0_00"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.25,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_front_0_01"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.6999999999999997,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_front_0_02"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.15,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_front_0_03"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.6,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_front_0_04"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.05,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_front_0_05"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.5,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_front_0_06"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.949999999999999,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_front_0_07"
+      },
+      {
+        "type": "box",
+        "center": [
+          6.4,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_front_0_08"
+      },
+      {
+        "type": "box",
+        "center": [
+          6.85,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_front_0_09"
+      },
+      {
+        "type": "box",
+        "center": [
+          7.3,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_front_0_10"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.05,
+          -0.4952,
+          4.245
+        ],
+        "size": [
+          4.5,
+          0.056,
+          0.056
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_edge_rear"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.05,
+          -0.4952,
+          4.470000000000001
+        ],
+        "size": [
+          4.5,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_rail_rear_0_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.05,
+          -0.4952,
+          4.640000000000001
+        ],
+        "size": [
+          4.5,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_rail_rear_0_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.8,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_rear_0_00"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.25,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_rear_0_01"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.6999999999999997,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_rear_0_02"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.15,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_rear_0_03"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.6,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_rear_0_04"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.05,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_rear_0_05"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.5,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_rear_0_06"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.949999999999999,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_rear_0_07"
+      },
+      {
+        "type": "box",
+        "center": [
+          6.4,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_rear_0_08"
+      },
+      {
+        "type": "box",
+        "center": [
+          6.85,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_rear_0_09"
+      },
+      {
+        "type": "box",
+        "center": [
+          7.3,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "upper_deck_post_rear_0_10"
+      },
+      {
+        "type": "union",
+        "children": [
+          {
+            "type": "box",
+            "center": [
+              -4.594318181818182,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -4.482954545454546,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -4.3715909090909095,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -4.260227272727273,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -4.148863636363637,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -4.0375000000000005,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -3.9261363636363638,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -3.8147727272727274,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -3.703409090909091,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -3.5920454545454548,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -3.4806818181818184,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -3.369318181818182,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -3.2579545454545458,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -3.146590909090909,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -3.035227272727273,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -2.9238636363636363,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -2.8125,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -2.7011363636363637,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -2.5897727272727273,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -2.478409090909091,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -2.3670454545454547,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -2.2556818181818183,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -2.144318181818182,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -2.0329545454545457,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -1.9215909090909093,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -1.810227272727273,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -1.6988636363636367,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -1.5875,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -1.4761363636363636,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -1.3647727272727272,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -1.253409090909091,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -1.142045454545455,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -1.0306818181818183,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -0.9193181818181819,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -0.8079545454545456,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -0.6965909090909093,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -0.5852272727272725,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -0.47386363636363704,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -0.3624999999999998,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -0.2511363636363635,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -0.13977272727272716,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              -0.02840909090909083,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              0.0829545454545455,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              0.19431818181818183,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              0.30568181818181817,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              0.4170454545454545,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              0.5284090909090908,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              0.6397727272727272,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              0.7511363636363635,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              0.8625000000000007,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              0.9738636363636362,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              1.0852272727272725,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              1.1965909090909088,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              1.3079545454545451,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              1.4193181818181824,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              1.5306818181818178,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              1.642045454545455,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              1.7534090909090914,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              1.8647727272727277,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              1.976136363636364,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              2.0874999999999995,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              2.1988636363636367,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              2.310227272727273,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              2.4215909090909093,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              2.5329545454545457,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          },
+          {
+            "type": "box",
+            "center": [
+              2.644318181818182,
+              -2.0,
+              2.1
+            ],
+            "size": [
+              0.08129545454545455,
+              0.45,
+              0.035
+            ],
+            "material": 0
+          }
+        ],
+        "name": "lower_deck"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.9750000000000001,
+          -2.2295,
+          2.065
+        ],
+        "size": [
+          7.3500000000000005,
+          0.056,
+          0.056
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_edge_front"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.9750000000000001,
+          -2.2295,
+          2.29
+        ],
+        "size": [
+          7.3500000000000005,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_rail_front_0_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.9750000000000001,
+          -2.2295,
+          2.46
+        ],
+        "size": [
+          7.3500000000000005,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_rail_front_0_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          -4.65,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_front_0_00"
+      },
+      {
+        "type": "box",
+        "center": [
+          -4.190625000000001,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_front_0_01"
+      },
+      {
+        "type": "box",
+        "center": [
+          -3.73125,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_front_0_02"
+      },
+      {
+        "type": "box",
+        "center": [
+          -3.2718750000000005,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_front_0_03"
+      },
+      {
+        "type": "box",
+        "center": [
+          -2.8125,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_front_0_04"
+      },
+      {
+        "type": "box",
+        "center": [
+          -2.3531250000000004,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_front_0_05"
+      },
+      {
+        "type": "box",
+        "center": [
+          -1.8937500000000003,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_front_0_06"
+      },
+      {
+        "type": "box",
+        "center": [
+          -1.4343750000000002,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_front_0_07"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.9750000000000001,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_front_0_08"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.515625,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_front_0_09"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.056250000000000355,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_front_0_10"
+      },
+      {
+        "type": "box",
+        "center": [
+          0.4031250000000002,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_front_0_11"
+      },
+      {
+        "type": "box",
+        "center": [
+          0.8624999999999998,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_front_0_12"
+      },
+      {
+        "type": "box",
+        "center": [
+          1.3218750000000004,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_front_0_13"
+      },
+      {
+        "type": "box",
+        "center": [
+          1.78125,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_front_0_14"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.2406250000000005,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_front_0_15"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.7,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_front_0_16"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.9750000000000001,
+          -1.7705,
+          2.065
+        ],
+        "size": [
+          7.3500000000000005,
+          0.056,
+          0.056
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_edge_rear"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.9750000000000001,
+          -1.7705,
+          2.29
+        ],
+        "size": [
+          7.3500000000000005,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_rail_rear_0_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.9750000000000001,
+          -1.7705,
+          2.46
+        ],
+        "size": [
+          7.3500000000000005,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_rail_rear_0_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          -4.65,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_rear_0_00"
+      },
+      {
+        "type": "box",
+        "center": [
+          -4.190625000000001,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_rear_0_01"
+      },
+      {
+        "type": "box",
+        "center": [
+          -3.73125,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_rear_0_02"
+      },
+      {
+        "type": "box",
+        "center": [
+          -3.2718750000000005,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_rear_0_03"
+      },
+      {
+        "type": "box",
+        "center": [
+          -2.8125,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_rear_0_04"
+      },
+      {
+        "type": "box",
+        "center": [
+          -2.3531250000000004,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_rear_0_05"
+      },
+      {
+        "type": "box",
+        "center": [
+          -1.8937500000000003,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_rear_0_06"
+      },
+      {
+        "type": "box",
+        "center": [
+          -1.4343750000000002,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_rear_0_07"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.9750000000000001,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_rear_0_08"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.515625,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_rear_0_09"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.056250000000000355,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_rear_0_10"
+      },
+      {
+        "type": "box",
+        "center": [
+          0.4031250000000002,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_rear_0_11"
+      },
+      {
+        "type": "box",
+        "center": [
+          0.8624999999999998,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_rear_0_12"
+      },
+      {
+        "type": "box",
+        "center": [
+          1.3218750000000004,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_rear_0_13"
+      },
+      {
+        "type": "box",
+        "center": [
+          1.78125,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_rear_0_14"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.2406250000000005,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_rear_0_15"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.7,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "lower_deck_post_rear_0_16"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.740909090909091,
+          -1.9713636363636364,
+          2.1495454545454544
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_01"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.8227272727272728,
+          -1.914090909090909,
+          2.2486363636363635
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_02"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.9045454545454548,
+          -1.856818181818182,
+          2.3477272727272727
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_03"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.9863636363636363,
+          -1.7995454545454546,
+          2.446818181818182
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_04"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.0681818181818183,
+          -1.7422727272727272,
+          2.545909090909091
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_05"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.1500000000000004,
+          -1.685,
+          2.645
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_06"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.231818181818182,
+          -1.6277272727272727,
+          2.744090909090909
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_07"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.3136363636363635,
+          -1.5704545454545455,
+          2.8431818181818183
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_08"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.3954545454545455,
+          -1.5131818181818182,
+          2.9422727272727274
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_09"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.4772727272727275,
+          -1.455909090909091,
+          3.0413636363636365
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_10"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.559090909090909,
+          -1.3986363636363635,
+          3.1404545454545456
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_11"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.640909090909091,
+          -1.3413636363636363,
+          3.2395454545454547
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_12"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.7227272727272727,
+          -1.2840909090909092,
+          3.338636363636364
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_13"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.8045454545454547,
+          -1.2268181818181816,
+          3.437727272727273
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_14"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.8863636363636367,
+          -1.1695454545454544,
+          3.536818181818182
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_15"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.9681818181818183,
+          -1.1122727272727273,
+          3.6359090909090908
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_16"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.05,
+          -1.0550000000000002,
+          3.7350000000000003
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_17"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.131818181818182,
+          -0.9977272727272728,
+          3.8340909090909094
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_18"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.213636363636364,
+          -0.9404545454545454,
+          3.9331818181818186
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_19"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.295454545454545,
+          -0.8831818181818181,
+          4.032272727272728
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_20"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.377272727272727,
+          -0.8259090909090909,
+          4.131363636363637
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_21"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.459090909090909,
+          -0.7686363636363636,
+          4.2304545454545455
+        ],
+        "size": [
+          0.49,
+          0.125,
+          0.045
+        ],
+        "material": 0,
+        "rotation": [
+          0.0,
+          0.0,
+          -55.00797980144133
+        ],
+        "name": "legacy_tread_22"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.7548348329780987,
+          -1.591192618540141,
+          3.1100000000000003
+        ],
+        "size": [
+          3.095157508108433,
+          0.07,
+          0.07
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -44.775120727106724,
+          34.99202019855867
+        ],
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "legacy_stringer_right"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.7548348329780987,
+          -1.591192618540141,
+          3.5500000000000003
+        ],
+        "size": [
+          3.095157508108433,
+          0.028,
+          0.028
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -44.77512072710673,
+          34.99202019855867
+        ],
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "legacy_handrail_right"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.854834832978099,
+          -2.221192618540141,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "legacy_post_right_0"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.154834832978099,
+          -2.011192618540141,
+          2.6433333333333335
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "legacy_post_right_1"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.454834832978099,
+          -1.8011926185401412,
+          3.006666666666667
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "legacy_post_right_2"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.7548348329780987,
+          -1.591192618540141,
+          3.3700000000000006
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "legacy_post_right_3"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.0548348329780985,
+          -1.381192618540141,
+          3.733333333333334
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "legacy_post_right_4"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.354834832978099,
+          -1.1711926185401411,
+          4.096666666666667
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "legacy_post_right_5"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.654834832978099,
+          -0.9611926185401409,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "legacy_post_right_6"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.4451651670219015,
+          -1.148807381459859,
+          3.1100000000000003
+        ],
+        "size": [
+          3.095157508108432,
+          0.07,
+          0.07
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -44.77512072710674,
+          34.99202019855867
+        ],
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "legacy_stringer_left"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.4451651670219015,
+          -1.148807381459859,
+          3.5500000000000003
+        ],
+        "size": [
+          3.095157508108432,
+          0.028,
+          0.028
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -44.77512072710674,
+          34.99202019855867
+        ],
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "legacy_handrail_left"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.5451651670219015,
+          -1.778807381459859,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "legacy_post_left_0"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.8451651670219014,
+          -1.568807381459859,
+          2.6433333333333335
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "legacy_post_left_1"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.145165167021901,
+          -1.3588073814598591,
+          3.006666666666667
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "legacy_post_left_2"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.4451651670219015,
+          -1.148807381459859,
+          3.3700000000000006
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "legacy_post_left_3"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.7451651670219013,
+          -0.9388073814598591,
+          3.733333333333334
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "legacy_post_left_4"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.045165167021901,
+          -0.7288073814598592,
+          4.096666666666667
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "legacy_post_left_5"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.345165167021901,
+          -0.518807381459859,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "legacy_proxy": "Rectangular enclosure of the original round member; verify collision against original evaluated mesh",
+        "name": "legacy_post_left_6"
+      }
+    ]
+  },
+  "assembly": {
+    "parts": [
+      {
+        "id": "upper_deck",
+        "path": "/root/children/0",
+        "role": "walking_deck"
+      },
+      {
+        "id": "upper_deck_edge_front",
+        "path": "/root/children/1",
+        "role": "edge_beam"
+      },
+      {
+        "id": "upper_deck_rail_front_0_mid",
+        "path": "/root/children/2",
+        "role": "guard_rail"
+      },
+      {
+        "id": "upper_deck_rail_front_0_high",
+        "path": "/root/children/3",
+        "role": "guard_rail"
+      },
+      {
+        "id": "upper_deck_post_front_0_00",
+        "path": "/root/children/4",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_0_01",
+        "path": "/root/children/5",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_0_02",
+        "path": "/root/children/6",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_0_03",
+        "path": "/root/children/7",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_0_04",
+        "path": "/root/children/8",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_0_05",
+        "path": "/root/children/9",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_0_06",
+        "path": "/root/children/10",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_0_07",
+        "path": "/root/children/11",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_0_08",
+        "path": "/root/children/12",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_0_09",
+        "path": "/root/children/13",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_0_10",
+        "path": "/root/children/14",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_edge_rear",
+        "path": "/root/children/15",
+        "role": "edge_beam"
+      },
+      {
+        "id": "upper_deck_rail_rear_0_mid",
+        "path": "/root/children/16",
+        "role": "guard_rail"
+      },
+      {
+        "id": "upper_deck_rail_rear_0_high",
+        "path": "/root/children/17",
+        "role": "guard_rail"
+      },
+      {
+        "id": "upper_deck_post_rear_0_00",
+        "path": "/root/children/18",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_01",
+        "path": "/root/children/19",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_02",
+        "path": "/root/children/20",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_03",
+        "path": "/root/children/21",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_04",
+        "path": "/root/children/22",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_05",
+        "path": "/root/children/23",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_06",
+        "path": "/root/children/24",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_07",
+        "path": "/root/children/25",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_08",
+        "path": "/root/children/26",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_09",
+        "path": "/root/children/27",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_10",
+        "path": "/root/children/28",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck",
+        "path": "/root/children/29",
+        "role": "walking_deck"
+      },
+      {
+        "id": "lower_deck_edge_front",
+        "path": "/root/children/30",
+        "role": "edge_beam"
+      },
+      {
+        "id": "lower_deck_rail_front_0_mid",
+        "path": "/root/children/31",
+        "role": "guard_rail"
+      },
+      {
+        "id": "lower_deck_rail_front_0_high",
+        "path": "/root/children/32",
+        "role": "guard_rail"
+      },
+      {
+        "id": "lower_deck_post_front_0_00",
+        "path": "/root/children/33",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_01",
+        "path": "/root/children/34",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_02",
+        "path": "/root/children/35",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_03",
+        "path": "/root/children/36",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_04",
+        "path": "/root/children/37",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_05",
+        "path": "/root/children/38",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_06",
+        "path": "/root/children/39",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_07",
+        "path": "/root/children/40",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_08",
+        "path": "/root/children/41",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_09",
+        "path": "/root/children/42",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_10",
+        "path": "/root/children/43",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_11",
+        "path": "/root/children/44",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_12",
+        "path": "/root/children/45",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_13",
+        "path": "/root/children/46",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_14",
+        "path": "/root/children/47",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_15",
+        "path": "/root/children/48",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_16",
+        "path": "/root/children/49",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_edge_rear",
+        "path": "/root/children/50",
+        "role": "edge_beam"
+      },
+      {
+        "id": "lower_deck_rail_rear_0_mid",
+        "path": "/root/children/51",
+        "role": "guard_rail"
+      },
+      {
+        "id": "lower_deck_rail_rear_0_high",
+        "path": "/root/children/52",
+        "role": "guard_rail"
+      },
+      {
+        "id": "lower_deck_post_rear_0_00",
+        "path": "/root/children/53",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_01",
+        "path": "/root/children/54",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_02",
+        "path": "/root/children/55",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_03",
+        "path": "/root/children/56",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_04",
+        "path": "/root/children/57",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_05",
+        "path": "/root/children/58",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_06",
+        "path": "/root/children/59",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_07",
+        "path": "/root/children/60",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_08",
+        "path": "/root/children/61",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_09",
+        "path": "/root/children/62",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_10",
+        "path": "/root/children/63",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_11",
+        "path": "/root/children/64",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_12",
+        "path": "/root/children/65",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_13",
+        "path": "/root/children/66",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_14",
+        "path": "/root/children/67",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_15",
+        "path": "/root/children/68",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_16",
+        "path": "/root/children/69",
+        "role": "guard_post"
+      },
+      {
+        "id": "legacy_tread_01",
+        "path": "/root/children/70",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_02",
+        "path": "/root/children/71",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_03",
+        "path": "/root/children/72",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_04",
+        "path": "/root/children/73",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_05",
+        "path": "/root/children/74",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_06",
+        "path": "/root/children/75",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_07",
+        "path": "/root/children/76",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_08",
+        "path": "/root/children/77",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_09",
+        "path": "/root/children/78",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_10",
+        "path": "/root/children/79",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_11",
+        "path": "/root/children/80",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_12",
+        "path": "/root/children/81",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_13",
+        "path": "/root/children/82",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_14",
+        "path": "/root/children/83",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_15",
+        "path": "/root/children/84",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_16",
+        "path": "/root/children/85",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_17",
+        "path": "/root/children/86",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_18",
+        "path": "/root/children/87",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_19",
+        "path": "/root/children/88",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_20",
+        "path": "/root/children/89",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_21",
+        "path": "/root/children/90",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_tread_22",
+        "path": "/root/children/91",
+        "role": "stair_tread"
+      },
+      {
+        "id": "legacy_stringer_right",
+        "path": "/root/children/92",
+        "role": "stair_stringer"
+      },
+      {
+        "id": "legacy_handrail_right",
+        "path": "/root/children/93",
+        "role": "guard_rail"
+      },
+      {
+        "id": "legacy_post_right_0",
+        "path": "/root/children/94",
+        "role": "guard_post"
+      },
+      {
+        "id": "legacy_post_right_1",
+        "path": "/root/children/95",
+        "role": "guard_post"
+      },
+      {
+        "id": "legacy_post_right_2",
+        "path": "/root/children/96",
+        "role": "guard_post"
+      },
+      {
+        "id": "legacy_post_right_3",
+        "path": "/root/children/97",
+        "role": "guard_post"
+      },
+      {
+        "id": "legacy_post_right_4",
+        "path": "/root/children/98",
+        "role": "guard_post"
+      },
+      {
+        "id": "legacy_post_right_5",
+        "path": "/root/children/99",
+        "role": "guard_post"
+      },
+      {
+        "id": "legacy_post_right_6",
+        "path": "/root/children/100",
+        "role": "guard_post"
+      },
+      {
+        "id": "legacy_stringer_left",
+        "path": "/root/children/101",
+        "role": "stair_stringer"
+      },
+      {
+        "id": "legacy_handrail_left",
+        "path": "/root/children/102",
+        "role": "guard_rail"
+      },
+      {
+        "id": "legacy_post_left_0",
+        "path": "/root/children/103",
+        "role": "guard_post"
+      },
+      {
+        "id": "legacy_post_left_1",
+        "path": "/root/children/104",
+        "role": "guard_post"
+      },
+      {
+        "id": "legacy_post_left_2",
+        "path": "/root/children/105",
+        "role": "guard_post"
+      },
+      {
+        "id": "legacy_post_left_3",
+        "path": "/root/children/106",
+        "role": "guard_post"
+      },
+      {
+        "id": "legacy_post_left_4",
+        "path": "/root/children/107",
+        "role": "guard_post"
+      },
+      {
+        "id": "legacy_post_left_5",
+        "path": "/root/children/108",
+        "role": "guard_post"
+      },
+      {
+        "id": "legacy_post_left_6",
+        "path": "/root/children/109",
+        "role": "guard_post"
+      }
+    ],
+    "constraints": []
+  },
+  "access": {
+    "routes": [
+      {
+        "id": "lower_to_intake",
+        "stations": [
+          {
+            "part": "lower_deck",
+            "point": [
+              2.5,
+              -2.0,
+              2.1175
+            ]
+          },
+          {
+            "part": "legacy_tread_01",
+            "point": [
+              2.740909090909091,
+              -1.9713636363636364,
+              2.1720454545454544
+            ]
+          },
+          {
+            "part": "legacy_tread_02",
+            "point": [
+              2.8227272727272728,
+              -1.914090909090909,
+              2.2711363636363635
+            ]
+          },
+          {
+            "part": "legacy_tread_03",
+            "point": [
+              2.9045454545454548,
+              -1.856818181818182,
+              2.3702272727272726
+            ]
+          },
+          {
+            "part": "legacy_tread_04",
+            "point": [
+              2.9863636363636363,
+              -1.7995454545454546,
+              2.4693181818181817
+            ]
+          },
+          {
+            "part": "legacy_tread_05",
+            "point": [
+              3.0681818181818183,
+              -1.7422727272727272,
+              2.568409090909091
+            ]
+          },
+          {
+            "part": "legacy_tread_06",
+            "point": [
+              3.1500000000000004,
+              -1.685,
+              2.6675
+            ]
+          },
+          {
+            "part": "legacy_tread_07",
+            "point": [
+              3.231818181818182,
+              -1.6277272727272727,
+              2.766590909090909
+            ]
+          },
+          {
+            "part": "legacy_tread_08",
+            "point": [
+              3.3136363636363635,
+              -1.5704545454545455,
+              2.865681818181818
+            ]
+          },
+          {
+            "part": "legacy_tread_09",
+            "point": [
+              3.3954545454545455,
+              -1.5131818181818182,
+              2.9647727272727273
+            ]
+          },
+          {
+            "part": "legacy_tread_10",
+            "point": [
+              3.4772727272727275,
+              -1.455909090909091,
+              3.0638636363636365
+            ]
+          },
+          {
+            "part": "legacy_tread_11",
+            "point": [
+              3.559090909090909,
+              -1.3986363636363635,
+              3.1629545454545456
+            ]
+          },
+          {
+            "part": "legacy_tread_12",
+            "point": [
+              3.640909090909091,
+              -1.3413636363636363,
+              3.2620454545454547
+            ]
+          },
+          {
+            "part": "legacy_tread_13",
+            "point": [
+              3.7227272727272727,
+              -1.2840909090909092,
+              3.361136363636364
+            ]
+          },
+          {
+            "part": "legacy_tread_14",
+            "point": [
+              3.8045454545454547,
+              -1.2268181818181816,
+              3.460227272727273
+            ]
+          },
+          {
+            "part": "legacy_tread_15",
+            "point": [
+              3.8863636363636367,
+              -1.1695454545454544,
+              3.559318181818182
+            ]
+          },
+          {
+            "part": "legacy_tread_16",
+            "point": [
+              3.9681818181818183,
+              -1.1122727272727273,
+              3.6584090909090907
+            ]
+          },
+          {
+            "part": "legacy_tread_17",
+            "point": [
+              4.05,
+              -1.0550000000000002,
+              3.7575000000000003
+            ]
+          },
+          {
+            "part": "legacy_tread_18",
+            "point": [
+              4.131818181818182,
+              -0.9977272727272728,
+              3.8565909090909094
+            ]
+          },
+          {
+            "part": "legacy_tread_19",
+            "point": [
+              4.213636363636364,
+              -0.9404545454545454,
+              3.9556818181818185
+            ]
+          },
+          {
+            "part": "legacy_tread_20",
+            "point": [
+              4.295454545454545,
+              -0.8831818181818181,
+              4.054772727272728
+            ]
+          },
+          {
+            "part": "legacy_tread_21",
+            "point": [
+              4.377272727272727,
+              -0.8259090909090909,
+              4.153863636363637
+            ]
+          },
+          {
+            "part": "legacy_tread_22",
+            "point": [
+              4.459090909090909,
+              -0.7686363636363636,
+              4.252954545454545
+            ]
+          },
+          {
+            "part": "upper_deck",
+            "point": [
+              4.5,
+              -0.74,
+              4.2975
+            ]
+          },
+          {
+            "part": "upper_deck",
+            "point": [
+              4.9,
+              -0.74,
+              4.2975
+            ]
+          }
+        ],
+        "clear_width": 0.3,
+        "headroom": 0.7,
+        "max_rise": 0.065,
+        "min_going": 0.09,
+        "tolerance": 1e-06
+      }
+    ]
+  },
+  "showcase_access": {
+    "variant": "legacy",
+    "metres_per_unit": 3.0,
+    "geometry_contract": "Each repaired assembly part is exactly one native box with no bevel or hidden duplicate geometry",
+    "design_targets": {
+      "clear_width_metres": 0.9,
+      "headroom_metres": 2.1,
+      "maximum_rise_metres": 0.195,
+      "minimum_going_metres": 0.27
+    },
+    "support_interface": {
+      "existing_object": "Flooded basalt foundation",
+      "world_top_z": 0.55,
+      "scope": "Landing posts terminate at this known surface; no load or strength calculation is claimed"
+    },
+    "scope": "Chosen visual/access geometry targets, not a building-code or structural certification",
+    "legacy_approximation": "Original positions and sizes; unbeveled deck/tread box enclosures, rectangular enclosures of round rails/posts/stringers. Actual legacy render and collision ground truth use the original Blender scene.",
+    "design": {
+      "layout": "Original diagonal 22-tread flight and uninterrupted upper bridge rails",
+      "riser_count": 22,
+      "nominal_middle_rise": 0.0990909090909091,
+      "nominal_middle_going": 0.09987181867418483,
+      "tread_width": 0.49
+    }
+  }
+}

@@ -24,9 +24,9 @@ def _colors(scene, ids):
     palette=[]
     for material in scene.materials:
         if isinstance(material,dict):
-            color=material.get('color',[.8,.8,.8])
+            color=material.get('color',[.76,.8,.78])
         else:
-            color=getattr(material,'color',[.8,.8,.8])
+            color=getattr(material,'color',[.76,.8,.78])
         palette.append(np.clip(np.asarray(color,dtype=np.float32)[:3],0,1))
     if not palette:
         palette=[[.8,.8,.8]]

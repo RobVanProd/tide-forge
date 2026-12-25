@@ -1,0 +1,452 @@
+{
+  "version": 1,
+  "name": "Arc \u2014 swept cabinet handle",
+  "bounds": [
+    [
+      -2.35,
+      -1.1,
+      -0.2
+    ],
+    [
+      2.35,
+      0.9,
+      1.9
+    ]
+  ],
+  "materials": [
+    {
+      "name": "Deep teal enamel",
+      "color": [
+        0.045,
+        0.27,
+        0.25
+      ],
+      "metallic": 0.3,
+      "roughness": 0.26
+    },
+    {
+      "name": "Pale sea glass",
+      "color": [
+        0.83,
+        0.98,
+        0.95
+      ],
+      "transmission": 1,
+      "ior": 1.46,
+      "roughness": 0.065
+    },
+    {
+      "name": "Satin brass",
+      "color": [
+        0.83,
+        0.61,
+        0.28
+      ],
+      "metallic": 0.82,
+      "roughness": 0.25
+    },
+    {
+      "name": "Brushed alloy",
+      "color": [
+        0.47,
+        0.57,
+        0.63
+      ],
+      "metallic": 0.76,
+      "roughness": 0.31
+    },
+    {
+      "name": "Graphite",
+      "color": [
+        0.075,
+        0.09,
+        0.11
+      ],
+      "metallic": 0.65,
+      "roughness": 0.28
+    }
+  ],
+  "profiles": {
+    "mount_plate": {
+      "points": [
+        [
+          -2,
+          -0.44
+        ],
+        [
+          -1.89,
+          -0.55
+        ],
+        [
+          1.89,
+          -0.55
+        ],
+        [
+          2,
+          -0.44
+        ],
+        [
+          2,
+          0.44
+        ],
+        [
+          1.89,
+          0.55
+        ],
+        [
+          -1.89,
+          0.55
+        ],
+        [
+          -2,
+          0.44
+        ]
+      ]
+    }
+  },
+  "camera": {
+    "position": [
+      5.7,
+      -8,
+      5.0
+    ],
+    "target": [
+      0,
+      -0.1,
+      0.7
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "projection": "perspective",
+    "fov_y_degrees": 29
+  },
+  "root": {
+    "type": "union",
+    "children": [
+      {
+        "type": "extrude",
+        "profile": "mount_plate",
+        "height": 0.12,
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "center": [
+          0,
+          0,
+          0.1
+        ],
+        "material": 0
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.32,
+        "height": 0.14,
+        "center": [
+          -1.5,
+          0,
+          0.23
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 2
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.32,
+        "height": 0.14,
+        "center": [
+          1.5,
+          0,
+          0.23
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 2
+      },
+      {
+        "type": "sweep",
+        "path": [
+          [
+            -1.5,
+            -0.0,
+            0.28
+          ],
+          [
+            -1.48716729,
+            -0.04698943,
+            0.42357881
+          ],
+          [
+            -1.44888874,
+            -0.09317486,
+            0.56470095
+          ],
+          [
+            -1.3858193,
+            -0.13776604,
+            0.70095178
+          ],
+          [
+            -1.29903811,
+            -0.18,
+            0.83
+          ],
+          [
+            -1.19003001,
+            -0.21915411,
+            0.94963757
+          ],
+          [
+            -1.06066017,
+            -0.25455844,
+            1.05781746
+          ],
+          [
+            -0.91314214,
+            -0.2856072,
+            1.15268867
+          ],
+          [
+            -0.75,
+            -0.31176915,
+            1.23262794
+          ],
+          [
+            -0.57402515,
+            -0.33259663,
+            1.29626749
+          ],
+          [
+            -0.38822857,
+            -0.3477333,
+            1.34251841
+          ],
+          [
+            -0.19578929,
+            -0.35692015,
+            1.37058935
+          ],
+          [
+            0.0,
+            -0.36,
+            1.38
+          ],
+          [
+            0.19578929,
+            -0.35692015,
+            1.37058935
+          ],
+          [
+            0.38822857,
+            -0.3477333,
+            1.34251841
+          ],
+          [
+            0.57402515,
+            -0.33259663,
+            1.29626749
+          ],
+          [
+            0.75,
+            -0.31176915,
+            1.23262794
+          ],
+          [
+            0.91314214,
+            -0.2856072,
+            1.15268867
+          ],
+          [
+            1.06066017,
+            -0.25455844,
+            1.05781746
+          ],
+          [
+            1.19003001,
+            -0.21915411,
+            0.94963757
+          ],
+          [
+            1.29903811,
+            -0.18,
+            0.83
+          ],
+          [
+            1.3858193,
+            -0.13776604,
+            0.70095178
+          ],
+          [
+            1.44888874,
+            -0.09317486,
+            0.56470095
+          ],
+          [
+            1.48716729,
+            -0.04698943,
+            0.42357881
+          ],
+          [
+            1.5,
+            -0.0,
+            0.28
+          ]
+        ],
+        "radius": 0.15,
+        "material": 2,
+        "translate": [
+          -8.326672684688674e-17,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "assembly": {
+    "parts": [
+      {
+        "id": "base",
+        "path": "/root/children/0",
+        "role": "display or mounting base"
+      },
+      {
+        "id": "left_mount",
+        "path": "/root/children/1",
+        "role": "left mounting collar"
+      },
+      {
+        "id": "right_mount",
+        "path": "/root/children/2",
+        "role": "right mounting collar"
+      },
+      {
+        "id": "handle",
+        "path": "/root/children/3",
+        "role": "constant circular section on a 3D path"
+      }
+    ],
+    "constraints": []
+  },
+  "notes": {
+    "units": "arbitrary scene units",
+    "intent": "Declared assembly datums; no strength, contact or manufacturing-fit certificate",
+    "curves": "Authored polygon and polyline segments; grid meshing adds another approximation"
+  },
+  "modeling": {
+    "features": [
+      {
+        "id": "plate_left",
+        "part": "base",
+        "type": "declared",
+        "point": [
+          -1.5,
+          0.06,
+          0
+        ]
+      },
+      {
+        "id": "plate_right",
+        "part": "base",
+        "type": "declared",
+        "point": [
+          1.5,
+          0.06,
+          0
+        ]
+      },
+      {
+        "id": "left_bottom",
+        "part": "left_mount",
+        "type": "cylinder_end",
+        "side": -1
+      },
+      {
+        "id": "right_bottom",
+        "part": "right_mount",
+        "type": "cylinder_end",
+        "side": -1
+      },
+      {
+        "id": "left_seat",
+        "part": "left_mount",
+        "type": "declared",
+        "point": [
+          0,
+          0.05,
+          0
+        ]
+      },
+      {
+        "id": "right_seat",
+        "part": "right_mount",
+        "type": "declared",
+        "point": [
+          0,
+          0.05,
+          0
+        ]
+      },
+      {
+        "id": "handle_left",
+        "part": "handle",
+        "type": "declared",
+        "point": [
+          -1.5,
+          -0.0,
+          0.28
+        ]
+      },
+      {
+        "id": "handle_right",
+        "part": "handle",
+        "type": "declared",
+        "point": [
+          1.5,
+          -0.0,
+          0.28
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "left_mount_seating",
+        "type": "coincident",
+        "a": "plate_left",
+        "b": "left_bottom",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "right_mount_seating",
+        "type": "coincident",
+        "a": "plate_right",
+        "b": "right_bottom",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "handle_left_seating",
+        "type": "coincident",
+        "a": "left_seat",
+        "b": "handle_left",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "handle_right_seating",
+        "type": "coincident",
+        "a": "right_seat",
+        "b": "handle_right",
+        "tolerance": 1e-06
+      }
+    ]
+  }
+}

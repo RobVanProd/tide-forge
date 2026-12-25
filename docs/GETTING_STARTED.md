@@ -105,6 +105,20 @@ ambiguous, and a scene edit invalidates the saved frame. See [visual
 diagnostics](VISUAL_DIAGNOSTICS.md) for file formats, pixel coordinates, MCP
 usage and scope.
 
+For profiles, round primitives, sweeps and Boolean curved surfaces, select the
+sampled mesh backend explicitly:
+
+```bash
+python -m forge_core diagnose examples/profile_vase.json \
+  --backend mesh --mesh-resolution 64 --width 256 --height 192 \
+  --output-prefix artifacts/local/vase
+```
+
+Its version-2 frame also binds the resolution and mesh digest. It inspects the
+first geometric surface, treating glass as opaque; it does not follow a
+refracted beauty-render ray. Read [profiles, curved surfaces and glass](PROFILES_AND_SURFACES.md)
+for the vase/handle/bracket exercises and visual Build/Check workflow.
+
 ## Understand a native scene
 
 A scene is editable JSON. This example subtracts a cylinder from a rounded box:
@@ -127,11 +141,11 @@ Z points up. Cylinder, cone and torus axes use local Y. `size` gives full box di
 
 | Area | Supported now |
 | --- | --- |
-| Shapes | Sphere, box, rounded box, torus, capped cylinder, capped cone/frustum, ellipsoid and plane |
+| Shapes | Sphere, box, rounded box, torus, capped cylinder, capped cone/frustum, ellipsoid and plane; polygon extrusion, full profile revolution, circular polyline sweep |
 | Combining solids | Union, intersection, difference and smooth union |
 | Transforms | Translation, XYZ rotation in degrees, positive uniform and nonuniform scales |
 | Scene graph | Nested groups, named references and nested grid arrays |
-| Materials | Node materials, group overrides and subtraction cut materials |
+| Materials | Node/group/cut materials; color, metallic, roughness, emission, transmission and IOR. Glass refraction uses the offline Cycles render |
 
 Named references reuse scene definitions; they do not yet share a render acceleration structure. Ellipsoids and nonuniform transforms have correct zero surfaces with conservative distance fields, rather than exact Euclidean distances everywhere. See the [feature map](FEATURES.md) for coverage and remaining work.
 

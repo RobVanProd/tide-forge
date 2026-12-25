@@ -1,13 +1,16 @@
 # Tide Forge agent tools
 
-Version 0.5 adds named-part construction and measured modeling feedback to the
+Version 0.6 adds profiles, extrusion, full revolution, circular sweeps and
+sampled curved-surface picking to the
 **construct → inspect → feedback → edit → recheck → render** loop.
 Nine tools are available through Python, a JSON CLI, local HTTP and a stdio
 MCP server. An agent can create geometry, state intended connections and recheck
 all spatial, walking-route and modeling relationships after each guarded edit.
 
-Exact visual diagnostics cover fully declared native box assemblies. Unsupported
-or incomplete geometry remains unknown, and tied boundaries remain ambiguous.
+The analytic visual backend covers fully declared native box assemblies. Use
+`backend: "mesh"` for the complete sampled curved/Boolean surface. Its triangle
+hits do not claim exact continuous geometry. Unsupported or incomplete ownership
+remains unknown, and tied boundaries remain ambiguous.
 See [visual diagnostics](VISUAL_DIAGNOSTICS.md) for the scope and recorded evidence.
 
 ## Start here
@@ -37,7 +40,7 @@ The benchmark saves its repair, full evidence and matched images in
 | `tide_edit` | `apply_transaction(scene, request)` | New scene, new revision, changed parameter values and post-edit analysis; input remains unchanged |
 | `tide_preview` | `preview_document(scene, ...)` | Deterministic CPU PNG plus exact resolved camera, revision, hits, unresolved rays and timing |
 | `tide_diagnostics` | `diagnostic_preview_document(scene, ...)` | One part/depth/normal/status PNG plus ID mappings, coverage, camera and immutable frame metadata |
-| `tide_pick` | `pick_document(scene, frame, pixel)` | Finite JSON with exact part/component, surface point, ray depth and normal, or explicit background/ambiguous/unknown status |
+| `tide_pick` | `pick_document(scene, frame, pixel)` | Finite JSON with a unique part/component, surface point, ray depth and normal in the frame's stated backend scope, or explicit background/ambiguous/unknown status |
 | `tide_construct` | `construct_document(scene, request)` | Appended named geometry and/or modeling intent, stable existing paths, new revision and combined analysis |
 | `tide_feedback` | `feedback_document(scene, resolution=24)` | Scoped failed/unknown findings, affected parts, coverage gaps and unaccepted guarded translation candidates |
 
@@ -45,6 +48,12 @@ For numeric Python access, `diagnostics_document(scene, ...)` returns
 `(buffers, metadata)`. The buffers contain part IDs, component IDs, depth, normals,
 status and candidate counts. `diagnostic_preview_document` returns `(png, metadata)`;
 its `channel` is `parts` (default), `depth`, `normals` or `status`.
+Pass `backend="mesh", mesh_resolution=64` to inspect general curved surfaces.
+Mesh buffers also include triangle identity. `inspect_document` describes
+named profiles, local operator measurements and normalized material parameters;
+see [profiles, curved inspection and glass](PROFILES_AND_SURFACES.md).
+Mesh picks report `triangle_index`; their analytic `component_id` and
+`component_index` are null, even for a uniquely owned part.
 
 Every call takes a complete scene value. Tools are stateless: there is no hidden
 active project, shared selection or background scene mutation. The MCP and HTTP
@@ -319,6 +328,8 @@ make a manifest large; other CLI JSON inputs retain the 1 MiB file limit.
 Agent scene values still have the separate 512 KiB compact-JSON limit.
 
 Frames contain `version`, `revision`, `camera`, `width`, `height` and `id`.
+Mesh frames use version 2 and additionally bind `backend`, `mesh_resolution`
+and `mesh_sha256`; version-1 analytic frames remain valid.
 Use them unchanged. The ID hashes the other frame fields; a stale scene revision
 returns `stale_revision`, and a changed frame checksum returns `invalid_frame`.
 The tool recomputes the selected ray against the current geometry. It does not
@@ -328,7 +339,11 @@ Pixels are integer `[x, y]` coordinates from the image's top-left corner; rays
 pass through `(x + 0.5, y + 0.5)`. A unique `hit` includes `part_id`, `path`,
 `component_id`, `point`, `depth` and `normal`. An `ambiguous` result retains
 candidate evidence but sets unique identity and normal fields to null.
-Unsupported or undeclared geometry makes coverage unknown for the whole frame.
+The analytic backend requires complete declared box coverage. The mesh backend
+intersects the entire root surface first, then resolves named ownership with
+conservative field margins; unsupported ownership cannot produce a unique pick.
+Glass diagnostics select the first opaque geometric hit, not a refracted beauty
+pixel. Use the unchanged frame that produced the image you are selecting.
 The [diagnostics guide](VISUAL_DIAGNOSTICS.md) defines buffer semantics and limits.
 
 The [recorded pixel-to-repair trial](../artifacts/pixel-repair-trial/rationale.md)
@@ -352,7 +367,7 @@ contains the complete `scene` value.
 | `/api/edit` | `request` | New scene, revision and post-edit analysis |
 | `/api/construct` | `request` | Appended geometry/intent, new scene, revision and analysis |
 | `/api/feedback` | Optional `resolution` | Scoped findings, coverage and unaccepted repair candidates |
-| `/api/diagnostics` | Optional `camera` or `view`, `width`, `height`, `channel` | Diagnostic metadata and a base64 PNG |
+| `/api/diagnostics` | Optional `camera` or `view`, `width`, `height`, `channel`, `backend`, `mesh_resolution` | Diagnostic metadata and a base64 PNG |
 | `/api/pick` | Unchanged `frame` and integer `pixel: [x, y]` | Finite JSON hit evidence |
 
 `/api/diagnostics` uses the same arguments as `tide_diagnostics`. Its `image`
@@ -378,9 +393,14 @@ budget. Use a small agent preview, such as 256 × 192, for the 200-part showcase
 assembly. Access: eight routes, 512 total stations, 4,096 box components, and
 50,000 narrow-phase box-pair tests. Exhausted proof budgets stay unknown.
 The native kernel retains its own depth/expansion limits.
+Mesh diagnostics add 16–128 longest-axis grid points, 200,000 triangles,
+64 million grid × primitive work, 32 million triangle tests, 16 million
+hierarchy-node tests and bounded part-field ownership work. Named polygon
+profiles allow 256 vertices each, 128 definitions and 4,096 total named vertices;
+sweeps allow 128 points. Edges/segments count toward primitive work.
 
-Part IDs, surface buffers and guarded pixel picking are implemented for complete
-native box assemblies. Next work includes broader exact shape support,
+Part IDs, surface buffers and guarded pixel picking cover analytic box assemblies
+and the explicitly sampled mesh backend. Next work includes broader exact shape support,
 independently editable array occurrences, collision/witness overlays, controlled
 lights/materials and load-path checks. Array components have diagnostic identity
 now; editing their shared prototype still changes the repeated geometry.

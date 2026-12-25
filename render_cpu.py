@@ -28,6 +28,7 @@ import numpy as np
 from forge_core import Scene, SceneError
 from forge_core.camera import VIEWS, fit_camera, resolve_camera
 from forge_core.material_mesh import refine_material_mesh
+from forge_core.materials import material_parameters
 
 
 def bounded_integer(low, high):
@@ -135,7 +136,9 @@ def main(argv=None):
             "resolution": args.resolution,
             "denoise_requested": not args.no_denoise,
             "save_blend": str(args.save_blend) if args.save_blend else None,
-            "materials": scene.materials,
+            "materials": [{"name": material.get("name", f"Material {index}"),
+                           **material_parameters(material, index)}
+                          for index, material in enumerate(scene.materials)],
             "scene_name": scene.document.get("name", scene_path.stem),
             "source_file": str(scene_path),
             "source_sha256": hashlib.sha256(scene_path.read_bytes()).hexdigest(),

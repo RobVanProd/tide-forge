@@ -1,0 +1,17 @@
+{
+  "expected_revision": "4808a09cd4833b4386381cc54e4321e8bec752a29f5dc26979fb485399de2690",
+  "operations": [
+    {
+      "op": "translate",
+      "part": "vase",
+      "delta": [
+        -0.22,
+        0.0,
+        0.0
+      ],
+      "space": "world"
+    }
+  ],
+  "require_constraints": true,
+  "resolution": 24
+}

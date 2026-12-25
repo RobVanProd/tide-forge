@@ -86,12 +86,16 @@ class _Node:
 
 
 class _Compiler:
-    def __init__(self, document: dict, material_count: int):
+    def __init__(self, document: dict, material_count: int, *, validated_profiles=None):
         self.document = document
         self.material_count = material_count
         self.objects = document.get("objects", {})
         if not isinstance(self.objects, dict):
             raise SceneError("objects must be a mapping of names to nodes")
+        from .profiles import validate_profile_table
+        self.profiles = (validate_profile_table(document.get("profiles", {}))
+                         if validated_profiles is None else validated_profiles)
+        self.profile_work = 0
         self.nodes = 0
 
     def _material(self, value: Any, label="material") -> int:
@@ -179,6 +183,31 @@ class _Compiler:
             normal /= length
             offset = _number(node.get("offset", 0), "plane.offset")
             result = primitive(lambda p: p @ normal - offset)
+        elif kind in ("extrude", "revolve", "sweep"):
+            from .profiles import (resolve_profile, extrusion_field,
+                                   revolution_field, sweep_field)
+            common = {"type", "center", "translate", "rotation", "scale", "material"}
+            fields = {"extrude": {"profile", "height"}, "revolve": {"profile"},
+                      "sweep": {"path", "radius", "closed"}}
+            unknown = set(node) - common - fields[kind]
+            if unknown:
+                raise SceneError(f"{kind} contains unsupported fields: {', '.join(sorted(unknown))}")
+            if kind in ("extrude", "revolve"):
+                profile = resolve_profile(node.get("profile"), self.profiles, f"{kind}.profile")
+                work = len(profile.points)
+                self.profile_work += work
+                if self.profile_work > MAX_INSTANCE_WORK:
+                    raise SceneError(f"Compiled profile vertices exceed {MAX_INSTANCE_WORK}")
+                if kind == "extrude":
+                    height = _number(node.get("height", 1), "extrude.height", positive=True)
+                    fn = extrusion_field(profile, height)
+                else:
+                    fn = revolution_field(profile)
+            else:
+                radius = _number(node.get("radius", .1), "sweep.radius", positive=True)
+                fn, work = sweep_field(node.get("path"), radius, node.get("closed", False))
+            result = primitive(fn)
+            result.work = work
         elif kind in ("union", "intersection", "difference", "smooth_union"):
             children = node.get("children")
             # A one-part union is the natural seed for append-only modeling.
@@ -310,18 +339,13 @@ class Scene:
         if np.min(self.bounds[1] - self.bounds[0]) < 1e-5:
             raise SceneError("Each bounds extent must be at least 1e-5")
         self.materials = document.get("materials", [{"name": "Ivory", "color": [.76, .8, .78]}])
-        if not isinstance(self.materials, list) or not 1 <= len(self.materials) <= 256:
-            raise SceneError("materials must contain between 1 and 256 entries")
-        for i, material in enumerate(self.materials):
-            if not isinstance(material, dict):
-                raise SceneError(f"materials[{i}] must be an object")
-            color = _vector(material.get("color", [.76, .8, .78]), f"materials[{i}].color")
-            if np.any(color < 0) or np.any(color > 1):
-                raise SceneError(f"materials[{i}].color channels must be between 0 and 1")
+        from .materials import validate_materials
+        validate_materials(self.materials)
         if "root" not in document:
             raise SceneError("Scene needs a root node")
         compiler = _Compiler(document, len(self.materials))
         self._root = compiler.compile(document["root"])
+        self._profiles = compiler.profiles
         self.node_count = compiler.nodes
         self.primitive_work = self._root.work
         # Deep-copy plain JSON so changing a UI dictionary cannot invalidate an
@@ -362,6 +386,18 @@ class Scene:
     def sample_with_material(self, points: Any) -> tuple[np.ndarray, np.ndarray]:
         return self._root.evaluate(self._points(points), True)
 
+    def _compile_subtree(self, node: dict) -> _Node:
+        """Compile a derived subtree without copying the full scene per part.
+
+        Internal callers must first revalidate a mutable public document by
+        constructing a fresh Scene, as diagnostic entry points do. This shares
+        the validated profile registry and object definitions for that scene;
+        node/depth/material/expanded-work checks still apply to each subtree.
+        The returned field consumes already validated N×3 sample arrays.
+        """
+        compiler = _Compiler(self.document, len(self.materials), validated_profiles=self._profiles)
+        return compiler.compile(node)
+
     def mesh(self, resolution: int = 96, *, allow_clipped=False):
         """Return a trimesh.Trimesh extracted entirely on CPU.
 
@@ -398,12 +434,15 @@ class Scene:
         boundary_min = min(float(field[0].min()), float(field[-1].min()), float(field[:, 0].min()), float(field[:, -1].min()), float(field[:, :, 0].min()), float(field[:, :, -1].min()))
         if boundary_min <= 0 and not allow_clipped:
             raise SceneError("Geometry touches/crosses export bounds. Enlarge bounds or explicitly allow a clipped mesh")
-        vertices, faces, _, _ = marching_cubes(field, level=0, spacing=tuple(spacing), gradient_direction="ascent", allow_degenerate=False)
+        vertices, faces, _, _ = marching_cubes(field, level=0, spacing=tuple(spacing), gradient_direction="descent", allow_degenerate=False)
         vertices = vertices.astype(np.float64) + self.bounds[0]
         mesh = trimesh.Trimesh(vertices=vertices, faces=faces, process=False)
-        # Fix normals after extraction: negative-inside fields should give a
-        # positive oriented volume; disconnected components are handled too.
-        mesh.fix_normals(multibody=True)
+        # Preserve the field's boundary orientation, including inner cavity
+        # shells. Making every connected shell positive-volume would reverse
+        # cavities and add their volume instead of subtracting it. Descent
+        # gives field-outward winding even for explicitly clipped patches;
+        # the whole-mesh repair retains the relative signs of all shells.
+        mesh.fix_normals(multibody=False)
         _, ids = self.sample_with_material(vertices)
         colors = np.array([m.get("color", [.76, .8, .78]) for m in self.materials])
         rgba = np.column_stack((np.rint(np.clip(colors[ids], 0, 1) * 255).astype(np.uint8), np.full(len(vertices), 255, np.uint8)))

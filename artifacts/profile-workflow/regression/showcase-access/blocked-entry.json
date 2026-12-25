@@ -1,0 +1,5022 @@
+{
+  "version": 1,
+  "name": "Tide Engine \u2014 repaired service access",
+  "units": "scene units; one scene unit represents three metres",
+  "bounds": [
+    [
+      -5.0,
+      -2.6,
+      0.35
+    ],
+    [
+      7.7,
+      -0.3,
+      5.15
+    ]
+  ],
+  "materials": [
+    {
+      "name": "Blue black steel",
+      "showcase_key": "dark_metal",
+      "color": [
+        0.16007763053951615,
+        0.21802099551831694,
+        0.22658293452509176
+      ],
+      "metallic": 0.82,
+      "roughness": 0.31
+    },
+    {
+      "name": "Machined champagne bronze",
+      "showcase_key": "bronze",
+      "color": [
+        0.7797062195032237,
+        0.6180314235705168,
+        0.4030274746728496
+      ],
+      "metallic": 0.87,
+      "roughness": 0.25
+    },
+    {
+      "name": "Warm inspection light",
+      "showcase_key": "warm_light",
+      "color": [
+        0.9776915620885503,
+        0.7220273554858574,
+        0.3810918585155354
+      ],
+      "emission": 3.5,
+      "roughness": 0.3
+    }
+  ],
+  "root": {
+    "type": "union",
+    "children": [
+      {
+        "type": "box",
+        "center": [
+          5.05,
+          -0.74,
+          4.28
+        ],
+        "size": [
+          4.5,
+          0.48,
+          0.035
+        ],
+        "material": 0,
+        "name": "upper_deck"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.05,
+          -0.9848,
+          4.245
+        ],
+        "size": [
+          4.5,
+          0.056,
+          0.056
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "upper_deck_edge_front"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.8499999999999996,
+          -0.9848,
+          4.470000000000001
+        ],
+        "size": [
+          0.10000000000000009,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "upper_deck_rail_front_0_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.15,
+          -0.9848,
+          4.640000000000001
+        ],
+        "size": [
+          0.7,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "upper_deck_rail_front_0_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.8,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_front_0_00"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.9,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_front_0_01"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.4,
+          -0.9848,
+          4.470000000000001
+        ],
+        "size": [
+          3.8,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "upper_deck_rail_front_1_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.4,
+          -0.9848,
+          4.640000000000001
+        ],
+        "size": [
+          3.8,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "upper_deck_rail_front_1_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.5,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_front_1_00"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.922222222222222,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_front_1_01"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.344444444444444,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_front_1_02"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.766666666666667,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_front_1_03"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.188888888888889,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_front_1_04"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.611111111111111,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_front_1_05"
+      },
+      {
+        "type": "box",
+        "center": [
+          6.033333333333333,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_front_1_06"
+      },
+      {
+        "type": "box",
+        "center": [
+          6.455555555555556,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_front_1_07"
+      },
+      {
+        "type": "box",
+        "center": [
+          6.877777777777778,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_front_1_08"
+      },
+      {
+        "type": "box",
+        "center": [
+          7.299999999999999,
+          -0.9848,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_front_1_09"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.05,
+          -0.4952,
+          4.245
+        ],
+        "size": [
+          4.5,
+          0.056,
+          0.056
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "upper_deck_edge_rear"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.05,
+          -0.4952,
+          4.470000000000001
+        ],
+        "size": [
+          4.5,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "upper_deck_rail_rear_0_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.05,
+          -0.4952,
+          4.640000000000001
+        ],
+        "size": [
+          4.5,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "upper_deck_rail_rear_0_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.8,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_rear_0_00"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.25,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_rear_0_01"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.6999999999999997,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_rear_0_02"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.15,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_rear_0_03"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.6,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_rear_0_04"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.05,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_rear_0_05"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.5,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_rear_0_06"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.949999999999999,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_rear_0_07"
+      },
+      {
+        "type": "box",
+        "center": [
+          6.4,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_rear_0_08"
+      },
+      {
+        "type": "box",
+        "center": [
+          6.85,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_rear_0_09"
+      },
+      {
+        "type": "box",
+        "center": [
+          7.3,
+          -0.4952,
+          4.46
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "upper_deck_post_rear_0_10"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.9750000000000001,
+          -2.0,
+          2.1
+        ],
+        "size": [
+          7.3500000000000005,
+          0.45,
+          0.035
+        ],
+        "material": 0,
+        "name": "lower_deck"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.9750000000000001,
+          -2.2295,
+          2.065
+        ],
+        "size": [
+          7.3500000000000005,
+          0.056,
+          0.056
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "lower_deck_edge_front"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.9750000000000001,
+          -2.2295,
+          2.29
+        ],
+        "size": [
+          7.3500000000000005,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "lower_deck_rail_front_0_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.9750000000000001,
+          -2.2295,
+          2.46
+        ],
+        "size": [
+          7.3500000000000005,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "lower_deck_rail_front_0_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          -4.65,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_front_0_00"
+      },
+      {
+        "type": "box",
+        "center": [
+          -4.190625000000001,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_front_0_01"
+      },
+      {
+        "type": "box",
+        "center": [
+          -3.73125,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_front_0_02"
+      },
+      {
+        "type": "box",
+        "center": [
+          -3.2718750000000005,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_front_0_03"
+      },
+      {
+        "type": "box",
+        "center": [
+          -2.8125,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_front_0_04"
+      },
+      {
+        "type": "box",
+        "center": [
+          -2.3531250000000004,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_front_0_05"
+      },
+      {
+        "type": "box",
+        "center": [
+          -1.8937500000000003,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_front_0_06"
+      },
+      {
+        "type": "box",
+        "center": [
+          -1.4343750000000002,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_front_0_07"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.9750000000000001,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_front_0_08"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.515625,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_front_0_09"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.056250000000000355,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_front_0_10"
+      },
+      {
+        "type": "box",
+        "center": [
+          0.4031250000000002,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_front_0_11"
+      },
+      {
+        "type": "box",
+        "center": [
+          0.8624999999999998,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_front_0_12"
+      },
+      {
+        "type": "box",
+        "center": [
+          1.3218750000000004,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_front_0_13"
+      },
+      {
+        "type": "box",
+        "center": [
+          1.78125,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_front_0_14"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.2406250000000005,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_front_0_15"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.7,
+          -2.2295,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_front_0_16"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.9750000000000001,
+          -1.7705,
+          2.065
+        ],
+        "size": [
+          7.3500000000000005,
+          0.056,
+          0.056
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "lower_deck_edge_rear"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.9750000000000001,
+          -1.7705,
+          2.29
+        ],
+        "size": [
+          7.3500000000000005,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "lower_deck_rail_rear_0_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.9750000000000001,
+          -1.7705,
+          2.46
+        ],
+        "size": [
+          7.3500000000000005,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "lower_deck_rail_rear_0_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          -4.65,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_rear_0_00"
+      },
+      {
+        "type": "box",
+        "center": [
+          -4.190625000000001,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_rear_0_01"
+      },
+      {
+        "type": "box",
+        "center": [
+          -3.73125,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_rear_0_02"
+      },
+      {
+        "type": "box",
+        "center": [
+          -3.2718750000000005,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_rear_0_03"
+      },
+      {
+        "type": "box",
+        "center": [
+          -2.8125,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_rear_0_04"
+      },
+      {
+        "type": "box",
+        "center": [
+          -2.3531250000000004,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_rear_0_05"
+      },
+      {
+        "type": "box",
+        "center": [
+          -1.8937500000000003,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_rear_0_06"
+      },
+      {
+        "type": "box",
+        "center": [
+          -1.4343750000000002,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_rear_0_07"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.9750000000000001,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_rear_0_08"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.515625,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_rear_0_09"
+      },
+      {
+        "type": "box",
+        "center": [
+          -0.056250000000000355,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_rear_0_10"
+      },
+      {
+        "type": "box",
+        "center": [
+          0.4031250000000002,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_rear_0_11"
+      },
+      {
+        "type": "box",
+        "center": [
+          0.8624999999999998,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_rear_0_12"
+      },
+      {
+        "type": "box",
+        "center": [
+          1.3218750000000004,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_rear_0_13"
+      },
+      {
+        "type": "box",
+        "center": [
+          1.78125,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_rear_0_14"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.2406250000000005,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_rear_0_15"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.7,
+          -1.7705,
+          2.2800000000000002
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.36
+        ],
+        "material": 0,
+        "name": "lower_deck_post_rear_0_16"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.0700000000000003,
+          -2.0,
+          2.095
+        ],
+        "size": [
+          0.7399999999999998,
+          0.4800000000000002,
+          0.045
+        ],
+        "material": 0,
+        "name": "landing_bottom"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.74,
+          -2.2,
+          1.3112500000000002
+        ],
+        "size": [
+          0.07,
+          0.07,
+          1.5225000000000002
+        ],
+        "material": 1,
+        "name": "landing_bottom_support_0"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.4,
+          -2.2,
+          1.3112500000000002
+        ],
+        "size": [
+          0.07,
+          0.07,
+          1.5225000000000002
+        ],
+        "material": 1,
+        "name": "landing_bottom_support_1"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.74,
+          -1.8,
+          1.3112500000000002
+        ],
+        "size": [
+          0.07,
+          0.07,
+          1.5225000000000002
+        ],
+        "material": 1,
+        "name": "landing_bottom_support_2"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.4,
+          -1.8,
+          1.3112500000000002
+        ],
+        "size": [
+          0.07,
+          0.07,
+          1.5225000000000002
+        ],
+        "material": 1,
+        "name": "landing_bottom_support_3"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.49,
+          -1.6750000000000003,
+          3.1850000000000005
+        ],
+        "size": [
+          0.5,
+          1.1300000000000001,
+          0.045
+        ],
+        "material": 0,
+        "name": "landing_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.28,
+          -2.2,
+          1.8562500000000002
+        ],
+        "size": [
+          0.07,
+          0.07,
+          2.6125000000000007
+        ],
+        "material": 1,
+        "name": "landing_mid_support_0"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.7,
+          -2.2,
+          1.8562500000000002
+        ],
+        "size": [
+          0.07,
+          0.07,
+          2.6125000000000007
+        ],
+        "material": 1,
+        "name": "landing_mid_support_1"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.28,
+          -1.1500000000000001,
+          1.8562500000000002
+        ],
+        "size": [
+          0.07,
+          0.07,
+          2.6125000000000007
+        ],
+        "material": 1,
+        "name": "landing_mid_support_2"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.7,
+          -1.1500000000000001,
+          1.8562500000000002
+        ],
+        "size": [
+          0.07,
+          0.07,
+          2.6125000000000007
+        ],
+        "material": 1,
+        "name": "landing_mid_support_3"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.2,
+          -1.2850000000000001,
+          4.275
+        ],
+        "size": [
+          0.48,
+          0.6100000000000001,
+          0.045
+        ],
+        "material": 0,
+        "name": "landing_top"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.0,
+          -1.55,
+          2.40125
+        ],
+        "size": [
+          0.07,
+          0.07,
+          3.7025000000000006
+        ],
+        "material": 1,
+        "name": "landing_top_support_0"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.4,
+          -1.55,
+          2.40125
+        ],
+        "size": [
+          0.07,
+          0.07,
+          3.7025000000000006
+        ],
+        "material": 1,
+        "name": "landing_top_support_1"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.0,
+          -1.02,
+          2.40125
+        ],
+        "size": [
+          0.07,
+          0.07,
+          3.7025000000000006
+        ],
+        "material": 1,
+        "name": "landing_top_support_2"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.4,
+          -1.02,
+          2.40125
+        ],
+        "size": [
+          0.07,
+          0.07,
+          3.7025000000000006
+        ],
+        "material": 1,
+        "name": "landing_top_support_3"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.4899999999999998,
+          -2.0,
+          2.155555555555556
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_01"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.59,
+          -2.0,
+          2.216111111111111
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_02"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.69,
+          -2.0,
+          2.276666666666667
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_03"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.79,
+          -2.0,
+          2.3372222222222225
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_04"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.89,
+          -2.0,
+          2.397777777777778
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_05"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.99,
+          -2.0,
+          2.4583333333333335
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_06"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.09,
+          -2.0,
+          2.518888888888889
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_07"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.1899999999999995,
+          -2.0,
+          2.5794444444444444
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_08"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.29,
+          -2.0,
+          2.64
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_09"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.39,
+          -2.0,
+          2.700555555555556
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_10"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.49,
+          -2.0,
+          2.761111111111111
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_11"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.59,
+          -2.0,
+          2.8216666666666668
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_12"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.6899999999999995,
+          -2.0,
+          2.8822222222222225
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_13"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.79,
+          -2.0,
+          2.9427777777777777
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_14"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.890000000000001,
+          -2.0,
+          3.0033333333333334
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_15"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.99,
+          -2.0,
+          3.063888888888889
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_16"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.09,
+          -2.0,
+          3.1244444444444444
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_17"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.1899999999999995,
+          -2.0,
+          3.1850000000000005
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_18"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.34,
+          -2.24,
+          2.612706025928494
+        ],
+        "size": [
+          2.104305110957059,
+          0.08,
+          0.06
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -31.197234373863818,
+          0.0
+        ],
+        "name": "flight_01_stringer_front"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.34,
+          -2.24,
+          3.0050000000000003
+        ],
+        "size": [
+          2.1043051109570596,
+          0.028,
+          0.028
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -31.197234373863825,
+          0.0
+        ],
+        "name": "flight_01_handrail_front"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.4899999999999998,
+          -2.24,
+          2.301666666666667
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.37722222222222257
+        ],
+        "material": 0,
+        "name": "flight_01_post_front_00"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.79,
+          -2.24,
+          2.483333333333334
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.37722222222222257
+        ],
+        "material": 0,
+        "name": "flight_01_post_front_03"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.09,
+          -2.24,
+          2.6650000000000005
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.37722222222222257
+        ],
+        "material": 0,
+        "name": "flight_01_post_front_06"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.39,
+          -2.24,
+          2.846666666666667
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.37722222222222257
+        ],
+        "material": 0,
+        "name": "flight_01_post_front_09"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.6899999999999995,
+          -2.24,
+          3.0283333333333338
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.37722222222222257
+        ],
+        "material": 0,
+        "name": "flight_01_post_front_12"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.99,
+          -2.24,
+          3.2100000000000004
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.37722222222222257
+        ],
+        "material": 0,
+        "name": "flight_01_post_front_15"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.1899999999999995,
+          -2.24,
+          3.331111111111112
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.37722222222222257
+        ],
+        "material": 0,
+        "name": "flight_01_post_front_17"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.34,
+          -1.76,
+          2.612706025928494
+        ],
+        "size": [
+          2.104305110957059,
+          0.08,
+          0.06
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -31.197234373863818,
+          0.0
+        ],
+        "name": "flight_01_stringer_rear"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.34,
+          -1.76,
+          3.0050000000000003
+        ],
+        "size": [
+          2.1043051109570596,
+          0.028,
+          0.028
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -31.197234373863825,
+          0.0
+        ],
+        "name": "flight_01_handrail_rear"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.4899999999999998,
+          -1.76,
+          2.301666666666667
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.37722222222222257
+        ],
+        "material": 0,
+        "name": "flight_01_post_rear_00"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.79,
+          -1.76,
+          2.483333333333334
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.37722222222222257
+        ],
+        "material": 0,
+        "name": "flight_01_post_rear_03"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.09,
+          -1.76,
+          2.6650000000000005
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.37722222222222257
+        ],
+        "material": 0,
+        "name": "flight_01_post_rear_06"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.39,
+          -1.76,
+          2.846666666666667
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.37722222222222257
+        ],
+        "material": 0,
+        "name": "flight_01_post_rear_09"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.6899999999999995,
+          -1.76,
+          3.0283333333333338
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.37722222222222257
+        ],
+        "material": 0,
+        "name": "flight_01_post_rear_12"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.99,
+          -1.76,
+          3.2100000000000004
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.37722222222222257
+        ],
+        "material": 0,
+        "name": "flight_01_post_rear_15"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.1899999999999995,
+          -1.76,
+          3.331111111111112
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.37722222222222257
+        ],
+        "material": 0,
+        "name": "flight_01_post_rear_17"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.19,
+          -1.35,
+          3.245555555555556
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_19"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.09,
+          -1.35,
+          3.3061111111111114
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_20"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.99,
+          -1.35,
+          3.366666666666667
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_21"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.890000000000001,
+          -1.35,
+          3.427222222222223
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_22"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.79,
+          -1.35,
+          3.4877777777777785
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_23"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.69,
+          -1.35,
+          3.548333333333334
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_24"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.59,
+          -1.35,
+          3.6088888888888895
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_25"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.49,
+          -1.35,
+          3.669444444444445
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_26"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.390000000000001,
+          -1.35,
+          3.7300000000000004
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_27"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.29,
+          -1.35,
+          3.790555555555556
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_28"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.19,
+          -1.35,
+          3.851111111111112
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_29"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.09,
+          -1.35,
+          3.911666666666667
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_30"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.99,
+          -1.35,
+          3.9722222222222228
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_31"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.89,
+          -1.35,
+          4.0327777777777785
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_32"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.79,
+          -1.35,
+          4.093333333333334
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_33"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.6900000000000004,
+          -1.35,
+          4.153888888888889
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_34"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.59,
+          -1.35,
+          4.214444444444445
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_35"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.49,
+          -1.35,
+          4.275
+        ],
+        "size": [
+          0.1,
+          0.48,
+          0.045
+        ],
+        "material": 0,
+        "name": "tread_36"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.34,
+          -1.59,
+          3.702706025928494
+        ],
+        "size": [
+          2.1043051109570587,
+          0.08,
+          0.06
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -31.19723437386381,
+          180.0
+        ],
+        "name": "flight_19_stringer_front"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.34,
+          -1.59,
+          4.095000000000001
+        ],
+        "size": [
+          2.1043051109570587,
+          0.028,
+          0.028
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -31.19723437386381,
+          180.0
+        ],
+        "name": "flight_19_handrail_front"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.19,
+          -1.59,
+          3.3916666666666675
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3772222222222221
+        ],
+        "material": 0,
+        "name": "flight_19_post_front_00"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.890000000000001,
+          -1.59,
+          3.573333333333334
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3772222222222221
+        ],
+        "material": 0,
+        "name": "flight_19_post_front_03"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.59,
+          -1.59,
+          3.755000000000001
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3772222222222221
+        ],
+        "material": 0,
+        "name": "flight_19_post_front_06"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.29,
+          -1.59,
+          3.936666666666667
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3772222222222217
+        ],
+        "material": 0,
+        "name": "flight_19_post_front_09"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.99,
+          -1.59,
+          4.118333333333334
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3772222222222217
+        ],
+        "material": 0,
+        "name": "flight_19_post_front_12"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.6900000000000004,
+          -1.59,
+          4.300000000000001
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3772222222222217
+        ],
+        "material": 0,
+        "name": "flight_19_post_front_15"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.49,
+          -1.59,
+          4.421111111111111
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3772222222222217
+        ],
+        "material": 0,
+        "name": "flight_19_post_front_17"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.34,
+          -1.11,
+          3.702706025928494
+        ],
+        "size": [
+          2.1043051109570587,
+          0.08,
+          0.06
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -31.19723437386381,
+          180.0
+        ],
+        "name": "flight_19_stringer_rear"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.34,
+          -1.11,
+          4.095000000000001
+        ],
+        "size": [
+          2.1043051109570587,
+          0.028,
+          0.028
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -31.19723437386381,
+          180.0
+        ],
+        "name": "flight_19_handrail_rear"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.19,
+          -1.11,
+          3.3916666666666675
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3772222222222221
+        ],
+        "material": 0,
+        "name": "flight_19_post_rear_00"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.890000000000001,
+          -1.11,
+          3.573333333333334
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3772222222222221
+        ],
+        "material": 0,
+        "name": "flight_19_post_rear_03"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.59,
+          -1.11,
+          3.755000000000001
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3772222222222221
+        ],
+        "material": 0,
+        "name": "flight_19_post_rear_06"
+      },
+      {
+        "type": "box",
+        "center": [
+          4.29,
+          -1.11,
+          3.936666666666667
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3772222222222217
+        ],
+        "material": 0,
+        "name": "flight_19_post_rear_09"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.99,
+          -1.11,
+          4.118333333333334
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3772222222222217
+        ],
+        "material": 0,
+        "name": "flight_19_post_rear_12"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.6900000000000004,
+          -1.11,
+          4.300000000000001
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3772222222222217
+        ],
+        "material": 0,
+        "name": "flight_19_post_rear_15"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.49,
+          -1.11,
+          4.421111111111111
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3772222222222217
+        ],
+        "material": 0,
+        "name": "flight_19_post_rear_17"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.0700000000000003,
+          -2.24,
+          2.29
+        ],
+        "size": [
+          0.7399999999999998,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "bottom_guard_front_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.0700000000000003,
+          -2.24,
+          2.46
+        ],
+        "size": [
+          0.7399999999999998,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "bottom_guard_front_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.7,
+          -2.24,
+          2.2887500000000003
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3425
+        ],
+        "material": 0,
+        "name": "bottom_guard_front_post_0"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.44,
+          -2.24,
+          2.2887500000000003
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3425
+        ],
+        "material": 0,
+        "name": "bottom_guard_front_post_1"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.0700000000000003,
+          -1.76,
+          2.29
+        ],
+        "size": [
+          0.7399999999999998,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "bottom_guard_rear_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.0700000000000003,
+          -1.76,
+          2.46
+        ],
+        "size": [
+          0.7399999999999998,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "bottom_guard_rear_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.7,
+          -1.76,
+          2.2887500000000003
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3425
+        ],
+        "material": 0,
+        "name": "bottom_guard_rear_post_0"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.44,
+          -1.76,
+          2.2887500000000003
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3425
+        ],
+        "material": 0,
+        "name": "bottom_guard_rear_post_1"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.49,
+          -2.24,
+          3.3800000000000003
+        ],
+        "size": [
+          0.5,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "mid_guard_front_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.49,
+          -2.24,
+          3.5500000000000007
+        ],
+        "size": [
+          0.5,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "mid_guard_front_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.24,
+          -2.24,
+          3.3787500000000006
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3425
+        ],
+        "material": 0,
+        "name": "mid_guard_front_post_0"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.74,
+          -2.24,
+          3.3787500000000006
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3425
+        ],
+        "material": 0,
+        "name": "mid_guard_front_post_1"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.74,
+          -1.6750000000000003,
+          3.3800000000000003
+        ],
+        "size": [
+          1.1300000000000001,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          90.0
+        ],
+        "name": "mid_guard_outer_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.74,
+          -1.6750000000000003,
+          3.5500000000000007
+        ],
+        "size": [
+          1.1300000000000001,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          90.0
+        ],
+        "name": "mid_guard_outer_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.74,
+          -2.24,
+          3.3787500000000006
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3425
+        ],
+        "material": 0,
+        "name": "mid_guard_outer_post_0"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.74,
+          -1.11,
+          3.3787500000000006
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3425
+        ],
+        "material": 0,
+        "name": "mid_guard_outer_post_1"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.49,
+          -1.11,
+          3.3800000000000003
+        ],
+        "size": [
+          0.5,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "mid_guard_rear_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.49,
+          -1.11,
+          3.5500000000000007
+        ],
+        "size": [
+          0.5,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "mid_guard_rear_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.24,
+          -1.11,
+          3.3787500000000006
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3425
+        ],
+        "material": 0,
+        "name": "mid_guard_rear_post_0"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.74,
+          -1.11,
+          3.3787500000000006
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3425
+        ],
+        "material": 0,
+        "name": "mid_guard_rear_post_1"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.24,
+          -1.675,
+          3.3800000000000003
+        ],
+        "size": [
+          0.16999999999999993,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          90.0
+        ],
+        "name": "mid_guard_inner_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.24,
+          -1.675,
+          3.5500000000000007
+        ],
+        "size": [
+          0.16999999999999993,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          90.0
+        ],
+        "name": "mid_guard_inner_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.24,
+          -1.76,
+          3.3787500000000006
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3425
+        ],
+        "material": 0,
+        "name": "mid_guard_inner_post_0"
+      },
+      {
+        "type": "box",
+        "center": [
+          5.24,
+          -1.59,
+          3.3787500000000006
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3425
+        ],
+        "material": 0,
+        "name": "mid_guard_inner_post_1"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.96,
+          -1.2850000000000001,
+          4.470000000000001
+        ],
+        "size": [
+          0.6100000000000001,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          90.0
+        ],
+        "name": "top_guard_west_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.96,
+          -1.2850000000000001,
+          4.640000000000001
+        ],
+        "size": [
+          0.6100000000000001,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          90.0
+        ],
+        "name": "top_guard_west_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.96,
+          -1.59,
+          4.46875
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3425
+        ],
+        "material": 0,
+        "name": "top_guard_west_post_0"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.96,
+          -0.98,
+          4.46875
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3425
+        ],
+        "material": 0,
+        "name": "top_guard_west_post_1"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.2,
+          -1.59,
+          4.470000000000001
+        ],
+        "size": [
+          0.48,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "top_guard_south_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.2,
+          -1.59,
+          4.640000000000001
+        ],
+        "size": [
+          0.48,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "top_guard_south_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.96,
+          -1.59,
+          4.46875
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3425
+        ],
+        "material": 0,
+        "name": "top_guard_south_post_0"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.44,
+          -1.59,
+          4.46875
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3425
+        ],
+        "material": 0,
+        "name": "top_guard_south_post_1"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.44,
+          -1.045,
+          4.470000000000001
+        ],
+        "size": [
+          0.13000000000000012,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          90.0
+        ],
+        "name": "top_guard_east_return_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.44,
+          -1.045,
+          4.640000000000001
+        ],
+        "size": [
+          0.13000000000000012,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          90.0
+        ],
+        "name": "top_guard_east_return_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.44,
+          -1.11,
+          4.46875
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3425
+        ],
+        "material": 0,
+        "name": "top_guard_east_return_post_0"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.44,
+          -0.98,
+          4.46875
+        ],
+        "size": [
+          0.024,
+          0.024,
+          0.3425
+        ],
+        "material": 0,
+        "name": "top_guard_east_return_post_1"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.9299999999999997,
+          -0.9848,
+          4.470000000000001
+        ],
+        "size": [
+          0.06000000000000005,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "upper_entry_return_west_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          2.9299999999999997,
+          -0.9848,
+          4.640000000000001
+        ],
+        "size": [
+          0.06000000000000005,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "upper_entry_return_west_high"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.4699999999999998,
+          -0.9848,
+          4.470000000000001
+        ],
+        "size": [
+          0.06000000000000005,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "upper_entry_return_east_mid"
+      },
+      {
+        "type": "box",
+        "center": [
+          3.4699999999999998,
+          -0.9848,
+          4.640000000000001
+        ],
+        "size": [
+          0.06000000000000005,
+          0.024,
+          0.024
+        ],
+        "material": 1,
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "name": "upper_entry_return_east_high"
+      }
+    ]
+  },
+  "assembly": {
+    "parts": [
+      {
+        "id": "upper_deck",
+        "path": "/root/children/0",
+        "role": "walking_deck"
+      },
+      {
+        "id": "upper_deck_edge_front",
+        "path": "/root/children/1",
+        "role": "edge_beam"
+      },
+      {
+        "id": "upper_deck_rail_front_0_mid",
+        "path": "/root/children/2",
+        "role": "guard_rail"
+      },
+      {
+        "id": "upper_deck_rail_front_0_high",
+        "path": "/root/children/3",
+        "role": "guard_rail"
+      },
+      {
+        "id": "upper_deck_post_front_0_00",
+        "path": "/root/children/4",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_0_01",
+        "path": "/root/children/5",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_rail_front_1_mid",
+        "path": "/root/children/6",
+        "role": "guard_rail"
+      },
+      {
+        "id": "upper_deck_rail_front_1_high",
+        "path": "/root/children/7",
+        "role": "guard_rail"
+      },
+      {
+        "id": "upper_deck_post_front_1_00",
+        "path": "/root/children/8",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_1_01",
+        "path": "/root/children/9",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_1_02",
+        "path": "/root/children/10",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_1_03",
+        "path": "/root/children/11",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_1_04",
+        "path": "/root/children/12",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_1_05",
+        "path": "/root/children/13",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_1_06",
+        "path": "/root/children/14",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_1_07",
+        "path": "/root/children/15",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_1_08",
+        "path": "/root/children/16",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_front_1_09",
+        "path": "/root/children/17",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_edge_rear",
+        "path": "/root/children/18",
+        "role": "edge_beam"
+      },
+      {
+        "id": "upper_deck_rail_rear_0_mid",
+        "path": "/root/children/19",
+        "role": "guard_rail"
+      },
+      {
+        "id": "upper_deck_rail_rear_0_high",
+        "path": "/root/children/20",
+        "role": "guard_rail"
+      },
+      {
+        "id": "upper_deck_post_rear_0_00",
+        "path": "/root/children/21",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_01",
+        "path": "/root/children/22",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_02",
+        "path": "/root/children/23",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_03",
+        "path": "/root/children/24",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_04",
+        "path": "/root/children/25",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_05",
+        "path": "/root/children/26",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_06",
+        "path": "/root/children/27",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_07",
+        "path": "/root/children/28",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_08",
+        "path": "/root/children/29",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_09",
+        "path": "/root/children/30",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_deck_post_rear_0_10",
+        "path": "/root/children/31",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck",
+        "path": "/root/children/32",
+        "role": "walking_deck"
+      },
+      {
+        "id": "lower_deck_edge_front",
+        "path": "/root/children/33",
+        "role": "edge_beam"
+      },
+      {
+        "id": "lower_deck_rail_front_0_mid",
+        "path": "/root/children/34",
+        "role": "guard_rail"
+      },
+      {
+        "id": "lower_deck_rail_front_0_high",
+        "path": "/root/children/35",
+        "role": "guard_rail"
+      },
+      {
+        "id": "lower_deck_post_front_0_00",
+        "path": "/root/children/36",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_01",
+        "path": "/root/children/37",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_02",
+        "path": "/root/children/38",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_03",
+        "path": "/root/children/39",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_04",
+        "path": "/root/children/40",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_05",
+        "path": "/root/children/41",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_06",
+        "path": "/root/children/42",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_07",
+        "path": "/root/children/43",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_08",
+        "path": "/root/children/44",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_09",
+        "path": "/root/children/45",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_10",
+        "path": "/root/children/46",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_11",
+        "path": "/root/children/47",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_12",
+        "path": "/root/children/48",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_13",
+        "path": "/root/children/49",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_14",
+        "path": "/root/children/50",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_15",
+        "path": "/root/children/51",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_front_0_16",
+        "path": "/root/children/52",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_edge_rear",
+        "path": "/root/children/53",
+        "role": "edge_beam"
+      },
+      {
+        "id": "lower_deck_rail_rear_0_mid",
+        "path": "/root/children/54",
+        "role": "guard_rail"
+      },
+      {
+        "id": "lower_deck_rail_rear_0_high",
+        "path": "/root/children/55",
+        "role": "guard_rail"
+      },
+      {
+        "id": "lower_deck_post_rear_0_00",
+        "path": "/root/children/56",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_01",
+        "path": "/root/children/57",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_02",
+        "path": "/root/children/58",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_03",
+        "path": "/root/children/59",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_04",
+        "path": "/root/children/60",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_05",
+        "path": "/root/children/61",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_06",
+        "path": "/root/children/62",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_07",
+        "path": "/root/children/63",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_08",
+        "path": "/root/children/64",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_09",
+        "path": "/root/children/65",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_10",
+        "path": "/root/children/66",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_11",
+        "path": "/root/children/67",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_12",
+        "path": "/root/children/68",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_13",
+        "path": "/root/children/69",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_14",
+        "path": "/root/children/70",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_15",
+        "path": "/root/children/71",
+        "role": "guard_post"
+      },
+      {
+        "id": "lower_deck_post_rear_0_16",
+        "path": "/root/children/72",
+        "role": "guard_post"
+      },
+      {
+        "id": "landing_bottom",
+        "path": "/root/children/73",
+        "role": "landing"
+      },
+      {
+        "id": "landing_bottom_support_0",
+        "path": "/root/children/74",
+        "role": "landing_support"
+      },
+      {
+        "id": "landing_bottom_support_1",
+        "path": "/root/children/75",
+        "role": "landing_support"
+      },
+      {
+        "id": "landing_bottom_support_2",
+        "path": "/root/children/76",
+        "role": "landing_support"
+      },
+      {
+        "id": "landing_bottom_support_3",
+        "path": "/root/children/77",
+        "role": "landing_support"
+      },
+      {
+        "id": "landing_mid",
+        "path": "/root/children/78",
+        "role": "landing"
+      },
+      {
+        "id": "landing_mid_support_0",
+        "path": "/root/children/79",
+        "role": "landing_support"
+      },
+      {
+        "id": "landing_mid_support_1",
+        "path": "/root/children/80",
+        "role": "landing_support"
+      },
+      {
+        "id": "landing_mid_support_2",
+        "path": "/root/children/81",
+        "role": "landing_support"
+      },
+      {
+        "id": "landing_mid_support_3",
+        "path": "/root/children/82",
+        "role": "landing_support"
+      },
+      {
+        "id": "landing_top",
+        "path": "/root/children/83",
+        "role": "landing"
+      },
+      {
+        "id": "landing_top_support_0",
+        "path": "/root/children/84",
+        "role": "landing_support"
+      },
+      {
+        "id": "landing_top_support_1",
+        "path": "/root/children/85",
+        "role": "landing_support"
+      },
+      {
+        "id": "landing_top_support_2",
+        "path": "/root/children/86",
+        "role": "landing_support"
+      },
+      {
+        "id": "landing_top_support_3",
+        "path": "/root/children/87",
+        "role": "landing_support"
+      },
+      {
+        "id": "tread_01",
+        "path": "/root/children/88",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_02",
+        "path": "/root/children/89",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_03",
+        "path": "/root/children/90",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_04",
+        "path": "/root/children/91",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_05",
+        "path": "/root/children/92",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_06",
+        "path": "/root/children/93",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_07",
+        "path": "/root/children/94",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_08",
+        "path": "/root/children/95",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_09",
+        "path": "/root/children/96",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_10",
+        "path": "/root/children/97",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_11",
+        "path": "/root/children/98",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_12",
+        "path": "/root/children/99",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_13",
+        "path": "/root/children/100",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_14",
+        "path": "/root/children/101",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_15",
+        "path": "/root/children/102",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_16",
+        "path": "/root/children/103",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_17",
+        "path": "/root/children/104",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_18",
+        "path": "/root/children/105",
+        "role": "stair_tread"
+      },
+      {
+        "id": "flight_01_stringer_front",
+        "path": "/root/children/106",
+        "role": "stair_stringer"
+      },
+      {
+        "id": "flight_01_handrail_front",
+        "path": "/root/children/107",
+        "role": "guard_rail"
+      },
+      {
+        "id": "flight_01_post_front_00",
+        "path": "/root/children/108",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_01_post_front_03",
+        "path": "/root/children/109",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_01_post_front_06",
+        "path": "/root/children/110",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_01_post_front_09",
+        "path": "/root/children/111",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_01_post_front_12",
+        "path": "/root/children/112",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_01_post_front_15",
+        "path": "/root/children/113",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_01_post_front_17",
+        "path": "/root/children/114",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_01_stringer_rear",
+        "path": "/root/children/115",
+        "role": "stair_stringer"
+      },
+      {
+        "id": "flight_01_handrail_rear",
+        "path": "/root/children/116",
+        "role": "guard_rail"
+      },
+      {
+        "id": "flight_01_post_rear_00",
+        "path": "/root/children/117",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_01_post_rear_03",
+        "path": "/root/children/118",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_01_post_rear_06",
+        "path": "/root/children/119",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_01_post_rear_09",
+        "path": "/root/children/120",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_01_post_rear_12",
+        "path": "/root/children/121",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_01_post_rear_15",
+        "path": "/root/children/122",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_01_post_rear_17",
+        "path": "/root/children/123",
+        "role": "guard_post"
+      },
+      {
+        "id": "tread_19",
+        "path": "/root/children/124",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_20",
+        "path": "/root/children/125",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_21",
+        "path": "/root/children/126",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_22",
+        "path": "/root/children/127",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_23",
+        "path": "/root/children/128",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_24",
+        "path": "/root/children/129",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_25",
+        "path": "/root/children/130",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_26",
+        "path": "/root/children/131",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_27",
+        "path": "/root/children/132",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_28",
+        "path": "/root/children/133",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_29",
+        "path": "/root/children/134",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_30",
+        "path": "/root/children/135",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_31",
+        "path": "/root/children/136",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_32",
+        "path": "/root/children/137",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_33",
+        "path": "/root/children/138",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_34",
+        "path": "/root/children/139",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_35",
+        "path": "/root/children/140",
+        "role": "stair_tread"
+      },
+      {
+        "id": "tread_36",
+        "path": "/root/children/141",
+        "role": "stair_tread"
+      },
+      {
+        "id": "flight_19_stringer_front",
+        "path": "/root/children/142",
+        "role": "stair_stringer"
+      },
+      {
+        "id": "flight_19_handrail_front",
+        "path": "/root/children/143",
+        "role": "guard_rail"
+      },
+      {
+        "id": "flight_19_post_front_00",
+        "path": "/root/children/144",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_19_post_front_03",
+        "path": "/root/children/145",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_19_post_front_06",
+        "path": "/root/children/146",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_19_post_front_09",
+        "path": "/root/children/147",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_19_post_front_12",
+        "path": "/root/children/148",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_19_post_front_15",
+        "path": "/root/children/149",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_19_post_front_17",
+        "path": "/root/children/150",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_19_stringer_rear",
+        "path": "/root/children/151",
+        "role": "stair_stringer"
+      },
+      {
+        "id": "flight_19_handrail_rear",
+        "path": "/root/children/152",
+        "role": "guard_rail"
+      },
+      {
+        "id": "flight_19_post_rear_00",
+        "path": "/root/children/153",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_19_post_rear_03",
+        "path": "/root/children/154",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_19_post_rear_06",
+        "path": "/root/children/155",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_19_post_rear_09",
+        "path": "/root/children/156",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_19_post_rear_12",
+        "path": "/root/children/157",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_19_post_rear_15",
+        "path": "/root/children/158",
+        "role": "guard_post"
+      },
+      {
+        "id": "flight_19_post_rear_17",
+        "path": "/root/children/159",
+        "role": "guard_post"
+      },
+      {
+        "id": "bottom_guard_front_mid",
+        "path": "/root/children/160",
+        "role": "guard_rail"
+      },
+      {
+        "id": "bottom_guard_front_high",
+        "path": "/root/children/161",
+        "role": "guard_rail"
+      },
+      {
+        "id": "bottom_guard_front_post_0",
+        "path": "/root/children/162",
+        "role": "guard_post"
+      },
+      {
+        "id": "bottom_guard_front_post_1",
+        "path": "/root/children/163",
+        "role": "guard_post"
+      },
+      {
+        "id": "bottom_guard_rear_mid",
+        "path": "/root/children/164",
+        "role": "guard_rail"
+      },
+      {
+        "id": "bottom_guard_rear_high",
+        "path": "/root/children/165",
+        "role": "guard_rail"
+      },
+      {
+        "id": "bottom_guard_rear_post_0",
+        "path": "/root/children/166",
+        "role": "guard_post"
+      },
+      {
+        "id": "bottom_guard_rear_post_1",
+        "path": "/root/children/167",
+        "role": "guard_post"
+      },
+      {
+        "id": "mid_guard_front_mid",
+        "path": "/root/children/168",
+        "role": "guard_rail"
+      },
+      {
+        "id": "mid_guard_front_high",
+        "path": "/root/children/169",
+        "role": "guard_rail"
+      },
+      {
+        "id": "mid_guard_front_post_0",
+        "path": "/root/children/170",
+        "role": "guard_post"
+      },
+      {
+        "id": "mid_guard_front_post_1",
+        "path": "/root/children/171",
+        "role": "guard_post"
+      },
+      {
+        "id": "mid_guard_outer_mid",
+        "path": "/root/children/172",
+        "role": "guard_rail"
+      },
+      {
+        "id": "mid_guard_outer_high",
+        "path": "/root/children/173",
+        "role": "guard_rail"
+      },
+      {
+        "id": "mid_guard_outer_post_0",
+        "path": "/root/children/174",
+        "role": "guard_post"
+      },
+      {
+        "id": "mid_guard_outer_post_1",
+        "path": "/root/children/175",
+        "role": "guard_post"
+      },
+      {
+        "id": "mid_guard_rear_mid",
+        "path": "/root/children/176",
+        "role": "guard_rail"
+      },
+      {
+        "id": "mid_guard_rear_high",
+        "path": "/root/children/177",
+        "role": "guard_rail"
+      },
+      {
+        "id": "mid_guard_rear_post_0",
+        "path": "/root/children/178",
+        "role": "guard_post"
+      },
+      {
+        "id": "mid_guard_rear_post_1",
+        "path": "/root/children/179",
+        "role": "guard_post"
+      },
+      {
+        "id": "mid_guard_inner_mid",
+        "path": "/root/children/180",
+        "role": "guard_rail"
+      },
+      {
+        "id": "mid_guard_inner_high",
+        "path": "/root/children/181",
+        "role": "guard_rail"
+      },
+      {
+        "id": "mid_guard_inner_post_0",
+        "path": "/root/children/182",
+        "role": "guard_post"
+      },
+      {
+        "id": "mid_guard_inner_post_1",
+        "path": "/root/children/183",
+        "role": "guard_post"
+      },
+      {
+        "id": "top_guard_west_mid",
+        "path": "/root/children/184",
+        "role": "guard_rail"
+      },
+      {
+        "id": "top_guard_west_high",
+        "path": "/root/children/185",
+        "role": "guard_rail"
+      },
+      {
+        "id": "top_guard_west_post_0",
+        "path": "/root/children/186",
+        "role": "guard_post"
+      },
+      {
+        "id": "top_guard_west_post_1",
+        "path": "/root/children/187",
+        "role": "guard_post"
+      },
+      {
+        "id": "top_guard_south_mid",
+        "path": "/root/children/188",
+        "role": "guard_rail"
+      },
+      {
+        "id": "top_guard_south_high",
+        "path": "/root/children/189",
+        "role": "guard_rail"
+      },
+      {
+        "id": "top_guard_south_post_0",
+        "path": "/root/children/190",
+        "role": "guard_post"
+      },
+      {
+        "id": "top_guard_south_post_1",
+        "path": "/root/children/191",
+        "role": "guard_post"
+      },
+      {
+        "id": "top_guard_east_return_mid",
+        "path": "/root/children/192",
+        "role": "guard_rail"
+      },
+      {
+        "id": "top_guard_east_return_high",
+        "path": "/root/children/193",
+        "role": "guard_rail"
+      },
+      {
+        "id": "top_guard_east_return_post_0",
+        "path": "/root/children/194",
+        "role": "guard_post"
+      },
+      {
+        "id": "top_guard_east_return_post_1",
+        "path": "/root/children/195",
+        "role": "guard_post"
+      },
+      {
+        "id": "upper_entry_return_west_mid",
+        "path": "/root/children/196",
+        "role": "guard_rail"
+      },
+      {
+        "id": "upper_entry_return_west_high",
+        "path": "/root/children/197",
+        "role": "guard_rail"
+      },
+      {
+        "id": "upper_entry_return_east_mid",
+        "path": "/root/children/198",
+        "role": "guard_rail"
+      },
+      {
+        "id": "upper_entry_return_east_high",
+        "path": "/root/children/199",
+        "role": "guard_rail"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "landing_bottom_bearing_0",
+        "type": "contact",
+        "a": "landing_bottom_support_0",
+        "b": "landing_bottom",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_bottom_bearing_1",
+        "type": "contact",
+        "a": "landing_bottom_support_1",
+        "b": "landing_bottom",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_bottom_bearing_2",
+        "type": "contact",
+        "a": "landing_bottom_support_2",
+        "b": "landing_bottom",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_bottom_bearing_3",
+        "type": "contact",
+        "a": "landing_bottom_support_3",
+        "b": "landing_bottom",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_mid_bearing_0",
+        "type": "contact",
+        "a": "landing_mid_support_0",
+        "b": "landing_mid",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_mid_bearing_1",
+        "type": "contact",
+        "a": "landing_mid_support_1",
+        "b": "landing_mid",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_mid_bearing_2",
+        "type": "contact",
+        "a": "landing_mid_support_2",
+        "b": "landing_mid",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_mid_bearing_3",
+        "type": "contact",
+        "a": "landing_mid_support_3",
+        "b": "landing_mid",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_top_bearing_0",
+        "type": "contact",
+        "a": "landing_top_support_0",
+        "b": "landing_top",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_top_bearing_1",
+        "type": "contact",
+        "a": "landing_top_support_1",
+        "b": "landing_top",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_top_bearing_2",
+        "type": "contact",
+        "a": "landing_top_support_2",
+        "b": "landing_top",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "landing_top_bearing_3",
+        "type": "contact",
+        "a": "landing_top_support_3",
+        "b": "landing_top",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_01_02_separate",
+        "type": "non_overlap",
+        "a": "tread_01",
+        "b": "tread_02",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_02_03_separate",
+        "type": "non_overlap",
+        "a": "tread_02",
+        "b": "tread_03",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_03_04_separate",
+        "type": "non_overlap",
+        "a": "tread_03",
+        "b": "tread_04",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_04_05_separate",
+        "type": "non_overlap",
+        "a": "tread_04",
+        "b": "tread_05",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_05_06_separate",
+        "type": "non_overlap",
+        "a": "tread_05",
+        "b": "tread_06",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_06_07_separate",
+        "type": "non_overlap",
+        "a": "tread_06",
+        "b": "tread_07",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_07_08_separate",
+        "type": "non_overlap",
+        "a": "tread_07",
+        "b": "tread_08",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_08_09_separate",
+        "type": "non_overlap",
+        "a": "tread_08",
+        "b": "tread_09",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_09_10_separate",
+        "type": "non_overlap",
+        "a": "tread_09",
+        "b": "tread_10",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_10_11_separate",
+        "type": "non_overlap",
+        "a": "tread_10",
+        "b": "tread_11",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_11_12_separate",
+        "type": "non_overlap",
+        "a": "tread_11",
+        "b": "tread_12",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_12_13_separate",
+        "type": "non_overlap",
+        "a": "tread_12",
+        "b": "tread_13",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_13_14_separate",
+        "type": "non_overlap",
+        "a": "tread_13",
+        "b": "tread_14",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_14_15_separate",
+        "type": "non_overlap",
+        "a": "tread_14",
+        "b": "tread_15",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_15_16_separate",
+        "type": "non_overlap",
+        "a": "tread_15",
+        "b": "tread_16",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_16_17_separate",
+        "type": "non_overlap",
+        "a": "tread_16",
+        "b": "tread_17",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_17_18_separate",
+        "type": "non_overlap",
+        "a": "tread_17",
+        "b": "tread_18",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_19_20_separate",
+        "type": "non_overlap",
+        "a": "tread_19",
+        "b": "tread_20",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_20_21_separate",
+        "type": "non_overlap",
+        "a": "tread_20",
+        "b": "tread_21",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_21_22_separate",
+        "type": "non_overlap",
+        "a": "tread_21",
+        "b": "tread_22",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_22_23_separate",
+        "type": "non_overlap",
+        "a": "tread_22",
+        "b": "tread_23",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_23_24_separate",
+        "type": "non_overlap",
+        "a": "tread_23",
+        "b": "tread_24",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_24_25_separate",
+        "type": "non_overlap",
+        "a": "tread_24",
+        "b": "tread_25",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_25_26_separate",
+        "type": "non_overlap",
+        "a": "tread_25",
+        "b": "tread_26",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_26_27_separate",
+        "type": "non_overlap",
+        "a": "tread_26",
+        "b": "tread_27",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_27_28_separate",
+        "type": "non_overlap",
+        "a": "tread_27",
+        "b": "tread_28",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_28_29_separate",
+        "type": "non_overlap",
+        "a": "tread_28",
+        "b": "tread_29",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_29_30_separate",
+        "type": "non_overlap",
+        "a": "tread_29",
+        "b": "tread_30",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_30_31_separate",
+        "type": "non_overlap",
+        "a": "tread_30",
+        "b": "tread_31",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_31_32_separate",
+        "type": "non_overlap",
+        "a": "tread_31",
+        "b": "tread_32",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_32_33_separate",
+        "type": "non_overlap",
+        "a": "tread_32",
+        "b": "tread_33",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_33_34_separate",
+        "type": "non_overlap",
+        "a": "tread_33",
+        "b": "tread_34",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_34_35_separate",
+        "type": "non_overlap",
+        "a": "tread_34",
+        "b": "tread_35",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "treads_35_36_separate",
+        "type": "non_overlap",
+        "a": "tread_35",
+        "b": "tread_36",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "lower_deck_to_bottom_landing",
+        "type": "contact",
+        "a": "lower_deck",
+        "b": "landing_bottom",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "first_flight_to_mid_landing",
+        "type": "contact",
+        "a": "tread_18",
+        "b": "landing_mid",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "second_flight_to_top_landing",
+        "type": "contact",
+        "a": "tread_36",
+        "b": "landing_top",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "top_landing_to_upper_deck",
+        "type": "contact",
+        "a": "landing_top",
+        "b": "upper_deck",
+        "tolerance": 1e-06
+      }
+    ]
+  },
+  "access": {
+    "routes": [
+      {
+        "id": "lower_to_intake",
+        "stations": [
+          {
+            "part": "lower_deck",
+            "point": [
+              2.5,
+              -2.0,
+              2.1175
+            ]
+          },
+          {
+            "part": "landing_bottom",
+            "point": [
+              3.07,
+              -2.0,
+              2.1175
+            ]
+          },
+          {
+            "part": "tread_01",
+            "point": [
+              3.4899999999999998,
+              -2.0,
+              2.178055555555556
+            ]
+          },
+          {
+            "part": "tread_02",
+            "point": [
+              3.59,
+              -2.0,
+              2.238611111111111
+            ]
+          },
+          {
+            "part": "tread_03",
+            "point": [
+              3.69,
+              -2.0,
+              2.299166666666667
+            ]
+          },
+          {
+            "part": "tread_04",
+            "point": [
+              3.79,
+              -2.0,
+              2.3597222222222225
+            ]
+          },
+          {
+            "part": "tread_05",
+            "point": [
+              3.89,
+              -2.0,
+              2.4202777777777778
+            ]
+          },
+          {
+            "part": "tread_06",
+            "point": [
+              3.99,
+              -2.0,
+              2.4808333333333334
+            ]
+          },
+          {
+            "part": "tread_07",
+            "point": [
+              4.09,
+              -2.0,
+              2.541388888888889
+            ]
+          },
+          {
+            "part": "tread_08",
+            "point": [
+              4.1899999999999995,
+              -2.0,
+              2.6019444444444444
+            ]
+          },
+          {
+            "part": "tread_09",
+            "point": [
+              4.29,
+              -2.0,
+              2.6625
+            ]
+          },
+          {
+            "part": "tread_10",
+            "point": [
+              4.39,
+              -2.0,
+              2.723055555555556
+            ]
+          },
+          {
+            "part": "tread_11",
+            "point": [
+              4.49,
+              -2.0,
+              2.783611111111111
+            ]
+          },
+          {
+            "part": "tread_12",
+            "point": [
+              4.59,
+              -2.0,
+              2.8441666666666667
+            ]
+          },
+          {
+            "part": "tread_13",
+            "point": [
+              4.6899999999999995,
+              -2.0,
+              2.9047222222222224
+            ]
+          },
+          {
+            "part": "tread_14",
+            "point": [
+              4.79,
+              -2.0,
+              2.9652777777777777
+            ]
+          },
+          {
+            "part": "tread_15",
+            "point": [
+              4.890000000000001,
+              -2.0,
+              3.0258333333333334
+            ]
+          },
+          {
+            "part": "tread_16",
+            "point": [
+              4.99,
+              -2.0,
+              3.086388888888889
+            ]
+          },
+          {
+            "part": "tread_17",
+            "point": [
+              5.09,
+              -2.0,
+              3.1469444444444443
+            ]
+          },
+          {
+            "part": "tread_18",
+            "point": [
+              5.1899999999999995,
+              -2.0,
+              3.2075000000000005
+            ]
+          },
+          {
+            "part": "landing_mid",
+            "point": [
+              5.49,
+              -2.0,
+              3.2075000000000005
+            ]
+          },
+          {
+            "part": "landing_mid",
+            "point": [
+              5.49,
+              -1.35,
+              3.2075000000000005
+            ]
+          },
+          {
+            "part": "tread_19",
+            "point": [
+              5.19,
+              -1.35,
+              3.268055555555556
+            ]
+          },
+          {
+            "part": "tread_20",
+            "point": [
+              5.09,
+              -1.35,
+              3.3286111111111114
+            ]
+          },
+          {
+            "part": "tread_21",
+            "point": [
+              4.99,
+              -1.35,
+              3.389166666666667
+            ]
+          },
+          {
+            "part": "tread_22",
+            "point": [
+              4.890000000000001,
+              -1.35,
+              3.449722222222223
+            ]
+          },
+          {
+            "part": "tread_23",
+            "point": [
+              4.79,
+              -1.35,
+              3.5102777777777785
+            ]
+          },
+          {
+            "part": "tread_24",
+            "point": [
+              4.69,
+              -1.35,
+              3.5708333333333337
+            ]
+          },
+          {
+            "part": "tread_25",
+            "point": [
+              4.59,
+              -1.35,
+              3.6313888888888894
+            ]
+          },
+          {
+            "part": "tread_26",
+            "point": [
+              4.49,
+              -1.35,
+              3.691944444444445
+            ]
+          },
+          {
+            "part": "tread_27",
+            "point": [
+              4.390000000000001,
+              -1.35,
+              3.7525000000000004
+            ]
+          },
+          {
+            "part": "tread_28",
+            "point": [
+              4.29,
+              -1.35,
+              3.813055555555556
+            ]
+          },
+          {
+            "part": "tread_29",
+            "point": [
+              4.19,
+              -1.35,
+              3.873611111111112
+            ]
+          },
+          {
+            "part": "tread_30",
+            "point": [
+              4.09,
+              -1.35,
+              3.934166666666667
+            ]
+          },
+          {
+            "part": "tread_31",
+            "point": [
+              3.99,
+              -1.35,
+              3.9947222222222227
+            ]
+          },
+          {
+            "part": "tread_32",
+            "point": [
+              3.89,
+              -1.35,
+              4.055277777777778
+            ]
+          },
+          {
+            "part": "tread_33",
+            "point": [
+              3.79,
+              -1.35,
+              4.115833333333334
+            ]
+          },
+          {
+            "part": "tread_34",
+            "point": [
+              3.6900000000000004,
+              -1.35,
+              4.176388888888889
+            ]
+          },
+          {
+            "part": "tread_35",
+            "point": [
+              3.59,
+              -1.35,
+              4.236944444444445
+            ]
+          },
+          {
+            "part": "tread_36",
+            "point": [
+              3.49,
+              -1.35,
+              4.2975
+            ]
+          },
+          {
+            "part": "landing_top",
+            "point": [
+              3.2,
+              -1.35,
+              4.2975
+            ]
+          },
+          {
+            "part": "upper_deck",
+            "point": [
+              3.2,
+              -0.74,
+              4.2975
+            ]
+          },
+          {
+            "part": "upper_deck",
+            "point": [
+              4.5,
+              -0.74,
+              4.2975
+            ]
+          }
+        ],
+        "clear_width": 0.3,
+        "headroom": 0.7,
+        "max_rise": 0.065,
+        "min_going": 0.09,
+        "tolerance": 1e-06
+      }
+    ]
+  },
+  "showcase_access": {
+    "variant": "repaired",
+    "metres_per_unit": 3.0,
+    "geometry_contract": "Each repaired assembly part is exactly one native box with no bevel or hidden duplicate geometry",
+    "design_targets": {
+      "clear_width_metres": 0.9,
+      "headroom_metres": 2.1,
+      "maximum_rise_metres": 0.195,
+      "minimum_going_metres": 0.27
+    },
+    "support_interface": {
+      "existing_object": "Flooded basalt foundation",
+      "world_top_z": 0.55,
+      "scope": "Landing posts terminate at this known surface; no load or strength calculation is claimed"
+    },
+    "scope": "Chosen visual/access geometry targets, not a building-code or structural certification",
+    "legacy_approximation": null,
+    "design": {
+      "layout": "Two 18-riser flights with a U-turn landing, bottom landing and upper bridge entry landing",
+      "riser_count": 36,
+      "rise_per_step": 0.06055555555555556,
+      "going_per_step": 0.1,
+      "tread_width": 0.48,
+      "upper_front_rail_opening": [
+        2.9,
+        3.5
+      ],
+      "upper_entry_clear_width": 0.456,
+      "deck_change": "Continuous box decks replace legacy open gratings at the same footprint and top surface"
+    }
+  }
+}

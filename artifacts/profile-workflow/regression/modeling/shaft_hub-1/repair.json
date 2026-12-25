@@ -1,0 +1,17 @@
+{
+  "expected_revision": "126d57a9d4697770a810c6e271ea5e4aa005c69bea67d45aaa51e2d8e8ab9cc8",
+  "operations": [
+    {
+      "op": "translate",
+      "part": "piece_c954db",
+      "delta": [
+        -0.38851690479935386,
+        -0.10096168953354526,
+        -0.2172999241752505
+      ],
+      "space": "world"
+    }
+  ],
+  "require_constraints": true,
+  "resolution": 24
+}

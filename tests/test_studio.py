@@ -132,6 +132,51 @@ class StudioHTTPTests(unittest.TestCase):
             self.assertGreater(len(image.getcolors(maxcolors=100000) or []),100)
         self.assertGreater(int(headers['X-Ray-Hits']),100)
 
+    def test_curved_mesh_frame_and_glass_validation_over_http(self):
+        scene={'version':1,'bounds':[[-1.6,-1.6,-1.6],[1.6,1.6,1.6]],
+               'materials':[{'transmission':1,'ior':1.46}],
+               'root':{'type':'sphere','radius':1},
+               'assembly':{'parts':[{'id':'glass_body','path':'/root'}]}}
+        status,body,_=self.request('/api/diagnostics',{'scene':scene,'view':'front',
+            'width':64,'height':64,'backend':'mesh','mesh_resolution':32,'channel':'normals'})
+        self.assertEqual(status,200,body[:500])
+        diagnostic=json.loads(body)
+        self.assertEqual(diagnostic['frame']['version'],2)
+        self.assertEqual(diagnostic['frame']['backend'],'mesh')
+        self.assertEqual(diagnostic['frame']['mesh_resolution'],32)
+        status,body,_=self.request('/api/pick',{'scene':scene,'frame':diagnostic['frame'],'pixel':[30,31]})
+        self.assertEqual(status,200,body[:500])
+        picked=json.loads(body)
+        self.assertEqual(picked['part_id'],'glass_body')
+        self.assertEqual(picked['status'],'hit')
+        scene['materials'][0]['transmission']=1.1
+        status,body,_=self.request('/api/validate',{'scene':scene})
+        self.assertEqual(status,400,body[:500])
+        self.assertIn('transmission',body.decode())
+
+    def test_profile_studies_are_available_and_constructible(self):
+        from forge_core.agent import scene_revision
+        status,body,_=self.request('/api/presets')
+        self.assertEqual(status,200)
+        choices={choice['id']:choice for choice in json.loads(body)}
+        self.assertTrue({'vase','handle','bracket'} <= set(choices))
+        seed={'version':1,'bounds':[[-3,-3,-3],[3,3,3]],
+              'root':{'type':'union','children':[{'type':'sphere','radius':.2,'center':[-2,0,0]}]},
+              'assembly':{'parts':[{'id':'seed','path':'/root/children/0'}]}}
+        shapes=[{'type':'extrude','profile':{'points':[[-1,-1],[1,-1],[1,1],[-1,1]]},'height':.3},
+                {'type':'revolve','profile':{'points':[[.5,-1],[1,-1],[1,1],[.5,1]]}},
+                {'type':'sweep','path':[[-1,0,0],[0,0,1],[1,0,0]],'radius':.15}]
+        for node in shapes:
+            with self.subTest(kind=node['type']):
+                request={'expected_revision':scene_revision(seed),'operations':[
+                    {'op':'add_part','id':'built','node':node}]}
+                status,body,_=self.request('/api/construct',{'scene':seed,'request':request})
+                self.assertEqual(status,200,body[:500])
+                result=json.loads(body)
+                self.assertEqual(result['scene']['root']['children'][1]['type'],node['type'])
+                self.assertEqual(result['scene']['assembly']['parts'][1]['id'],'built')
+        self.assertEqual(len(seed['root']['children']),1)
+
     def test_nonuniform_scale_preview(self):
         scene=json.loads(json.dumps(self.scene))
         scene['root']['scale']=[1.0,.35,.8]

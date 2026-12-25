@@ -1,0 +1,675 @@
+{
+  "version": 1,
+  "name": "Aster \u2014 revolved glass vase",
+  "bounds": [
+    [
+      -1.8,
+      -1.8,
+      -0.3
+    ],
+    [
+      1.8,
+      2.0,
+      3.65
+    ]
+  ],
+  "materials": [
+    {
+      "name": "Deep teal enamel",
+      "color": [
+        0.045,
+        0.27,
+        0.25
+      ],
+      "metallic": 0.3,
+      "roughness": 0.26
+    },
+    {
+      "name": "Pale sea glass",
+      "color": [
+        0.83,
+        0.98,
+        0.95
+      ],
+      "transmission": 1,
+      "ior": 1.46,
+      "roughness": 0.065
+    },
+    {
+      "name": "Satin brass",
+      "color": [
+        0.83,
+        0.61,
+        0.28
+      ],
+      "metallic": 0.82,
+      "roughness": 0.25
+    },
+    {
+      "name": "Brushed alloy",
+      "color": [
+        0.47,
+        0.57,
+        0.63
+      ],
+      "metallic": 0.76,
+      "roughness": 0.31
+    },
+    {
+      "name": "Graphite",
+      "color": [
+        0.075,
+        0.09,
+        0.11
+      ],
+      "metallic": 0.65,
+      "roughness": 0.28
+    },
+    {
+      "name": "Target ivory",
+      "color": [
+        0.94,
+        0.94,
+        0.91
+      ],
+      "roughness": 0.6
+    },
+    {
+      "name": "Target coral",
+      "color": [
+        0.8,
+        0.12,
+        0.06
+      ],
+      "roughness": 0.6
+    },
+    {
+      "name": "Target blue",
+      "color": [
+        0.04,
+        0.3,
+        0.72
+      ],
+      "roughness": 0.6
+    }
+  ],
+  "profiles": {
+    "vase_wall": {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.79,
+          0
+        ],
+        [
+          0.88,
+          0.1
+        ],
+        [
+          0.99,
+          0.3
+        ],
+        [
+          1.1,
+          0.58
+        ],
+        [
+          1.17,
+          0.88
+        ],
+        [
+          1.18,
+          1.12
+        ],
+        [
+          1.14,
+          1.38
+        ],
+        [
+          1.04,
+          1.62
+        ],
+        [
+          0.89,
+          1.85
+        ],
+        [
+          0.72,
+          2.06
+        ],
+        [
+          0.57,
+          2.25
+        ],
+        [
+          0.48,
+          2.44
+        ],
+        [
+          0.45,
+          2.64
+        ],
+        [
+          0.46,
+          2.84
+        ],
+        [
+          0.51,
+          3.02
+        ],
+        [
+          0.55,
+          3.09
+        ],
+        [
+          0.55,
+          3.15
+        ],
+        [
+          0.43,
+          3.15
+        ],
+        [
+          0.4,
+          3.02
+        ],
+        [
+          0.35,
+          2.84
+        ],
+        [
+          0.34,
+          2.64
+        ],
+        [
+          0.37,
+          2.44
+        ],
+        [
+          0.46,
+          2.25
+        ],
+        [
+          0.61,
+          2.06
+        ],
+        [
+          0.78,
+          1.85
+        ],
+        [
+          0.93,
+          1.62
+        ],
+        [
+          1.03,
+          1.38
+        ],
+        [
+          1.07,
+          1.12
+        ],
+        [
+          1.06,
+          0.88
+        ],
+        [
+          0.99,
+          0.58
+        ],
+        [
+          0.88,
+          0.3
+        ],
+        [
+          0.8,
+          0.18
+        ],
+        [
+          0,
+          0.18
+        ]
+      ]
+    }
+  },
+  "camera": {
+    "position": [
+      0,
+      -8,
+      1.6
+    ],
+    "target": [
+      0,
+      0,
+      1.6
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "projection": "orthographic",
+    "ortho_scale": 3.9
+  },
+  "root": {
+    "type": "union",
+    "children": [
+      {
+        "type": "cylinder",
+        "radius": 1.48,
+        "height": 0.16,
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 0
+      },
+      {
+        "type": "revolve",
+        "profile": "vase_wall",
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 1,
+        "translate": [
+          0.0,
+          0.0,
+          0.08
+        ]
+      },
+      {
+        "type": "torus",
+        "major_radius": 0.55,
+        "minor_radius": 0.026,
+        "center": [
+          0,
+          0,
+          3.195
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "material": 2
+      },
+      {
+        "type": "box",
+        "size": [
+          0.22,
+          0.08,
+          2.7
+        ],
+        "center": [
+          -1.54,
+          1.62,
+          1.55
+        ],
+        "material": 5
+      },
+      {
+        "type": "box",
+        "size": [
+          0.22,
+          0.08,
+          2.7
+        ],
+        "center": [
+          -1.32,
+          1.62,
+          1.55
+        ],
+        "material": 6
+      },
+      {
+        "type": "box",
+        "size": [
+          0.22,
+          0.08,
+          2.7
+        ],
+        "center": [
+          -1.1,
+          1.62,
+          1.55
+        ],
+        "material": 7
+      },
+      {
+        "type": "box",
+        "size": [
+          0.22,
+          0.08,
+          2.7
+        ],
+        "center": [
+          -0.88,
+          1.62,
+          1.55
+        ],
+        "material": 5
+      },
+      {
+        "type": "box",
+        "size": [
+          0.22,
+          0.08,
+          2.7
+        ],
+        "center": [
+          -0.66,
+          1.62,
+          1.55
+        ],
+        "material": 6
+      },
+      {
+        "type": "box",
+        "size": [
+          0.22,
+          0.08,
+          2.7
+        ],
+        "center": [
+          -0.44,
+          1.62,
+          1.55
+        ],
+        "material": 7
+      },
+      {
+        "type": "box",
+        "size": [
+          0.22,
+          0.08,
+          2.7
+        ],
+        "center": [
+          -0.22,
+          1.62,
+          1.55
+        ],
+        "material": 5
+      },
+      {
+        "type": "box",
+        "size": [
+          0.22,
+          0.08,
+          2.7
+        ],
+        "center": [
+          0.0,
+          1.62,
+          1.55
+        ],
+        "material": 6
+      },
+      {
+        "type": "box",
+        "size": [
+          0.22,
+          0.08,
+          2.7
+        ],
+        "center": [
+          0.22,
+          1.62,
+          1.55
+        ],
+        "material": 7
+      },
+      {
+        "type": "box",
+        "size": [
+          0.22,
+          0.08,
+          2.7
+        ],
+        "center": [
+          0.44,
+          1.62,
+          1.55
+        ],
+        "material": 5
+      },
+      {
+        "type": "box",
+        "size": [
+          0.22,
+          0.08,
+          2.7
+        ],
+        "center": [
+          0.66,
+          1.62,
+          1.55
+        ],
+        "material": 6
+      },
+      {
+        "type": "box",
+        "size": [
+          0.22,
+          0.08,
+          2.7
+        ],
+        "center": [
+          0.88,
+          1.62,
+          1.55
+        ],
+        "material": 7
+      },
+      {
+        "type": "box",
+        "size": [
+          0.22,
+          0.08,
+          2.7
+        ],
+        "center": [
+          1.1,
+          1.62,
+          1.55
+        ],
+        "material": 5
+      },
+      {
+        "type": "box",
+        "size": [
+          0.22,
+          0.08,
+          2.7
+        ],
+        "center": [
+          1.32,
+          1.62,
+          1.55
+        ],
+        "material": 6
+      },
+      {
+        "type": "box",
+        "size": [
+          0.22,
+          0.08,
+          2.7
+        ],
+        "center": [
+          1.54,
+          1.62,
+          1.55
+        ],
+        "material": 7
+      }
+    ]
+  },
+  "assembly": {
+    "parts": [
+      {
+        "id": "base",
+        "path": "/root/children/0",
+        "role": "display or mounting base"
+      },
+      {
+        "id": "vase",
+        "path": "/root/children/1",
+        "role": "hollow revolved glass wall"
+      },
+      {
+        "id": "rim",
+        "path": "/root/children/2",
+        "role": "brass mouth trim"
+      },
+      {
+        "id": "target_0",
+        "path": "/root/children/3",
+        "role": "refraction comparison target"
+      },
+      {
+        "id": "target_1",
+        "path": "/root/children/4",
+        "role": "refraction comparison target"
+      },
+      {
+        "id": "target_2",
+        "path": "/root/children/5",
+        "role": "refraction comparison target"
+      },
+      {
+        "id": "target_3",
+        "path": "/root/children/6",
+        "role": "refraction comparison target"
+      },
+      {
+        "id": "target_4",
+        "path": "/root/children/7",
+        "role": "refraction comparison target"
+      },
+      {
+        "id": "target_5",
+        "path": "/root/children/8",
+        "role": "refraction comparison target"
+      },
+      {
+        "id": "target_6",
+        "path": "/root/children/9",
+        "role": "refraction comparison target"
+      },
+      {
+        "id": "target_7",
+        "path": "/root/children/10",
+        "role": "refraction comparison target"
+      },
+      {
+        "id": "target_8",
+        "path": "/root/children/11",
+        "role": "refraction comparison target"
+      },
+      {
+        "id": "target_9",
+        "path": "/root/children/12",
+        "role": "refraction comparison target"
+      },
+      {
+        "id": "target_10",
+        "path": "/root/children/13",
+        "role": "refraction comparison target"
+      },
+      {
+        "id": "target_11",
+        "path": "/root/children/14",
+        "role": "refraction comparison target"
+      },
+      {
+        "id": "target_12",
+        "path": "/root/children/15",
+        "role": "refraction comparison target"
+      },
+      {
+        "id": "target_13",
+        "path": "/root/children/16",
+        "role": "refraction comparison target"
+      },
+      {
+        "id": "target_14",
+        "path": "/root/children/17",
+        "role": "refraction comparison target"
+      }
+    ],
+    "constraints": []
+  },
+  "notes": {
+    "units": "arbitrary scene units",
+    "intent": "Declared assembly datums; no strength, contact or manufacturing-fit certificate",
+    "curves": "Authored polygon and polyline segments; grid meshing adds another approximation"
+  },
+  "modeling": {
+    "features": [
+      {
+        "id": "base_top",
+        "part": "base",
+        "type": "cylinder_end",
+        "side": 1
+      },
+      {
+        "id": "vase_bottom",
+        "part": "vase",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "rim_center",
+        "part": "rim",
+        "type": "declared",
+        "point": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "vase_rim",
+        "part": "vase",
+        "type": "declared",
+        "point": [
+          0,
+          3.115,
+          0
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "vase_seating",
+        "type": "coincident",
+        "a": "base_top",
+        "b": "vase_bottom",
+        "tolerance": 1e-06
+      },
+      {
+        "id": "rim_centering",
+        "type": "coincident",
+        "a": "rim_center",
+        "b": "vase_rim",
+        "tolerance": 1e-06
+      }
+    ]
+  }
+}

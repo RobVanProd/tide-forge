@@ -29,6 +29,7 @@ EDIT_FIELDS = frozenset({
     "center", "translate", "rotation", "scale", "material", "cut_material",
     "size", "radius", "major_radius", "minor_radius", "height", "radii",
     "radius_bottom", "radius_top", "normal", "offset", "step", "count", "centered",
+    "profile", "path", "closed",
 })
 COMMON_FIELDS = frozenset({"center", "translate", "rotation", "scale", "material"})
 SHAPE_FIELDS = {
@@ -40,6 +41,8 @@ SHAPE_FIELDS = {
     "ellipsoid": {"radii"}, "plane": {"normal", "offset"},
     "smooth_union": {"radius"}, "difference": {"cut_material"},
     "array": {"step", "count", "centered"},
+    "extrude": {"profile", "height"}, "revolve": {"profile"},
+    "sweep": {"path", "radius", "closed"},
 }
 
 
@@ -113,6 +116,8 @@ def _inventory(document):
 
 def inspect_document(document) -> dict:
     from .spatial import inspect_scene
+    from .profiles import inspect_profiles, node_measurements
+    from .materials import material_parameters
     scene = _scene(document)
     spatial = inspect_scene(scene)
     nodes = [{"path": path, "type": node["type"],
@@ -120,11 +125,20 @@ def inspect_document(document) -> dict:
                              if key not in ("child", "children")},
               "editable_fields": sorted(COMMON_FIELDS | SHAPE_FIELDS.get(node["type"], set()))}
              for node, path, _ in _inventory(scene.document)]
+    for entry, (node, _, _) in zip(nodes, _inventory(scene.document)):
+        if node["type"] in ("extrude", "revolve", "sweep"):
+            entry["construction_geometry"] = node_measurements(node, scene._profiles)
     result = {
         **spatial, "nodes": nodes, "geometry": validate_scene(scene),
+        "profiles": inspect_profiles(scene),
+        "material_parameters": [{"index": index, **material_parameters(material, index)}
+                                for index, material in enumerate(scene.materials)],
+        "render_scope": {"preview": "opaque solid-shading preview; no transmission or refracted rays",
+                         "cycles": "native materials support transmission and index of refraction",
+                         "diagnostics": "opaque first geometry surface, including glass; never a refracted beauty-render pick"},
         "coordinates": {"up": "Z", "length": "scene units (no implied physical scale)",
                         "rotation": "XYZ degrees; local-to-parent Rz @ Ry @ Rx",
-                        "primitive_axis": "cylinder, cone and torus: local Y",
+                        "primitive_axis": "cylinder, cone, torus and revolve: local Y; extrusion along local Y",
                         "size": "full box dimensions", "field": "negative inside"},
     }
     if "access" in scene.document:
@@ -325,28 +339,47 @@ def preview_document(document, camera=None, view=None, width=320, height=240, re
     return png, _envelope(scene, {"renderer": "NumPy CPU ray marcher", "gpu": False, **stats})
 
 
-def diagnostics_document(document, camera=None, view=None, width=320, height=240):
-    """Exact native geometry buffers and a frame bound to scene/camera/pixels."""
-    from .diagnostics import render_diagnostics
+def diagnostics_document(document, camera=None, view=None, width=320, height=240,
+                         backend="analytic", mesh_resolution=64):
+    """Diagnostic buffers with a revision/camera/backend-bound frame token."""
     from .diagnostic_io import display_metadata
     scene = _scene(document)
+    if backend not in ("analytic", "mesh"):
+        raise AgentError("invalid_backend", "backend must be analytic or mesh")
+    from .mesh_diagnostics import _resolution
+    mesh_resolution = _resolution(mesh_resolution)
     width, height = _integer(width, "width", 64, 960), _integer(height, "height", 64, 720)
     if width * height > 480_000:
         raise AgentError("diagnostic_budget", "Diagnostics are limited to 480,000 pixels")
-    buffers, result = render_diagnostics(scene, camera=camera, view=view, width=width, height=height)
+    if backend == "mesh":
+        from .mesh_diagnostics import render_diagnostics
+        buffers, result = render_diagnostics(scene, camera=camera, view=view, width=width, height=height,
+                                             mesh_resolution=mesh_resolution)
+    else:
+        from .diagnostics import render_diagnostics
+        buffers, result = render_diagnostics(scene, camera=camera, view=view, width=width, height=height)
     revision = scene_revision(scene)
     frame = {"version": 1, "revision": revision, "camera": copy.deepcopy(result["camera"]),
              "width": width, "height": height}
+    if backend == "mesh":
+        frame.update(version=2, backend="mesh", mesh_resolution=mesh_resolution,
+                     mesh_sha256=result["mesh_sha256"])
     frame["id"] = hashlib.sha256(_json_bytes(frame)).hexdigest()
+    display = display_metadata(buffers)
+    if backend == "mesh":
+        display["normals"]["kind"] = "sampled triangle facet normal oriented by native field sided probes"
+        display["depth"]["scope"] = "distance to the sampled mesh; not exact continuous geometry"
     return buffers, _envelope(scene, {**result, "frame": frame,
-                                     "display": display_metadata(buffers)})
+                                     "display": display})
 
 
-def diagnostic_preview_document(document, camera=None, view=None, width=320, height=240, channel="parts"):
+def diagnostic_preview_document(document, camera=None, view=None, width=320, height=240, channel="parts",
+                                backend="analytic", mesh_resolution=64):
     from .diagnostic_io import CHANNELS, diagnostic_png
     if not isinstance(channel, str) or channel not in CHANNELS:
         raise AgentError("invalid_channel", f"channel must be one of {', '.join(CHANNELS)}")
-    buffers, result = diagnostics_document(document, camera=camera, view=view, width=width, height=height)
+    buffers, result = diagnostics_document(document, camera=camera, view=view, width=width, height=height,
+                                          backend=backend, mesh_resolution=mesh_resolution)
     return diagnostic_png(buffers, result, channel), {**result, "channel": channel}
 
 
@@ -356,12 +389,22 @@ def pick_document(document, frame, pixel):
     The checksum detects accidental frame edits; it is not an authentication
     token. The scene is recompiled and the ray is recomputed at every call.
     """
-    from .diagnostics import pick_pixel
     scene = _scene(document)
     keys = {"version", "revision", "camera", "width", "height", "id"}
+    version = frame.get("version") if isinstance(frame, dict) else None
+    if type(version) is int and version == 2:
+        keys |= {"backend", "mesh_resolution", "mesh_sha256"}
     _check_keys(frame, keys, "frame")
-    if set(frame) != keys or type(frame.get("version")) is not int or frame["version"] != 1:
-        raise AgentError("invalid_frame", "Use the complete version-1 frame returned by tide_diagnostics")
+    if set(frame) != keys or type(version) is not int or version not in (1, 2):
+        raise AgentError("invalid_frame", "Use the complete unmodified frame returned by tide_diagnostics")
+    if version == 2:
+        from .mesh_diagnostics import _resolution
+        if frame["backend"] != "mesh":
+            raise AgentError("invalid_frame", "Version-2 frames require the mesh backend")
+        _resolution(frame["mesh_resolution"])
+        digest = frame["mesh_sha256"]
+        if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+            raise AgentError("invalid_frame", "Mesh frame requires a SHA-256 surface identity")
     if frame["revision"] != scene_revision(scene):
         raise AgentError("stale_revision", "Diagnostic frame belongs to a different scene revision; regenerate diagnostics",
                          {"actual_revision": scene_revision(scene), "frame_revision": frame["revision"]})
@@ -377,7 +420,13 @@ def pick_document(document, frame, pixel):
     x, y = pixel
     if not 0 <= x < width or not 0 <= y < height:
         raise AgentError("invalid_pixel", "Pixel is outside the saved diagnostic frame")
-    result = pick_pixel(scene, x=x, y=y, camera=frame["camera"], width=width, height=height)
+    if version == 2:
+        from .mesh_diagnostics import pick_pixel
+        result = pick_pixel(scene, x=x, y=y, camera=frame["camera"], width=width, height=height,
+                            mesh_resolution=frame["mesh_resolution"], expected_mesh_sha256=frame["mesh_sha256"])
+    else:
+        from .diagnostics import pick_pixel
+        result = pick_pixel(scene, x=x, y=y, camera=frame["camera"], width=width, height=height)
     return _envelope(scene, {**result, "frame_id": frame["id"], "pixel": pixel})
 
 
@@ -456,6 +505,18 @@ def tool_definitions() -> list[dict]:
         constraint_schema("equal_radius", "Require two supported circular construction sections to have equal radii. This does not establish bore clearance, engagement or physical fit.",
                           {"tolerance": modeling_distance}),
     ]
+    frame_common = {"revision": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                    "id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                    "camera": {"type": "object"},
+                    "width": {"type": "integer", "minimum": 64, "maximum": 960},
+                    "height": {"type": "integer", "minimum": 64, "maximum": 720}}
+    frame_variants = []
+    for version, extra in ((1, {}), (2, {"backend": {"const": "mesh"},
+                                        "mesh_resolution": {"type": "integer", "minimum": 16, "maximum": 128},
+                                        "mesh_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}})):
+        properties = {"version": {"const": version}, **frame_common, **extra}
+        frame_variants.append({"type": "object", "additionalProperties": False,
+                               "properties": properties, "required": list(properties)})
     definitions = [
         ("tide_inspect", "Inspect scene nodes, part IDs, world bounds, intent and revision before editing.", {}, []),
         ("tide_analyze", "Check declared spatial, access-route and modeling feature constraints. Unknown is not a pass.",
@@ -494,20 +555,16 @@ def tool_definitions() -> list[dict]:
           "width": {"type": "integer", "minimum": 64, "maximum": 960, "default": 320},
           "height": {"type": "integer", "minimum": 64, "maximum": 720, "default": 240},
           "refined": {"type": "boolean", "default": False}}, []),
-        ("tide_diagnostics", "Return exact native box part IDs, depth or normals as a display PNG and a saved frame. Unsupported scene coverage remains unknown; palette colors are not IDs.",
+        ("tide_diagnostics", "Return a geometry-ID PNG and a bound frame. analytic supports exact boxes; mesh inspects the sampled full root surface, including curved/CSG geometry and unnamed occluders. Glass is opaque here; palette colors are not IDs.",
          {"camera": {"type": "object"}, "view": {"enum": ["front", "right", "top", "iso"]},
           "width": {"type": "integer", "minimum": 64, "maximum": 960, "default": 320},
           "height": {"type": "integer", "minimum": 64, "maximum": 720, "default": 240},
+          "backend": {"enum": ["analytic", "mesh"], "default": "analytic"},
+          "mesh_resolution": {"type": "integer", "minimum": 16, "maximum": 128, "default": 64,
+                              "description": "Longest-axis sampling grid for mesh backend; no global continuous-surface error bound"},
           "channel": {"enum": ["parts", "depth", "normals", "status"], "default": "parts"}}, []),
-        ("tide_pick", "Resolve an integer [x,y] pixel from a tide_diagnostics frame to exact part/component, world position, depth and normal. Stale frames reject; ambiguous/unknown pixels are never guessed.",
-         {"frame": {"type": "object", "description": "Unmodified frame object from tide_diagnostics",
-                    "additionalProperties": False,
-                    "properties": {"version": {"const": 1}, "revision": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-                                   "id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-                                   "camera": {"type": "object"},
-                                   "width": {"type": "integer", "minimum": 64, "maximum": 960},
-                                   "height": {"type": "integer", "minimum": 64, "maximum": 720}},
-                    "required": ["version", "revision", "id", "camera", "width", "height"]},
+        ("tide_pick", "Resolve a saved diagnostic pixel to part, world point, depth and normal within its analytic or sampled-mesh scope. Mesh frames also bind resolution and triangle identity. Stale/changed frames reject; ambiguous and unknown targets are never guessed.",
+         {"frame": {"description": "Unmodified frame object from tide_diagnostics", "oneOf": frame_variants},
           "pixel": {"type": "array", "items": {"type": "integer", "minimum": 0},
                     "minItems": 2, "maxItems": 2}}, ["frame", "pixel"]),
     ]

@@ -246,8 +246,9 @@ thin walls and small geometric details. Finite material probes can miss small
 islands, and each final triangle still receives one material. Metadata retains
 the unresolved approximation rather than claiming an exact boundary proof.
 
-The lens uses an opaque reflective material because the current native material
-bridge does not expose transmission. This is a visual model with declared
+The historical lens uses an opaque reflective material; the native material
+bridge did not expose transmission in version 0.5. Version 0.6 adds glass
+controls, while this example keeps its opaque disk. This is a visual model with declared
 construction relationships, not an optical design or a fabrication drawing.
 
 ## Defects in the actual Tide Engine
