@@ -4,6 +4,7 @@
 //   node scripts/windsurf_gates.mjs                 all gates that run in Node
 //   node scripts/windsurf_gates.mjs --only P1,M4    a subset
 //   node scripts/windsurf_gates.mjs --out file.json
+//   node scripts/windsurf_gates.mjs --blind         only whether a gate could be evaluated, never a value
 //
 // Written from the protocol and the module contract before any result was seen.
 // Every operational choice the protocol leaves open is stated beside its gate.
@@ -40,7 +41,7 @@ const KITS = {
 
 /** A sailor on flat water in steady wind, wired only through the public contract. */
 async function sailor(kitName, U10, opts = {}) {
-  const [{ Craft }, { Pilot }, { makeKit }, { Wind }, { FlatSea }] = await Promise.all(
+  const [{ Craft }, { Pilot, makeControls, makeCommand }, { makeKit }, { Wind }, { FlatSea }] = await Promise.all(
     ['craft.js', 'pilot.js', 'kits.js', 'wind.js', 'sea.js'].map(load));
   const k = { ...KITS[kitName], ...opts.kit };
   const kit = makeKit({ board: table(k.board), fin: k.fin, sail: k.sail, rider: k.rider });
@@ -52,8 +53,7 @@ async function sailor(kitName, U10, opts = {}) {
   const twa0 = opts.twa ?? 90 * DEG;
   const craft = new Craft({ kit, sea, wind, x: opts.x ?? 0, y: opts.y ?? 0, side, heading: dirTo + Math.PI + side * twa0, speed: opts.speed ?? 0 });
   const pilot = new Pilot({});
-  const controls = { sheet: 0, rake: 0, edge: 0, weight: 0, crouch: 0, pump: 0, hook: false, flip: false, pop: false };
-  const command = { steer: 0, twa: twa0, side: null, power: 1, weight: 0, gybe: false, tack: false, pump: false, jump: false, override: null };
+  const controls = makeControls(), command = { ...makeCommand(), twa: twa0 };
   const S = {
     craft, pilot, controls, command, kit, wind, sea, t: 0, dirTo, crashes: 0,
     setWind(u) { craft.wind = S.wind = mkWind(u); },
@@ -99,34 +99,39 @@ async function onset(kit, { pump = false, from = 8, to = 30 } = {}) {
 // Heave and pitch free, everything else locked. Weight acts at the ballast
 // position; the tow line pulls horizontally at the mast foot, 0.1 m above the
 // bottom. "Static trim" is the trim at rest relative to the flat run.
+const towed = { runs: 0, restless: 0, speeds: [] }; // runs still moving in their last quarter: trim by over 0.05 deg or drag by over 2 %
 async function tank(boardId, massKg) {
-  const [{ makeHull, hullForces }, { FlatSea }, M] = await Promise.all(['hull.js', 'sea.js', 'math.js'].map(load));
+  const [{ makeHull, hullForces, hullOut }, { FlatSea }, M] = await Promise.all(['hull.js', 'sea.js', 'math.js'].map(load));
   const T = table(boardId), hull = makeHull(T), sea = new FlatSea();
   const xt = T.mastX ? (T.mastX[0] + T.mastX[1]) / 2 : 1.3, zt = 0.1, I = massKg * 0.6 ** 2;
-  const out = { F: [0, 0, 0], M: [0, 0, 0], A: new Float64Array(36), D: new Float64Array(36), info: {} };
-  const eval1 = (V, z, trim, vz, wq, heel = 0, yaw = 0) => {
+  const out = hullOut(), up = [0, 0, 0], bow = [0, 0, 0];
+  const eval1 = (V, z, trim, vz, wq, heel = 0, yaw = 0, dt = 1e-6) => {
     const q = M.quat(); M.fromAttitude(q, yaw, trim, heel);
     // pitch rate: bow up positive is a rotation about -y (board y to port)
     const body = { p: [0, 0, z], q, v: [V, 0, vz], w: [0, -wq, 0] };
-    hullForces(hull, body, sea, 0, out);
+    hullForces(hull, body, sea, 0, out, dt);
+    M.qrotInv(up, q, [0, 0, 1]); M.qrotInv(bow, q, [0, -1, 0]); // heave and bow-up pitch in board axes
     const F = [0, 0, 0], Mo = [0, 0, 0]; M.qrot(F, q, out.F); M.qrot(Mo, q, out.M);
-    return { F, Mo, info: { ...out.info } };
+    return { F, Mo };
   };
   const settle = (V, xcg, z0 = -0.02, trim0 = 0) => {
     let z = z0, tr = trim0, vz = 0, wq = 0; const dt = 1 / 960, drag = [], trims = [];
-    const N = 960 * 12;
+    const N = 960 * 12, S = (a, A, b2) => { let r = 0; for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) r += a[i] * (A[6 * i + j] + dt * out.D[6 * i + j]) * b2[j]; return r; };
     for (let i = 0; i < N; i++) {
-      const e = eval1(V, z, tr, vz, wq);
+      const e = eval1(V, z, tr, vz, wq, 0, 0, dt);
       const Fx = e.F[0];
       // moments about the board origin, bow-up positive = -Mo_y
       const mUp = -e.Mo[1] - massKg * G * (xcg * Math.cos(tr)) - (-Fx) * (xt * Math.sin(tr) + zt * Math.cos(tr));
-      vz += (e.F[2] - massKg * G) / (massKg * 1.3) * dt; vz *= 1 - 1.5 * dt;
-      wq += mUp / (I * 1.5 + massKg * xcg * xcg) * dt; wq *= 1 - 3 * dt;
+      // (body + added mass + dt damping) dv = dt F, the convention of hull.js, for heave and pitch about the origin
+      const h = [...up, 0, 0, 0], r = [0, 0, 0, ...bow], c = massKg * xcg * Math.cos(tr);
+      const a11 = massKg + S(h, out.A, h), a12 = c + S(h, out.A, r), a21 = c + S(r, out.A, h), a22 = I + massKg * xcg * xcg + S(r, out.A, r), f1 = dt * (e.F[2] - massKg * G), f2 = dt * mUp, det = a11 * a22 - a12 * a21;
+      vz += (f1 * a22 - f2 * a12) / det; wq += (a11 * f2 - a21 * f1) / det;
       z += vz * dt; tr += wq * dt;
       tr = Math.max(-0.3, Math.min(0.5, tr));
       if (i > N * 0.75) { drag.push(-Fx); trims.push(tr); }
     }
-    return { drag: mean(drag), trim: mean(trims) / DEG, sd: std(drag), z, tr };
+    towed.runs++; if (std(trims) > 0.05 * DEG || (V > 1 && std(drag) > 0.02 * Math.abs(mean(drag)))) { towed.restless++; towed.speeds.push(V); }
+    return { drag: mean(drag), trim: mean(trims) / DEG, sd: std(drag), sdTrim: std(trims) / DEG, z, tr };
   };
   const ballastFor = (trimDeg) => {
     let lo = 0.3, hi = T.length * 0.75;
@@ -409,9 +414,9 @@ const gates = {
     const x = median(gf); return { pass: inBand(x, 1.18, 1.32), value: x, quartiles: [quantile(gf, 0.25), quantile(gf, 0.75)], n: gf.length };
   },
   async N3() {
-    // Needs craft.energy() (kinetic + potential of all bodies). Rider told to do nothing: sheet open, no steering.
-    const s = await sailor('FR', 0.0001, { twa: 90 * DEG, speed: 8 }); s.command.twa = null; s.command.power = 0; if (!s.craft.energy) return { pass: false, value: null, note: 'craft.energy() missing' };
-    let E0 = null, lo = Infinity, rise = 0; s.run(20, () => { const E = s.craft.energy(); E0 ??= E; lo = Math.min(lo, E); rise = Math.max(rise, E - lo); }); const K0 = 0.5 * 110 * 64; return { pass: rise / K0 < 0.005, value: rise / K0, note: 'largest rise above the running minimum over the initial kinetic energy', E0 };
+    // Kinetic plus gravitational energy of board, rig and rider (craft.momenta().energy). Rider told to do nothing: sheet open, no steering.
+    const s = await sailor('FR', 0.0001, { twa: 90 * DEG, speed: 8 }); s.command.twa = null; s.command.power = 0;
+    let E0 = null, lo = Infinity, rise = 0; s.run(20, () => { const E = s.craft.momenta().energy; E0 ??= E; lo = Math.min(lo, E); rise = Math.max(rise, E - lo); }); const K0 = 0.5 * 110 * 64; return { pass: rise / K0 < 0.005, value: rise / K0, note: 'largest rise above the running minimum over the initial kinetic energy', E0 };
   },
   async N4() {
     const a = await steadyAt('FR', 20 * KN, 90 * DEG), half = async (twa, T) => { const s = await sailor('FR', 20 * KN, { twa, speed: 7, dt: 1 / 480 }); const n = Math.round(T * 60); return { s, n }; };
@@ -424,7 +429,7 @@ const gates = {
     for (let seed = 1; seed <= 20; seed++) {
       let R = seed * 7919; const rnd = () => (R = (R * 16807) % 2147483647) / 2147483647; const { makeKit } = await load('kits.js'); const kit = makeKit({ board: table('wave85'), fin: 0.3, sail: 4.7, rider: 78 });
       const w = new World({ seed, venue: 'reef', U10: 25 * KN, gustiness: 1, swell: { Hs: 2, Tp: 11 }, kit }); let c = {};
-      for (let i = 0; i < 180 * 60; i++) { if (i % 30 === 0) c = { steer: rnd() * 2 - 1, twa: null, side: null, power: rnd(), weight: rnd() * 2 - 1, gybe: rnd() < 0.1, tack: rnd() < 0.05, pump: rnd() < 0.2, jump: rnd() < 0.2, override: rnd() < 0.3 ? { sheet: rnd(), rake: rnd() * 2 - 1, edge: rnd() * 2 - 1, weight: rnd() * 2 - 1 } : null }; w.step(c); const I = w.craft.info, q = w.craft.pose.board.q; vmax = Math.max(vmax, I.speed); const om = w.craft.board?.w ?? [0, 0, 0]; wmax = Math.max(wmax, Math.hypot(...om)); if (![I.speed, I.trim, I.heel, ...q, ...w.craft.pose.board.p].every(Number.isFinite)) { bad.push([seed, i / 60]); break; } }
+      for (let i = 0; i < 180 * 60; i++) { if (i % 30 === 0) c = { steer: rnd() * 2 - 1, twa: null, side: null, power: rnd(), weight: rnd() * 2 - 1, gybe: rnd() < 0.1, tack: rnd() < 0.05, pump: rnd() < 0.2, jump: rnd() < 0.2, override: rnd() < 0.3 ? { sheet: rnd(), rake: rnd() * 2 - 1, edge: rnd() * 2 - 1, weight: rnd() * 2 - 1 } : null }; w.step(c); const I = w.craft.info, q = w.craft.pose.board.q; vmax = Math.max(vmax, I.speed); const om = w.craft.w; wmax = Math.max(wmax, Math.hypot(...om)); if (![I.speed, I.trim, I.heel, ...q, ...w.craft.pose.board.p].every(Number.isFinite)) { bad.push([seed, i / 60]); break; } }
     }
     return { pass: !bad.length && vmax < 35 && wmax < 60, value: { nan: bad, vmax, wmax } };
   },
@@ -447,8 +452,17 @@ function meshVolume(id) {
   const T = table(id), m = T.mesh; if (!m) return NaN; const buf = readFileSync(join(ROOT, 'game/assets/baked', m.file)); const ab = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
   const { positions, indices } = decodeMesh(m, ab); let v = 0; for (let i = 0; i < indices.length; i += 3) { const [a, b, c] = [indices[i] * 3, indices[i + 1] * 3, indices[i + 2] * 3], p = positions; v += (p[a] * (p[b + 1] * p[c + 2] - p[b + 2] * p[c + 1]) - p[a + 1] * (p[b] * p[c + 2] - p[b + 2] * p[c]) + p[a + 2] * (p[b] * p[c + 1] - p[b + 1] * p[c])) / 6; } return Math.abs(v);
 }
-// Filled in from the documented layout of the asset bake (positions in metres, index array).
-function decodeMesh() { throw new Error('mesh layout not wired yet'); }
+/** Closed hull solid of the finest drawn level. Pads and straps lie on it: the pads are drawn as open shells, which
+ *  enclose no volume, and nominal litres are those of the hull. Layout from the `mesh` record of the bake. */
+function decodeMesh(m, ab) {
+  const dv = new DataView(ab), g = m.lods[0].groups.find((x) => x.name === 'hull'), wide = m.indexType === 'uint32', at = m.attributes.position, positions = new Float64Array(3 * m.vertexCount), indices = new Uint32Array(g.count);
+  if (at.type !== 'float32' || at.size !== 3) throw new Error('unexpected position format');
+  for (let i = 0; i < m.vertexCount; i++) for (let k = 0; k < 3; k++) positions[3 * i + k] = dv.getFloat32(m.vertexOffset + i * m.stride + at.offset + 4 * k, true);
+  for (let i = 0; i < g.count; i++) indices[i] = wide ? dv.getUint32(m.indexOffset + 4 * (g.first + i), true) : dv.getUint16(m.indexOffset + 2 * (g.first + i), true);
+  return { positions, indices };
+}
+/** Paths of numbers that are not finite. */
+const holes = (v, at = '') => (typeof v === 'number' ? (Number.isFinite(v) ? [] : [at]) : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => holes(x, `${at}.${k}`)) : []);
 
 const HEAVY_ALONE = ['N8']; // timing must not share the machine
 const ORDER = Object.keys(gates).filter((g) => g !== 'gybe');
@@ -458,17 +472,20 @@ async function main() {
   const one = arg('--gate');
   if (one) {
     let r; try { r = await gates[one](); } catch (e) { r = { pass: null, error: String(e?.stack ?? e).slice(0, 1200) }; }
+    if (towed.runs) r.towed = towed;
+    if (process.argv.includes('--blind')) r = r.pass === null ? r : { pass: 'evaluated', notFinite: holes(r).slice(0, 8), towed: r.towed };
     process.stdout.write(JSON.stringify(r)); return;
   }
+  const blind = process.argv.includes('--blind');
   const ids = arg('--only') ? arg('--only').split(',') : ORDER, results = {}; const par = Math.max(1, Math.min(4, cpus().length));
   const run1 = (id) => new Promise((res) => {
-    const t0 = Date.now(), p = spawn(process.execPath, [fileURLToPath(import.meta.url), '--gate', id], { stdio: ['ignore', 'pipe', 'inherit'] }); let s = '';
+    const t0 = Date.now(), p = spawn(process.execPath, [fileURLToPath(import.meta.url), '--gate', id, ...(blind ? ['--blind'] : [])], { stdio: ['ignore', 'pipe', 'inherit'] }); let s = '';
     p.stdout.on('data', (d) => { s += d; }); const kill = setTimeout(() => p.kill(), 15 * 60e3);
-    p.on('close', () => { clearTimeout(kill); let r; try { r = JSON.parse(s); } catch { r = { pass: null, error: 'no result (crash or timeout)' }; } r.seconds = (Date.now() - t0) / 1000; results[id] = r; console.log(`${id.padEnd(4)} ${r.pass === null ? 'ERROR' : r.pass ? 'pass ' : 'FAIL '} ${JSON.stringify(r.value ?? r.error)?.slice(0, 160)}  (${r.seconds.toFixed(0)} s)`); res(); });
+    p.on('close', () => { clearTimeout(kill); let r; try { r = JSON.parse(s); } catch { r = { pass: null, error: 'no result (crash or timeout)' }; } r.seconds = (Date.now() - t0) / 1000; results[id] = r; console.log(blind ? `${id.padEnd(4)} ${r.pass === null ? `ERROR ${r.error}` : `evaluated ${r.notFinite.join(' ')}${r.towed ? ` restless ${r.towed.restless} of ${r.towed.runs} at ${r.towed.speeds} m/s` : ''}`}  (${r.seconds.toFixed(0)} s)` : `${id.padEnd(4)} ${r.pass === null ? 'ERROR' : r.pass ? 'pass ' : 'FAIL '} ${JSON.stringify(r.value ?? r.error)?.slice(0, 160)}  (${r.seconds.toFixed(0)} s)`); res(); });
   });
   const q = ids.filter((i) => !HEAVY_ALONE.includes(i)); await Promise.all(Array.from({ length: par }, async () => { while (q.length) await run1(q.shift()); }));
   for (const id of ids.filter((i) => HEAVY_ALONE.includes(i))) await run1(id);
   const sorted = Object.fromEntries(ids.map((i) => [i, results[i]])), n = Object.values(sorted); console.log(`${n.filter((r) => r.pass === true).length} pass, ${n.filter((r) => r.pass === false).length} fail, ${n.filter((r) => r.pass === null).length} error of ${n.length}`);
-  const out = arg('--out'); if (out) { if (out.includes('first-run') && existsSync(out)) throw new Error('the first run is never overwritten'); mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, JSON.stringify({ schema: 'tide-forge/windsurf-gates/1', results: sorted }, (k, v) => (typeof v === 'number' ? r3(v) : v), 1)); }
+  const out = arg('--out'); if (out && !blind) { if (out.includes('first-run') && existsSync(out)) throw new Error('the first run is never overwritten'); mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, JSON.stringify({ schema: 'tide-forge/windsurf-gates/1', results: sorted }, (k, v) => (typeof v === 'number' ? r3(v) : v), 1)); }
 }
 main();

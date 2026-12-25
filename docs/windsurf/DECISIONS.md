@@ -1,0 +1,48 @@
+# Decisions taken while working alone
+
+Every entry can be undone. Format: what was chosen, why, how to reverse it. Registered gates,
+bands and predictions in [PROTOCOL.md](PROTOCOL.md) are not touched by anything here.
+
+## Before the first gate run (25 December 2026)
+
+**1. The gate harness may be smoke-tested, but only blind.** `--blind` prints whether a gate
+could be evaluated and which values are not finite, never a value and never pass or fail. A
+harness that crashes in the one run that counts would waste it; a harness tested in the open
+would spoil it. Reverse: ignore the option.
+
+**2. Harness defects fixed before any value was seen:**
+
+* N5 read the board's angular rate from a field that does not exist and fell back to zero.
+  It could never have failed on angular rate. It now reads the real one and breaks if it is gone.
+* The towing tank called the hull without its working storage (crash) and integrated heave
+  and pitch with a guessed mass factor and damping. It now solves with the hull's own added mass
+  and damping. The steady state it is judged on does not depend on this; whether it settles does,
+  so runs that are still moving are counted and reported.
+* N3 reads energy from `craft.momenta()`. The definition is the one registered: kinetic plus
+  potential energy of board, rig and rider. Water energy is not in it.
+* N7 measures the closed hull solid. The grip pads are drawn as open shells, which enclose no
+  volume, and nominal litres are those of the hull. While wiring this I saw the baked part volumes
+  of one board (freeride: hull 115.55 L, pads 3.03 L, straps 1.08 L), so **N7 is not blind** for
+  that board.
+
+**3. N1 is judged on what the ocean shader really puts out, at every vertex, near and far.**
+The builder's own parity test compares the shared wave function only. The drawn sea also lifts
+broken water and fades short waves with distance, and the registered text says "height drawn by
+the shader at mesh vertices ... surf zone included". The strict reading may well fail for a
+distance fade that nobody can see; then it is recorded as a failure, with the numbers by
+distance beside it. Reverse: judge the reported near ring, as a new gate, not as N1.
+
+**4. W7 has little value as a prediction.** The whitecap law was in the builder's calibration
+data and the read-back is his own function. It tests the drawing.
+
+**5. Agents that build do not see results of gates,** as registered. I have now read the code
+and the protocol together, so changes I make myself are never "blind" again and burn every gate
+they can affect.
+
+**6. The baked game meshes (4.8 MB) are in git.** AGENTS.md keeps large temporary meshes out.
+These are not temporary: the page loads them, and baking them takes several minutes and Python.
+They come from the native scenes in `game/assets/scenes` and `scripts/build_windsurf_assets.py
+--check` compares the two. Reverse: delete `game/assets/baked` and run the bake before playing.
+
+**7. Work is committed before it is finished,** because this machine can be taken away at any time.
+Commits that hold unfinished physics say so. The first gate run is made on a later, named commit.
