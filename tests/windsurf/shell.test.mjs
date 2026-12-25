@@ -549,3 +549,9 @@ test('a sound module that fails or refuses to play never reaches the game', () =
   const a = wrapAudio({ createAudio: () => ({ start: () => Promise.reject(new Error('NotAllowed')), update() { throw new Error('x'); } }) });
   const w = console.warn; console.warn = () => {}; a.start(); a.update({}, null, 0); a.mute(true); a.pause(false); a.shot('horn'); a.volume(0.5); console.warn = w;
 });
+
+test('the balance help is on unless switched off, and its switch says that it is not physics', () => {
+  assert.equal(DEFAULTS.balance, true); assert.equal(cleanSettings({ balance: false }).balance, false); assert.equal(cleanSettings({ balance: 'no' }).balance, true);
+  const page = readFileSync(new URL('../../game/index.html', import.meta.url), 'utf8'), main = readFileSync(new URL('../../game/app/main.js', import.meta.url), 'utf8');
+  assert.match(page, /id="f-balance"[^\n]*not real physics/); assert.match(main, /aid: s\.balance \? 1 : 0/); assert.match(main, /own = s\.balance \? '' : '\.unaided'/);
+});

@@ -192,15 +192,16 @@ export class App {
     // Runs against the clock always meet the same sea and gusts, so a ghost is a fair rival.
     const seed = s.mode === 'slalom' || idle ? 7 : 1 + Math.floor(Math.random() * 1e6);
     const swell = venue.defaultSwell ? { ...venue.defaultSwell, Hs: s.swellHs } : null;
+    const own = s.balance ? '' : '.unaided'; // records without the balance help are kept apart
     this.kit = this.makeKit();
     this.world?.dispose?.();
-    this.world = new World({ seed, venue, U10, windDirTo: wind.dirTo, gustiness: s.gust, swell, kit: this.kit, ...pose });
+    this.world = new World({ seed, venue, U10, windDirTo: wind.dirTo, gustiness: s.gust, swell, kit: this.kit, aid: s.balance ? 1 : 0, ...pose });
     this.world.timeOfDay = s.time;
     this.venue = venue; this.dirTo = wind.dirTo; this.idleSide = pose.side;
     this.rig.swellDir = swell?.dirTo ?? venue.shoreDir; this.rig.reset();
     this.views.craft.setKit?.(this.kit);
     this.renderer.setWorld(this.world);
-    this.mode = createMode(idle ? 'free' : s.mode, { ...base, ...pose, plan, best: (k) => this.store.best(k), save: (k, v) => this.store.saveBest(k, v) });
+    this.mode = createMode(idle ? 'free' : s.mode, { ...base, ...pose, plan, best: (k) => this.store.best(k + own), save: (k, v) => this.store.saveBest(k + own, v) });
     this.syncMarkers(true); this.coach.reset(); this.hud.reset(); this.mapper.neutral(); this.clock.reset(); this.count = 0;
     this.slope = 0; this.ended = 0; this.dirty = true;
   }
@@ -436,7 +437,7 @@ export class App {
     const s = this.settings, set = (id, v) => { const e = $(id); if (e && e.value !== String(v)) e.value = v; }, out = (id, v) => { $(id).textContent = v; };
     for (const [n, v] of [['mode', s.mode], ['venue', s.venue]]) { const e = $(`f-${n}-${v}`); if (e) e.checked = true; }
     for (const k of ['windKn', 'gust', 'swellHs', 'rider', 'quality', 'unit', 'time']) set('f-' + k, s[k]);
-    $('f-sound').checked = s.sound; $('f-volume').disabled = !s.sound; set('f-volume', s.volume); $('f-expert').checked = s.expert; $('f-calm').checked = s.calm ?? this.motion.matches;
+    $('f-sound').checked = s.sound; $('f-volume').disabled = !s.sound; set('f-volume', s.volume); $('f-expert').checked = s.expert; $('f-balance').checked = s.balance; $('f-calm').checked = s.calm ?? this.motion.matches;
     const d = this.suggested(), { SAILS } = this.mod.kits;
     const fill = (id, value, list) => {
       const e = $(id), sig = JSON.stringify(list);

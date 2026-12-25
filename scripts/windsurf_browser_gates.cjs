@@ -46,7 +46,7 @@ const tap = () => {
   };
 };
 const start = (page, settings, at) => page.evaluate(({ settings, at }) => {
-  const app = window.windsurf; Object.assign(app.settings, { quality: 'high', sound: false, mode: 'free', camera: 'chase' }, settings);
+  const app = window.windsurf; Object.assign(app.settings, { quality: 'high', sound: false, balance: false, mode: 'free', camera: 'chase' }, settings);
   app.rig.mode = 'chase'; app.applyPrefs(); app.applyQuality(); app.build({ at }); app.show('play');
 }, { settings, at });
 

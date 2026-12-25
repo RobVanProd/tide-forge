@@ -35,7 +35,7 @@ const GAME = path.resolve(gameDir);
     const { page, errors } = await open(browser, server.url, { width, height, seed: shot.seed ?? 1 });
     await page.evaluate(({ settings, at, camera, film, simSeed }) => {
       const app = window.windsurf;
-      Object.assign(app.settings, { quality: 'high', sound: false, unit: 'kn' }, settings, camera ? { camera } : {});
+      Object.assign(app.settings, { quality: 'high', sound: false, unit: 'kn', balance: true }, settings, camera ? { camera } : {});
       app.rig.mode = app.settings.camera; app.applyPrefs(); app.applyQuality(); app.fillForm();
       const rnd = Math.random; if (simSeed) Math.random = () => (simSeed - 0.5) / 1e6; // the seed the page draws for a free sail
       app.build({ at }); Math.random = rnd; app.ashore = false; app.show('play');

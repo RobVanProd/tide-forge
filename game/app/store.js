@@ -7,7 +7,7 @@ export const DEFAULTS = Object.freeze({
   mode: 'free', venue: 'bay', windKn: 18, gust: 1, swellHs: 1.6,
   board: null, sail: null, rider: 80,                // null = what suits wind and weight
   time: 'afternoon', quality: 'auto', sound: true, volume: 0.8,
-  unit: 'kn', expert: false, camera: 'chase', arrows: false,
+  unit: 'kn', expert: false, balance: true, camera: 'chase', arrows: false,
   calm: null,                                        // reduced motion; null follows the system
   touch: null,                                       // on-screen controls; null = when a touch is seen
 });
@@ -28,7 +28,7 @@ export function cleanSettings(raw, known = {}) {
   for (const k of ['mode', 'venue', 'board', 'time', 'quality', 'camera']) word(k);
   if (o.mode === 'wave') o.venue = 'reef'; // the setup screen ties the two together
   if (raw.unit === 'kmh' || raw.unit === 'kn') o.unit = raw.unit;
-  flag('sound'); flag('expert'); flag('arrows'); flag('calm', true); flag('touch', true);
+  flag('sound'); flag('expert'); flag('balance'); flag('arrows'); flag('calm', true); flag('touch', true);
   return o;
 }
 
