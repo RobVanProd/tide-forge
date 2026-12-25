@@ -65,3 +65,10 @@ all confirmed. The heaviest is in the force model. The baked boards take their t
 the tank test missed it because it used the analytic test hull. The refit uses calibration points
 only. No gate value was known to anyone when this was decided, so no gate is burned by it. The reflexes
 of the rider were tuned on the old hull and are checked again on the new one. Reverse: `git revert`.
+
+**10. The rider's reflexes are tuned again on the corrected hull.** The baked RS:X now gives 7.2 / 47.0 /
+136.9 / 173.0 N at 1 / 2 / 3 / 4 m/s against 8 / 47 / 137 / 173 on the calibration sheet. Three constants
+were fitted to these points, so this is a fit and proves nothing about other speeds. With the more
+honest drag the old reflexes fail more: 35 falls instead of 8 in six runs of 40 s (freeride, 6.0 m2,
+18 kn, bay). The hull stays corrected and the reflexes have to cope; going back to too little drag
+because it sails more easily would be the wrong way round.
