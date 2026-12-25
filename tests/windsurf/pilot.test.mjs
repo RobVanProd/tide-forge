@@ -110,3 +110,25 @@ test('the same command gives the same course in gusts on a real sea without fall
   assert.equal(w.craft.crash, null, `falls at ${w.t.toFixed(1)} s`);
   assert.ok(Math.abs(s / n - 100) < 8, `mean course ${s / n}`);
 });
+
+test('spin-out: with the fin torn loose on the plane he gets it back within three seconds and sails on', () => {
+  for (const [board, sail, fin, U10, twa] of [['freeride115', 6, 0.36, 10.5, 95], ['freeride115', 6, 0.36, 11.5, 95], ['slalom125', 7.8, 0.42, 10, 100]]) {
+    const w = flat({ U10, kit: kitOf(board, sail, fin), twa: twa * DEG, speed: 7.5 }), c = w.craft, name = `${board} ${sail} at ${U10} m/s`;
+    run(w, 12, command({ twa: twa * DEG }));
+    // The cause is not the subject here: the cavity is held open by hand for longer than a chop would.
+    run(w, 0.6, command({ twa: twa * DEG }), () => { c.fState.open = true; c.fState.vent = 1; c.fState.side = Math.sign(c.info.finAlpha); });
+    let back = Infinity;
+    run(w, 8, command({ twa: twa * DEG }), (_, i) => { if (c.info.finVent < 0.3) back = Math.min(back, i / 60); });
+    assert.equal(c.crash, null, `${name}: ${c.crash}`);
+    assert.ok(back < 3, `${name}: attached again after ${back} s`);
+    assert.ok(c.info.finVent < 0.1 && c.info.speed > 5.8, `${name}: vent ${c.info.finVent}, ${c.info.speed} m/s`);
+  }
+});
+
+test('from standing he gets over the hump where the forces allow it, and not where they do not', () => {
+  const start = (U10) => { const w = flat({ U10, kit: kitOf('freeride115', 6, 0.36), twa: 100 * DEG, speed: 2.5 }); let top = 0; run(w, 45, command({ twa: 100 * DEG }), () => { top = Math.max(top, w.craft.info.speed); }); return { top, crash: w.craft.crash }; };
+  const enough = start(10.5), little = start(8.5);
+  assert.equal(enough.crash, null); assert.equal(little.crash, null);
+  assert.ok(enough.top > 5.8, `10.5 m/s of wind: ${enough.top} m/s`);
+  assert.ok(little.top < 5, `8.5 m/s of wind: ${little.top} m/s`);
+});

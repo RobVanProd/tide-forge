@@ -12,7 +12,7 @@
 // Step: (M + dt D) du = dt (F + sum J f), damping taken at the end of the step, then
 // positions with the new velocities. Elements at a limit are held there and the system is
 // solved again. Derivation, checks and limits: docs/windsurf/craft.md.
-import { attitude, clamp, cross, fromAttitude, qintegrate, qmul, qnorm, smoothstep, wrapPi, DEG } from './math.js';
+import { attitude, clamp, cross, fromAttitude, qintegrate, qmul, qnorm, qrot, smoothstep, wrapPi, DEG } from './math.js';
 import { makeHull, hullForces, hullOut } from './hull.js';
 import { makeFin, finForces, finOut, finState } from './fin.js';
 import { sailForces, sailOut, sailState, settleSail } from './sail.js';
@@ -139,7 +139,7 @@ export class Craft {
       forces: ['sail', 'boom', 'weight', 'hull', 'fin', 'mastFoot', 'frontFoot', 'rearFoot'].map((name) => ({ name, at: vec(), F: vec() })),
     };
     this.rider.level = this.balancePoint();
-    if (practice) this.rider.gains = practised(kit);
+    if (practice) { this.rider.gains = practised(kit); this.rider.bends = true; }
     this.place(x, y, heading, side, speed);
   }
 
@@ -154,10 +154,10 @@ export class Craft {
     return clamp((kit.totalMass * xb - kit.rig.mass * (m - 0.2) - kit.board.mass * kit.board.com[0]) / kit.rider.mass, m - 0.6, m + 0.1);
   }
 
-  /** Put the craft on the water, balanced as well as statics by eye allow, moving at `speed`. */
-  place(x, y, heading, side, speed) {
+  /** Put the craft on the water, balanced as well as statics by eye allow, moving at `speed`. `again`: one step on from the balance found last. */
+  place(x, y, heading, side, speed, again = false) {
     const { kit, sea, rider } = this, planing = speed > 5;
-    if (sea.advance) sea.advance(this.t);
+    if (sea.advance && !(sea.t >= this.t)) sea.advance(this.t);
     // Lying on the slope of the water and moving with it.
     const c = Math.cos(heading), n = Math.sin(heading), o = this.s.sea;
     sea.sample(x + c, y + n, this.t, o);
@@ -166,22 +166,21 @@ export class Craft {
     fromAttitude(this.q, heading, (planing ? 3 : 1) * DEG + Math.atan(up), Math.atan(over));
     this.v[0] = speed * c; this.v[1] = speed * n; this.v[2] = o.u[2] + (speed - o.u[0] * c - o.u[1] * n) * up;
     this.w.fill(0); this.wr.fill(0);
-    rider.reset(side, planing);
-    this.fState = finState(); this.sState = sailState(this.sail, side);
+    if (!again) { rider.reset(side, planing); this.sState = sailState(this.sail, side); this.aim = 12 * DEG; }
+    this.fState = finState();
     // Sheet for a middling angle of attack and lean against the pull, each by halves until they agree.
     // Standing he starts with a half open sail and closes it as his body goes out.
     const top = (planing ? 32 : START_LEAN) * DEG;
-    let aim = 12 * DEG;
-    for (let n = 0; n < 20; n++) {
+    for (let n = again ? 18 : 0; n < 20; n++) {
       rider.placeHip(this, heading);
       for (let i = 0; i < 3; i++) this.vh[i] = this.v[i];
-      if (this.vacuum) break;
+      if (this.vacuum || (again && n === 19)) break;
       settleSail(this.sail, this.rigPose, this.wind, this.t, this.sState, this.sOut);
       if (n === 19) break;
       const i = this.sOut.info, was = rider.lean;
-      if (i.aws > 1) rider.sheet = clamp(rider.sheet + 0.6 * (-side * i.aoa - aim), 3 * DEG, 95 * DEG);
+      if (i.aws > 1) rider.sheet = clamp(rider.sheet + 0.6 * (-side * i.aoa - this.aim), 3 * DEG, 95 * DEG);
       rider.leanTo(this);
-      aim = clamp(aim + 0.3 * (top - rider.lean), DEG, 12 * DEG);
+      this.aim = clamp(this.aim + 0.3 * (top - rider.lean), DEG, 12 * DEG);
       rider.lean = was + 0.5 * (rider.lean - was);
     }
     this.state = 'sailing'; this.crash = null; this.since = 0; this.airtime = 0; this.dry = 0; this.nose = 9; this.loose = 9; this.lost = 0;
@@ -529,17 +528,36 @@ export class Craft {
     const { p, h, v, q, qr, rider, sea, t } = this, side = rider.side, W = this.wind.at(p[0], p[1], 2, t, [0, 0, 0]);
     const S = { p: [...p], q: [...q], qr: [...qr], h: [...h], v: [v[0], v[1]] };
     const heading = wrapPi(Math.atan2(-W[1], -W[0]) + side * 100 * DEG), go = this.floats ? 2 : 7;
-    this.place(p[0], p[1], heading, side, go);
-    this.ws = { ...S, T: { z: p[2] - sea.elevation(p[0], p[1], t), q: [...q], qr: [...qr], h: [h[0] - p[0], h[1] - p[1], h[2] - p[2]] },
+    this.ws = { ...S, T: this.balanced(heading, side, go), next: 0,
       yaw: attitude(S.q).yaw, heading, turn: 0, go, time: this.floats ? T_START : 1.5 * T_START };
     this.ws.turn = wrapPi(heading - this.ws.yaw);
-    for (let i = 0; i < 3; i++) { p[i] = S.p[i]; h[i] = S.h[i]; v[i] = 0; }
-    for (let i = 0; i < 4; i++) { q[i] = S.q[i]; qr[i] = S.qr[i]; }
+    for (let i = 0; i < 3; i++) v[i] = 0;
     this.state = 'waterstart'; this.since = 0;
+  }
+  /** The pose that would balance here and now; the craft itself stays as it is. Kept relative to the slope of the water, for the wave moves on. */
+  balanced(heading, side, go, again = false) {
+    const { p, h, v, q, qr, vh } = this, was = [p, h, v, q, qr, vh].map((a) => [...a]);
+    this.place(p[0], p[1], heading, side, go, again);
+    const flat = this.slope(heading), hip = [h[0] - p[0], h[1] - p[1], h[2] - p[2]];
+    for (let i = 1; i < 4; i++) flat[i] = -flat[i];
+    const T = { z: p[2] - this.sea.elevation(p[0], p[1], this.t), q: qmul([0, 0, 0, 0], flat, q), qr: qmul([0, 0, 0, 0], flat, qr), h: qrot([0, 0, 0], flat, hip) };
+    [p, h, v, q, qr, vh].forEach((a, i) => { for (let j = 0; j < a.length; j++) a[j] = was[i][j]; });
+    this.state = 'waterstart';
+    return T;
+  }
+  /** The turn that lays a level board on the water one metre ahead of its origin, where place() takes the slope. */
+  slope(yaw) {
+    const o = this.s.sea; this.sea.sample(this.p[0] + Math.cos(yaw), this.p[1] + Math.sin(yaw), this.t, o);
+    return qnorm([1 + o.n[2], -o.n[1], o.n[0], 0]);
   }
   waterstart(dt) {
     const S = this.ws, T = S.T, { p, q, qr, h, v } = this;
     this.since += dt; this.t += dt;
+    // The gust he began in is over when he gets up: he keeps feeling for the balance in the wind there is.
+    if (this.since > S.next) {
+      const { since } = this, N = this.balanced(S.heading, this.rider.side, S.go, true), k = 0.4; this.since = since; S.next = since + 0.05;
+      T.z += (N.z - T.z) * k; blend(T.q, T.q, N.q, k); blend(T.qr, T.qr, N.qr, k); for (let i = 0; i < 3; i++) T.h[i] += (N.h[i] - T.h[i]) * k;
+    }
     const u = clamp(this.since / S.time, 0, 1), a = smoothstep(0, 0.7, u), r = smoothstep(0.15, 0.85, u), b = smoothstep(0.35, 1, u);
     const yaw = S.yaw + S.turn * a, back = yaw - S.heading, fade = Math.exp(-this.since / 0.5), go = S.go * b;
     v[0] = S.v[0] * fade + go * Math.cos(yaw); v[1] = S.v[1] * fade + go * Math.sin(yaw);
@@ -547,9 +565,9 @@ export class Craft {
     const z = p[2], goal = this.sea.elevation(p[0], p[1], this.t) + T.z;
     p[2] = goal + (S.p[2] - goal) * (1 - a) * fade; v[2] = clamp((p[2] - z) / dt, -1, 1);
     // The balanced pose, turned to where the board points now.
-    const c = Math.cos(back), s = Math.sin(back), zq = [Math.cos(back / 2), 0, 0, Math.sin(back / 2)];
+    const zq = qmul([0, 0, 0, 0], this.slope(yaw), [Math.cos(back / 2), 0, 0, Math.sin(back / 2)]);
     blend(q, S.q, qmul([0, 0, 0, 0], zq, T.q), a); blend(qr, S.qr, qmul([0, 0, 0, 0], zq, T.qr), r);
-    const hip = [c * T.h[0] - s * T.h[1], s * T.h[0] + c * T.h[1], T.h[2]];
+    const hip = qrot([0, 0, 0], zq, T.h);
     for (let i = 0; i < 3; i++) { const from = S.h[i] - S.p[i]; h[i] = p[i] + from + (hip[i] - from) * b; this.vh[i] = v[i]; }
     this.w.fill(0); this.wr.fill(0);
     this.kinematics();
@@ -773,3 +791,5 @@ function regulator(A, B, Q, R) {
   const BP = times(Bt, H), S = times(BP, B); for (let i = 0; i < R.length; i++) S[i][i] += R[i];
   return divide(S, times(BP, A));
 }
+// For manoeuvres.js, which practises poses of its own with the same tools.
+export { STILL, FIRST, readState, writeState, regulator, eliminate, matrix };

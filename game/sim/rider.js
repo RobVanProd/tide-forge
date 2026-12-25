@@ -44,6 +44,7 @@ export const REFLEX = {
   outSlow: 3.3, outFast: 8.55, comeIn: 1, // time to go out by what an angle of attack is worth, standing and in the straps; coming in is this much faster
   outOpen: 0.36, outClose: 0.25, outBehind: 0.16, outAhead: 0.45, // speed limits and lead of the plan over the body
   outSpare: 0.06, outLift: 1.53, // never further out than a sail with this lift coefficient would carry him
+  slipIn: 0.06,      // m/s, how fast he comes in over the board when he opens the sail for a fin that has let go
   outFollow: 1.3, sheetFollow: 1.18, leanLimit: 45, // degrees
   slackSheet: 4, slackFrom: 1.84, stallSheet: 2, stallFrom: 3.13, // how far he closes a slack and opens a stalled sail by hand; from so many degrees off the wanted angle of attack
   turnLean: 0.54,    // share of the centripetal force he meets by leaning in
@@ -63,7 +64,7 @@ export const REFLEX = {
   fullPull: 175,     // N per unit of lift coefficient: from here on the sail is something to hold on to
 };
 export const ACT = [FRONT, REAR, ANKLE, ARMS, HAND, SHEET];
-const LINE_K = 9000, LINE_C = 500, STRAP_MOMENT = 80, POP_PUSH = 500;
+const LINE_K = 9000, LINE_C = 500, STRAP_MOMENT = 80, POP_PUSH = 680; // the last N a leg, a DESIGN CHOICE: together 1.7 times his weight for 0.2 s: more threw him higher and off the board
 
 const vec = () => [0, 0, 0];
 const toward = (x, goal, step) => (x < goal ? Math.min(goal, x + step) : Math.max(goal, x - step));
@@ -97,11 +98,12 @@ export class Rider {
       mastLean: 0, mastLeanRate: 0, sheet: 0, sheetRate: 0, mast: vec(), legs: 1, len: [1, 1] };
     this.tmp = [vec(), vec(), vec(), vec(), vec(), vec()];
     this.gains = null; // set by the craft, see `practise`
+    this.bends = false;
     this.reset(side, false);
   }
 
   reset(side, strapped) {
-    this.side = side; this.manoeuvre = null; this.down = false;
+    this.side = side; this.manoeuvre = null; this.turn = null; this.down = false;
     this.rake = strapped ? RAKE_PLANE : RAKE_MID; this.sheet = strapped ? 14 * DEG : 25 * DEG;
     this.lean = strapped ? 28 * DEG : 6 * DEG; this.legs = 0.96 * this.legLong;
     this.stance = strapped ? 1 : 0; this.strapped = strapped ? 1 : 0; this.hooked = strapped; this.hookWait = 0;
@@ -191,6 +193,9 @@ export class Rider {
     // Feet out of the straps: hips to windward by what balances the sail over the board.
     if (!this.stance) this.footY = clamp((zb * pull) / (this.m * G) - this.legs * Math.sin(this.lean), -0.15, 0.7 * this.strapY[0]);
     this.placeFeet(1e9); this.x = this.hipX(0);
+    // Feet braced ahead of him bring the hips down, as in `control`: else he starts on legs longer than he has. Not while he
+    // practises (`practise` in craft.js): there the hips stand at the height the gains were tuned for.
+    if (!this.stance && this.bends) { const ahead = Math.max(this.feet[0][0] - this.x, this.x - this.feet[1][0]); this.legs = Math.min(0.96 * this.legLong, Math.sqrt(Math.max(this.legLong ** 2 - ahead ** 2, 0.3))); }
     this.out = (this.stance ? 0.5 * (this.strapY[0] + this.strapY[1]) : this.footY) + this.legs * Math.sin(this.lean); this.pitch = pitch / (this.m * G); this.runX = this.bal;
   }
 
@@ -315,6 +320,7 @@ export class Rider {
    * it are the forces learned so far plus a linear feedback on every deviation (`practise` in craft.js), limited by strength.
    */
   control(c, u, dt) {
+    if (this.turn && !this.down) return this.turn.control(c, dt); // manoeuvres.js: a turn has a plan of its own for feet, hips and rig
     const k = this.sense(c, dt), { elements: E, s, loads, kit, sOut } = c, side = this.side, ws = -side, m = this.m, S = this.strength, P = REFLEX;
     if (this.down) return this.limp(c, dt);
     const { cy, sy } = k, world = (o, x, y, z) => { o[0] = cy * x - sy * y; o[1] = sy * x + cy * y; o[2] = z; return o; };
@@ -340,7 +346,7 @@ export class Rider {
 
     // --- plan of the body
     const crouch = clamp(u.crouch ?? 0, 0, 1), edge = clamp(u.edge ?? 0, -1, 1), weight = clamp(u.weight ?? 0, -1, 1), turn = clamp(u.turn ?? 0, -1, 1);
-    if (u.pop && !this.popping && this.strapped) this.popping = 0.32;
+    if (u.pop && !this.popping && this.strapped) this.popping = 0.2;
     this.popping = Math.max(0, this.popping - dt);
     const ahead = Math.max(k.foot[0][0] - k.hip[0], k.hip[0] - k.foot[1][0]), low = Math.sqrt(Math.max(this.legLong ** 2 - ahead ** 2, 0.3)); // a foot reaching ahead brings the hips down
     this.legs = toward(this.legs, this.popping > 0 ? this.legLong : aloft ? 0.8 * this.legLong : Math.min(lerp(0.96 * this.legLong, this.legShort, crouch), this.strapped ? 9 : low), (this.popping > 0 ? POP_RATE : LEG_RATE) * dt);
@@ -378,6 +384,7 @@ export class Rider {
     const most = Math.min(far, footY + P.outSpare + (P.outLift * unit) / (m * G));
     if (auto) {
       const gain = (4 * unit * k.L) / (m * G * lerp(P.outSlow, P.outFast, this.stance));
+      if (u.slip > 0) this.out -= P.slipIn * u.slip * dt; // over the board, before the open sail lets him down
       if (!aloft) this.out += clamp(gain * (u.trim - aoa) * (aoa > u.trim ? P.comeIn : 1), -P.outOpen, P.outClose) * dt * grip;
       this.out = clamp(clamp(this.out, y - P.outBehind, y + P.outAhead), -0.1, Math.max(most, lerp(this.mid, most, grip)));
       // Standing, he closes a sail that has gone slack by hand; in the straps he opens one that has stalled.
@@ -430,7 +437,7 @@ export class Rider {
     }
     const reach = ANKLE_ARM + STRADDLE * (1 - this.strapped), room = (reach * load + this.strapped * STRAP_MOMENT) / Math.max(k.L, 0.4);
     ankle.lo = -room; ankle.hi = room;
-    if (this.popping > 0) { e0.fc += POP_PUSH * S; e1.fc += POP_PUSH * S; }
+    if (this.popping > 0) { const d = 0.5 * (e0.fc - e1.fc); e0.fc = POP_PUSH * S + d; e1.fc = POP_PUSH * S - d; } // manoeuvres.js: he pushes, and keeps only the trim
     this.setLeg(e0, k.len[0], strap, push, rate, dt); this.setLeg(e1, k.len[1], strap, push, rate, dt);
     arms.lo = -ARM_PULL * S * tired; arms.hi = ARM_PUSH * S;
     const da = rate(arms.J);
@@ -488,7 +495,7 @@ export class Rider {
   }
 
   /** The fall: feet are free, the harness lets go in the water, the hands keep hold of the boom. */
-  fall() { this.down = true; this.strapped = 0; this.manoeuvre = null; for (let i = 0; i < 2; i++) this.show[i][0] = NaN; }
+  fall() { this.down = true; this.strapped = 0; this.manoeuvre = null; this.turn = null; for (let i = 0; i < 2; i++) this.show[i][0] = NaN; }
   limp(c, dt) {
     const { elements: E, s, loads } = c, k = this.k, line = E[LINE], arms = E[ARMS];
     for (const e of E) { e.on = false; e.f = 0; e.fc = 0; }
@@ -526,3 +533,5 @@ export class Rider {
     }
   }
 }
+/** For manoeuvres.js: the strength of an 80 kg sailor, one source for both. */
+export const STRENGTH = { LEG_PUSH, ANKLE_ARM, STRADDLE, ARM_PULL, ARM_PUSH, HAND_FORCE, HAND_COUPLE, TIRE, RECOVER, HEEL_RANGE, LEAN_FRICTION };
