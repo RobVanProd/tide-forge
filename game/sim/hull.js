@@ -25,8 +25,9 @@ export const P_TRACK = 0.343;
 // beam / K_DYN, the static part over beam / K_STATIC.
 export const K_DYN = 7.5;
 export const K_STATIC = 1.5;
-// --- Calibrated against the RS:X tank points (residuary resistance only).
-export const C_WAVE = 0.068, FN_WAVE = 1.1, S_WAVE = 0.5;
+// --- Calibrated against the RS:X tank points at 2, 3 and 4 m/s on the baked RS:X table
+// (residuary resistance only; it stands for the centreboard of the tank board as well).
+export const C_WAVE = 0.11, FN_WAVE = 0.83, S_WAVE = 0.49;
 
 const C_CROSS = 1;                 // C_Dc = cos(beta), flat bottom
 const C_SIDE = 1.15;               // chine side pressure coefficient, sheet value 1.0-1.3
@@ -50,6 +51,11 @@ const D_DECK = 0.02;
 const C_RADIATION = 0.7;
 // DESIGN CHOICE: drag coefficient of the blunt transom moving backwards.
 const C_STERN = 1;
+// The tail edge of the baked boards is rounded from the deck down to a sharp lower lip. The
+// water leaves at the lip, so the whole rounding above it runs dry together: the area that
+// loses its pressure is the section where the rounding ends. On all four boards the deck has
+// nearly levelled off 4 to 5 cm from the tail. A square tail has the same section there.
+const TAIL_EDGE = 0.045;
 
 const smooth01 = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 /** Integral of smooth01 from 0. */
@@ -65,7 +71,7 @@ const ramp2 = (d, w) => (d >= w / 2 ? 0.5 * d * d + (w * w) / 24 : d <= -w / 2 ?
  *  the start and end of the step; off the arm of the growth ahead of its slice. */
 const face = (N, C) => {
   const F = () => new Float64Array(N);
-  return { chi: new Float64Array(N * C), U: new Float64Array(N * C), w0: F(), w1: F(),
+  return { chi: new Float64Array(N * C), U: new Float64Array(N * C), up: new Float64Array(N * C), gain: F(), w0: F(), w1: F(),
     t0: new Float64Array(N * C), t1: new Float64Array(N * C), c0: F(), c1: F(), off: F(),
     width: F(), mass: F(), rate: F(), g: F(), slam: F(), p0: F(), p1: F(), start: F(), sy: F(), syy: F(), snx: F(), sny: F(), sz: F() };
 };
@@ -127,7 +133,7 @@ export const makeHull = (table, opts = {}) => {
     return s / Q;
   };
   const hbs = st.map((s) => s.halfBeam);
-  const halfZb = new Float64Array(N * H), halfZt = new Float64Array(N * H);
+  const halfZb = new Float64Array(N * H), halfZt = new Float64Array(N * H), level = new Float64Array(N * H);
   for (let k = 0; k < N; k++) {
     hb[k] = lookup(xs, hbs, x[k]);
     beam[k] = Math.max(2 * hb[k], 0.5 * bmax);
@@ -135,6 +141,9 @@ export const makeHull = (table, opts = {}) => {
     for (let j = 0; j < H; j++) {
       halfZb[k * H + j] = mean('zb', x[k], edge[j], edge[j + 1]);
       halfZt[k * H + j] = mean('zt', x[k], edge[j], edge[j + 1]);
+      // Lengthwise slope of the deck without the rounded tail edge: that is part of the blunt
+      // stern (see transom). Counted there it braked a board going backwards up to four times too hard.
+      level[k * H + j] = mean('zt', Math.max(x[k], TAIL_EDGE), edge[j], edge[j + 1]);
     }
   }
   const slope = (f, k, j) => {           // d/dx at fixed lateral fraction
@@ -158,7 +167,7 @@ export const makeHull = (table, opts = {}) => {
     zb[c] = halfZb[k * H + j];
     zt[c] = Math.max(halfZt[k * H + j], zb[c]);
     const zbx = clamp(slope(halfZb, k, j), -1, 1), zby = sg * slopeY(halfZb, k, j);
-    const ztx = clamp(slope(halfZt, k, j), -1, 1), zty = sg * slopeY(halfZt, k, j);
+    const ztx = clamp(slope(level, k, j), -1, 1), zty = sg * slopeY(halfZt, k, j);
     unit(gb, 6 * c, -zbx, -zby, 1, x[k], y[c], zb[c]);
     unit(gt, 6 * c, ztx, zty, -1, x[k], y[c], zt[c]);
   }
@@ -170,6 +179,21 @@ export const makeHull = (table, opts = {}) => {
     si[k] = Math.min(Math.floor((x[k] / L) * (S - 1)), S - 2);
     sw[k] = (x[k] - sx[si[k]]) / (sx[si[k] + 1] - sx[si[k]]);
   }
+  // Tail section, and the rise of the deck ahead of it: per slice, over the slice's own length,
+  // so that the rounding counts once and the rises add up to the deck.
+  const tail = { hb: lookup(xs, hbs, TAIL_EDGE), y: new Float64Array(C), dy: new Float64Array(C), zb: new Float64Array(C), zt: new Float64Array(C) };
+  const rise = new Float64Array(N * C);
+  for (let c = 0; c < C; c++) {
+    const j = c >> 1, a = edge[j], b = edge[j + 1];
+    tail.y[c] = (c & 1 ? 0.5 : -0.5) * (a + b) * tail.hb;
+    tail.dy[c] = (b - a) * tail.hb;
+    tail.zb[c] = mean('zb', TAIL_EDGE, a, b);
+    tail.zt[c] = Math.max(mean('zt', TAIL_EDGE, a, b), tail.zb[c]);
+    for (let k = 0, z0 = tail.zt[c]; k < N; k++) {
+      const X = k < N - 1 ? 0.5 * (x[k] + x[k + 1]) : L, z1 = X > TAIL_EDGE ? mean('zt', X, a, b) : z0;
+      rise[k * C + c] = (z1 - z0) / wx[k]; z0 = z1;
+    }
+  }
   let volume = 0;
   for (let k = 0; k < N; k++) for (let c = k * C; c < (k + 1) * C; c++) volume += (zt[c] - zb[c]) * dy[c] * wx[k];
   const zLow = new Float64Array(N), zHigh = new Float64Array(N), ztLow = new Float64Array(N);
@@ -177,9 +201,15 @@ export const makeHull = (table, opts = {}) => {
     const b = zb.subarray(k * C, (k + 1) * C), t = zt.subarray(k * C, (k + 1) * C);
     zLow[k] = Math.min(...b); zHigh[k] = Math.max(...t); ztLow[k] = Math.min(...t);
   }
+  // Largest half beam, length and step of the bottom among a slice and its neighbours.
+  const hbNear = new Float64Array(N), wxNear = new Float64Array(N), zStep = new Float64Array(N);
+  for (let k = 0; k < N; k++) for (let i = Math.max(k - 1, 0); i <= Math.min(k + 1, N - 1); i++) {
+    hbNear[k] = Math.max(hbNear[k], hb[i]); wxNear[k] = Math.max(wxNear[k], wx[i]);
+    for (let j = 0; j < H; j++) zStep[k] = Math.max(zStep[k], Math.abs(halfZb[i * H + j] - halfZb[k * H + j]));
+  }
   const F = () => new Float64Array(N), FC = () => new Float64Array(N * C);
   return {
-    table, N, C, H, S, L, bmax, x, wx, hb, beam, y, dy, zb, zt, gb, gt, zLow, zHigh, ztLow, sx, sz, si, sw,
+    table, N, C, H, S, L, bmax, x, wx, hb, beam, y, dy, zb, zt, gb, gt, tail, rise, hbNear, wxNear, zStep, zLow, zHigh, ztLow, sx, sz, si, sw,
     volume, tune: { P: P_TRACK, KD: K_DYN, KS: K_STATIC, CW: C_WAVE, FW: FN_WAVE, SW: S_WAVE, ...opts.tune },
     // scratch
     sample: { z: 0, n: [0, 0, 1], u: [0, 0, 0], depth: 0, foam: 0, breaking: 0 },
@@ -187,7 +217,7 @@ export const makeHull = (table, opts = {}) => {
     om: new Float64Array(3),                                    // angular velocity, board frame
     dc: F(), ax: F(), ay: F(), az: F(), u: F(), v: F(), w: F(), // depth plane and relative velocity
     sig: F(), full: F(), mf: F(), mb: F(), rf: F(), rb: F(), rel: F(), hs: F(),
-    bot: face(N, C), deck: face(N, C), ps: FC(),
+    bot: face(N, C), deck: face(N, C), ps: FC(), pt: FC(), wash: F(), head: F(),
     dt: 1e-6, vmax: 0, tot: new Float64Array(8), pow: new Float64Array(9),
     W: new Float64Array(6), Pd: new Float64Array(6), Le: new Float64Array(6), Tu: new Float64Array(6),
     A21: new Float64Array(21), D21: new Float64Array(21),
@@ -278,7 +308,7 @@ const wetFace = (hull, f, gen, z, k, up, dmax, top) => {
   const entry = D_ENTRY / Math.sqrt(u0 * u0 + v0 * v0 + (w0 - wY * X) * (w0 - wY * X) + V_ENTRY2);
   const rY = a2 * wX - a0 * wZ, rZ = a0 * wY - a1 * wX;
   const dt = hull.dt;
-  let w0s = 0, w1s = 0, sy = 0, syy = 0, snx = 0, sny = 0, sz = 0;
+  let w0s = 0, w1s = 0, gain = 0, sy = 0, syy = 0, snx = 0, sny = 0, sz = 0;
   for (let c = k * C, e = c + C, i = 6 * c; c < e; c++, i += 6) {
     const Y = y[c], Z = z[c], DY = dy[c], smear = side * DY + endOn;
     const d = d0 + a1 * Y + a2 * Z + up * dmax + 0.5 * smear;
@@ -286,10 +316,12 @@ const wetFace = (hull, f, gen, z, k, up, dmax, top) => {
     const r = r0 + rY * Y + rZ * Z;
     const span = layer + smear + (r > 0 ? entry * r : 0), t = d / span, te = t + ((1 + up) * r * dt) / span;
     f.t0[c] = t; f.t1[c] = te;
-    if ((t <= 0 && te <= 0) || DY <= 0) { f.chi[c] = 0; continue; }
+    if ((t <= 0 && te <= 0) || DY <= 0) { f.chi[c] = 0; f.up[c] = 0; continue; }
     const a = smooth01(t), b = smooth01(te), ch = 0.5 * (a + b);
     f.chi[c] = ch;
     w0s += a * DY; w1s += b * DY;
+    const more = b > a ? (b - a) * DY : 0;
+    f.up[c] = more; gain += more;
     const q = ch * DY;
     sy += q * Y; syy += q * Y * Y; snx += q * gen[i]; sny += q * gen[i + 1]; sz += q * Z;
     if (a > f.p0[k]) f.p0[k] = a;
@@ -298,7 +330,7 @@ const wetFace = (hull, f, gen, z, k, up, dmax, top) => {
   const w = 0.5 * (w0s + w1s);
   if (w > 0) {
     const iw = 1 / w;
-    f.width[k] = w; f.w0[k] = w0s; f.w1[k] = w1s; f.mass[k] = (Math.PI / 8) * RHO * w * w;
+    f.width[k] = w; f.gain[k] = gain; f.w0[k] = w0s; f.w1[k] = w1s; f.mass[k] = (Math.PI / 8) * RHO * w * w;
     f.rate[k] = (0.125 * Math.PI * RHO * (w1s * w1s - w0s * w0s)) / dt;
     f.start[k] = (w0s * w0s) / (w * w);
     f.sy[k] = sy * iw; f.syy[k] = syy * iw; f.snx[k] = snx * iw; f.sny[k] = sny * iw; f.sz[k] = sz * iw;
@@ -310,7 +342,7 @@ const normal = (g, i, u, v, w, p, q, r) =>
 
 /** Interpolate the water plane to the slices; wetting, added mass and buoyancy. */
 const wetSlices = (hull) => {
-  const { N, C, x, wx, y, dy, zb, zt, si, sw, sDepth, sA, sV, bot, deck, ps, W, tot } = hull;
+  const { N, C, x, wx, y, dy, zb, zt, si, sw, sDepth, sA, sV, bot, deck, ps, pt, wash, head, W, tot } = hull;
   let any = false;
   tot.fill(0);
   for (let k = 0; k < N; k++) {
@@ -327,8 +359,10 @@ const wetSlices = (hull) => {
     // Tilt smears first contact over a column; lengthwise only as the board stands
     // on end, because otherwise the slices resolve it.
     const lx = 2 * wx[k], side = Math.abs(a1), endLoss = Math.abs(a0) * lx;
-    // One slice beyond the waterline is kept so that the cell between knows its contact.
-    const reach = side * hull.hb[k] + endLoss + hull.dt * hull.vmax;
+    // One slice beyond the waterline is kept so that the cell between knows its contact: the
+    // reach covers the way to the neighbours along trim, rocker and outline, half their smear,
+    // and the way of the surface in a step with the pile-up. Too long a reach costs only time.
+    const reach = side * hull.hbNear[k] + Math.abs(a0) * (2 + Math.abs(a0)) * hull.wxNear[k] + Math.abs(a2) * hull.zStep[k] + 1.6 * hull.dt * hull.vmax;
     const topB = d0 + reach + Math.max(a2 * hull.zLow[k], a2 * hull.zHigh[k]);
     hull.full[k] = topB > 0 ? 1 : 0;
     if (topB <= 0) continue;
@@ -341,18 +375,24 @@ const wetSlices = (hull) => {
     wetFace(hull, bot, hull.gb, zb, k, (Math.PI / 2 - 1) * hull.sig[k], dmax, false);
     const deckWet = d0 + reach + Math.max(a2 * hull.ztLow[k], a2 * hull.zHigh[k]) > 0;
     if (deckWet) wetFace(hull, deck, hull.gt, zt, k, 0, 0, true);
-    if (bot.width[k] > 0) {
-      const A = bot.width[k] * wx[k];
+    // Wetted length and area count the lower face: the deck of a board on its back.
+    const wet = Math.max(bot.width[k], deck.width[k]);
+    if (wet > 0) {
+      const A = wet * wx[k];
       tot[0] += A; tot[1] += A / Math.max(2 * hull.hb[k], 1e-6); tot[2] += u0 * A;
     }
     // Buoyancy as the exact gradient of the potential of each displaced column.
-    let v = 0, vy = 0, vz = 0;
+    let v = 0, vy = 0, vz = 0, h1 = 0, h2 = 0;
+    wash[k] = 0;
     for (let c = c0; c < c1; c++) {
       const Zb = zb[c], Zt = zt[c], h = Zt - Zb, base = d0 + a1 * y[c], db = base + a2 * Zb, dt = base + a2 * Zt;
       const sm = Math.max(side * dy[c] + endLoss, 1e-6), Pb = ramp1(db, sm);
-      ps[c] = Pb;
       const Pt = deckWet ? ramp1(dt, sm) : 0;
+      ps[c] = Pb; pt[c] = Pt;
+      if (Pt > 0) wash[k] = 1;
       if (Pb <= 0 && Pt <= 0) continue;
+      const P = (Pb > Pt ? Pb : Pt) * dy[c];
+      h1 += P; h2 += P * (Pb > Pt ? Pb : Pt);
       const dd = db - dt, q = h * dy[c];
       let fb, ft;
       if (dd > 1e-5 || dd < -1e-5) {
@@ -361,6 +401,7 @@ const wetSlices = (hull) => {
       } else fb = ft = 0.5 * q * clamp(db / sm + 0.5, 0, 1);
       v += fb + ft; vy += (fb + ft) * y[c]; vz += fb * Zb + ft * Zt;
     }
+    head[k] = h1 > 0 ? h2 / h1 : 0;                 // draft of the slice, weighted with the draft
     if (v > 0) {
       const l = wx[k], q = RHO * G * l;
       W[0] -= q * v * a0; W[1] -= q * v * a1; W[2] -= q * v * a2;
@@ -463,15 +504,19 @@ const hollow = (u, depth) => {
   return q > 0 ? q / (q + d2 * d2) : 0;
 };
 
-/** Dry fraction and forces of the transom. */
+/** Dry fraction and forces of the transom: the section at the end of the rounded edge, under
+ *  the water plane at the lip, where the flow leaves. The draft that keeps the hollow shut is
+ *  the mean over the wet part, weighted with the draft: zero at first contact, no jump. It is
+ *  counted from the lower face, which is the deck of a board on its back. */
 const transom = (hull) => {
-  const { C, hb, y, dy, zb, zt, ps, dc, ay, az, u, om, Pd, D21, tot } = hull, w0 = hull.bot.width[0];
-  let dA = 0;
-  for (let c = 0; c < C; c++) dA += ps[c] * dy[c];
-  const depth = w0 > 1e-9 ? dA / w0 : 0;
-  tot[6] = w0 > 0 ? dA / (2 * hb[0]) : 0;
-  const dry = hollow(Math.max(u[0], 0), depth);
-  if (!hull.full[0]) return dry;
+  const { C, dc, ay, az, u, om, Pd, D21, tot } = hull, { hb, y, dy, zb, zt } = hull.tail;
+  let dA = 0, dd = 0;
+  for (let c = 0; c < C; c++) {
+    const P = ramp1(dc[0] + ay[0] * y[c] + Math.max(az[0] * zb[c], az[0] * zt[c]), Math.max(Math.abs(ay[0]) * dy[c], 1e-6));
+    dA += P * dy[c]; dd += P * P * dy[c];
+  }
+  tot[6] = dA / (2 * hb); tot[7] = dA > 0 ? dd / dA : 0;
+  const dry = hollow(Math.max(u[0], 0), tot[7]);
   for (let c = 0; c < C; c++) {
     const Y = y[c], base = dc[0] + ay[0] * Y, db = base + az[0] * zb[c], dt = base + az[0] * zt[c], dd = db - dt;
     const sm = Math.max(Math.abs(ay[0]) * dy[c], 1e-6), Pb = ramp1(db, sm), Pt = ramp1(dt, sm), h = zt[c] - zb[c];
@@ -479,8 +524,9 @@ const transom = (hull) => {
     const thin = Math.abs(dd) <= 1e-5;
     const wetH = h * (thin ? clamp(db / sm + 0.5, 0, 1) : (Pb - Pt) / dd);
     // DESIGN CHOICE: 0.4 of the wet height, between the centroids of a uniform pressure
-    // (0.5) and of a triangle (1/3).
-    const Z = az[0] < 0 ? zb[c] + 0.4 * wetH : zt[c] - 0.4 * wetH, vx = u[0] + om[1] * Z - om[2] * Y;
+    // (0.5) and of a triangle (1/3); 0.5 for a board on its edge.
+    const part = (0.5 - 0.1 * Math.min(5 * Math.abs(az[0]), 1)) * wetH;
+    const Z = az[0] < 0 ? zb[c] + part : zt[c] - part, vx = u[0] + om[1] * Z - om[2] * Y;
     let q = 0;                                                    // force per unit velocity
     if (vx > 0) q = (dry * RHO * G * dy[c] * h * (thin ? 0.5 * (Pb + Pt) : (ramp2(db, sm) - ramp2(dt, sm)) / dd)) / vx;
     else if (vx < 0) q = -0.5 * RHO * C_STERN * vx * dy[c] * wetH; // blunt face going backwards
@@ -488,6 +534,13 @@ const transom = (hull) => {
   }
   return dry;
 };
+
+/** Growth by immersion, per width that gets wet, that acts on the columns getting wet instead of on
+ *  the whole wetted width. A column of width s holds the share (pi/8) rho w s of the added mass
+ *  (pi/8) rho w^2, so half of the growth is the new column and half the old ones. The new column
+ *  must be paid for at its own speed: a board rolling flat meets the water ever faster. */
+const share = (hull, f, k, m) =>
+  (f.gain[k] > 0 && f.slam[k] > 0 ? Math.min((0.5 * f.slam[k]) / f.gain[k], (m * hull.wx[k]) / (f.width[k] * hull.dt)) : 0);
 
 /** Pressure, damping and added mass of the bottom of slice k. */
 const bottomLoads = (hull, k, Cf) => {
@@ -498,19 +551,19 @@ const bottomLoads = (hull, k, Cf) => {
   const cA = k > 0 && width[k - 1] > 0 ? 0.25 * (u[k] + u[k - 1]) * Math.min(m, M[k - 1]) * R * iw : 0;
   const cF = k < N - 1 && width[k + 1] > 0 ? 0.25 * (u[k] + u[k + 1]) * Math.min(m, M[k + 1]) * R * iw : 0;
   const gk = g * iw * R, gs = bot.slam[k] * iw * R, kC = 0.5 * RHO * C_CROSS * WX * R;
-  const off = g > 0 ? bot.off[k] / g : 0;
+  const off = g > 0 ? bot.off[k] / g : 0, gn = share(hull, bot, k, m) * R, gm = bot.gain[k] * iw;
   let pSum = 0, hold = 0, q0 = 0, qy = 0, qyy = 0;
   for (let c = k * C, e = c + C, i = 6 * c; c < e; c++, i += 6) {
     const s = chi[c] * dy[c];
-    if (s <= 0) continue;
+    if (s <= 0 && ps[c] <= 0) continue;
     const Un = U[c], Up = Un > 0 ? Un : 0;
     // Growth acts `off` ahead of the slice, with the normal velocity found there. A face
     // flooded while it moves away drags the new water along: immersion counts both ways.
     const Ug = off !== 0 ? Un + off * (om[1] - gb[i + 1] * om[2]) : Un, gu = Ug > 0 ? gk : gs;
-    const fg = gu * s * Ug, f = fg + kC * s * Up * Up;
+    const gc = gu * s + gn * (bot.up[c] - gm * s), fg = gc * Ug, f = fg + kC * s * Up * Up;
     if (f !== 0) {
       Pd[4] -= off * fg; Pd[5] += off * fg * gb[i + 1];
-      const dN = (gu + 2 * kC * Up) * s;
+      const dN = gc + 2 * kC * Up * s;
       q0 += dN; qy += dN * y[c]; qyy += dN * y[c] * y[c];
       if (Up > 0) {
         const P = 0.5 * Math.max(f, 0) * Up;
@@ -552,6 +605,17 @@ const bottomLoads = (hull, k, Cf) => {
   skin(hull, X, Y, Z, vx, vy, 0.5 * RHO * Cf * Math.sqrt(Math.max(vx * vx + vy * vy - (2 * pSum) / (RHO * wk * WX), 0)) * wk * WX);
 };
 
+/** Buoyancy starts a few millimetres before a slice counts as wet: near a dry tail it is lost there too. */
+const firstTouch = (hull, k) => {
+  const { C, wx, dy, gb, ps, hs, Le, pow } = hull, q = RHO * G * wx[k] * (1 - hs[k]);
+  for (let c = k * C, e = c + C; c < e; c++) {
+    if (ps[c] <= 0) continue;
+    const l = -q * ps[c] * dy[c];
+    for (let i = 0; i < 6; i++) Le[i] += l * gb[6 * c + i];
+    pow[6] += l;
+  }
+};
+
 /** Friction -cd (vx, vy) at a point; its damping written out, as most entries are zero. */
 const skin = (hull, X, Y, Z, vx, vy, cd) => {
   const { Pd, D21: T, pow } = hull, fx = -cd * vx, fy = -cd * vy, cx = cd * X, cy = cd * Y, cz = cd * Z;
@@ -561,16 +625,17 @@ const skin = (hull, X, Y, Z, vx, vy, cd) => {
   pow[7] += cd * vx;
 };
 
-/** Deck awash: the same growth law pushing down, with no static correction. */
+/** Deck awash: the same growth law pushing down. */
 const deckLoads = (hull, k, Cf) => {
   const { N, C, x, wx, y, dy, gt, u, v, om, Pd, D21, A21, pow, deck } = hull;
   const wk = deck.width[k], WX = wx[k], iw = 1 / wk, X = x[k], gk = deck.g[k] * iw, gs = deck.slam[k] * iw, kC = 0.5 * RHO * C_CROSS * WX;
+  const gn = share(hull, deck, k, deck.mass[k]), gm = deck.gain[k] * iw;
   let q0 = 0, qy = 0, qyy = 0;
   for (let c = k * C, e = c + C, i = 6 * c; c < e; c++, i += 6) {
     const s = deck.chi[c] * dy[c], Un = deck.U[c], Up = Un > 0 ? Un : 0, gu = Un > 0 ? gk : gs;
-    const f = (gu * Un + kC * Up * Up) * s;
+    if (s <= 0) continue;
+    const gc = gu * s + gn * (deck.up[c] - gm * s), f = gc * Un + kC * Up * Up * s, dN = gc + 2 * kC * Up * s;
     if (f === 0) continue;
-    const dN = (gu + 2 * kC * Up) * s;
     q0 += dN; qy += dN * y[c]; qyy += dN * y[c] * y[c];
     pow[0] += gs * s * Up;
     if (k > 0.88 * N) pow[5] += 0.5 * f * Up;
@@ -585,7 +650,22 @@ const deckLoads = (hull, k, Cf) => {
   skin(hull, X, Y, Z, vx, vy, 0.5 * RHO * Cf * Math.sqrt(vx * vx + vy * vy) * wk * WX);
 };
 
-/** Immersed rail walls of slice k: pressure on the side that moves into the water. */
+/** Water standing on the deck near a dry tail loses its static pressure with the bottom: both
+ *  end at the same edge. A sunk tail is then supported less, but never pulled down. */
+const deckStatic = (hull, k) => {
+  const { C, x, wx, y, dy, zt, gt, rise, pt, hs, Le, pow } = hull, q = RHO * G * wx[k] * (1 - hs[k]);
+  let fx = 0, fy = 0, fz = 0, mx = 0, my = 0, mz = 0;
+  for (let c = k * C, e = c + C; c < e; c++) {
+    if (pt[c] <= 0) continue;
+    const l = q * pt[c] * dy[c], lx = -rise[c] * l, ly = -gt[6 * c + 1] * l;
+    fx += lx; fy += ly; fz += l; mx += y[c] * l - zt[c] * ly; my += zt[c] * lx; mz -= y[c] * lx;
+  }
+  Le[0] += fx; Le[1] += fy; Le[2] += fz; Le[3] += mx; Le[4] += my - x[k] * fz; Le[5] += mz + x[k] * fy;
+  pow[6] += fz;
+};
+
+/** Immersed rail walls of slice k: pressure on the side that moves into the water. The wall counts as
+ *  parallel to the centreline: that a narrowing side looks aft is left out (hydro.md, Limits). */
 const railLoads = (hull, k, Cf) => {
   const { C, x, wx, hb, zb, zt, u, v, w, om, Pd, Le, D21, A21, pow } = hull;
   const a0 = hull.ax[k], a1 = hull.ay[k], a2 = hull.az[k], X = x[k], WX = wx[k];
@@ -648,11 +728,15 @@ export const hullForces = (hull, body, sea, t, out, dt = 1e-6) => {
     for (let k = 0; k < N; k++) {
       if (!hull.full[k]) continue;
       if (dry > 0) {
-        rel[k] = 1 - dry * Math.exp((-tune.KD * x[k]) / beam[k]);
-        hs[k] = 1 - dry * Math.exp((-tune.KS * x[k]) / beam[k]);
+        // A slice deeper than the tail needs a hollow that deep. Without this a board floating
+        // on its nose lost support near its lifted tail at the slightest headway.
+        const part = hull.head[k] > tot[7] ? hollow(u[0], hull.head[k]) : dry;
+        rel[k] = 1 - part * Math.exp((-tune.KD * x[k]) / beam[k]);
+        hs[k] = 1 - part * Math.exp((-tune.KS * x[k]) / beam[k]);
       } else { rel[k] = 1; hs[k] = 1; }
-      if (bot.width[k] > 0) bottomLoads(hull, k, Cf);
+      if (bot.width[k] > 0) bottomLoads(hull, k, Cf); else if (dry > 0 && hull.head[k] > 0) firstTouch(hull, k);
       if (deck.width[k] > 0) deckLoads(hull, k, Cf);
+      if (dry > 0 && hull.wash[k] > 0) deckStatic(hull, k);
       railT += railLoads(hull, k, Cf);
     }
     // Residuary (wave) resistance of the displaced volume: a hump in the length

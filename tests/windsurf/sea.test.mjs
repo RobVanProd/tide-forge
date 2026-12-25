@@ -105,6 +105,27 @@ test('wind sea: no wavenumber is carried by both tiles and none is lost', () => 
   }
 });
 
+test('wind sea: as much runs to the left of the wind as to the right, up to straight upwind', (t) => {
+  for (const [U10, dirTo] of [[9, 0.4], [11, -2.9]]) {
+    const wind = new Sea({ seed: 5, venue: openWater(60), wind: { U10, dirTo, fetch: 4000 }, swell: null }).windSea;
+    wind.tiles.forEach((T, n) => {
+      // Energy of every drawn mode, the B-spline gain divided out again, by its angle from the wind.
+      const e = new Float64Array(12), gain = (m) => { const p = (Math.PI * m) / N; return m ? (p / Math.sin(p)) ** 3 : 1; };
+      for (let q = 0; q < T.count; q++) {
+        const j = Math.floor(T.pos[q] / N), c = T.pos[q] % N, i = c > N / 2 ? c - N : c, g = gain(i) * gain(j);
+        [0, 1].forEach((b) => {
+          const a = Math.atan2(j, i) + T.rot + b * Math.PI - dirTo, d = Math.atan2(Math.sin(a), Math.cos(a)) / DEG;
+          e[Math.floor((d + 180) / 30) % 12] += (T.amp[4 * q + 2 * b] ** 2 + T.amp[4 * q + 2 * b + 1] ** 2) / (g * g);
+        });
+      }
+      // Sectors of 30 degrees: 0 and 11 lie on either side of straight upwind.
+      const row = [0, 1, 2, 3, 4, 5].map((k) => e[k] / e[11 - k]);
+      t.diagnostic(`${U10} m/s, tile ${n + 1}: left over right from upwind to downwind ${row.map((x) => x.toFixed(2)).join(' ')}`);
+      row.forEach((x, k) => near(x, 1, 0.1, `tile ${n + 1}, sector ${k}`));
+    });
+  }
+});
+
 test('waves move at the speed of linear theory', (t) => {
   // Project the drawn surface on the strongest modes of the long tile through a
   // window, and time the phase. Uses only elevation(), not the frames.

@@ -132,7 +132,9 @@ export const finForces = (fin, body, sea, t, state, dt, out) => {
     const vc = vx * c[0] + vz * c[2];                     // along the chord, forward positive
     const V2 = vc * vc + vy * vy, V = Math.sqrt(V2);
     if (V < 1e-6) continue;
-    const a = Math.atan2(vy, vc);
+    // Angle from the chord line, whichever way the fin travels, for the damping and the mean over
+    // the strips: the full angle wraps at 180 degrees.
+    const a = Math.atan2(vy, vc), chord = Math.atan2(vy, Math.abs(vc));
     coefficients(a, slope, ARw, state.vent);
     const k = 0.5 * RHO * A * V;
     // Drag against the relative motion (vc, vy), lift perpendicular to it.
@@ -142,9 +144,9 @@ export const finForces = (fin, body, sea, t, state, dt, out) => {
     F[0] += fx; F[1] += fy; F[2] += fz;
     M[0] += -Z * fy; M[1] += Z * fx - X * fz; M[2] += X * fy;
     // Damping: slope of the side force with side velocity, drag along the chord.
-    const kl = k * Math.max((slope * (1 - 0.75 * state.vent)) / Math.max(1, (Math.abs(a) / STALL0) ** 2) , 0) * (vc * vc) / V2 + 2 * fd;
+    const kl = k * Math.max((slope * (1 - 0.75 * state.vent)) / Math.max(1, (chord / STALL0) ** 2) , 0) * (vc * vc) / V2 + 2 * fd;
     damp(D, 0, 1, 0, X, Z, kl); damp(D, c[0], 0, c[2], X, Z, 2 * fd);
-    alpha += a * A * V2; qA += A * V2;
+    alpha += chord * A * V2; qA += A * V2;
     L += fl * V; Dr += fd * V;
     const f2 = Math.abs(fy); cx += f2 * X; cz += f2 * Z; cw += f2;
   }
@@ -165,8 +167,7 @@ export const finForces = (fin, body, sea, t, state, dt, out) => {
  * the suction can no longer hold it. Between the two it keeps its state: hysteresis.
  */
 const ventilate = (state, alpha, q, wet, sealed, slope, depth, dt) => {
-  // Angle from the chord line of either direction of travel.
-  const a = Math.abs(Math.atan(Math.tan(alpha)));
+  const a = Math.abs(alpha);                              // from the chord line, at most 90 degrees
   const air = 1 - sealed;                                 // 1 when the root is out of the water
   const limit = A_FREE + (A_LOW - A_FREE) * air;
   const cl = attachedCL(a, slope), head = RHO * G * Math.max(depth, 0);

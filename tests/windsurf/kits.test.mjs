@@ -102,6 +102,20 @@ test('suggestions stay in the catalogue and move the right way', (t) => {
     t.diagnostic(`${mass} kg  ${row.join('  ')}`);
   }
   assert.ok(defaultsFor(8, 100).wanted > defaultsFor(8, 60).wanted);
+  // The page offers only sails in the range of the board: over its whole range of wind and weight
+  // the suggestion must be one of them, or the player gets another sail than the rule says.
+  for (let mass = 45; mass <= 110; mass++) for (let kn = 8; kn <= 35; kn++) {
+    const d = defaultsFor((kn * 1852) / 3600, mass), [lo, hi] = BOARDS[d.board].sails;
+    assert.ok(d.sail >= lo && d.sail <= hi, `${mass} kg, ${kn} kn: ${d.sail} m² on ${d.board} (${lo}-${hi})`);
+  }
+});
+
+test('which riders the suggested boards float', (t) => {
+  // The figures in the comment of defaultsFor.
+  const spare = (id, mass, sail) => 1.025 * BOARDS[id].volume - makeKit({ board: analyticBoard(TABLES[id]), sail, rider: mass }).totalMass;
+  assert.ok(spare('wave85', 72, 5.3) > 0 && spare('wave85', 76, 3.4) < 0, 'the wave board sinks from about 73 kg');
+  assert.ok(spare('wave85', 95, 5.3) < -20 && spare('freeride115', 96, 4) > 0);
+  t.diagnostic(`left to carry: wave85 ${[70, 80, 95].map((m) => spare('wave85', m, 4.7).toFixed(1))} kg at 70, 80, 95 kg; freeride115 ${[96, 110].map((m) => spare('freeride115', m, 4.7).toFixed(1))} kg at 96, 110 kg`);
 });
 
 test('baked boards, if built', (t) => {

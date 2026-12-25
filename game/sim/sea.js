@@ -19,7 +19,7 @@
 // with white water on it. The wind sea has one dispersion depth per venue; only
 // its amplitude follows local depth and fetch. Wind sea and swell do not modulate
 // each other, and there is no set-up, run-up, diffraction or current.
-import { TAU, clamp, rng } from './math.js';
+import { TAU, clamp, rng, wrapPi } from './math.js';
 import { plan, fftLine, fftColumns } from './fft.js';
 import {
   G, wavenumber, frequency, groupVelocity, fetchLimited, jonswap, bandIntegral, tmaFactor, spreading,
@@ -63,7 +63,7 @@ class WindSea {
     for (const T of this.tiles) {
       this._modes(T, uniform, (k, th) => {
         const w = frequency(k, depth);
-        return norm * jonswap(w, wp, Hs) * groupVelocity(w, k, depth) * spreading(th - dirTo, w / wp) / k;
+        return norm * jonswap(w, wp, Hs) * groupVelocity(w, k, depth) * spreading(wrapPi(th - dirTo), w / wp) / k;
       });
       slopeA += T.slopeA; slopeC += T.slopeC; div += T.div; lift += T.lift; m0r += T.m0;
     }

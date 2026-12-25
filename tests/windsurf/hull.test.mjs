@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { makeHull, hullForces, hullOut } from '../../game/sim/hull.js';
 import { analyticBoard, analyticVolume, flatPlate, PRESETS } from '../../game/sim/testHull.js';
 import { DEG, fromAttitude, qrot, qrotInv, qnorm, qmul, qintegrate, rng, interp } from '../../game/sim/math.js';
@@ -22,7 +23,11 @@ const att = (yaw, trim, heel) => fromAttitude([1, 0, 0, 0], yaw * DEG, trim * DE
 const run = (hull, b, sea = still, dt) => hullForces(hull, { v: [0, 0, 0], w: [0, 0, 0], ...b }, sea, 0, out, dt);
 const world = (b) => ({ F: qrot([], b.q, out.F), M: qrot([], b.q, out.M) });
 const boards = Object.fromEntries(Object.keys(PRESETS).map((k) => [k, makeHull(analyticBoard(k))]));
-const names = Object.keys(boards);
+// The boards that are sailed. Tests of random states run on both kinds.
+const baked = Object.fromEntries(['wave85', 'freeride115', 'slalom125', 'rsx']
+  .map((id) => [id, JSON.parse(readFileSync(new URL(`../../game/assets/baked/${id}.json`, import.meta.url), 'utf8'))]));
+const sailed = Object.values(baked).map((t) => makeHull(t));
+const hulls = [...Object.values(boards), ...sailed];
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg ?? ''} got ${a}, want ${b} +- ${tol}`);
 
 /** Random states: `calm` sailing attitudes, otherwise any attitude and violent motion. */
@@ -36,7 +41,7 @@ const states = (seed) => {
 };
 
 test('analytic boards meet their volume and the hull resampling keeps it', () => {
-  for (const k of names) {
+  for (const k of Object.keys(boards)) {
     const t = boards[k].table;
     near(analyticVolume({ ...PRESETS.freeride, ...PRESETS[k] }, t.thickness, 700, 120), t.volume, 0.005 * t.volume, k);
     near(boards[k].volume * 1000, t.volume, 0.01 * t.volume, `${k} resampled`);
@@ -109,14 +114,14 @@ test('no force in air, all finite and bounded in violent states', () => {
   for (let i = 0; i < 300; i++) {
     const b = next(false);
     b.p[2] = 3.5;
-    run(boards[names[i % 4]], b);
+    run(hulls[i % 8], b);
     assert.ok([...out.F, ...out.M, ...out.A, ...out.D].every((x) => x === 0));
     assert.equal(out.info.planing, false);
   }
   let max = 0;
   for (let i = 0; i < 12000; i++) {
     const b = next(false);
-    run(boards[names[i % 4]], b, still, i % 2 ? 1 / 240 : undefined);
+    run(hulls[i % 8], b, still, i % 2 ? 1 / 240 : undefined);
     const f = Math.hypot(...out.F);
     assert.ok(Number.isFinite(f + Math.hypot(...out.M)) && out.A.every(Number.isFinite) && out.D.every(Number.isFinite));
     max = Math.max(max, f);
@@ -130,7 +135,7 @@ test('mirror symmetry in y', () => {
   const next = states(5), b2 = hullOut();
   const seaA = plane({ sx: 0.05, sy: 0.08, u: [0.3, -0.7, 0.2] }), seaB = plane({ sx: 0.05, sy: -0.08, u: [0.3, 0.7, 0.2] });
   for (let i = 0; i < 400; i++) {
-    const h = boards[names[i % 4]], a = next(i % 2 === 0);
+    const h = hulls[i % 8], a = next(i % 2 === 0);
     // Reflection: vectors flip y, axial vectors flip x and z.
     const m = { p: [a.p[0], -a.p[1], a.p[2]], q: [a.q[0], -a.q[1], a.q[2], -a.q[3]], v: [a.v[0], -a.v[1], a.v[2]], w: [-a.w[0], a.w[1], -a.w[2]] };
     hullForces(h, a, seaA, 0, out); hullForces(h, m, seaB, 0, b2);
@@ -145,7 +150,7 @@ test('mirror symmetry in y', () => {
 test('forces depend on motion relative to the water only', () => {
   const next = states(8), b2 = hullOut();
   for (let i = 0; i < 200; i++) {
-    const h = boards[names[i % 4]], a = next(true), c = [1.1, -0.6, 0.4];
+    const h = hulls[i % 8], a = next(true), c = [1.1, -0.6, 0.4];
     hullForces(h, a, still, 0, out);
     hullForces(h, { ...a, v: a.v.map((x, k) => x + c[k]) }, plane({ u: c }), 0, b2);
     for (let k = 0; k < 3; k++) near(b2.F[k], out.F[k], 1e-7 * (1 + Math.hypot(...out.F)));
@@ -169,7 +174,7 @@ test('no instantaneous energy source besides the kinetic energy stored in the wa
   let worst = -Infinity, limited = 0;
   const n = 16000;
   for (let i = 0; i < n; i++) {
-    const h = boards[names[i % 4]], b = next(i % 2 === 0);
+    const h = hulls[i % 8], b = next(i % 2 === 0);
     run(h, b, still, i % 3 ? undefined : 1 / 240);
     hullForces(h, { ...b, v: [0, 0, 0], w: [0, 0, 0] }, still, 0, rest);
     const F = out.F.map((f, k) => f - rest.F[k]), M = out.M.map((f, k) => f - rest.M[k]);
@@ -188,7 +193,7 @@ test('no instantaneous energy source besides the kinetic energy stored in the wa
 test('forces are continuous: changes shrink with the step of the state', () => {
   const next = states(3), r = rng(4);
   for (let i = 0; i < 6000; i++) {
-    const h = boards[names[i % 4]], b = next(i % 2 === 0), d = Array.from({ length: 13 }, () => 2 * r() - 1);
+    const h = hulls[i % 8], b = next(i % 2 === 0), d = Array.from({ length: 13 }, () => 2 * r() - 1);
     const at = (e) => {
       run(h, { p: b.p.map((x, k) => x + e * d[k]), q: qnorm(b.q.map((x, k) => x + e * d[3 + k])),
         v: b.v.map((x, k) => x + e * d[7 + k]), w: b.w.map((x, k) => x + e * d[10 + k]) });
@@ -316,9 +321,12 @@ const towed = (hull, W, xG, zG, xT, zT, V) => {
   return { z, trim: tr / DEG, R: -e.Fx, info: { ...out.info } };
 };
 
-test('RS:X tank points: resistance free to trim and heave', (t) => {
-  const hull = boards.rsx, W = 90 * G, { lcb } = towed(hull, W, 0, 0.15, null, 0, 0);
-  const sheet = { 1: 8, 2: 47, 3: 137, 4: 173 }, tol = { 1: 3, 2: 7, 3: 5, 4: 5 };
+// The constants of the wave resistance are fitted to the baked board at 2, 3 and 4 m/s. The
+// analytic board has another tail, section and volume and takes no part in the fit.
+for (const [kind, table] of [['the baked board', baked.rsx], ['the analytic board', boards.rsx.table]]) test(`RS:X tank points, ${kind}: resistance free to trim and heave`, (t) => {
+  const hull = makeHull(table), W = 90 * G, { lcb } = towed(hull, W, 0, 0.15, null, 0, 0);
+  // +-5 N is the sheet's own tolerance at 2, 3 and 4 m/s; it gives none at 1 m/s.
+  const sheet = { 1: 8, 2: 47, 3: 137, 4: 173 }, tol = { 1: 3, 2: 5, 3: 5, 4: 5 };
   for (const V of [1, 2, 3, 4]) {
     const e = towed(hull, W, lcb, 0.15, 1.4, 0.15, V);
     t.diagnostic(`${V} m/s: ${e.R.toFixed(1)} N (sheet ${sheet[V]}), trim ${e.trim.toFixed(1)} deg, friction ${e.info.frictionDrag.toFixed(0)}, residuary ${e.info.residuaryDrag.toFixed(0)}`);
@@ -334,16 +342,98 @@ test('RS:X tank points: resistance free to trim and heave', (t) => {
   }
 });
 
+test('a rounded tail loses as much as a square one of the same section', (t) => {
+  // The flow leaves at the lower lip, so the rounding above it is dry as a whole.
+  const X = 0.045;
+  for (const table of Object.values(baked)) {
+    const S = table.stations, i = S.findIndex((s) => s.x > X), a = S[i - 1], b = S[i], f = (X - a.x) / (b.x - a.x);
+    const end = { halfBeam: a.halfBeam + f * (b.halfBeam - a.halfBeam) };
+    for (const k of ['y', 'zb', 'zt']) end[k] = a[k].map((v, j) => v + f * (b[k][j] - v));
+    const round = makeHull(table), square = makeHull({ ...table, stations: [{ ...end, x: 0 }, { ...end, x: X }, ...S.slice(i)] }), row = [];
+    for (const [V, tr, z] of [[2, 3, -0.12], [3, 5, -0.15], [4, 4, -0.12], [6, 3, -0.08], [8, 2, -0.05]]) {
+      const [R, Q] = [round, square].map((h) => { run(h, { p: [0, 0, z], q: att(0, tr, 0), v: [V, 0, 0] }); return out.info.drag; });
+      row.push(`${V} m/s ${R.toFixed(0)} N`);
+      near(R, Q, 0.03 * Q, `${table.name} at ${V} m/s`);
+    }
+    t.diagnostic(`${table.name}: ${row.join(', ')}`);
+  }
+});
+
+test('a sunk tail at speed is supported less, but never pulled down', () => {
+  // Level plate under water: no dynamic lift. What is left is the weight of the displaced
+  // water, reduced near the dry tail, whatever the depth.
+  const h = makeHull(flatPlate({ length: 2.4, beam: 0.6, thickness: 0.06 }));
+  const lift = [-0.1, -0.2, -0.3].map((z) => { run(h, { p: [0, 0, z], q: att(0, 0, 0), v: [14, 0, 0] }); return out.F[2] / out.info.buoyancy; });
+  assert.ok(lift[0] > 0.7 && lift[0] < 0.95, `share of the buoyancy left ${lift}`);
+  for (const l of lift) near(l, lift[0], 1e-3);
+});
+
+test('no jumps along sweeps of speed, trim and draft on the boards that are sailed', (t) => {
+  let worst = 0;
+  for (const h of sailed) for (const [what, f, a, b] of [['speed', (x) => [x, 4, -0.12, 0], -1, 9], ['trim', (x) => [3, x, -0.14, 0], -3, 12],
+    ['draft', (x) => [3, 4, x, 0], -0.35, 0.05], ['draft, heeled', (x) => [3, 4, x, 10], -0.35, 0.05], ['trim, heeled', (x) => [8, x, -0.05, 8], -3, 12]]) {
+    const at = (x) => { const [V, tr, z, heel] = f(x); run(h, { p: [0, 0, z], q: att(0, tr, heel), v: [V, 0, 0] }); return [...out.F, ...out.M]; };
+    // Largest second difference: a smooth curve loses 16 with steps of a quarter, a kink 4,
+    // and a jump keeps its size.
+    const second = (n) => {
+      let m = 0, p = at(a), q = at(a + (b - a) / n);
+      for (let i = 2; i <= n; i++) { const r = at(a + ((b - a) * i) / n); for (let k = 0; k < 6; k++) m = Math.max(m, Math.abs(r[k] - 2 * q[k] + p[k])); p = q; q = r; }
+      return m;
+    };
+    const c = second(1000), d = second(4000);
+    worst = Math.max(worst, d);
+    assert.ok(d < 0.6 * c || d < 0.05, `${h.table.name}, ${what}: ${c} then ${d}`);
+  }
+  t.diagnostic(`largest second difference with 4000 steps ${worst.toFixed(2)} N or N m`);
+});
+
+test('no jump where a slice, the tail or the headway comes to nothing', () => {
+  // Bisect the largest step along a short path: a jump keeps its size.
+  const jump = (h, at, a, b) => {
+    const F = (x) => { run(h, at(x)); return [...out.F, ...out.M]; }, d = (p, q) => Math.max(...p.map((v, i) => Math.abs(v - q[i])));
+    let lo = a, hi = b, p = F(a), q = F(b), best = -1;
+    for (let i = 1, prev = p; i <= 200; i++) { const x = a + ((b - a) * i) / 200, y = F(x), e = d(prev, y); if (e > best) { best = e; hi = x; lo = a + ((b - a) * (i - 1)) / 200; p = prev; q = y; } prev = y; }
+    for (let i = 0; i < 40; i++) { const m = 0.5 * (lo + hi), y = F(m); if (d(p, y) > d(y, q)) { hi = m; q = y; } else { lo = m; p = y; } }
+    return d(p, q);
+  };
+  for (const h of sailed) {
+    // Tail out of the water, afloat on the nose or on the deck: from sternway to headway.
+    for (const [tr, heel, z] of [[-9.9, 1, 0.04], [-6, 180, 0.09], [-8, 188, 0.05], [-64, 135, 0.28]]) {
+      const q = att(0, tr, heel), j = jump(h, (u) => ({ p: [0, 0, z], q, v: qrot([], q, [u, 0.6, -0.5]) }), -0.5, 0.5);
+      assert.ok(j < 0.05, `${h.table.name}, trim ${tr}, heel ${heel}: ${j} N at rest`);
+    }
+    // The last slice before the waterline, near the nose.
+    for (const tr of [3, 6, 9]) {
+      const q = att(0, tr, 0), j = jump(h, (z) => ({ p: [0, 0, z], q, v: [8.5, 0, 0] }), -0.6, -0.1);
+      assert.ok(j < 0.05, `${h.table.name}, trim ${tr}: ${j} N along the draft`);
+    }
+  }
+});
+
+test('going backwards a board drags its blunt stern, not more; on its back it drags no harder slow than fast', () => {
+  for (const h of sailed) {
+    const drag = (V, heel, z) => { run(h, { p: [0, 0, z], q: att(0, 1, heel), v: [V, 0, 0] }); return out.info.drag; };
+    // Section at the end of the rounded edge, all of it under water.
+    const A = h.tail.zt.reduce((a, z, c) => a + (z - h.tail.zb[c]) * h.tail.dy[c], 0);
+    for (const V of [1, 2]) {
+      const d = drag(-V, 0, -0.1), stern = 0.5 * RHO * V * V * A;
+      assert.ok(d > stern && d < 1.8 * stern + 5 * V * V, `${h.table.name} ${-V} m/s: ${d} N, blunt stern ${stern} N`);
+    }
+    const back = [0.5, 1, 2, 4].map((V) => drag(V, 180, 0.07));
+    for (let i = 1; i < 4; i++) assert.ok(back[i] > 1.5 * back[i - 1], `${h.table.name} on its back: ${back}`);
+  }
+});
+
 test('drag is positive and heel is resisted at every speed until the deck is awash', (t) => {
   let awash = 0, caught = 0;
-  for (const k of names) for (const V of [0.5, 1, 2, 3, 4, 5, 6, 8, 10, 14, 20, 25]) for (const tr of [-2, 0, 2, 5, 8]) for (const z of [-0.02, -0.05, -0.1]) {
-    const tag = `${k} ${V} m/s trim ${tr} z ${z}`;
-    run(boards[k], { p: [0, 0, z], q: att(0, tr, 0), v: [V, 0, 0] });
+  for (const h of hulls) for (const V of [0.5, 1, 2, 3, 4, 5, 6, 8, 10, 14, 20, 25]) for (const tr of [-2, 0, 2, 5, 8]) for (const z of [-0.02, -0.05, -0.1]) {
+    const tag = `${h.table.name} ${V} m/s trim ${tr} z ${z}`;
+    run(h, { p: [0, 0, z], q: att(0, tr, 0), v: [V, 0, 0] });
     if (out.info.wettedArea > 0.01) assert.ok(out.info.drag > 0, `${tag}: drag ${out.info.drag}`);
     for (const heel of [2, 4, 10]) {
-      run(boards[k], { p: [0, 0, z], q: att(0, tr, heel), v: [V, 0, 0] });
+      run(h, { p: [0, 0, z], q: att(0, tr, heel), v: [V, 0, 0] });
       if (out.info.wettedArea <= 0.05) continue;
-      const { deck } = boards[k];
+      const { deck } = h;
       if (deck.width.some((w) => w > 0)) awash++;
       // Nose down with water over the low side of the deck the rail is caught: that
       // is the one case in which the moment may turn over.
@@ -418,7 +508,8 @@ test('flat landings lose their momentum to added mass, at any step size', (t) =>
 });
 
 test('thrown boards never gain energy: body + gravity + buoyancy + moving water', (t) => {
-  const h = boards.freeride, cx = 1, r = rng(5), R = (a, b) => a + (b - a) * r(), aft = hullOut(), rest = hullOut();
+  let h = boards.freeride;
+  const cx = 1, r = rng(5), R = (a, b) => a + (b - a) * r(), aft = hullOut(), rest = hullOut();
   const starts = Array.from({ length: 80 }, () => ({ q: fromAttitude([], 0, R(-1.2, 1.2), R(-3, 3)),
     p: [0, 0, R(0.3, 1.2)], v: [R(-14, 14), R(-6, 6), R(-7, 2)], w: [R(-8, 8), R(-8, 8), R(-5, 5)] }));
   const gain = (s, m, I, n) => {
@@ -434,12 +525,15 @@ test('thrown boards never gain energy: body + gravity + buoyancy + moving water'
       return e;
     };
     const E0 = energy(), ref = E0 + 2 * m * G;
-    let f = load(), top = -Infinity;
+    let f = load(), top = -Infinity, low = Infinity;
+    gain.rise = 0;                                         // largest rise from an earlier low
     for (let k = 0; k < n; k++) {
       step(h, b, m, cx, I, dt);
       const g = load();
       for (let j = 0; j < 3; j++) Wb += 0.5 * dt * ((f[j] + g[j]) * b.v[j] + (f[j + 3] + g[j + 3]) * b.w[j]);
-      f = g; top = Math.max(top, (energy() - E0) / ref);
+      f = g;
+      const e = (energy() - E0) / ref;
+      top = Math.max(top, e); low = Math.min(low, e); gain.rise = Math.max(gain.rise, e - low);
     }
     return top;
   };
@@ -451,6 +545,13 @@ test('thrown boards never gain energy: body + gravity + buoyancy + moving water'
     t.diagnostic(`${m} kg: worst gain ${(100 * g[0][0]).toFixed(2)}% of the initial energy at 1/960 s, the same throw ${(100 * fine).toFixed(2)}% at 1/3840 s`);
     // What is left must be integration error: small, and vanishing with the step.
     assert.ok(g[0][0] < 0.012 && fine < 0.4 * g[0][0] + 1e-4, `gain ${g[0]} then ${fine}`);
+  }
+  // Light boards that land on an edge and roll flat: the water they meet last moves fastest.
+  // While its growth was paid for at the mean speed they gained up to a third at any step size.
+  for (h of sailed) {
+    const w = [7, 17, 40].map((i) => { gain(starts[i], 8, [0.4, 3, 3], 1920); return gain.rise; });
+    t.diagnostic(`${h.table.name}, 8 kg, rolling flat: largest rise ${w.map((x) => (100 * x).toFixed(2)).join(', ')}% at 1/1920 s`);
+    assert.ok(Math.max(...w) < 0.006, `${h.table.name}: ${w}`);
   }
 });
 

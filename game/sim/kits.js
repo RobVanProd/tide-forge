@@ -12,7 +12,7 @@ export const BOARDS = {
   wave85: { id: 'wave85', name: 'Wave 85', length: 2.26, width: 0.575, volume: 85, mass: 6.05,
     fin: 0.29, finRange: [0.275, 0.315], finAspect: 3.4, finRake: 30, sails: [3.4, 6.0] },
   freeride115: { id: 'freeride115', name: 'Freeride 115', length: 2.41, width: 0.69, volume: 115, mass: 7.0,
-    fin: 0.40, finRange: [0.34, 0.44], finAspect: 4.2, finRake: 14, sails: [5.3, 8.5] },
+    fin: 0.40, finRange: [0.34, 0.44], finAspect: 4.2, finRake: 14, sails: [4.0, 8.5] },
   slalom125: { id: 'slalom125', name: 'Slalom 125', length: 2.44, width: 0.74, volume: 125, mass: 7.4,
     fin: 0.42, finRange: [0.37, 0.45], finAspect: 4.56, finRake: 6, sails: [6.0, 8.5] },
   rsx: { id: 'rsx', name: 'RS:X', length: 2.86, width: 0.93, volume: 220, mass: 19.5,
@@ -199,7 +199,9 @@ export function defaultsFor(U10, riderMass = 80) {
   const wanted = clamp((1.4 * mass) / knots, 3.4, 9.5);
   const sail = nearest(wanted).area;
   let id = sail > 9 ? 'rsx' : sail > 7.2 ? 'slalom125' : sail > 5.4 ? 'freeride115' : 'wave85';
-  // A board that carries less than the rider and rig cannot be stood on between gusts.
+  // The wave board is a strong-wind board. It carries 87 kg in all, so it sinks under riders of more
+  // than about 73 kg and has to be kept moving, as is usual for its size. Above 95 kg of rider it is
+  // more than 20 kg short: the freeride board takes its place, with the same small sails.
   if (id === 'wave85' && mass > 95) id = 'freeride115';
   const b = BOARDS[id];
   const span = id === 'rsx' ? b.fin : id === 'wave85' ? 0.235 + 0.0125 * sail : 0.12 + 0.04 * sail;

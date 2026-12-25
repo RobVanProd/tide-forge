@@ -110,6 +110,26 @@ test('ventilation: needs a trigger below 15 degrees, holds with hysteresis, reco
   assert.ok(hold(finState(), 1.2, 25, 1) < 0.01, 'too slow for a cavity');
 });
 
+test('going backwards: the angle is counted from the chord line and a nearly aligned fin keeps its grip', () => {
+  // The side flow changes sign along the span: some strips see +179 degrees, some -179.
+  const run = (vx, state, w = [1.4, 0, 0], vy = -0.25) => finForces(slalom, { p: [0, 0, -0.05], q: [1, 0, 0, 0], v: [vx, vy, 0], w }, still, 0, state, 1 / 240, out);
+  const load = [];
+  for (const vx of [4, -4]) {
+    const s = finState();
+    for (let i = 0; i < 48; i++) run(vx, s);
+    assert.ok(!s.open && s.vent === 0, `cavity at ${vx} m/s`);
+    assert.ok(Math.abs(out.info.alpha) < 3 * DEG, `${out.info.alpha / DEG} degrees at ${vx} m/s`);
+    load.push(out.F[1]);
+  }
+  near(load[1], load[0], 0.02 * Math.abs(load[0]) + 0.2, 'side force');
+  // Plain sternway with 5 degrees of leeway is 5 degrees, not 175 (a little more for the 12
+  // degrees of rake, which take the flow along the span out). Past the limit it lets go.
+  run(-6, finState(), [0, 0, 0], 6 * Math.tan(5 * DEG)); near(out.info.alpha, Math.atan(Math.tan(5 * DEG) / Math.cos(12 * DEG)), 1e-9);
+  const s = finState();
+  for (let i = 0; i < 48; i++) run(-9, s, [0, 0, 0], 9 * Math.tan(17 * DEG));
+  assert.ok(s.open && s.vent > 0.9, `17 degrees backwards ${s.vent}`);
+});
+
 test('still water takes energy from the fin; damping is positive semidefinite; output is bounded', () => {
   const r = rng(9), R = (a, b) => a + (b - a) * r();
   let worst = -Infinity;
