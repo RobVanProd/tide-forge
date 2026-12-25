@@ -218,6 +218,39 @@ tests and in the gates.
 
 ## Rendering
 
-`render/gl.js` (helpers), `ocean.js`, `sky.js`, `shore.js`, `foam.js`, `post.js`, `craftView.js`, `spray.js`.
-Camera-relative coordinates. HDR forward pass with tone mapping. Quality tiers change resolution and
-grid density, never the simulation.
+`render/gl.js` holds the WebGL2 helpers and `render/lighting.js` the shared light and shadow
+functions. Camera-relative coordinates throughout. HDR forward pass, tone mapped once.
+
+```js
+// render/renderer.js
+const r = await Renderer.create(canvas, { quality: 'low'|'medium'|'high', base: './' });
+r.setWorld(world);                   // new sea, venue, time of day
+r.add(view);                         // see below
+r.setQuality(q); r.resize(cssW, cssH, dpr);
+r.render(camera, dt);                // camera = { pos:[3], target:[3], up:[3], fov (rad, vertical) }
+r.stats                              // { ms, width, height, ... }
+```
+
+`frame` passed to views: `{ gl, view, proj, viewProj, invViewProj, camPos:[3], time, dt, width, height,
+light:{ sunDir, sunColor, skyColor, horizonColor, waterColor, exposure }, shadow:{ mat }, shadowTexture,
+opaqueColor, opaqueDepth, quality, world }`. `view` holds rotation only; subtract `camPos` from world
+positions in float64 before upload.
+
+A view (craft, spray, buoys, overlay) is
+`{ update(world, dt), drawShadow(frame, shadowViewProj), drawOpaque(frame), drawTransparent(frame) }`, each
+optional. Order: shadow, sky, shore, opaque views, copy, ocean (sees opaque colour and depth),
+transparent views, post. The ocean reads `world.craft` for the wake and hull interaction.
+
+`craftView.js` exports `createCraftView(gl, base) -> Promise<view>` (`view.setKit(kit)`), `spray.js`
+exports `createSpray(gl) -> view`, `markers.js` exports `createMarkers(gl) -> view` with
+`setBuoys([{x, y, color, active}])` and `setGhost(track|null)`, `forceArrows.js` exports
+`createForceArrows(gl) -> view` drawing `craft.info.forces` when `enabled`.
+`foam.js` keeps a world-space foam field around the camera that is updated from the drawn sea.
+
+Quality tiers change resolution, grid density and effect counts, never the simulation.
+
+## App: `game/app/`
+
+`main.js` (loop, fixed 1/60 s world steps with an accumulator), `input.js` (keyboard, gamepad, touch →
+`command`), `camera.js`, `hud.js`, `modes.js` (free sail, speed run, slalom, wave session, first lesson),
+`audio.js` (procedural Web Audio), `store.js` (settings, bests, in try/catch).
