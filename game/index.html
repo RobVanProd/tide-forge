@@ -71,8 +71,8 @@
   <div id="touch" aria-label="Touch controls">
     <div id="t-stick"><i class="base"></i><i class="knob"></i><span>Steer</span></div>
     <div id="t-keys">
-      <button type="button" data-act="tack">Tack</button>
-      <button type="button" data-act="gybe">Gybe</button>
+      <button type="button" id="t-tack">Tack</button>
+      <button type="button" id="t-gybe">Gybe</button>
       <button type="button" id="t-pump">Jump<small>or pump</small></button>
     </div>
     <div id="t-sheet"><i></i><span>Open</span></div>
@@ -123,7 +123,7 @@
   <div class="row"><button type="button" class="plain" data-act="help">Controls</button><button type="button" class="plain" data-act="fullscreen" id="fs">Full screen</button></div>
 </section>
 
-<section id="result" class="panel dialog" role="dialog" aria-modal="true" aria-labelledby="h-result" hidden>
+<section id="result" class="panel dialog" role="dialog" aria-modal="true" aria-labelledby="h-result" tabindex="-1" hidden>
   <h2 id="h-result"></h2>
   <p class="score" id="r-main"></p>
   <p id="r-text"></p>

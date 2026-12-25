@@ -12,16 +12,21 @@ export const DEFAULTS = Object.freeze({
   touch: null,                                       // on-screen controls; null = when a touch is seen
 });
 
-/** Keep only known keys with the type and range the setup screen can produce. */
-export function cleanSettings(raw) {
+export const QUALITIES = ['auto', 'high', 'medium', 'low'];
+
+/** Keep only known keys with the type and range the setup screen can produce. The names of places,
+ *  boards and modes and the sizes of sails live in other modules: `known` = { key: [values] } resets any other. */
+export function cleanSettings(raw, known = {}) {
   const o = { ...DEFAULTS };
   if (!raw || typeof raw !== 'object') return o;
   const num = (k, lo, hi) => { if (Number.isFinite(raw[k])) o[k] = Math.min(hi, Math.max(lo, raw[k])); };
-  const word = (k) => { if (typeof raw[k] === 'string' && /^[a-z0-9-]{1,24}$/i.test(raw[k])) o[k] = raw[k]; };
+  const word = (k) => { if (typeof raw[k] === 'string' && /^[a-z0-9-]{1,24}$/i.test(raw[k]) && (!known[k] || known[k].includes(raw[k]))) o[k] = raw[k]; };
   const flag = (k, nullable) => { if (typeof raw[k] === 'boolean' || (nullable && raw[k] === null)) o[k] = raw[k]; };
   num('windKn', 8, 35); num('gust', 0, 1.5); num('swellHs', 0.5, 4); num('rider', 45, 110); num('volume', 0, 1);
   if (raw.sail === null) o.sail = null; else num('sail', 3, 12);
+  if (known.sail && !known.sail.includes(o.sail)) o.sail = null;
   for (const k of ['mode', 'venue', 'board', 'time', 'quality', 'camera']) word(k);
+  if (o.mode === 'wave') o.venue = 'reef'; // the setup screen ties the two together
   if (raw.unit === 'kmh' || raw.unit === 'kn') o.unit = raw.unit;
   flag('sound'); flag('expert'); flag('arrows'); flag('calm', true); flag('touch', true);
   return o;

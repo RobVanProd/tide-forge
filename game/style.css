@@ -67,12 +67,16 @@ summary span { font-weight: 400; font-size: 14px; color: var(--soft) }
 #veil { position: fixed; inset: 0; background: rgb(0 30 36 / .45) }
 .dialog { position: fixed; left: 50%; top: 50%; translate: -50% -50%; width: min(520px, calc(100vw - 32px)); max-height: calc(100% - 32px); overflow-y: auto; padding: 24px; border-radius: 14px; box-shadow: var(--lift); display: grid; gap: 16px }
 #help { width: min(640px, calc(100vw - 32px)) }
+/* Their buttons stay in sight when the view is too low for the rest. */
+#result, #help { display: flex; flex-direction: column; padding-bottom: 0 }
+#result > .row, #help > .row { position: sticky; bottom: 0; padding: 12px 0 20px; background: var(--bg) }
 .touch #help h2 { order: -2 }
 .touch #touchnote { order: -1; color: inherit; font-weight: 600 }
 .note, #r-text { color: var(--soft) }
 .score { font: 700 56px/1 var(--num); font-variant-numeric: tabular-nums }
 #r-text:empty, #r-rows:empty, .score:empty { display: none }
 #r-rows div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line) }
+#result:focus { outline: none }
 #r-rows dd { font-variant-numeric: tabular-nums; font-weight: 600 }
 table { width: 100%; border-collapse: collapse; font-size: 15px }
 th { text-align: left; color: var(--soft); font-weight: 600 }
@@ -129,7 +133,8 @@ body:not([data-screen=play]) #msg { display: none }
 .sail .scale i { inset: -3px auto -3px calc(var(--v, 0) * 100% - 2px); width: 4px; transform: none; background: #fff !important; border-radius: 2px; box-shadow: 0 0 0 1.5px #03262d }
 .hold .scale::after { content: ""; position: absolute; left: 76.9%; top: 0; bottom: 0; width: 2px; background: #03262d }
 .fin .scale::after { content: ""; position: absolute; left: 66.7%; top: 0; bottom: 0; width: 2px; background: #03262d }
-#bar { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 8px; pointer-events: auto }
+/* Above the touch zones: the steering zone would take every tap on Pause on a phone held sideways. */
+#bar { position: absolute; z-index: 1; right: 16px; bottom: 16px; display: flex; gap: 8px; pointer-events: auto }
 #bar button { width: 48px; height: 48px; padding: 11px; background: rgb(3 38 45 / .72); color: #fff; border: 1px solid rgb(255 255 255 / .28); border-radius: 12px }
 #bar button:hover { border-color: #fff }
 #bar [aria-pressed=true] { background: #fff; color: #07333b }
@@ -153,7 +158,7 @@ body:not([data-screen=play]) #msg { display: none }
 #t-keys { position: absolute; right: 92px; bottom: 20px; display: grid; gap: 10px; width: 84px }
 #t-keys button { padding: 6px; min-height: 52px; background: rgb(3 38 45 / .72); color: #fff; border: 1px solid rgb(255 255 255 / .4); border-radius: 14px }
 #t-pump { min-height: 78px !important }
-#t-pump.on, #t-keys button:active { background: #fff; color: #07333b }
+#t-keys .on, #t-keys button:active { background: #fff; color: #07333b }
 #t-keys small { display: block; font-weight: 400; font-size: 13px }
 .touch #gauges { bottom: auto; top: 194px }
 .touch #bar { bottom: auto; top: 258px; flex-direction: column }
@@ -177,24 +182,45 @@ body:not([data-screen=play]) #msg { display: none }
   #bar, .touch #bar { right: 8px; top: 236px; bottom: auto; flex-direction: column }
   #bar button { width: 46px; height: 46px }
   #bar [data-act=help] { display: none }
-  .dialog { padding: 20px 16px }
+  .dialog { padding: 20px 16px } #result, #help { padding-bottom: 0 }
   table { font-size: 14px }
   .score { font-size: 48px }
 }
-@media (max-width: 760px) and (max-height: 700px) and (orientation: portrait) { #msg { position: static; translate: none; width: auto; max-width: 100% } }
+/* Too narrow for a message between the gauges and the bar: put it above them. */
+@media (min-width: 761px) and (max-width: 1160px) and (min-height: 481px) {
+  #msg { bottom: 140px; max-width: min(460px, calc(100vw - 32px)) }
+  .touch #msg { bottom: 244px }
+}
+/* Short views with touch: no height for the bar above the sheet slider. The bar goes to the middle of
+   the bottom edge and the message above it, or on a narrow view the bar moves up and the slider gets shorter. */
+@media (max-height: 650px) and (min-width: 561px) {
+  .touch #bar { top: auto; bottom: 8px; right: auto; left: 50%; translate: -50% 0; flex-direction: row }
+  .touch #msg { bottom: 72px; max-width: min(460px, calc(100vw - 368px)) }
+}
+@media (max-height: 650px) and (max-width: 560px) {
+  #t-sheet { height: 140px } #bar, .touch #bar { top: 192px; gap: 4px }
+  .touch #task:has(+ #msg:not([hidden])) { display: none } /* no room for both above Tack: the message takes its place */
+}
+@media (min-height: 481px) and (max-height: 650px) and (min-width: 561px) and (max-width: 760px) { .touch #col { right: 184px } } /* left of Tack */
+@media (max-width: 760px) and (max-height: 720px) { #msg, .touch #msg { position: static; translate: none; width: auto; max-width: 100% } }
 /* A phone held sideways */
 @media (max-height: 480px) and (min-width: 561px) {
-  .big b { font-size: 46px }
-  #pace, #wind { top: 8px } #pace { left: 8px } #wind { right: 8px; width: 116px; padding: 6px 8px }
-  #wind > svg { width: 84px; height: 84px }
+  .big { font-size: 18px; gap: 6px } .big b { font-size: 46px }
+  #pace, #wind { top: 8px } #pace { left: 8px; padding: 10px 12px } #wind { right: 8px; width: 116px; padding: 6px 8px }
+  #wind > svg { width: 84px; height: 84px } #wind dl div { gap: 4px }
   #col { left: 184px; right: 132px; top: 8px; display: grid; grid-template-columns: 226px minmax(0, 1fr); align-items: start; gap: 6px }
   #gauges, .touch #gauges { position: static; grid-area: 1 / 1; width: auto; padding: 8px 10px; gap: 4px; font-size: 14px }
   .g { grid-template-columns: 30px minmax(0, 1fr) 68px; gap: 8px }
   #task { grid-area: 1 / 2 / span 2; width: auto; padding: 6px 10px; font-size: 14px }
   #task .main { font-size: 19px }
-  #msg { position: static; grid-area: 2 / 1; translate: none; width: auto; max-width: 100%; font-size: 14px; padding: 6px 10px }
-  .touch #bar { top: auto; bottom: 8px; right: auto; left: 50%; translate: -50% 0; flex-direction: row }
+  #msg, .touch #msg { position: static; grid-area: 2 / 1; translate: none; width: auto; max-width: 100%; font-size: 14px; padding: 6px 10px }
+  #bar { top: auto; right: 8px; bottom: 8px; flex-direction: row }
   #t-stick { height: 60% } #t-sheet { height: 150px } #t-keys { grid-template-columns: 84px } #t-keys button { min-height: 44px } #t-pump { min-height: 50px !important } #t-keys small { display: none }
   #setup { width: min(440px, 60vw) }
+}
+/* and too narrow for the task beside the gauges: under them, and a message takes its place */
+@media (max-height: 480px) and (min-width: 561px) and (max-width: 700px) {
+  #col { right: 184px; grid-template-columns: minmax(0, 1fr) }
+  #task, #msg, .touch #msg { grid-area: 2 / 1 } #task:has(+ #msg:not([hidden])) { display: none }
 }
 @media (prefers-reduced-motion: no-preference) { #msg { animation: drop .18s ease-out } @keyframes drop { from { opacity: 0; transform: translateY(6px) } } }

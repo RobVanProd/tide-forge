@@ -1,14 +1,16 @@
 // Page logic without a page: modes, input mapping, HUD figures, camera, loop pacing, storage.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { DEG, KNOT, TAU, rng, wrapPi } from '../../game/sim/math.js';
 import { SpeedMeter, Rounding, planSlalom, ghostAt, JumpTimer, RideMeter, createMode, swellSlope, HEAT, LESSON, MODE_LIST } from '../../game/app/modes.js';
-import { InputMapper, KEY_ACTIONS, deadzone, thumb } from '../../game/app/input.js';
+import { InputMapper, KEY_ACTIONS, bindInput, deadzone, thumb } from '../../game/app/input.js';
 import * as H from '../../game/app/hud.js';
 import { CameraRig, CAMERAS, project } from '../../game/app/camera.js';
-import { createStore, cleanSettings, DEFAULTS } from '../../game/app/store.js';
-import { FrameClock, QualityGovernor, LEVELS, STEP, wrapAudio } from '../../game/app/main.js';
+import { createStore, cleanSettings, DEFAULTS, QUALITIES } from '../../game/app/store.js';
+import { App, FrameClock, QualityGovernor, LEVELS, STEP, easeWords, wrapAudio } from '../../game/app/main.js';
 import { venues } from '../../game/sim/venue.js';
+import { BOARDS, SAILS } from '../../game/sim/kits.js';
 import { mat4 } from '../../game/render/gl.js';
 
 const near = (a, b, tol, what = '') => assert.ok(Math.abs(a - b) <= tol, `${what} ${a} is not within ${tol} of ${b}`);
@@ -120,6 +122,21 @@ test('slalom layout is a set of broad reaches for every wind and tack, and can b
     assert.ok(!bad.done); assert.equal(bad.next, 1); assert.ok(said.some((e) => e.key === 'wrong' && e.text.includes(plan.marks[1].leave)));
   }
 });
+test('after a pass on the wrong side the messages lead to a way that counts', () => {
+  const m = createMode('slalom', { venue: 'bay', dirTo: 0, side: 1, x: 0, y: 0 }), b = m.plan.marks[0];
+  let t = 0, x = 0, y = 0;
+  const go = (out, down) => { // a straight line to a place given outward and downwind of buoy 1
+    const X = b.x + b.ox * out + b.dx * down, Y = b.y + b.oy * out + b.dy * down;
+    for (let i = 1; i <= 60; i++) m.update({ t: (t += STEP), x: x + (X - x) * i / 60, y: y + (Y - y) * i / 60, speed: 5, course: 0, heading: 0, side: 1, power: 1, info: { state: 'sailing' } }, STEP);
+    x = X; y = Y; return m.drain().map((e) => e.text).join(' ');
+  };
+  go(-60, -40); go(-8, -8);
+  assert.match(go(-8, 8), new RegExp(`Wrong side of buoy 1\\. Go back up the way you came, then leave it to ${b.leave}`));
+  go(8, 8); assert.equal(go(8, -8), '', 'up on the outside');
+  for (let i = 0; i < 2; i++) { assert.match(go(8, 8), new RegExp(`^Not counted: .*between buoy 1 and the course, then leave it to ${b.leave}`)); assert.equal(m.next, 0); go(8, -8); }
+  go(8, 8); go(-8, 8); go(-8, -8); go(8, -8);           // what the message says
+  assert.match(go(8, 8), /Buoy 1 rounded/); assert.equal(m.next, 1);
+});
 test('slalom stores its best, races the ghost on the same course only, and keeps a slower run out', () => {
   const saved = new Map(), ctx = { venue: 'bay', windKn: 18, dirTo: 0.2, side: 1, x: 0, y: 0, best: (k) => saved.get(k) ?? null, save: (k, v) => saved.set(k, JSON.parse(JSON.stringify(v))) };
   const go = (speed, extra = {}) => { const m = createMode('slalom', { ...ctx, ...extra }), ghost = m.view.ghost; sailCourse(m, m.plan, [[0, 0], ...roundAll(m.plan)], { speed }); return { m, ghost }; };
@@ -180,6 +197,21 @@ test('a wave session ends after its heat and saves only a better score', () => {
   assert.ok(m.done); assert.equal(m.view.result.points, 0); assert.equal(m.view.result.record, 5); assert.equal(saves.length, 0);
 });
 
+test('the ride or landing still open when the wave session ends counts, a fall does not', () => {
+  const go = (what) => {
+    const saves = [], m = createMode('wave', { venue: 'reef', best: () => null, save: (k, v) => saves.push(v.score) });
+    for (let i = 0; i < (HEAT + 1) * 60 && !m.done; i++) {
+      const t = i * STEP, ride = what === 'ride' && t > HEAT - 30, up = what !== 'ride' && t > HEAT - 2.5 && t < HEAT - 0.5, fell = what === 'fall' && t > HEAT - 0.2;
+      m.update({ t, x: 8 * t, y: 0, speed: 8, along: 6, course: ride ? 0.7 * Math.sin(t * TAU / 4) : 0, heading: 0, slope: ride ? -0.12 : 0, info: { airborne: up, state: fell ? 'fallen' : up ? 'airborne' : 'sailing' } }, STEP);
+    }
+    const rows = Object.fromEntries(m.view.result.rows); return { m, saves, rows, points: m.view.result.points };
+  };
+  const r = go('ride'); near(r.points, 240 + 20 * r.rows.Turns, 2, 'metres and turns'); assert.ok(r.rows.Turns >= 14); assert.equal(r.rows['Waves ridden'], '1'); assert.deepEqual(r.saves, [r.points]);
+  assert.equal(r.m.view.main, `${r.points} points`); assert.equal(r.m.view.sub, '0:00 left');
+  const j = go('jump'); near(j.points, 200, 3); assert.equal(j.rows['Jumps landed'], '1');
+  const f = go('fall'); assert.equal(f.points, 0); assert.equal(f.rows['Jumps landed'], '0'); assert.deepEqual(f.saves, []);
+});
+
 // ---- lesson ---------------------------------------------------------------------------------
 test('the lesson advances only on the condition of each step', () => {
   const saved = [], m = createMode('lesson', { save: (k) => saved.push(k) });
@@ -195,6 +227,24 @@ test('the lesson advances only on the condition of each step', () => {
   assert.equal(hold(2, { speed: 6 }, { twa: 150 * DEG }), 5); hold(2, { speed: 5, side: -1 }, { twa: 120 * DEG });
   assert.ok(m.done); assert.deepEqual(saved, ['lesson']); assert.equal(LESSON.length, 6);
   for (const st of LESSON) for (const k of [{ ease: 'a', left: 'l', right: 'r', gybe: 'g', pump: 'p', steer: 's' }]) { assert.ok(st.text(k, {}).length < 130); assert.ok(st.hint(k, base).length > 10); }
+});
+test('with expert controls the words name what opens the sail there, and doing it passes the step', () => {
+  const S = { x: 0, y: 0, course: 0, heading: 0, side: 1, speed: 4, info: { state: 'sailing', twa: 90 * DEG, planing: false } };
+  for (const [device, expert, open] of [['keys', false, /down arrow/], ['pad', false, /right trigger/], ['touch', false, /slide/], ['keys', true, /^S$/], ['pad', true, /let the right trigger go/], ['touch', true, /slide down/]]) {
+    assert.match(easeWords(device, expert), open);
+    const m = createMode('lesson', {}); m.device = device; m.expert = expert; m.i = 1;
+    let t = 0; const hold = (T, power) => { for (let i = 0; i < T * 60; i++) m.update({ ...S, power, t: (t += STEP) }, STEP); };
+    hold(0.1, 0.85); const text = m.view.sub; hold(15, 0.85); const hint = m.view.sub; m.since = 0;
+    if (expert) for (const line of [text, hint]) { assert.match(line, { keys: /Hold S .*hold W/, pad: /Let the right trigger go, then pull/, touch: /Slide down, then slide up/ }[device]); assert.doesNotMatch(line, /arrow|let go\b/); }
+    else assert.match(text, /^Hold the /);
+    hold(1, 0.1); if (expert) assert.doesNotMatch(m.view.sub, /let go\./, 'the sheet stays where it is left'); else assert.match(m.view.sub, /Now let go/);
+    hold(0.8, 1); assert.equal(m.i, 2);
+    m.i = 4; m.entered = false; m.since = 0; hold(15, 1); assert.match(m.view.sub, expert ? { keys: /hold S\.$/, pad: /let the right trigger go\.$/, touch: /slide down\.$/ }[device] : /use the /);
+  }
+  // The words are true: these keys do open the sail in expert mode.
+  const keys = new InputMapper({ expert: true }); keys.key('ArrowDown', true); keys.poll(1); keys.key('ArrowDown', false); assert.equal(keys.command.override.sheet, 0.85);
+  keys.key('KeyS', true); keys.poll(1); keys.key('KeyS', false); assert.equal(keys.command.override.sheet, 0); keys.key('KeyW', true); keys.poll(1); assert.equal(keys.command.override.sheet, 1);
+  const p = new InputMapper({ expert: true }); p.pad = pad(); p.pad.buttons[7] = { value: 1, pressed: true }; p.poll(1); assert.equal(p.command.override.sheet, 1); p.pad.buttons[7] = { value: 0, pressed: false }; p.poll(1); assert.equal(p.command.override.sheet, 0);
 });
 test('every listed mode can be created and survives a step', () => {
   for (const { id } of MODE_LIST) { const m = createMode(id, { venue: 'bay', dirTo: 0, side: 1, x: 0, y: 0 }); assert.equal(m.id, id); m.update({ t: 0, x: 0, y: 0, speed: 0, course: 0, heading: 0, side: 1, power: 1, slope: 0, info: { state: 'sailing', twa: 1 } }, STEP); assert.ok(Array.isArray(m.view.buoys)); }
@@ -327,11 +377,32 @@ test('frame clock: steady at 60 Hz with jitter, exact on average, bounded after 
   assert.ok(go(144, 0).every((n) => n <= 1)); assert.ok(go(30, 0.002).filter((n) => n !== 2).length <= 2);
   const c = new FrameClock(); assert.equal(c.tick(3), 4); assert.ok(c.tick(STEP) <= 2); assert.ok(c.dropped > 170); assert.equal(c.tick(0.25), 4, 'a quarter second is the longest frame the page passes on');
 });
-test('quality steps down only for sustained slow frames and stops at the last level', () => {
+test('quality steps down only for sustained slow frames, and stays where lowering helped', () => {
   const g = new QualityGovernor(LEVELS), feed = (ms, n) => { let k = 0; for (let i = 0; i < n; i++) k += g.frame(ms) ? 1 : 0; return k; };
   assert.equal(feed(16.7, 5000), 0); assert.equal(feed(40, 90) + feed(16.7, 90) + feed(40, 90), 0, 'one slow window');
   for (let i = 0; i < 1000; i++) assert.equal(g.frame(i % 20 ? 16 : 300), false, 'hitches are not a slow picture');
-  assert.equal(feed(40, 269), 1, 'two full windows, whatever the phase'); assert.equal(g.level.quality, 'medium'); feed(40, 5000); assert.equal(g.i, LEVELS.length - 1);
+  assert.equal(feed(40, 269), 1, 'two full windows, whatever the phase'); assert.equal(g.level.quality, 'medium');
+  const slow = new QualityGovernor(LEVELS), steps = []; // a machine that gains a little with every level and never gets fast
+  for (let i = 0; i < 5000; i++) if (slow.frame(90 - 12 * slow.i)) steps.push(slow.i);
+  assert.deepEqual(steps, [1, 2, 3, 4, 5]);
+});
+test('quality comes back when the lowest level draws no faster: the display is slow, not the drawing', () => {
+  for (const start of [0, 1, 2]) {
+    const g = new QualityGovernor(LEVELS, start), seen = []; let t = 0;
+    for (let i = 0; i < 20000; i++) { t += 1 / 30; if (g.frame(1000 / 30)) seen.push([g.i, t]); }
+    assert.deepEqual(seen.map((s) => s[0]), [...LEVELS.keys()].slice(start + 1).concat(start)); assert.ok(seen.at(-1)[1] < 40, `back after ${seen.at(-1)[1]} s`);
+  }
+  // Lowering helped first; a cap that comes later goes back to the level that was fast enough.
+  const g = new QualityGovernor(LEVELS); for (let i = 0; i < 2000 && g.i < 2; i++) g.frame(40);
+  for (let i = 0; i < 500; i++) g.frame(16.7);
+  for (let i = 0; i < 5000; i++) g.frame(1000 / 30);
+  assert.equal(g.i, 2); g.reset(); let n = 0; for (let i = 0; i < 200; i++) n += g.frame(40); assert.equal(n, 1, 'choosing Automatic again measures again');
+});
+test('one very long frame is a sleeping tab, a row of them is a slow picture', () => {
+  const g = new QualityGovernor(LEVELS); let n = 0;
+  for (let i = 0; i < 600; i++) assert.equal(g.frame(i % 60 ? 16.7 : 30000), false);
+  while (n < 100 && !g.frame(1100)) n++;
+  assert.ok(n < 12, `${n} frames of 1.1 s before the first step`);
 });
 test('storage survives refusal, garbage and hostile values', () => {
   const broken = { getItem() { throw new Error('denied'); }, setItem() { throw new Error('denied'); } };
@@ -341,6 +412,137 @@ test('storage survives refusal, garbage and hostile values', () => {
   const c = cleanSettings({ windKn: 900, sail: 'big', board: '../../etc', unit: 'furlong', expert: 'yes', rider: NaN, extra: 1, calm: null });
   assert.equal(c.windKn, 35); assert.equal(c.sail, null); assert.equal(c.board, DEFAULTS.board); assert.equal(c.unit, 'kn'); assert.equal(c.expert, false); assert.equal(c.rider, 80); assert.ok(!('extra' in c));
   assert.equal(createStore(null).best('x'), null);
+});
+test('stored names that this version does not have fall back, whatever they are', () => {
+  const known = { mode: MODE_LIST.map((m) => m.id), venue: Object.keys(venues), board: Object.keys(BOARDS), quality: QUALITIES };
+  for (const bad of ['lake', 'toString', 'constructor', 'hasOwnProperty']) {
+    const c = cleanSettings({ mode: bad, venue: bad, board: bad, quality: bad, windKn: 22 }, known);
+    assert.deepEqual([c.mode, c.venue, c.board, c.quality, c.windKn], [DEFAULTS.mode, DEFAULTS.venue, null, 'auto', 22], bad);
+  }
+  assert.equal(cleanSettings({ mode: 'wave', venue: 'lake' }, known).venue, 'reef', 'a wave session needs waves');
+  known.time = ['noon', 'sunset']; known.sail = SAILS.map((o) => o.area); // or the setup screen shows an empty field
+  assert.equal(cleanSettings({ time: 'night' }, known).time, DEFAULTS.time); for (const sail of [3, 4.23, 12]) assert.equal(cleanSettings({ sail }, { sail: [4, 5] }).sail, null);
+  const good = { mode: 'slalom', venue: 'reef', board: Object.keys(BOARDS)[0], quality: 'low', time: 'sunset', sail: SAILS[1].area }, c = cleanSettings(good, known);
+  for (const k of Object.keys(good)) assert.equal(c[k], good[k]);
+  assert.ok(known.venue.includes(DEFAULTS.venue) && known.mode.includes(DEFAULTS.mode));
+});
+
+// ---- the page's own rules, on stand-in elements ---------------------------------------------
+const HTML = readFileSync(new URL('../../game/index.html', import.meta.url), 'utf8');
+const CSS = readFileSync(new URL('../../game/style.css', import.meta.url), 'utf8');
+class El extends EventTarget {
+  constructor(id, page) { super(); this.id = id; this.page = page; this.hidden = false; this.dataset = {}; this.on = new Set(); this.style = { setProperty() {} }; this.classList = { add: (c) => this.on.add(c), remove: (c) => this.on.delete(c), toggle() {} }; }
+  focus() { this.page.active = this.id; } blur() {} append() {} setPointerCapture() {} setAttribute() {}
+  querySelector(q) { return new El(`${this.id} ${q}`, this.page); }
+  contains(o) { return o === this; } closest(q) { return q === '[data-act]' && this.dataset.act ? this : null; }
+  getBoundingClientRect() { return { left: 0, top: 0, width: 100, height: 100 }; }
+}
+/** Runs fn with a stand-in document and window, and puts the old globals back. */
+function withPage(fn) {
+  const page = { els: {}, active: null }, doc = new EventTarget(), win = new EventTarget(), old = {};
+  Object.assign(doc, { getElementById: (id) => page.els[id] ??= new El(id, page), body: new El('body', page), elementFromPoint: () => page.under, hidden: false });
+  const put = { document: doc, window: win, addEventListener: win.addEventListener.bind(win) };
+  for (const k of Object.keys(put)) { old[k] = globalThis[k]; globalThis[k] = put[k]; }
+  try { return fn(page, doc); } finally { for (const k of Object.keys(put)) if (old[k] === undefined) delete globalThis[k]; else globalThis[k] = old[k]; }
+}
+const event = (type, o = {}) => { const e = new Event(type, { cancelable: true }); for (const [k, value] of Object.entries(o)) Object.defineProperty(e, k, { value }); return e; };
+/** An App without its loading: only what show() and bind() touch. */
+const bareApp = (o = {}) => Object.assign(Object.create(App.prototype), { screen: 'play', views: {}, settings: { ...DEFAULTS, touch: true }, mapper: new InputMapper(), clock: new FrameClock(), hud: { say() {} }, motion: new EventTarget(), fillResult() {}, form() {} }, o);
+
+test('gybe and tack answer the press itself, so a second finger can give them', () => withPage((page, doc) => {
+  const m = new InputMapper(), el = Object.fromEntries(['stick', 'sheet', 'pump', 'gybe', 'tack'].map((k) => [k, doc.getElementById(k)]));
+  bindInput(m, el, { isPlaying: () => true });
+  const send = (k, type, id, o = {}) => el[k].dispatchEvent(event(type, { pointerId: id, pointerType: 'touch', isPrimary: id === 1, clientX: 50, clientY: 50, ...o }));
+  send('stick', 'pointerdown', 1); send('stick', 'pointermove', 1, { clientX: 90 }); m.poll(STEP);
+  for (const a of ['gybe', 'tack']) {
+    send(a, 'pointerdown', 2); assert.equal(m.command[a], true, a); assert.ok(el[a].on.has('on'), 'shows that it is pressed');
+    m.stepped(); send(a, 'pointerup', 2); el[a].dispatchEvent(event('click')); assert.equal(m.command[a], false, 'once per press'); assert.ok(!el[a].on.has('on'));
+  }
+  m.poll(STEP); near(m.command.steer, -40 / 56, 1e-9, 'the thumb still steers');
+  // Enter on the button, or a screen reader, sends a click that no press came before.
+  for (const a of ['gybe', 'tack']) { el[a].dispatchEvent(event('click', { detail: 1 })); assert.equal(m.command[a], false); el[a].dispatchEvent(event('click', { detail: 0 })); assert.equal(m.command[a], true, `${a} by Enter`); m.stepped(); }
+  for (const a of ['gybe', 'tack']) assert.doesNotMatch(HTML.match(new RegExp(`<button[^>]*id="t-${a}"[^>]*>`))[0], /data-act/, 'a click would press it a second time');
+}));
+test('the bar answers a second finger too, and never twice', () => withPage((page, doc) => {
+  const app = bareApp(), done = [], b = new El('b', page); b.dataset.act = 'pause'; app.act = (a) => done.push(a); app.bind();
+  const send = (type, o) => doc.dispatchEvent(event(type, { target: b, pointerType: 'touch', clientX: 1, clientY: 1, timeStamp: 1000, ...o }));
+  page.under = b; send('pointerup', { isPrimary: true }); assert.deepEqual(done, [], 'the first finger makes a click of its own');
+  send('click', {}); assert.deepEqual(done, ['pause']);
+  send('pointerup', { isPrimary: false, timeStamp: 2000 }); assert.equal(done.length, 2); send('click', { timeStamp: 2020 }); assert.equal(done.length, 2, 'both sent for one tap');
+  const other = new El('o', page); other.dataset.act = 'resume'; send('click', { target: other, timeStamp: 2100 }); assert.equal(done.pop(), 'resume', 'another button right after it');
+  send('click', { timeStamp: 2600 }); assert.equal(done.length, 3);
+  page.under = new El('sea', page); send('pointerup', { isPrimary: false, timeStamp: 4000 }); assert.equal(done.length, 3, 'slid off the button');
+}));
+test('Start works on its click, because a sandboxed frame may drop the submit', () => withPage((page) => {
+  let runs = 0; const app = bareApp({ screen: 'setup', begin() { runs++; } }); app.bind();
+  const e = event('click'); page.els.start.dispatchEvent(e); assert.equal(runs, 1); assert.ok(e.defaultPrevented, 'and no submit follows');
+}));
+test('the result takes the focus itself, so a held space bar cannot skip it', () => withPage((page) => {
+  const app = bareApp(); app.show('result'); page.els.result.scrollTop = 70; app.show('play'); app.show('result');
+  assert.equal(page.els.result.scrollTop, 0, 'and opens at its top'); assert.equal(page.active, 'result'); assert.match(HTML, /<section id="result"[^>]*tabindex="-1"/, 'or focus() does nothing'); assert.match(CSS, /#result:focus \{ outline: none \}/);
+  app.show('pause'); assert.equal(page.active, 'pause .primary'); app.show('play'); assert.equal(page.active, 'view');
+}));
+test('buttons pressed on a gamepad in a dialog are not a gybe or tack after it', () => withPage(() => {
+  const app = bareApp(), { mapper } = app, p = mapper.pad = pad();
+  app.show('pause');
+  for (const i of [1, 2]) { p.buttons[i] = { value: 1, pressed: true }; mapper.poll(STEP); p.buttons[i] = { value: 0, pressed: false }; mapper.poll(STEP); }
+  app.show('play'); mapper.poll(STEP); assert.equal(mapper.command.gybe, false); assert.equal(mapper.command.tack, false);
+  p.buttons[1] = { value: 1, pressed: true }; mapper.poll(STEP); assert.equal(mapper.command.gybe, true, 'and still works in play');
+}));
+
+/** What style.css gives an element that matches the listed selectors, in a view of w by h pixels. */
+function styles(w, h, names) {
+  const out = {}, css = CSS.replace(/\/\*[\s\S]*?\*\//g, '');
+  let order = 0;
+  const holds = (q) => q.split(' and ').every((c) => { const [, k, v] = c.match(/\(([\w-]+): ([\w-]+)\)/); const n = parseFloat(v); return { 'max-width': w <= n, 'min-width': w >= n, 'max-height': h <= n, 'min-height': h >= n, orientation: v === (h >= w ? 'portrait' : 'landscape') }[k] ?? false; });
+  const read = (text) => {
+    for (let i = 0; ;) {
+      const a = text.indexOf('{', i); if (a < 0) return;
+      let b = a + 1; for (let deep = 1; deep; b++) deep += text[b] === '{' ? 1 : text[b] === '}' ? -1 : 0;
+      const head = text.slice(i, a).trim(), body = text.slice(a + 1, b - 1); i = b; order++;
+      if (head.startsWith('@media')) { if (holds(head.slice(7))) read(body); continue; }
+      for (const s of head.split(/,\s*/)) if (names.includes(s)) {
+        const weight = (s.match(/#/g) ?? []).length * 1e6 + (s.match(/[.[:]/g) ?? []).length * 1e4 + order;
+        for (const d of body.split(';')) { const [k, v] = d.split(/:\s*/); if (v && !(out[k.trim()]?.weight > weight)) out[k.trim()] = { v: v.trim(), weight }; }
+      }
+    }
+  };
+  read(css);
+  return Object.fromEntries(Object.entries(out).map(([k, o]) => [k, o.v]));
+}
+const px = (v, w) => Function('min', `return ${v.replace(/calc/g, '').replace(/([\d.]+)vw/g, (_, n) => n * w / 100).replace(/px/g, '')}`)(Math.min);
+test('in the style sheet the bar lies above the touch zones, and clear of the slider knob', () => {
+  assert.equal(styles(844, 390, ['#bar', '.touch #bar'])['flex-direction'], 'row'); // the reader understands the file
+  assert.equal(styles(390, 844, ['#bar', '.touch #bar']).top, '236px');
+  for (const [w, h] of [[844, 390], [667, 375], [740, 360], [568, 320], [932, 430], [390, 844], [390, 640], [375, 553], [360, 560], [375, 500], [768, 1024], [1024, 600], [1024, 520], [1280, 600], [700, 500]]) {
+    const bar = styles(w, h, ['#bar', '.touch #bar']), sheet = styles(w, h, ['#t-sheet', '#touch > *']);
+    assert.ok(Number(bar['z-index']) > 0, `${w}x${h}`);
+    for (const z of ['#touch', '.touch #touch', '#touch > *', '#t-stick', '#t-sheet', '#t-keys']) assert.equal(styles(w, h, [z])['z-index'], undefined, z);
+    if (bar['flex-direction'] === 'row') continue; // along the bottom edge, not over the slider
+    const button = parseFloat(styles(w, h, ['#bar button']).height), end = parseFloat(bar.top) + 3 * button + 2 * parseFloat(bar.gap);
+    assert.ok(end <= h - parseFloat(sheet.bottom) - parseFloat(sheet.height) + 9, `${w}x${h}: bar ends at ${end}`);
+  }
+});
+test('in the style sheet a message is never a narrow column', () => {
+  // Every width at which a rule can change, and the pixel on either side.
+  const at = [...CSS.matchAll(/(?:max|min)-width: (\d+)px\)/g)].flatMap((m) => [m[1] - 1, +m[1], +m[1] + 1]), widths = [...new Set([320, 390, 700, 820, 900, 1024, 1280, 1600, ...at])];
+  assert.ok(widths.length > 12);
+  for (const touch of [false, true]) for (const w of widths) for (const h of [500, 600, 760, 1024]) {
+    const m = styles(w, h, touch ? ['#msg', '.touch #msg'] : ['#msg']);
+    const wide = m['max-width'] === '100%' ? w - 74 : px(m['max-width'], w); // 100 % is of #col, 8 px from the left and 66 from the right
+    assert.ok(wide >= 246, `${w}x${h}${touch ? ' touch' : ''}: ${wide} px`);
+  }
+});
+test('in the style sheet the task is never a strip on a phone held sideways, nor under Tack on a small tablet', () => {
+  for (const w of [561, 568, 600, 640, 667, 700, 701, 740, 844]) for (const h of [320, 375, 480]) {
+    const c = styles(w, h, ['#col', '.touch #col']), all = w - parseFloat(c.left) - parseFloat(c.right), beside = c['grid-template-columns'].startsWith('226px');
+    assert.ok(beside ? all - 232 >= 150 : all >= 190, `${w}x${h}: ${all} px${beside ? ' with the gauges beside it' : ''}`);
+    if (beside) continue; // one place for the task and the message, so only one of them shows
+    assert.equal(styles(w, h, ['#task'])['grid-area'], styles(w, h, ['#msg', '.touch #msg'])['grid-area']);
+    assert.equal(styles(w, h, ['#task:has(+ #msg:not([hidden]))']).display, 'none');
+  }
+  for (const [w, h] of [[561, 481], [720, 540], [760, 650]]) assert.ok(parseFloat(styles(w, h, ['#col', '.touch #col']).right) >= 92 + 84, `${w}x${h}`);
+  assert.equal(styles(375, 553, ['.touch #task:has(+ #msg:not([hidden]))']).display, 'none'); assert.equal(styles(390, 844, ['.touch #task:has(+ #msg:not([hidden]))']).display, undefined);
 });
 test('a sound module that fails or refuses to play never reaches the game', () => {
   assert.equal(wrapAudio(undefined), null);

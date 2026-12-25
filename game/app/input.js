@@ -109,7 +109,7 @@ export class InputMapper {
 /** Drag from where the thumb lands: 56 px is full travel. */
 export const thumb = (dx, dy, reach = 56) => ({ steer: clamp(dx / reach, -1, 1), weight: Math.abs(dy) < 24 ? 0 : clamp(-(dy - Math.sign(dy) * 24) / reach, -1, 1) });
 
-/** Wire a mapper to the page. `el` = { stick, sheet, pump } are the touch zones (may be null). */
+/** Wire a mapper to the page. `el` = { stick, sheet, pump, gybe, tack } are the touch zones (may be null). */
 export function bindInput(mapper, el, { isPlaying, onTouch } = {}) {
   const off = [];
   const on = (t, type, fn, opt) => { t?.addEventListener(type, fn, opt); off.push(() => t?.removeEventListener(type, fn, opt)); };
@@ -122,7 +122,7 @@ export function bindInput(mapper, el, { isPlaying, onTouch } = {}) {
   on(window, 'keyup', (e) => mapper.key(e.code, false));
   on(window, 'blur', () => mapper.releaseAll());
 
-  const ids = { stick: null, sheet: null, pump: null };
+  const ids = { stick: null, sheet: null, pump: null, gybe: null, tack: null };
   const zone = (name, down, move, up) => {
     const z = el[name];
     if (!z) return;
@@ -145,6 +145,9 @@ export function bindInput(mapper, el, { isPlaying, onTouch } = {}) {
   const slide = (e, z) => { const r = z.getBoundingClientRect(); touch.power = clamp(1 - (e.clientY - r.top - 22) / (r.height - 44), 0, 1); z.style.setProperty('--p', touch.power.toFixed(3)); };
   zone('sheet', slide, slide, (z) => { if (!mapper.expert) touch.power = 1; z.style.setProperty('--p', touch.power.toFixed(3)); });
   zone('pump', () => { touch.pump = true; }, null, () => { touch.pump = false; });
+  // On the press, not on `click`: a browser sends no click for a second finger, and the first one steers.
+  // A click without a press (detail 0) comes from Enter on the button or from a screen reader.
+  for (const a of ['gybe', 'tack']) { zone(a, () => mapper.press(a), null, () => {}); on(el[a], 'click', (e) => { if (e.detail === 0) mapper.press(a); }); }
 
   return {
     readPad() {

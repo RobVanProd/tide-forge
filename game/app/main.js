@@ -5,7 +5,7 @@ import { InputMapper, bindInput } from './input.js';
 import { CameraRig, project } from './camera.js';
 import { Hud, Coach, UNITS, fmtSpeed, fmtTime, fmtDelta, forceName } from './hud.js';
 import { MODE_LIST, createMode, planSlalom, swellSlope } from './modes.js';
-import { createStore, cleanSettings } from './store.js';
+import { createStore, cleanSettings, QUALITIES } from './store.js';
 
 export const STEP = 1 / 60;
 const MAX_STEPS = 4;
@@ -26,21 +26,34 @@ export class FrameClock {
   }
 }
 
-/** Steps the picture quality down when frames stay slow. Never up again by itself: a level
- *  that failed once would only flicker. DESIGN CHOICE: median over 90 frames above 25 ms, twice. */
+/** Steps the picture quality down when frames stay slow. A level that failed is not tried again: it
+ *  would only flicker. The exception: when even the lowest level draws no faster than the first slow
+ *  one, drawing is not what holds the frames back (a display or browser capped at 30 Hz), so the
+ *  level from before comes back and stays. DESIGN CHOICE: slow is a median above 25 ms in two windows
+ *  of 90 frames or 4 s, faster is by a tenth. */
 export class QualityGovernor {
   constructor(levels, start = 0) { this.levels = levels; this.i = start; this.reset(); }
   get level() { return this.levels[this.i]; }
-  reset() { this.times = []; this.bad = 0; }
+  /** Forget what was measured and judge from the present level. */
+  reset() { this.start = this.i; this.first = 0; this.settled = false; this.before = 0; this.#clear(); }
+  #clear() { this.times = []; this.sum = 0; this.bad = 0; }
+  /** Takes the time since the last frame; returns true when the level has changed. */
   frame(ms) {
-    if (ms > 1000) { this.reset(); return false; } // the tab slept
-    this.times.push(ms);
-    if (this.times.length < 90) return false;
-    const median = this.times.sort((a, b) => a - b)[45];
-    this.times = [];
-    this.bad = median > 25 ? this.bad + 1 : 0;
-    if (this.bad < 2 || this.i >= this.levels.length - 1) return false;
-    this.i++; this.bad = 0;
+    if (this.settled) return false;
+    const slept = ms > 1000 && this.before < 500; // one long gap is a tab that slept, a row of them is a slow picture
+    this.before = ms;
+    if (slept) { this.#clear(); return false; }
+    this.times.push(ms); this.sum += ms;
+    if (this.times.length < 90 && this.sum < 4000) return false;
+    const median = this.times.sort((a, b) => a - b)[this.times.length >> 1];
+    this.times = []; this.sum = 0;
+    if (median <= 25) { this.bad = 0; this.first = 0; this.start = this.i; return false; } // this level is fast enough
+    if (++this.bad < 2) return false;
+    this.bad = 0; this.first ||= median;
+    if (this.i < this.levels.length - 1) { this.i++; return true; }
+    this.settled = true;
+    if (median <= 0.9 * this.first || this.i === this.start) return false;
+    this.i = this.start;
     return true;
   }
 }
@@ -52,7 +65,9 @@ export const LEVELS = [
 const $ = (id) => document.getElementById(id);
 const SHOTS = { start: 'horn', mark: 'mark', step: 'mark', record: 'mark' };
 const NAMES = { spray: 'spray', markers: 'buoys', arrows: 'force arrows', audio: 'sound' };
-const EASE_KEY = { keys: 'down arrow', pad: 'right trigger', touch: 'slide down' };
+/** What the coach tells the player to use to open the sail. With expert controls the arrows move the
+ *  rig instead, and the trigger sheets in, so opening the sail means letting it go. */
+export const easeWords = (device, expert = false) => (expert ? { keys: 'S', pad: 'let the right trigger go', touch: 'slide down' } : { keys: 'down arrow', pad: 'right trigger', touch: 'slide down' })[device];
 const VENUE_TEXT = {
   lagoon: 'Flat water behind a sandbar. The place for speed and first tries.',
   bay: 'Open water with short, steep chop.',
@@ -70,7 +85,7 @@ const EXPERT_CONTROLS = [
   ['Rig forward, back', 'Up, down', 'Right stick up, down'],
 ];
 
-class App {
+export class App {
   constructor(hot) {
     this.store = createStore();
     this.settings = hot?.settings ? cleanSettings(hot.settings) : this.store.settings();
@@ -105,6 +120,8 @@ class App {
       }
     }));
     this.mod = mod; this.missing = missing;
+    // Stored names of places and boards this version does not have would stop every start.
+    Object.assign(this.settings, cleanSettings(this.settings, { mode: MODE_LIST.map((m) => m.id), venue: Object.keys(mod.venue.venues), board: Object.keys(mod.kits.BOARDS), quality: QUALITIES, time: mod.renderer.Renderer.timesOfDay, sail: mod.kits.SAILS.map((o) => o.area) }));
     await this.loadBoards(); tick('Setting up the light');
     const start = this.settings.quality === 'auto' ? (this.coarse ? 2 : (navigator.hardwareConcurrency ?? 4) >= 8 ? 0 : 1) : 0;
     this.governor = new QualityGovernor(LEVELS, start);
@@ -206,10 +223,10 @@ class App {
     const s = this.sample ??= {};
     s.t = info.t; s.x = p[0]; s.y = p[1]; s.speed = info.speed; s.course = info.course; s.heading = info.heading;
     s.side = pose.sail?.side ?? 1; s.power = command.override?.sheet ?? command.power; s.info = info; s.slope = this.slope; s.along = info.speed * Math.cos(info.course - this.rig.swellDir);
-    mode.device = this.mapper.device;
+    mode.device = this.mapper.device; mode.expert = this.mapper.expert;
     mode.update(s, STEP);
     for (const e of mode.drain()) { this.hud.say(e); if (SHOTS[e.key]) this.audio?.shot(SHOTS[e.key]); }
-    for (const e of this.coach.update(info, STEP, { ease: EASE_KEY[this.mapper.device] })) if (!(mode.id === 'wave' && e.key === 'air')) this.hud.say(e);
+    for (const e of this.coach.update(info, STEP, { ease: easeWords(this.mapper.device, this.mapper.expert) })) if (!(mode.id === 'wave' && e.key === 'air')) this.hud.say(e);
     if (this.count % 20 === 0) this.edges(p, info);
     if (mode.view.result && !this.ended) { this.ended = info.t; this.audio?.shot('finish'); }
     if (this.ended && info.t - this.ended > 1.2 && this.ended !== Infinity) { this.ended = Infinity; this.show('result'); }
@@ -285,13 +302,18 @@ class App {
     $('veil').hidden = !['pause', 'result', 'help'].includes(name);
     if (name === 'help') this.back = from;
     if (name === 'result') this.fillResult();
-    if (name !== 'play') { this.mapper.releaseAll(); this.audio?.pause(true); } else { this.clock.reset(); this.audio?.pause(false); }
+    if (name !== 'play') { this.mapper.releaseAll(); this.audio?.pause(true); }
+    // A gamepad is read on every screen: B or X pressed in a dialog is not a gybe or tack.
+    else { this.mapper.stepped(); this.clock.reset(); this.audio?.pause(false); }
     // The preferences are one set of controls that moves between setup and pause.
     const prefs = $('prefs');
     if (name === 'pause') $('prefslot').append(prefs); else if (name === 'setup') $('prefsbox').append(prefs);
     if (this.views.arrows) this.views.arrows.enabled = this.settings.arrows && name !== 'setup';
     this.dirty = true;
+    if (name === 'pause' || name === 'result' || name === 'help') $(name).scrollTop = 0; // or it opens where it was left
     if (name === 'play') $('view').focus({ preventScroll: true });
+    // The result comes up by itself, often with Space held for a jump: on 'Go again' that would skip it.
+    else if (name === 'result') $(name).focus({ preventScroll: true });
     else if (name !== 'setup' && name !== 'load') $(name).querySelector('.primary')?.focus({ preventScroll: true });
   }
   begin() { this.build(); this.ashore = false; this.show('play'); }
@@ -308,7 +330,6 @@ class App {
     else if (a === 'arrows' && play) { s.arrows = !s.arrows; this.applyPrefs(); this.save(); }
     else if (a === 'mute') { s.sound = !s.sound; this.applyPrefs(); this.save(); if (play) this.hud.say({ key: 'mute', text: s.sound ? 'Sound on' : 'Sound off', tone: 'info' }); }
     else if (a === 'fullscreen') this.fullscreen();
-    else if ((a === 'gybe' || a === 'tack') && play) this.mapper.press(a);
   }
   keepSailing() {
     const old = this.mode;
@@ -352,22 +373,32 @@ class App {
     const { quality, scale } = this.level;
     if (this.drawn !== quality) { this.drawn = quality; this.renderer.setQuality(quality); }
     this.fit();
-    if (auto) console.info(`picture quality lowered to ${quality}, scale ${scale}`);
+    if (auto) console.info(`picture quality set to ${quality}, scale ${scale}`);
   }
   fit() { this.renderer.resize(innerWidth, innerHeight, Math.min(devicePixelRatio || 1, 2) * this.level.scale); this.dirty = true; }
   touchMode(on) { document.body.classList.toggle('touch', on); if (on) this.mapper.device = 'touch'; }
 
   bind() {
-    this.pads = bindInput(this.mapper, { stick: $('t-stick'), sheet: $('t-sheet'), pump: $('t-pump') }, { isPlaying: () => this.screen === 'play' });
+    this.pads = bindInput(this.mapper, { stick: $('t-stick'), sheet: $('t-sheet'), pump: $('t-pump'), gybe: $('t-gybe'), tack: $('t-tack') }, { isPlaying: () => this.screen === 'play' });
     this.touchMode(this.settings.touch ?? this.coarse);
     addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' && this.settings.touch === null) this.touchMode(true); }, true);
+    let lifted = null, at = 0;
+    // A second finger makes no click, and the first one is on the steering zone: take its lift for one.
+    document.addEventListener('pointerup', (e) => {
+      const b = e.pointerType === 'touch' && !e.isPrimary && document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-act]');
+      if (b && b.contains(e.target)) { lifted = b; at = e.timeStamp; press(b); }
+    });
     document.addEventListener('click', (e) => {
       const b = e.target.closest('[data-act]');
-      if (!b) return;
+      if (b && !(b === lifted && e.timeStamp - at < 300)) press(b); // should a browser send both, once is enough
+    });
+    const press = (b) => {
       this.act(b.dataset.act);
       if (this.screen === 'play') this.audio?.start(); // sound may only begin inside a click
       if (this.screen === 'play') b.blur(); // or the space bar would press it again
-    });
+    };
+    // On the click, not on the form's submit: a sandboxed frame may drop submissions. Enter in a field clicks it too.
+    $('start').addEventListener('click', (e) => { e.preventDefault(); this.guard(() => this.begin()); if (this.screen === 'play') this.audio?.start(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden && this.screen === 'play') this.show('pause'); this.clock.reset(); });
     addEventListener('resize', () => this.fit());
     this.motion.addEventListener('change', () => this.applyPrefs());
@@ -398,7 +429,7 @@ class App {
       if (k === 'quality') { this.governor.reset(); this.applyQuality(); }
       if (this.screen === 'setup' && (rebuild.has(k) || k === 'mode')) { clearTimeout(timer); timer = setTimeout(() => { if (this.screen === 'setup') this.guard(() => this.build({ idle: true })); }, 350); }
     });
-    form.addEventListener('submit', (e) => { e.preventDefault(); this.guard(() => this.begin()); if (this.screen === 'play') this.audio?.start(); });
+    form.addEventListener('submit', (e) => e.preventDefault());
   }
   guard(fn) { try { fn(); } catch (e) { console.error(e); this.fail('The simulation could not start with these settings.', String(e?.stack ?? e)); } }
   fillForm() {

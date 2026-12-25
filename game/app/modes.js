@@ -224,8 +224,10 @@ class Slalom extends Mode {
     }
     this.time = s.t - this.t0; view.ghostTime = this.time;
     if (this.time - this.track[this.track.length - 1].t >= 0.1 - 1e-6 && this.track.length < 6000) this.track.push({ t: +this.time.toFixed(3), x: +s.x.toFixed(2), y: +s.y.toFixed(2), h: +s.heading.toFixed(3) });
-    const b0 = this.round.b0, what = this.round.update(s.x, s.y), mark = plan.marks[this.next];
-    if (what === 'wrong') this.say(`Wrong side of buoy ${this.next + 1}. Sail back above it and leave it to ${mark.leave}`, 'bad', 'wrong');
+    const { b0, wind: w0 } = this.round, what = this.round.update(s.x, s.y), mark = plan.marks[this.next];
+    // Going back up on the outside is a loop the wrong way round, and coming down again only undoes it.
+    if (what === 'wrong') this.say(`Wrong side of buoy ${this.next + 1}. Go back up the way you came, then leave it to ${mark.leave}`, 'bad', 'wrong');
+    else if (!what && this.round.wind > w0) this.say(`Not counted: that only undid the wrong loop. Go back up between buoy ${this.next + 1} and the course, then leave it to ${mark.leave}`, 'bad', 'wrong');
     if (what === 'rounded') {
       const b = this.round.b, split = this.time - dt * (b / (b - b0)); // interpolated crossing
       this.splits.push(split);
@@ -306,27 +308,32 @@ class WaveSession extends Mode {
     this.score = 0; this.jumps = []; this.rides = []; this.pending = null; this.t0 = null;
     this.view.title = 'Wave session';
   }
+  #landed() {
+    const { air } = this.pending, p = Math.round(100 * air);
+    this.pending = null; this.jumps.push(air); this.score += p;
+    this.say(`${air.toFixed(1)} s jump, ${p} points`, 'good', 'jump');
+  }
+  #ridden(r) {
+    const p = Math.round(r.dist + 20 * r.turns); this.rides.push(r); this.score += p;
+    this.say(`${Math.round(r.dist)} m ride, ${r.turns} turn${r.turns === 1 ? '' : 's'}, ${p} points`, 'good', 'ride');
+  }
   step(s, dt) {
     if (this.done) return;
     this.t0 ??= s.t;
-    const left = HEAT - (s.t - this.t0), { view } = this;
+    const left = HEAT - (s.t - this.t0), { view, ride } = this;
     const air = this.jump.update(!!s.info.airborne, s.t);
     // A jump counts when the rider is still sailing one second after landing.
     if (air > 0.35) this.pending = { air, t: s.t };
     if (this.pending) {
       if (s.info.state === 'fallen') { this.say(`${this.pending.air.toFixed(1)} s in the air, not landed`, 'bad', 'jump'); this.pending = null; }
-      else if (s.t - this.pending.t > 1) {
-        const p = Math.round(100 * this.pending.air); this.jumps.push(this.pending.air); this.score += p;
-        this.say(`${this.pending.air.toFixed(1)} s jump, ${p} points`, 'good', 'jump'); this.pending = null;
-      }
+      // Time is up: a landing the rider still stands on counts now.
+      else if (s.t - this.pending.t > 1 || left <= 0) this.#landed();
     }
-    const r = this.ride.update(s, dt);
-    if (r) {
-      const p = Math.round(r.dist + 20 * r.turns); this.rides.push(r); this.score += p;
-      this.say(`${Math.round(r.dist)} m ride, ${r.turns} turn${r.turns === 1 ? '' : 's'}, ${p} points`, 'good', 'ride');
-    }
+    const r = ride.update(s, dt);
+    if (r) this.#ridden(r);
+    else if (left <= 0 && ride.on && ride.dist > 15) { this.#ridden({ dist: ride.dist, turns: ride.turns }); ride.on = false; } // so does the ride under way
     view.main = `${this.score} points`; view.time = undefined;
-    view.sub = this.ride.on ? `Riding: ${Math.round(this.ride.dist)} m, ${this.ride.turns} turn${this.ride.turns === 1 ? '' : 's'}`
+    view.sub = ride.on ? `Riding: ${Math.round(ride.dist)} m, ${ride.turns} turn${ride.turns === 1 ? '' : 's'}`
       : `${Math.floor(Math.max(0, left) / 60)}:${String(Math.floor(Math.max(0, left) % 60)).padStart(2, '0')} left`;
     if (left <= 0) {
       this.done = true;
@@ -347,6 +354,12 @@ const KEYS = {
   pad: { ease: 'the right trigger', left: 'the stick left', right: 'the stick right', gybe: 'B', pump: 'A', steer: 'the left stick' },
   touch: { ease: 'the right slider', left: 'your left thumb left', right: 'your left thumb right', gybe: 'Gybe', pump: 'Jump', steer: 'your left thumb' },
 };
+// Expert controls: other keys open the sail, the trigger closes it, and the sheet stays where it is left.
+const EXPERT = {
+  keys: { ...KEYS.keys, open: 'hold S', sheet: 'Hold S until the pull drops, then hold W to close the sail again.' },
+  pad: { ...KEYS.pad, open: 'let the right trigger go', sheet: 'Let the right trigger go, then pull it again.' },
+  touch: { ...KEYS.touch, open: 'slide down', sheet: 'Slide down, then slide up again.' },
+};
 // DESIGN CHOICE: the speeds, angles and times that count as success; they are teaching goals.
 // `hold` is how long the condition must last. `test` reads the sample and the lesson's memory `m`.
 export const LESSON = [
@@ -355,8 +368,8 @@ export const LESSON = [
     hint: (k, s) => (s.info.twa < 60 * DEG ? 'You point too close to the wind. Turn away from the red zone on the dial.' : s.info.twa > 140 * DEG ? 'You point almost straight downwind. Turn back across the wind.' : `Tap ${k.pump} to pump the sail and get going.`),
     test: (s) => s.speed > 2.5 && upright(s) },
   { id: 'sheet', title: 'Open and close the sail', hold: 0.6,
-    text: (k, m) => (m.eased ? 'Now let go. The sail closes and pulls again.' : `Hold ${k.ease} for a second. The sail opens and the pull drops.`),
-    hint: (k) => `Hold ${k.ease} until the sail bar reads Luffing or the pull drops, then let go.`,
+    text: (k, m) => k.sheet ?? (m.eased ? 'Now let go. The sail closes and pulls again.' : `Hold ${k.ease} for a second. The sail opens and the pull drops.`),
+    hint: (k) => k.sheet ?? `Hold ${k.ease} until the sail bar reads Luffing or the pull drops, then let go.`,
     test: (s, m) => {
       if (s.power < 0.4 && upright(s)) m.easedFor = (m.easedFor ?? 0) + s.dt;
       if ((m.easedFor ?? 0) > 0.8) m.eased = true;
@@ -372,7 +385,7 @@ export const LESSON = [
     test: (s) => s.info.twa < 66 * DEG && s.info.twa > 35 * DEG && s.speed > 2 && upright(s) },
   { id: 'down', title: 'Bear away', hold: 2,
     text: () => 'Now turn away from the wind, past across. Expect the board to speed up.',
-    hint: (k, s) => `Hold ${towardWind(s) > 0 ? k.right : k.left}. If the pull gets too strong, use ${k.ease}.`,
+    hint: (k, s) => `Hold ${towardWind(s) > 0 ? k.right : k.left}. If the pull gets too strong, ${k.open ?? `use ${k.ease}`}.`,
     test: (s) => s.info.twa > 112 * DEG && s.speed > 2 && upright(s) },
   { id: 'gybe', title: 'Gybe', hold: 1.5,
     text: (k) => `Press ${k.gybe}. The rider carves downwind and flips the sail to the other side.`,
@@ -388,11 +401,11 @@ class Lesson extends Mode {
   constructor(ctx) {
     super('lesson', ctx);
     this.i = 0; this.held = 0; this.since = 0; this.memory = {}; this.entered = false;
-    this.view.title = 'First lesson'; this.device = 'keys';
+    this.view.title = 'First lesson'; this.device = 'keys'; this.expert = false;
   }
   step(s, dt) {
     if (this.done) return;
-    const { view } = this, st = LESSON[this.i], m = this.memory, k = KEYS[this.device] ?? KEYS.keys;
+    const { view } = this, st = LESSON[this.i], m = this.memory, words = this.expert ? EXPERT : KEYS, k = words[this.device] ?? words.keys;
     s.dt = dt;
     if (!this.entered) { st.enter?.(s, m); this.entered = true; }
     this.since += dt;
