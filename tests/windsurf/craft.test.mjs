@@ -10,6 +10,7 @@ import { Wind } from '../../game/sim/wind.js';
 import { makeKit } from '../../game/sim/kits.js';
 import { makeControls, makeCommand } from '../../game/sim/pilot.js';
 import { openWater } from '../../game/sim/venue.js';
+import { SHEET } from '../../game/sim/rider.js';
 import { cross, DEG } from '../../game/sim/math.js';
 
 const table = (id) => JSON.parse(fs.readFileSync(new URL(`../../game/assets/baked/${id}.json`, import.meta.url)));
@@ -101,9 +102,16 @@ test('no wind, flat water: the rider stands, the board floats level and stays wh
 test('no wind, flat water, limp rider: energy never exceeds what it started with, and motion dies out', () => {
   const c = new Craft({ kit: kitOf(), sea: new FlatSea(), wind: calm(), speed: 0, restart: false });
   c.rider.fall(); c.state = 'fallen';
-  const e0 = c.momenta().energy;
-  let top = -1e9;
-  for (let i = 0; i < 12 * 60; i++) { c.step(controls(), 1 / 60); top = Math.max(top, c.momenta().energy); }
+  // The board, pressed down by 80 kg until now, floats up: the water gives back what it had stored.
+  // Rider and rig start above the water, they can only store some and return it.
+  const e0 = c.momenta().energy, h = c.hOut.info;
+  let given = 0, most = 0, top = -1e9;
+  for (let i = 0; i < 12 * 240; i++) {
+    c.step(controls(), SUBSTEP);
+    given += h.buoyancy * (c.v[2] - c.w[1] * h.xCp) * SUBSTEP;
+    most = Math.max(most, given); top = Math.max(top, c.momenta().energy - given);
+  }
+  assert.ok(most < 45, `the hull gives back ${most} J, more than weight times draft over two`);
   assert.ok(top <= e0 + 0.5, `${e0} -> ${top}`);
   assert.ok(c.momenta().kinetic < 2, `still ${c.momenta().kinetic} J`);
 });
@@ -140,4 +148,96 @@ test('smaller steps lead to one answer', () => {
   const fine = run(3840), e1 = gap(run(240), fine), e2 = gap(run(960), fine);
   assert.ok(e1 < 0.03, `one substep of 1/240 s is ${e1} m off after a second`);
   assert.ok(e2 < 0.5 * e1, `${e1} -> ${e2}`);
+});
+
+test('a steady reach is steady, and the outer forces add up to nothing', () => {
+  const w = flat({ U10: 10, kit: kitOf('freeride115', 6, 0.36), twa: 100 * DEG, speed: 7.5 }), c = w.craft, cmd = command({ twa: 100 * DEG });
+  for (let i = 0; i < 25 * 60; i++) w.step(cmd);
+  const v0 = [...c.v], F = [0, 0, 0], n = 60;
+  let slow = 99, fast = 0;
+  for (let i = 0; i < n; i++) {
+    w.step(cmd);
+    const L = c.loads; // everything that acts from outside: water, wind, weight
+    for (let j = 0; j < 3; j++) F[j] += (L.hull[j] + L.fin[j] + L.sail[j] + L.wind[j]) / n;
+    slow = Math.min(slow, c.info.speed); fast = Math.max(fast, c.info.speed);
+  }
+  F[2] -= c.kit.totalMass * 9.81;
+  assert.equal(c.crash, null);
+  assert.ok(fast - slow < 0.05 && fast > 6, `speed ${slow}..${fast}`);
+  // What is left over is the windage of the board and the slow change of speed.
+  const rest = F.map((f, j) => f - (c.kit.totalMass * (c.v[j] - v0[j])));
+  assert.ok(Math.hypot(...rest) < 12, `left over ${rest.map((x) => x.toFixed(1))} N`);
+});
+
+test('a nudge dies out: the reflexes are stable on the plane and at a walk', () => {
+  for (const [U10, speed, seconds] of [[10, 7.5, 6], [5, 2.5, 8], [1, 0, 8]]) {
+    const run = (kick) => {
+      const w = flat({ U10, speed, twa: 100 * DEG }), c = w.craft, cmd = command({ twa: 100 * DEG });
+      for (let i = 0; i < 6 * 60; i++) w.step(cmd);
+      c.w[0] += kick; c.w[1] += kick / 2; c.wr[1] -= kick;
+      let worst = 0;
+      const out = () => [c.info.heel, c.info.trim, c.rider.k.mastLean, c.rider.k.rake];
+      const trace = [];
+      for (let i = 0; i < seconds * 60; i++) { w.step(cmd); trace.push(out()); worst = Math.max(worst, c.crash ? 1 : 0); }
+      return { trace, worst };
+    };
+    const a = run(0), b = run(0.15), d = a.trace.map((x, i) => gap(x, b.trace[i]));
+    assert.equal(b.worst, 0, `falls at ${U10} m/s`);
+    const early = Math.max(...d.slice(0, 60)), late = Math.max(...d.slice(-60));
+    assert.ok(late < 0.35 * early, `at ${U10} m/s ${early} -> ${late} rad`);
+  }
+});
+
+test('random hands: whatever is commanded, on any board and a real sea, the numbers stay finite and bounded', () => {
+  let seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, span = () => 2 * rnd() - 1;
+  const causes = new Set([null, 'catapult', 'leeward', 'windward', 'spinout-fall', 'nosedive']);
+  for (const [board, sail, fin, venue] of [['freeride115', 7, 0.4, 'bay'], ['wave85', 4.7, 0.29, 'reef'], ['slalom125', 7.8, 0.44, 'lagoon']]) {
+    const w = new World({ seed: 3, venue, kit: kitOf(board, sail, fin), U10: 12 }), c = w.craft, cmd = command();
+    for (let i = 0; i < 16 * 60; i++) {
+      if (i % 20 === 0) {
+        cmd.steer = span(); cmd.twa = rnd() < 0.3 ? rnd() * Math.PI : null; cmd.power = rnd(); cmd.weight = span();
+        cmd.pump = rnd() < 0.2; cmd.jump = rnd() < 0.3;
+        cmd.override = rnd() < 0.5 ? { sheet: rnd(), rake: span(), edge: span(), weight: span(), crouch: rnd(), hook: rnd() < 0.5, stance: rnd() < 0.5 ? 1 : 0 } : null;
+      }
+      w.step(cmd);
+      const all = [...c.p, ...c.q, ...c.v, ...c.w, ...c.qr, ...c.wr, ...c.h, ...c.vh, ...c.info.forces.flatMap((f) => [...f.at, ...f.F])];
+      assert.ok(all.every(Number.isFinite), `${board}: not a number at ${w.t}`);
+      const sea = w.sea.elevation(c.p[0], c.p[1], w.t);
+      assert.ok(Math.hypot(...c.v) < 30 && Math.hypot(...c.vh) < 30 && Math.abs(c.p[2] - sea) < 12 && Math.hypot(...c.w) < 60, `${board}: runs away at ${w.t}`);
+      assert.ok(Math.hypot(c.h[0] - c.p[0], c.h[1] - c.p[1], c.h[2] - c.p[2]) < 6, `${board}: rider lost at ${w.t}`);
+      assert.ok(causes.has(c.crash), c.crash);
+    }
+  }
+});
+
+test('hooks for the turns: the free sail swings out, and he can change sides without a jump', () => {
+  let c, u;
+  for (const U10 of [9, 6]) {
+    const w = flat({ U10, speed: 2.5, twa: 110 * DEG }), cmd = command({ twa: 110 * DEG });
+    c = w.craft;
+    for (let i = 0; i < 180; i++) w.step(cmd);
+    u = controls({ ...w.controls, flip: true });
+    // A free sail turns out until it lies along the wind: in a second it is empty, in two it has swung out with him still standing.
+    const before = c.rider.k.sheet, aoa = () => -c.rider.side * c.sOut.info.aoa, full = aoa();
+    for (let i = 0; i < 60; i++) c.step(u, 1 / 60);
+    assert.ok(full > 6 * DEG && Math.abs(aoa()) < 0.2 * full, `${U10} m/s: angle of attack ${full} -> ${aoa()}`);
+    assert.equal(c.elements[SHEET].f, 0);
+    for (let i = 0; i < 60; i++) c.step(u, 1 / 60);
+    assert.ok(c.rider.k.sheet > before + 0.2, `${U10} m/s: the clew is let go: ${before} -> ${c.rider.k.sheet}`);
+    assert.equal(c.crash, null, `${U10} m/s`);
+  }
+  const h = [...c.h], p = [...c.p], vh = [...c.vh], side = c.rider.side;
+  c.rider.changeSide(c);
+  assert.equal(c.rider.side, -side);
+  assert.deepEqual([...c.h, ...c.p, ...c.vh], [...h, ...p, ...vh]);
+  c.step(u, 1 / 60);
+  assert.ok(gap(c.h, h) < 0.1 && c.h.every(Number.isFinite));
+});
+
+test('a frame takes less than two milliseconds without the sea, 95 times out of 100', () => {
+  const w = flat({ U10: 10, speed: 7.5, twa: 100 * DEG }), cmd = command({ twa: 100 * DEG }), took = [];
+  for (let i = 0; i < 1200; i++) { const t = performance.now(); w.step(cmd); if (i > 300) took.push(performance.now() - t); }
+  took.sort((a, b) => a - b);
+  assert.ok(took[Math.floor(0.95 * took.length)] < 2, `${took[Math.floor(0.95 * took.length)]} ms`);
 });

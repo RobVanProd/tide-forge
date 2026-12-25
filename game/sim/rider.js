@@ -31,22 +31,42 @@ const ARM_PULL = 420, ARM_PUSH = 160, HAND_FORCE = 300, HAND_COUPLE = 130;    //
 // Grip: at more than a quarter of full strength the arms tire, at full pull in about 40 s.
 const TIRE = 1 / 40, RECOVER = 1 / 90;
 // Friction holds a foot outside the straps up to this angle of the leg from the deck's normal.
-const HEEL_RANGE = 14 * DEG, BOOM_OFF = 0.36; // heel at full edge; boom to hips, sideways, with bent arms
+const HEEL_RANGE = 14 * DEG;               // heel at full edge
 const LEAN_FRICTION = Math.atan(0.8);
 const GRIP_SIDE = 0.2;                   // m, the boom arm stands off the sail toward the rider
 const BELLY = 0.2;                       // m, from the centre of mass to the harness hook
 
-export const REFLEX = { st: 1.5, se: 3, fb: 1.5, fy: 1, fs: 0.4, bi: 0.3, bw: 0.05, bx: 0.08, gx: 0.55, lm: 45, w1: 0.05, w2: 1.9, ya: 2, la: 4, oi: 0.6, oo: 0.25, yw: 0.25, yl: 0.28, ts: 1.5, to: 1, tt: 2, tv: 1, bo: 0.36, tl: 0.5, tf: 2, hk: 0.5, hr: 0.4, ws: 14 };
+/** Habits of the reflexes: times s, lengths m, speeds m/s, unless noted. Tuned on this model for the longest runs without a fall. */
+export const REFLEX = {
+  learn: 4.9, relearn: 1, // the forces held so far become the forces expected; while the feet move
+  trimFollow: 0.282, slipFollow: 0.98, // trim and sideways drift he accepts as the new normal
+  // sail and body to windward
+  outSlow: 3.3, outFast: 8.55, comeIn: 1, // time to go out by what an angle of attack is worth, standing and in the straps; coming in is this much faster
+  outOpen: 0.36, outClose: 0.25, outBehind: 0.16, outAhead: 0.45, // speed limits and lead of the plan over the body
+  outSpare: 0.06, outLift: 1.53, // never further out than a sail with this lift coefficient would carry him
+  outFollow: 1.3, sheetFollow: 1.18, leanLimit: 45, // degrees
+  slackSheet: 4, slackFrom: 1.84, stallSheet: 2, stallFrom: 3.13, // how far he closes a slack and opens a stalled sail by hand; from so many degrees off the wanted angle of attack
+  turnLean: 0.54,    // share of the centripetal force he meets by leaning in
+  boomOff: 0.36,     // boom to hips, sideways, with bent arms
+  rakeReach: 0.35,   // the boom goes this far fore and aft of the body when nothing but arms hold it
+  // feet and hips
+  intoStraps: 0.8, outOfStraps: 3, strapSpeed: 0.8,
+  stepShare: 0.329, stepAcross: 0.82, stepUp: 1, // 1/s, toward the loaded foot; toward the pressure under the feet; m/s per rad, up a heeling deck
+  stepCatch: 3.52, stepIdle: 0.054, stepSpeed: 1.7, // 1/s, m, m/s: a step under a falling body
+  hipsFast: 0.0794, hipsSlow: 0.0297, tailGap: 0.078, // m/s for full hand force, for full `weight`
+  levelling: 0.4,    // m/s per rad of heel
+  hookReach: 0.5, hookRate: 0.4,
+  letGo: 0.5,        // m/s, hands along the boom to the mast
+  aloft: 0.5,        // share of the reflexes left in the air: without the water that moves with it the board is ten times lighter to turn
+  rawHands: 14,      // rad/s, holding a sheet angle without feeling the sail
+  unhook: 1.2,       // of the strength of the arms: with more pull on the line he stays hooked
+  fullPull: 175,     // N per unit of lift coefficient: from here on the sail is something to hold on to
+};
 export const ACT = [FRONT, REAR, ANKLE, ARMS, HAND, SHEET];
 const LINE_K = 9000, LINE_C = 500, STRAP_MOMENT = 80, POP_PUSH = 500;
 
 const vec = () => [0, 0, 0];
 const toward = (x, goal, step) => (x < goal ? Math.min(goal, x + step) : Math.max(goal, x - step));
-
-// The sail in his hands: lift coefficient of an angle of attack, and back.
-const KNEE = 10 * DEG;
-const liftAt = (a) => 4 * Math.min(a, KNEE) + REFLEX.sl * Math.max(a - KNEE, 0);
-const angleFor = (L) => (L < 4 * KNEE ? L / 4 : KNEE + (L - 4 * KNEE) / REFLEX.sl);
 
 export class Rider {
   constructor(kit, side) {
@@ -67,7 +87,7 @@ export class Rider {
     this.deck = deck;
     // Feet at rest: straddling the balance point behind the mast foot; in the straps when planing.
     // Standing on a board at rest he puts his weight where it floats level (`level`, set by the craft).
-    this.level = m - 0.2; this.shuffle = 0.1;                // m/s of hip travel per radian of heel, by the board's stiffness
+    this.level = m - 0.2;
     this.strapX = [F[0], R[0]]; this.strapY = [F[1], R[1]];
     this.legMax = Math.hypot(this.legLong, 0.5 * Math.max(r.stance, F[0] - R[0])) + 0.03;
     this.feet = [vec(), vec()]; this.show = [vec(), vec()];
@@ -86,9 +106,9 @@ export class Rider {
     this.lean = strapped ? 28 * DEG : 6 * DEG; this.legs = 0.96 * this.legLong;
     this.stance = strapped ? 1 : 0; this.strapped = strapped ? 1 : 0; this.hooked = strapped; this.hookWait = 0;
     this.footY = 0.06; this.x = undefined; this.brace = 0; this.bal = strapped ? 0.5 * (this.strapX[0] + this.strapX[1]) : this.level; this.base = this.bal; this.share = 0.5; this.fatigue = 0;
-    this.xg = 0.3 * this.kit.sail.boom; this.hold = 0; this.reflex = 0; this.pumpPhase = 0; this.popping = 0; this.lineNow = this.lineLong;
-    this.zf = null; this.vf = 0; this.railI = 0; this.brace = 0; this.out = 0.06; this.outI = 0; this.lever = 0; this.leanI = 0; this.turn = 0; this.balI = 0; this.running = strapped; this.standing = false; this.want = 0; this.know = this.unitS = undefined;
-    this.fresh = true; this.pitch = 0; this.off = -REFLEX.bo; this.runX = this.bal;
+    this.xg = 0.3 * this.kit.sail.boom; this.hold = 0; this.pumpPhase = 0; this.popping = 0; this.lineNow = this.lineLong;
+    this.out = this.mid = 0.06; this.balI = this.runI = 0; this.pitch = 0; this.off = -REFLEX.boomOff; this.runX = this.bal;
+    this.hung = strapped ? 1 : 0; this.fresh = true; // the next step guesses the holding forces from statics
     this.placeFeet(1e9);
     this.x = this.hipX(0);
     this.mastLean = strapped ? 14 * DEG : 5 * DEG;
@@ -99,10 +119,9 @@ export class Rider {
    * from the next step on, and the reflexes start afresh from the pose as it is.
    */
   changeSide(c) {
-    this.side = -this.side; this.stance = this.strapped = 0; this.hooked = this.running = this.standing = false;
-    this.lean = -this.lean; this.footY = -this.footY; this.mastLean = -this.mastLean;
-    this.railI = this.outI = this.leanI = this.balI = this.turn = this.lever = this.hold = 0; this.out = this.want = this.footY;
-    this.lineNow = this.lineLong; this.sense(c); this.sheet = this.k.sheet; this.reflex = 0;
+    this.side = -this.side; this.stance = this.strapped = 0; this.hooked = false; this.hookWait = 0;
+    this.lean = -this.lean; this.footY = -this.footY; this.mastLean = -this.mastLean; this.balI = this.runI = this.hold = 0; this.lineNow = this.lineLong;
+    this.sense(c); const k = this.k; this.sheet = k.sheet; this.rake = k.rake; this.out = -this.side * k.hip[1]; this.fresh = true;
   }
 
   /** Upright rig when standing at the mast foot; in the straps the foot of the sail comes down to the deck. */
@@ -140,7 +159,7 @@ export class Rider {
     for (let a = -45; a <= 60; a += 0.5) {
       this.mastLean = a * DEG;
       c.poseRig(yaw, this.side, this.rake, this.mastLean, this.sheet); c.kinematics(); this.sense(c);
-      if (this.hooked ? this.k.d <= this.lineLong : this.k.off >= -BOOM_OFF) break;
+      if (this.hooked ? this.k.d <= this.lineLong : this.k.off >= -REFLEX.boomOff) break;
     }
   }
 
@@ -157,6 +176,10 @@ export class Rider {
     // Hands where front and back share the pull: its moment about the mast against the sail's.
     const X = c.Rr, Fn = Math.abs(M[0] * X[0] + M[1] * X[3] + M[2] * X[6]) / zb;
     if (Fn > 40) this.xg += 0.5 * (clamp(Math.abs(c.sOut.Mz) / Fn, 0.18 * this.kit.sail.boom, 0.62 * this.kit.sail.boom) - this.xg);
+    else if (!this.stance) { // nothing pulls: hands near the mast, rig upright enough to stay within reach
+      this.xg = 0.2 * this.kit.sail.boom;
+      this.rake = Math.min(RAKE_MID, Math.atan((this.kit.mast.x - this.xg - this.x + 0.5) / zb));
+    }
     // Fore and aft. In the straps: hips where the pull holds the rig against its drive. Standing: hips
     // where the board floats level under the drive, the hands do the rest.
     const pitch = k.cy * (M[1] + cr[0] * mg) - k.sy * (M[0] - cr[1] * mg);
@@ -173,7 +196,7 @@ export class Rider {
 
   /** Middle of the feet when out of the straps: ahead of the hips by what the drive pulls him forward. */
   foothold() { return clamp((this.x ?? this.bal) + this.brace, this.strapX[1] + 0.25, this.kit.mast.x); }
-  inReach(x) { return clamp(x, this.strapX[1] + REFLEX.bx, this.level + 0.15); }
+  inReach(x) { return clamp(x, this.strapX[1] + REFLEX.tailGap, this.level + 0.15); }
 
   /** What the body feels: attitudes and rates of rig and body in the level, heading-fixed frame. */
   sense(c, dt = 1) {
@@ -197,15 +220,9 @@ export class Rider {
     for (let j = 0; j < 3; j++) k.Q[j] = a * k.foot[0][j] + (1 - a) * k.foot[1][j];
     const qx = a * A[0] + (1 - a) * B[0], qy = a * A[1] + (1 - a) * B[1], qz = a * A[2] + (1 - a) * B[2];
     level(k.Qv, w[1] * qz, -w[0] * qz, w[0] * qy - w[1] * qx);
-    // Lean and leg length are judged from a steady deck, not from every bump.
-    const zw = p[2] + k.Q[2], zf = this.zf ?? zw, dy = ws * (k.hip[1] - k.Q[1]), dz = h[2] - zf;
-    const vy = ws * (k.hv[1] - k.Qv[1]), vz = vh[2] - this.vf, L2 = Math.max(dy * dy + dz * dz, 0.04);
+    const dy = ws * (k.hip[1] - k.Q[1]), dz = k.hip[2] - k.Q[2], vy = ws * (k.hv[1] - k.Qv[1]), vz = k.hv[2] - k.Qv[2], L2 = Math.max(dy * dy + dz * dz, 0.04);
     k.L = Math.sqrt(L2); k.lean = Math.atan2(dy, dz); k.leanRate = (vy * dz - dy * vz) / L2; k.Lv = (dy * vy + dz * vz) / k.L;
-    k.x = k.hip[0]; k.zw = zw; k.vw = v[2] + k.Qv[2];
-
-    // Speed of the hips over the board as the body feels it: the light board jitters under the feet.
-    const f = Math.min(1, dt / 0.04);
-    k.vx += (k.hv[0] - k.vx) * f; k.vy += (ws * k.hv[1] - k.vy) * f;
+    k.x = k.hip[0];
 
     const m = level(k.mast, Rr[2], Rr[5], Rr[8]), o = level(this.tmp[0], wr[0], wr[1], wr[2]); o[2] -= wz;
     const md = cross(this.tmp[1], o, m);
@@ -218,7 +235,7 @@ export class Rider {
     k.sheet = -side * Math.atan2(X[0] * q[0] + X[1] * q[1] + X[2] * q[2], X[0] * aft[0] + X[1] * aft[1] + X[2] * aft[2]);
     k.sheetRate = -side * (o[0] * m[0] + o[1] * m[1] + o[2] * m[2]);
 
-    const g = k.gripR, gy = side * GRIP_SIDE, zb = this.kit.sail.boomHeight;
+    const g = k.gripR, gy = side * GRIP_SIDE * Math.min(1, this.xg / (0.18 * this.kit.sail.boom)), zb = this.kit.sail.boomHeight;
     for (let j = 0; j < 3; j++) { g[j] = Rr[3 * j] * this.xg + Rr[3 * j + 1] * gy + Rr[3 * j + 2] * zb; k.grip[j] = s.rf[j] + g[j]; }
     const D = k.dir;
     for (let j = 0; j < 3; j++) D[j] = k.grip[j] - r[j];
@@ -304,39 +321,48 @@ export class Rider {
     const rate = (J) => { let r = 0; const { v, w, wr, vh } = c; for (let i = 0; i < 3; i++) r += J[i] * v[i] + J[3 + i] * w[i] + J[6 + i] * wr[i] + J[9 + i] * vh[i]; return r; };
     const lag = (T) => Math.min(1, dt / T), aloft = c.dry > 0, e0 = E[FRONT], e1 = E[REAR], ankle = E[ANKLE], line = E[LINE], arms = E[ARMS], hand = E[HAND], sh = E[SHEET];
     const aoa = -side * sOut.info.aoa, load = Math.max(e0.f, 0) + Math.max(e1.f, 0), y = ws * k.hip[1], mg = kit.rig.mass * G;
-    const q = 0.5 * 1.21 * sOut.info.aws ** 2, unit = q * kit.sail.area * 1.3, grip = clamp((unit - 20) / 60, 0, 1); // pull per lift coefficient; what there is to hold on to
+    const q = 0.5 * 1.21 * sOut.info.aws ** 2, unit = q * kit.sail.area * 1.3, grip = clamp((unit - 20) / 60, 0, 1); // N per unit of lift coefficient; is there anything to hold on to
     if (load > 50) this.share += (clamp(Math.max(e0.f, 0) / load, 0.05, 0.95) - this.share) * lag(0.15);
 
     // --- stance: first the harness, then the straps, with short steps
     const into = u.stance && (this.hooked || !u.hook) ? 1 : 0, st = kit.rider.stance;
-    this.stance = toward(this.stance, into, dt / (into ? P.st : P.se));
+    this.stance = toward(this.stance, into, dt / (into ? P.intoStraps : P.outOfStraps));
     const free = 1 - this.stance;
     if (free === 1) {
       // Both feet carry: he steps to where the pressure is, fore and aft and across.
-      this.base = toward(this.base, clamp(this.base + P.fb * (this.share - 0.5) * st, this.strapX[1] + 0.25, kit.mast.x), 0.5 * dt);
-      this.footY = clamp(this.footY - P.fy * clamp((ankle.f * k.L) / Math.max(load, 200), -0.1, 0.1) * dt, -0.15, 0.7 * this.strapY[0] + 0.02);
-    }
-    this.placeFeet((this.stance && !this.strapped ? P.fs : 0.9) * dt);
+      // Falling over them he steps under his weight, to where it would come to rest on straight legs: sqrt(g/L) = 3.1 1/s.
+      const over = k.hip[0] - this.x + k.hv[0] / 3.1, step = Math.sign(over) * Math.max(Math.abs(over) - P.stepIdle, 0);
+      this.base = clamp(this.base + clamp(P.stepShare * (this.share - 0.5) * st + P.stepCatch * step, -P.stepSpeed, P.stepSpeed) * dt, this.strapX[1] + 0.25, kit.mast.x);
+      this.footY = clamp(this.footY - (P.stepAcross * clamp((ankle.f * k.L) / Math.max(load, 200), -0.1, 0.1) + P.stepUp * clamp(this.dev[2], -0.3, 0.3)) * dt, -0.15, 0.7 * this.strapY[0] + 0.02);
+    } else // out of the straps he steps to where he can stand against the drive
+      this.base = clamp(this.level - this.pitch + (this.pitch * (0.9 * this.legLong + this.torso)) / kit.sail.boomHeight, this.strapX[1] + 0.25, kit.mast.x);
+    this.placeFeet((this.stance && !this.strapped ? P.strapSpeed : P.stepSpeed) * dt);
 
     // --- plan of the body
     const crouch = clamp(u.crouch ?? 0, 0, 1), edge = clamp(u.edge ?? 0, -1, 1), weight = clamp(u.weight ?? 0, -1, 1), turn = clamp(u.turn ?? 0, -1, 1);
     if (u.pop && !this.popping && this.strapped) this.popping = 0.32;
     this.popping = Math.max(0, this.popping - dt);
     const ahead = Math.max(k.foot[0][0] - k.hip[0], k.hip[0] - k.foot[1][0]), low = Math.sqrt(Math.max(this.legLong ** 2 - ahead ** 2, 0.3)); // a foot reaching ahead brings the hips down
-    this.legs = toward(this.legs, this.popping > 0 ? this.legLong : aloft ? 0.8 * this.legLong : Math.min(lerp(0.96 * this.legLong, this.legShort, crouch), this.stance ? 9 : low), (this.popping > 0 ? POP_RATE : LEG_RATE) * dt);
+    this.legs = toward(this.legs, this.popping > 0 ? this.legLong : aloft ? 0.8 * this.legLong : Math.min(lerp(0.96 * this.legLong, this.legShort, crouch), this.strapped ? 9 : low), (this.popping > 0 ? POP_RATE : LEG_RATE) * dt);
     // Fore and aft. Standing: where the board floats level under the drive. In the straps: where the pull balances
     // the rig and the hands are free, but always between the feet.
     const M = sOut.M, cr = s.cr, Mx = (c.vacuum ? 0 : M[0]) - cr[1] * mg, My = (c.vacuum ? 0 : M[1]) + cr[0] * mg;
     this.pitch += ((cy * My - sy * Mx) / (m * G) - this.pitch) * lag(0.5);
-    this.balI = clamp(this.balI + (this.stance ? P.bi * hand.f / ARM_PULL : P.bw * weight) * dt, -0.4, 0.4);
-    const stand = clamp(this.level - this.pitch + this.balI, this.strapX[1] - 0.05, this.level + 0.15), run = clamp(this.runX + this.balI, this.strapX[1] + P.bx, this.strapX[0] - 0.1);
+    // Each stance learns its own correction: what helped him standing would put him on his front foot in the straps.
+    if (!this.strapped) { // on the way into the straps: where the pull will balance the rig, as in `leanTo`
+      const roll = -ws * (cy * Mx + sy * My), goal = roll < -20 ? cy * k.grip[0] + sy * k.grip[1] + ((cy * My - sy * Mx) / roll) * Math.abs(k.off) : this.strapX[0];
+      this.runX += (clamp(goal, this.strapX[1] + P.tailGap, this.strapX[0] - 0.1) - this.runX) * lag(0.3);
+    }
+    if (this.stance) { this.runI = clamp(this.runI + ((P.hipsFast * hand.f) / ARM_PULL) * dt, -0.4, 0.4); this.balI -= this.balI * lag(P.intoStraps); }
+    else { this.balI = clamp(this.balI + P.hipsSlow * weight * dt, -0.4, 0.4); this.runI = 0; }
+    const stand = clamp(this.level - this.pitch + this.balI, this.strapX[1] - 0.05, this.level + 0.15), run = clamp(this.runX + this.runI, this.strapX[1] + P.tailGap, this.strapX[0] - 0.1);
     this.bal = lerp(stand, run, this.stance);
     this.x = toward(this.x, this.hipX(weight), HIP_RATE * dt);
 
     // --- plan of the rig and of the power
     let rakeGoal = this.rakeFor(u.rake ?? 0), reachOut = 0, sheetGoal = lerp(SHEET_OUT, SHEET_IN, clamp(u.sheet ?? 0.8, 0, 1));
-    if (!this.hooked) { // off the harness line the rig cannot be raked further than arms reach
-      const fore = (cy * k.grip[0] + sy * k.grip[1] - k.x) / kit.sail.boomHeight, reach = lerp(0.3, P.gx, grip) / kit.sail.boomHeight;
+    if (!this.strapped) { // standing, the rig cannot be raked further than arms reach
+      const fore = (cy * k.grip[0] + sy * k.grip[1] - k.x) / kit.sail.boomHeight, reach = lerp(0.3, P.rakeReach, grip) / kit.sail.boomHeight;
       rakeGoal = clamp(rakeGoal, k.rake + fore - reach, k.rake + fore + reach);
     }
     this.rake = toward(this.rake, rakeGoal, RAKE_RATE * dt);
@@ -348,50 +374,58 @@ export class Rider {
     // With `trim`, an angle of attack to aim for, he shifts his weight out until the sail stands at that angle and still
     // holds him: slowly, for to go out he first has to open it. Without it the hands just follow `sheet`.
     const auto = u.trim !== null && u.trim !== undefined, leanTop = Math.min(this.strapped ? this.leanMax : LEAN_FRICTION, this.leanMax);
-    const footY = lerp(this.footY, 0.5 * (this.strapY[0] + this.strapY[1]), this.stance), far = footY + this.legs * Math.sin(Math.min(leanTop, P.lm * DEG));
-    const most = Math.min(far, footY + P.w1 + (P.w2 * liftAt(18 * DEG) * unit * kit.sail.boomHeight) / (m * G * kit.sail.boomHeight));
+    const footY = lerp(this.footY, 0.5 * (this.strapY[0] + this.strapY[1]), this.stance), far = footY + this.legs * Math.sin(Math.min(leanTop, P.leanLimit * DEG));
+    const most = Math.min(far, footY + P.outSpare + (P.outLift * unit) / (m * G));
     if (auto) {
-      const gain = (4 * unit * k.L) / (m * G * lerp(P.ya, P.la, this.stance));
-      if (!aloft) this.out += clamp(gain * (u.trim - aoa), -P.oi, P.oo) * dt * grip;
-      this.out = clamp(clamp(this.out, y - P.yw, y + P.yl), -0.1, most);
-      this.sheet += (k.sheet - this.sheet) * lag(P.ts) * grip + (sheetGoal - this.sheet) * lag(0.5) * (1 - grip);
+      const gain = (4 * unit * k.L) / (m * G * lerp(P.outSlow, P.outFast, this.stance));
+      if (!aloft) this.out += clamp(gain * (u.trim - aoa) * (aoa > u.trim ? P.comeIn : 1), -P.outOpen, P.outClose) * dt * grip;
+      this.out = clamp(clamp(this.out, y - P.outBehind, y + P.outAhead), -0.1, Math.max(most, lerp(this.mid, most, grip)));
+      // Standing, he closes a sail that has gone slack by hand; in the straps he opens one that has stalled.
+      const slack = P.slackSheet * clamp(u.trim - aoa - P.slackFrom * DEG, 0, 0.4) * (1 - this.stance), stall = P.stallSheet * clamp(aoa - u.trim - P.stallFrom * DEG, 0, 0.4) * this.stance;
+      this.sheet += (k.sheet - slack + stall - this.sheet) * lag(P.sheetFollow) * grip + (sheetGoal - this.sheet) * lag(0.5) * (1 - grip);
     } else {
       this.sheet = toward(this.sheet, sheetGoal, SHEET_RATE * dt); // the pull comes as it comes, he leans against it
-      this.out = clamp(this.out + clamp(y - this.out, -0.5, 0.5) * lag(P.to), -0.1, far);
+      this.out = clamp(this.out + clamp(y - this.out, -0.5, 0.5) * lag(P.outFollow), -0.1, far);
     }
-    this.out += (0.06 - this.out) * (1 - grip) * lag(1);
 
     // --- deviations from the plan, in the level frame that turns with the board; across: positive to windward
     const { v, w, wr, vh } = c, R = c.Rb, X = this.dev, L = (x, z) => cy * x + sy * z, T = (x, z) => ws * (-sy * x + cy * z);
     const trim = Math.asin(clamp(R[6], -1, 1)), heel = side * Math.atan2(R[7], R[8]), vy = T(v[0], v[1]), hvx = vh[0] - v[0], hvy = vh[1] - v[1], wz = side * w[2], tz = side * turn;
+    // With nothing to hold on to he stands where the board lies level.
+    this.mid = grip === 1 ? 0.06 : clamp(this.mid - P.levelling * heel * dt, -0.15, 0.25);
+    this.out += (this.mid - this.out) * (1 - grip) * lag(1);
     const zf = 0.5 * (k.foot[0][2] + k.foot[1][2]), yf = 0.5 * ws * (k.foot[0][1] + k.foot[1][1]), xf = 0.5 * (k.foot[0][0] + k.foot[1][0]);
     if (this.fresh) { this.trimAt = trim; this.vyAt = vy; this.off = k.off; this.sheet = auto ? k.sheet : this.sheet; }
-    this.trimAt += (trim - this.trimAt) * lag(P.tt); this.vyAt += (vy - this.vyAt) * lag(P.tv);
-    const offGoal = -P.bo - reachOut; this.off += ((this.hooked ? k.off : offGoal) - this.off) * lag(this.hooked ? P.to : 0.3);
+    this.trimAt += (trim - this.trimAt) * lag(P.trimFollow); this.vyAt += (vy - this.vyAt) * lag(P.slipFollow);
+    const offGoal = -P.boomOff - reachOut; this.off += ((this.hooked && line.f < -30 ? k.off : offGoal) - this.off) * lag(this.hooked ? P.outFollow : 0.3);
     // In a turn he leans toward its centre.
-    const inward = clamp((-P.tl * Math.hypot(v[0], v[1]) * tz) / G, -0.4, 0.4) * this.legs, out = this.out + inward;
+    const inward = clamp((-P.turnLean * Math.hypot(v[0], v[1]) * tz) / G, -0.4, 0.4) * this.legs, out = this.out + inward;
     const hz = zf + Math.sqrt(Math.max(this.legs ** 2 - (out - yf) ** 2 - (this.x - xf) ** 2, 0.25));
-    X[0] = clamp(side * (u.off ?? 0), -0.3, 0.3); X[1] = trim - this.trimAt; X[2] = heel + side * edge * HEEL_RANGE; X[3] = 0; X[4] = vy - this.vyAt; X[5] = v[2];
+    X[0] = clamp(side * (u.off ?? 0), -0.3, 0.3); X[1] = trim - this.trimAt; X[2] = heel + side * edge * HEEL_RANGE; X[4] = vy - this.vyAt; X[5] = v[2];
     X[6] = side * L(w[0], w[1]); X[7] = -sy * w[0] + cy * w[1]; X[8] = wz - tz;
-    X[9] = k.rake - this.rake; X[10] = (this.off - k.off) / kit.sail.boomHeight; X[10] = -X[10] - (out - y) / kit.sail.boomHeight; X[11] = k.sheet - this.sheet - pumped;
-    X[12] = side * L(wr[0], wr[1]); X[13] = -sy * wr[0] + cy * wr[1]; X[14] = side * wr[2] - tz;
+    X[9] = k.rake - this.rake; X[10] = (k.off - this.off + y - out) / kit.sail.boomHeight; X[11] = k.sheet - this.sheet - pumped;
+    if (u.flip) { this.sheet = k.sheet; X[11] = 0; } // he lets the sail go where it wants
+    X[12] = side * L(wr[0], wr[1]); X[13] = -sy * wr[0] + cy * wr[1]; X[14] = u.flip ? 0 : side * wr[2] - tz;
     X[15] = k.hip[0] - this.x; X[16] = y - out; X[17] = k.hip[2] - hz;
     X[18] = L(hvx, hvy) - turn * ws * -y; X[19] = T(hvx, hvy) - turn * ws * k.hip[0]; X[20] = vh[2] - v[2];
 
     this.directions(c);
-    if (u.hook && !this.hooked) { this.hookWait += dt; if (this.hookWait > 0.6 && k.d < this.lineLong + P.hk) this.hooked = true; } else if (!u.hook) { this.hookWait = 0; if (this.hooked && !this.stance && -line.f < 1.2 * ARM_PULL * S) this.hooked = false; } // the arms take the pull over
+    // --- harness: the line takes the pull over from the arms, and they from the line, so what holds him is judged anew
+    this.hookWait = u.hook && !this.hooked ? this.hookWait + dt : 0;
+    if (this.hooked ? !u.hook && -line.f < P.unhook * ARM_PULL * S : this.hookWait > 0.6 && k.d < this.lineLong + P.hookReach) { this.hooked = !this.hooked; this.hookWait = 0; this.guess(c, this.learned); }
     const F = this.learned;
+    this.hung = toward(this.hung, this.hooked ? 1 : 0, dt / 0.4);
     if (this.fresh) { this.fresh = false; this.guess(c, F); }
     // Hooking in takes the slack up over a moment instead of with a jerk.
-    this.lineNow = this.hooked ? toward(this.lineNow, this.lineLong, P.hr * dt) : Math.max(k.d, this.lineLong);
+    this.lineNow = this.hooked ? toward(this.lineNow, this.lineLong, P.hookRate * this.stance * dt) : Math.max(k.d, this.lineLong);
     this.rope(c, line, dt);
 
     // --- forces: learned part and feedback
     const tired = 1 - 0.6 * this.fatigue, strap = this.strapped ? STRAP_PULL * S : 0, push = LEG_PUSH * S;
-    const { calm, stand: slow, plane: fast } = this.gains, b = this.stance;
+    const { calm, stand: slow, hang, plane: fast } = this.gains, o = this.hung, b = this.stance, soft = aloft ? P.aloft : 1, a = clamp(Math.log(Math.max(unit, 1) / 20) / Math.log(P.fullPull / 20), 0, 1);
     for (let i = 0; i < 6; i++) {
       const e = E[ACT[i]]; let f = F[i];
-      for (let j = 0, n = 21 * i; j < 21; j++) f -= lerp(lerp(calm[n + j], slow[n + j], grip), fast[n + j], b) * X[j];
+      for (let j = 0, n = 21 * i; j < 21; j++) f -= soft * lerp(lerp(calm[n + j], lerp(slow[n + j], hang[n + j], o), a), fast[n + j], b) * X[j];
       e.on = true; e.fc = f; e.kd = 0;
     }
     const reach = ANKLE_ARM + STRADDLE * (1 - this.strapped), room = (reach * load + this.strapped * STRAP_MOMENT) / Math.max(k.L, 0.4);
@@ -408,15 +442,15 @@ export class Rider {
     sh.hi = HAND_COUPLE * S * (aloft ? 0.5 : 1); sh.lo = -sh.hi; if (u.flip) sh.on = false;
     if (!auto) { // raw hands hold the sheet angle, whatever comes
       const Iz = kit.rig.inertia.zz + (c.vacuum ? 0 : kit.sail.added.mxx);
-      sh.fc = F[5] - Iz * (P.ws * P.ws * X[11] + 2 * P.ws * k.sheetRate) * -1; sh.kd = 2 * P.ws * Iz;
+      sh.fc = F[5] + Iz * (P.rawHands * P.rawHands * X[11] + 2 * P.rawHands * k.sheetRate); sh.kd = 2 * P.rawHands * Iz;
     }
-    for (let i = 0; i < 6; i++) F[i] += (clamp(E[ACT[i]].f, -600, push) - F[i]) * lag(aloft ? 9 : P.tf);
+    for (let i = 0; i < 6; i++) F[i] += (clamp(E[ACT[i]].f, -600, push) - F[i]) * lag(aloft ? 9 : this.stance && !this.strapped ? P.relearn : P.learn);
     const effort = Math.hypot(Math.min(arms.f, 0), hand.f) / (ARM_PULL * S);
     this.fatigue = clamp(this.fatigue + dt * (effort > 0.25 ? TIRE * (effort - 0.25) / 0.75 : -RECOVER), 0, 1);
 
     // --- the place along the boom where the pull acts: the hands walk until front and back hand share it
     const J = line.J, mz = c.Rr, lineT = line.on ? Math.max(0, -line.f) : 0, Fy = (arms.f * k.reach[0] - lineT * J[0]) * mz[1] + (arms.f * k.reach[1] - lineT * J[1]) * mz[4] + (arms.f * k.reach[2] - lineT * J[2]) * mz[7];
-    if (u.flip) this.xg = toward(this.xg, 0.1, 2 * dt); // hands to the mast, the clew is free
+    if (u.flip) this.xg = toward(this.xg, 0, P.letGo * dt); // hands to the mast, the clew is free
     else if (Math.abs(Fy) > 40) this.xg = clamp(this.xg + clamp((side * sh.f) / Fy / 0.2, -1.2, 1.2) * dt, 0.18 * kit.sail.boom, 0.62 * kit.sail.boom);
     else { // nothing to hold up: the hands go where the body is
       const beside = (s.rf[0] - k.hipW[0]) * cy + (s.rf[1] - k.hipW[1]) * sy - Math.sin(k.rake) * kit.sail.boomHeight;
@@ -425,7 +459,8 @@ export class Rider {
 
     // --- pull demanded over pull available, both as moments about the feet
     const B = loads.body, demand = -((-sy * B[0] + cy * B[1]) * ws * Math.cos(k.lean) - B[2] * Math.sin(k.lean)) * k.L;
-    this.hold += (Math.max(0, demand / (m * G * this.legLong * Math.sin(leanTop))) - this.hold) * lag(0.12);
+    const byWeight = Math.max(0, demand / (m * G * this.legLong * Math.sin(leanTop)));
+    this.hold += (Math.max(byWeight, effort / tired) - this.hold) * lag(0.12); // or by the arms
     return E;
   }
 
@@ -468,7 +503,7 @@ export class Rider {
     };
     if (this.hooked) rope(line, this.lineLong, 9000, 500, 5000);
     rope(arms, this.armMax, 1500, 200, 220 * this.strength);
-    this.hold = 0; this.reflex = 0;
+    this.hold = 0;
     return E;
   }
 

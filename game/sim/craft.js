@@ -146,10 +146,6 @@ export class Craft {
     this.draft = -b.p[2];
     this.floats = b.p[2] > -kit.mast.z + 0.01; // deck above water with everybody aboard
     const xb = -hOut.M[1] / Math.max(hOut.F[2], 1);
-    // Resistance to heeling with the load standing on the deck: a tippy board is steered with slow feet.
-    b.q = fromAttitude([1, 0, 0, 0], 0, 0, 0.05); hullForces(hull, b, STILL, 0, hOut);
-    this.rollStiffness = Math.max(-hOut.M[0] / 0.05 - W * kit.mast.z, 30);
-    this.rider.shuffle = clamp(0.0012 * this.rollStiffness, 0.05, 0.8);
     return clamp((kit.totalMass * xb - kit.rig.mass * (m - 0.2) - kit.board.mass * kit.board.com[0]) / kit.rider.mass, m - 0.6, m + 0.1);
   }
 
@@ -267,7 +263,6 @@ export class Craft {
     this.rigEquations(Q, T, a, cr, mr, Mff, Mfr, Mrr);
     this.rigWater(Q, T, Mff, Mfr, Mrr, dt);
     this.carry(M, b, rf, Q, T, Mff, Mfr, Mrr);
-
 
     // --- rider: a point mass
     const m = kit.rider.mass;
@@ -634,18 +629,20 @@ const blend = (o, a, b, t) => {
 // Linear quadratic regulator: this very model, linearised about steady sailing on flat water with the
 // kit at hand, gives the forces that bring every deviation back at the least cost. Weights are
 // DESIGN CHOICES: a deviation of W counts as much as a force of EFFORT (N; N m for the sheet).
-export const EFFORT = [250, 250, 160, 300, 200, 90]; // front leg, rear leg, ankle, arms, hand, sheet
+export const EFFORT = [1800, 1000, 668, 670, 1050, 420]; // front leg, rear leg, ankle, arms, hand, sheet
+// rad, m, m/s, rad/s:
+//       yaw, trim, heel, v ahead, across, up, w roll, pitch, yaw, rake, mast lean, sheet, rig rates x y z, hips x y z, their speeds x y z
 export const WORTH = {
-  // yaw, trim, heel, vx, vy, vz, wx, wy, wz, rake, mast lean, sheet, rig rates x y z, hips x y z, their speeds x y z
-  plane: [0.3, 0.06, 0.05, 2, 2, 5, 4, 4, 1, 0.2, 0.2, 0.3, 1.5, 1.5, 1.5, 0.12, 0.12, 0.12, 0.8, 0.8, 0.8],
-  stand: [0.3, 0.3, 0.3, 2, 2, 5, 4, 4, 1, 0.2, 0.2, 0.3, 1.5, 1.5, 1.5, 0.12, 0.12, 0.12, 0.8, 0.8, 0.8],
-  calm: [2, 0.1, 0.06, 2, 2, 5, 4, 4, 1, 0.2, 0.2, 0.3, 1.5, 1.5, 1.5, 0.12, 0.12, 0.12, 0.8, 0.8, 0.8],
+  plane: [0.3, 0.0424, 0.05, 2, 0.871, 6.7, 4.4, 4.38, 0.98, 0.8, 0.208, 0.187, 1.7, 1.5, 1.05, 0.08, 0.123, 0.184, 0.789, 0.762, 0.934],
+  stand: [0.276, 0.2, 0.13, 2, 2, 3.59, 1.9, 4, 2.3, 0.2, 0.27, 0.3, 1.4, 2.07, 1.5, 0.137, 0.036, 0.12, 0.8, 0.74, 0.8],
+  hang: [0.23, 0.353, 0.141, 2, 2, 5, 1.9, 4.62, 2.47, 0.2, 0.27, 0.3, 1.5, 1.5, 1.5, 0.28, 0.036, 0.147, 0.8, 0.74, 0.8], // standing, on the harness line
+  calm: [1.3, 0.23, 0.12, 2.1, 2.2, 5.2, 4.1, 4.1, 1.2, 0.36, 0.12, 0.3, 3.2, 1.5, 3.9, 0.05, 0.13, 0.12, 0.82, 0.82, 0.82],
 };
-export const DRILL = { plane: [780, 9.5, 3], stand: [450, 3, 6], calm: [24, 0.8, 2] }; // wind² x area, board speed, trim in degrees
+export const DRILL = { plane: [780, 9.5, 3], stand: [450, 2.5, 4], hang: [700, 5.5, 4], calm: [24, 0.8, 2] }; // wind² x area, board speed, trim in degrees
 const known = new WeakMap();
 const practised = (kit) => {
   let g = known.get(kit);
-  if (!g) { g = {}; for (const n in DRILL) g[n] = practise(kit, DRILL[n], WORTH[n]); known.set(kit, g); }
+  if (!g) { g = {}; for (const n in DRILL) g[n] = practise(kit, DRILL[n], WORTH[n], n === 'hang'); known.set(kit, g); }
   return g;
 };
 
@@ -672,33 +669,50 @@ const writeState = (c, x) => {
   s.twist = x[n++]; s.m = x[n++];
 };
 
-/** Gains (6 x 21, side +1, across positive to windward) for a wind and speed. */
-export function practise(kit, [power, speed, trim], worth) {
+/**
+ * Steady sailing with the trim given: height, hips fore and aft, heel and leeway for which heave, pitch, roll and
+ * side force vanish, by Newton's method. A case without a balance keeps the nearest pose seen; `rest` tells.
+ */
+function poise(kit, [power, speed, trim], hooked) {
   const U = Math.sqrt(power / kit.sail.area), wind = { at(x, y, z, t, o) { o[0] = 0; o[1] = U; o[2] = 0; return o; } };
   const c = new Craft({ kit, sea: STILL, wind, heading: 15 * DEG, side: 1, speed, restart: false, practice: false });
   const r = c.rider, n = FIRST + 3 * c.sState.n + 2, F = new Float64Array(6), dt = SUBSTEP;
   r.control = () => r.probe(c, F, dt);
+  if (hooked) r.hooked = true;
   const next = (x) => { writeState(c, x); c.fState.vent = 0; c.dry = 0; c.substep(null, dt); return readState(c, new Float64Array(n)); };
-  const step = (j) => (j < 4 || (j > 9 && j < 13) || (j > 15 && j < 19) || j >= FIRST ? 1e-3 : 3e-3);
-  const slope = (x, j) => { const a = x.slice(), b = x.slice(), e = step(j); a[j] += e; b[j] -= e; const fa = next(a), fb = next(b); return fa.map((v, i) => (v - fb[i]) / (2 * e)); };
-  const x = readState(c, new Float64Array(n));
-  // Settle: with trim given, find height, hips fore and aft, heel and leeway for which heave, pitch, roll and side force vanish.
-  const own = [0, 16, 3, 5], net = [6, 8, 7, 5], span = [0.03, 0.05, 0.02, 0.15];
-  const poise = (x) => { // forces that hold rig and body, then what is left over for the board
+  const x = readState(c, new Float64Array(n)), start = x.slice(), own = [0, 16, 3, 5], net = [6, 8, 7, 5], span = [0.03, 0.05, 0.02, 0.15];
+  const left = (x) => { // forces that hold rig and body, then what is left over for the board
     for (let i = 0; i < 2; i++) { writeState(c, x); c.fState.vent = 0; c.kinematics(); r.sense(c, dt); r.directions(c); if (i === 0) c.substep(null, dt); }
     r.guess(c, F);
     const y = next(x); return net.map((i) => (y[i] - x[i]) / dt);
   };
-  x[2] = trim * DEG;
-  for (let it = 0; it < 12; it++) {
-    const y = poise(x), J = net.map((_, i) => Float64Array.from([0, 0, 0, 0, -y[i]]));
-    own.forEach((j, a) => { const b = x.slice(); b[j] += 1e-3; poise(b).forEach((v, i) => { J[i][a] = (v - y[i]) * 1e3; }); });
+  let rest = Infinity, near = x.slice();
+  for (let it = 0; it < 24 && rest > 1e-3; it++) {
+    if (it % 12 === 0) { x.set(start); x[2] = (trim - it / 12) * DEG; } // a second try one degree lower
+    const y = left(x), size = Math.hypot(...y);
+    if (size < rest) { rest = size; near = x.slice(); }
+    const J = net.map((_, i) => Float64Array.from([0, 0, 0, 0, -y[i]]));
+    own.forEach((j, a) => { const b = x.slice(); b[j] += 1e-3; left(b).forEach((v, i) => { J[i][a] = (v - y[i]) * 1e3; }); });
     const d = eliminate(J, 4);
-    if(globalThis.DBG)console.log(it,own.map(j=>x[j].toFixed(3)).join(),'res',y.map(v=>v.toFixed(2)).join(),'d',d.map(q=>q[0].toFixed(3)).join(),'F',Array.from(F,v=>v.toFixed(0)).join());
     own.forEach((j, a) => { x[j] += clamp(d[a][0], -span[a], span[a]); });
   }
-  if(globalThis.DBG)console.log(Array.from(x.slice(0,22),v=>v.toFixed(3)).join());
-  poise(x);
+  x.set(near); left(x);
+  return { n, F, x, next, rest, power };
+}
+
+/**
+ * Gains (6 x 21, side +1, across positive to windward) for a wind and speed. Slow, the fin may not carry the
+ * side force of the full wind: then he practises in less of it, for gains taken where nothing balances mean nothing.
+ */
+export function practise(kit, drill, worth, hooked = false) {
+  let best = poise(kit, drill, hooked);
+  for (let i = 1; i < 5 && best.rest > 0.01; i++) {
+    const p = poise(kit, [drill[0] * 0.85 ** i, drill[1], drill[2]], hooked);
+    if (p.rest < best.rest) best = p;
+  }
+  const { n, F, x, next, rest, power } = best;
+  const step = (j) => (j < 4 || (j > 9 && j < 13) || (j > 15 && j < 19) || j >= FIRST ? 1e-3 : 3e-3);
+  const slope = (x, j) => { const a = x.slice(), b = x.slice(), e = step(j); a[j] += e; b[j] -= e; const fa = next(a), fb = next(b); return fa.map((v, i) => (v - fb[i]) / (2 * e)); };
   const A = matrix(n, n), B = matrix(n, 6);
   for (let j = 0; j < n; j++) { const s = slope(x, j); for (let i = 0; i < n; i++) A[i][j] = s[i]; }
   for (let j = 0; j < 6; j++) { F[j] += 5; const a = next(x); F[j] -= 10; const b = next(x); F[j] += 5; for (let i = 0; i < n; i++) B[i][j] = (a[i] - b[i]) / 10; }
@@ -706,6 +720,7 @@ export function practise(kit, [power, speed, trim], worth) {
   const K = regulator(A, B, Q, EFFORT.map((e) => 1 / (e * e))), out = new Float64Array(126);
   // Height is left out: on a sea it is not known. The flow states settle in tenths of a second.
   for (let i = 0; i < 6; i++) for (let j = 0; j < 21; j++) out[21 * i + j] = K[i][j + 1] * (j === 4 || j === 16 || j === 19 ? -1 : 1);
+  out.rest = rest; out.power = power; // m/s² and rad/s² left over; the wind it was found in
   return out;
 }
 
