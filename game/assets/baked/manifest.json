@@ -1,0 +1,146 @@
+{
+ "format": 1,
+ "bytes": 4909077,
+ "assets": [
+  {
+   "id": "boom_150",
+   "kind": "boom",
+   "name": "Boom 1.50 m",
+   "triangles": 7368,
+   "bytes": 173292
+  },
+  {
+   "id": "boom_190",
+   "kind": "boom",
+   "name": "Boom 1.90 m",
+   "triangles": 7298,
+   "bytes": 172584
+  },
+  {
+   "id": "boom_230",
+   "kind": "boom",
+   "name": "Boom 2.30 m",
+   "triangles": 7290,
+   "bytes": 172512
+  },
+  {
+   "id": "buoy",
+   "kind": "scenery",
+   "name": "Slalom mark",
+   "triangles": 5324,
+   "bytes": 126528
+  },
+  {
+   "id": "fin_freeride",
+   "kind": "fin",
+   "name": "Freeride fin 40 cm",
+   "triangles": 2328,
+   "bytes": 68064
+  },
+  {
+   "id": "fin_rsx",
+   "kind": "fin",
+   "name": "RS:X fin 65.5 cm",
+   "triangles": 2296,
+   "bytes": 67584
+  },
+  {
+   "id": "fin_slalom",
+   "kind": "fin",
+   "name": "Slalom fin 42 cm",
+   "triangles": 1830,
+   "bytes": 56784
+  },
+  {
+   "id": "fin_wave",
+   "kind": "fin",
+   "name": "Wave fin 29 cm",
+   "triangles": 2484,
+   "bytes": 73620
+  },
+  {
+   "id": "freeride115",
+   "kind": "board",
+   "name": "Freeride board 115 L",
+   "triangles": 16105,
+   "bytes": 407814
+  },
+  {
+   "id": "helmet",
+   "kind": "fitting",
+   "name": "Helmet",
+   "triangles": 3500,
+   "bytes": 91104
+  },
+  {
+   "id": "mast_base",
+   "kind": "fitting",
+   "name": "Mast base",
+   "triangles": 2560,
+   "bytes": 67380
+  },
+  {
+   "id": "mast_foot",
+   "kind": "fitting",
+   "name": "Mast foot",
+   "triangles": 3124,
+   "bytes": 88380
+  },
+  {
+   "id": "palm_lean",
+   "kind": "scenery",
+   "name": "Palm, leaning",
+   "triangles": 6530,
+   "bytes": 306912
+  },
+  {
+   "id": "palm_tall",
+   "kind": "scenery",
+   "name": "Palm, tall",
+   "triangles": 7470,
+   "bytes": 356256
+  },
+  {
+   "id": "rib",
+   "kind": "scenery",
+   "name": "Safety boat",
+   "triangles": 6892,
+   "bytes": 183564
+  },
+  {
+   "id": "rider",
+   "kind": "rider",
+   "name": "Rider",
+   "triangles": 33464,
+   "bytes": 956262
+  },
+  {
+   "id": "rsx",
+   "kind": "board",
+   "name": "RS:X class board",
+   "triangles": 16230,
+   "bytes": 414456
+  },
+  {
+   "id": "slalom125",
+   "kind": "board",
+   "name": "Slalom board 125 L",
+   "triangles": 16118,
+   "bytes": 413136
+  },
+  {
+   "id": "tower",
+   "kind": "scenery",
+   "name": "Lifeguard tower",
+   "triangles": 6006,
+   "bytes": 204120
+  },
+  {
+   "id": "wave85",
+   "kind": "board",
+   "name": "Wave board 85 L",
+   "triangles": 16014,
+   "bytes": 409614
+  }
+ ]
+}

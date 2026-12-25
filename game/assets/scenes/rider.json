@@ -1,0 +1,5923 @@
+{
+ "version": 1,
+ "name": "Rider",
+ "bounds": [
+  [
+   -0.3,
+   -0.85,
+   -0.05
+  ],
+  [
+   0.35,
+   0.85,
+   1.86
+  ]
+ ],
+ "materials": [
+  {
+   "name": "Skin",
+   "color": [
+    0.7882,
+    0.5608,
+    0.4196
+   ],
+   "roughness": 0.55,
+   "metallic": 0.0
+  },
+  {
+   "name": "Wetsuit",
+   "color": [
+    0.1059,
+    0.1216,
+    0.1451
+   ],
+   "roughness": 0.72,
+   "metallic": 0.0
+  },
+  {
+   "name": "Wetsuit panel",
+   "color": [
+    0.1216,
+    0.4353,
+    0.5451
+   ],
+   "roughness": 0.7,
+   "metallic": 0.0
+  },
+  {
+   "name": "Accent",
+   "color": [
+    0.949,
+    0.549,
+    0.1569
+   ],
+   "roughness": 0.6,
+   "metallic": 0.0
+  },
+  {
+   "name": "Vest",
+   "color": [
+    0.8863,
+    0.2745,
+    0.1843
+   ],
+   "roughness": 0.78,
+   "metallic": 0.0
+  },
+  {
+   "name": "Vest trim",
+   "color": [
+    0.1333,
+    0.149,
+    0.1725
+   ],
+   "roughness": 0.8,
+   "metallic": 0.0
+  },
+  {
+   "name": "Harness",
+   "color": [
+    0.1647,
+    0.1804,
+    0.2078
+   ],
+   "roughness": 0.8,
+   "metallic": 0.0
+  },
+  {
+   "name": "Hook",
+   "color": [
+    0.7647,
+    0.7843,
+    0.8
+   ],
+   "roughness": 0.25,
+   "metallic": 0.95
+  },
+  {
+   "name": "Hair",
+   "color": [
+    0.2902,
+    0.1843,
+    0.1137
+   ],
+   "roughness": 0.62,
+   "metallic": 0.0
+  },
+  {
+   "name": "Eye white",
+   "color": [
+    0.9137,
+    0.8941,
+    0.8627
+   ],
+   "roughness": 0.25,
+   "metallic": 0.0
+  },
+  {
+   "name": "Iris",
+   "color": [
+    0.1647,
+    0.1137,
+    0.0784
+   ],
+   "roughness": 0.2,
+   "metallic": 0.0
+  },
+  {
+   "name": "Lips",
+   "color": [
+    0.6902,
+    0.4392,
+    0.3529
+   ],
+   "roughness": 0.55,
+   "metallic": 0.0
+  },
+  {
+   "name": "Nail",
+   "color": [
+    0.851,
+    0.6549,
+    0.5412
+   ],
+   "roughness": 0.35,
+   "metallic": 0.0
+  },
+  {
+   "name": "Sole",
+   "color": [
+    0.7255,
+    0.498,
+    0.3686
+   ],
+   "roughness": 0.6,
+   "metallic": 0.0
+  }
+ ],
+ "camera": {
+  "position": [
+   3.6,
+   -2.2,
+   1.6
+  ],
+  "target": [
+   0,
+   0,
+   0.95
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "projection": "perspective",
+  "fov_y_degrees": 32
+ },
+ "objects": {
+  "trunk": {
+   "type": "smooth_union",
+   "radius": 0.055,
+   "children": [
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.112,
+      0.15,
+      0.2
+     ],
+     "center": [
+      0.002,
+      0,
+      1.29
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.095,
+      0.132,
+      0.15
+     ],
+     "center": [
+      0.01,
+      0,
+      1.105
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.106,
+      0.158,
+      0.112
+     ],
+     "center": [
+      -0.004,
+      0,
+      0.975
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.05,
+      0.08,
+      0.06
+     ],
+     "center": [
+      0.062,
+      0.072,
+      1.345
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.05,
+      0.08,
+      0.06
+     ],
+     "center": [
+      0.062,
+      -0.072,
+      1.345
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.05,
+      0.058,
+      0.13
+     ],
+     "center": [
+      -0.052,
+      0.098,
+      1.29
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.05,
+      0.058,
+      0.13
+     ],
+     "center": [
+      -0.052,
+      -0.098,
+      1.29
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.07,
+      0.165,
+      0.05
+     ],
+     "center": [
+      -0.018,
+      0,
+      1.425
+     ]
+    },
+    {
+     "type": "cone",
+     "radius_bottom": 0.088,
+     "radius_top": 0.058,
+     "height": 0.120416,
+     "center": [
+      -0.015,
+      0.0,
+      1.46
+     ],
+     "rotation": [
+      85.236358,
+      0.0,
+      -90.0
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.074,
+      0.078,
+      0.084
+     ],
+     "center": [
+      -0.06,
+      0.072,
+      0.925
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.074,
+      0.078,
+      0.084
+     ],
+     "center": [
+      -0.06,
+      -0.072,
+      0.925
+     ]
+    }
+   ]
+  },
+  "leg_left": {
+   "type": "smooth_union",
+   "radius": 0.045,
+   "children": [
+    {
+     "type": "cone",
+     "radius_bottom": 0.086,
+     "radius_top": 0.051,
+     "height": 0.403233,
+     "center": [
+      0.007,
+      0.1125,
+      0.71
+     ],
+     "rotation": [
+      -82.739521,
+      0.0,
+      -15.945396
+     ]
+    },
+    {
+     "type": "sphere",
+     "radius": 0.051,
+     "center": [
+      0.014,
+      0.137,
+      0.51
+     ]
+    },
+    {
+     "type": "cone",
+     "radius_bottom": 0.0485,
+     "radius_top": 0.036,
+     "height": 0.42427,
+     "center": [
+      0.004,
+      0.1565,
+      0.299
+     ],
+     "rotation": [
+      -84.07048,
+      0.0,
+      27.149682
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.064,
+      0.15,
+      0.064
+     ],
+     "center": [
+      0.024,
+      0.114,
+      0.725
+     ],
+     "rotation": [
+      96.988109,
+      -1.974904,
+      -0.242022
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.056,
+      0.15,
+      0.06
+     ],
+     "center": [
+      -0.022,
+      0.112,
+      0.735
+     ],
+     "rotation": [
+      96.988109,
+      -1.974904,
+      -0.242022
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.028,
+      0.036,
+      0.034
+     ],
+     "center": [
+      0.04,
+      0.138,
+      0.52
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.047,
+      0.118,
+      0.05
+     ],
+     "center": [
+      -0.022,
+      0.152,
+      0.385
+     ],
+     "rotation": [
+      95.285953,
+      2.690439,
+      0.248826
+     ]
+    },
+    {
+     "type": "sphere",
+     "radius": 0.036,
+     "center": [
+      -0.006,
+      0.176,
+      0.088
+     ]
+    }
+   ]
+  },
+  "sleeve_left": {
+   "type": "smooth_union",
+   "radius": 0.035,
+   "children": [
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.064,
+      0.078,
+      0.064
+     ],
+     "center": [
+      -0.012,
+      0.186,
+      1.424
+     ],
+     "rotation": [
+      -45.26985,
+      -1.128566,
+      -1.117771
+     ]
+    },
+    {
+     "type": "cone",
+     "radius_bottom": 0.054,
+     "radius_top": 0.0475,
+     "height": 0.230891,
+     "center": [
+      -0.0088,
+      0.2612,
+      1.35
+     ],
+     "rotation": [
+      -45.258632,
+      0.0,
+      -2.256794
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.052,
+      0.092,
+      0.049
+     ],
+     "center": [
+      -0.00816,
+      0.27744,
+      1.3336
+     ],
+     "rotation": [
+      -45.26985,
+      -1.128566,
+      -1.117771
+     ]
+    }
+   ]
+  },
+  "leg_right": {
+   "type": "smooth_union",
+   "radius": 0.045,
+   "children": [
+    {
+     "type": "cone",
+     "radius_bottom": 0.086,
+     "radius_top": 0.051,
+     "height": 0.403233,
+     "center": [
+      0.007,
+      -0.1125,
+      0.71
+     ],
+     "rotation": [
+      -82.739521,
+      0.0,
+      -164.054604
+     ]
+    },
+    {
+     "type": "sphere",
+     "radius": 0.051,
+     "center": [
+      0.014,
+      -0.137,
+      0.51
+     ]
+    },
+    {
+     "type": "cone",
+     "radius_bottom": 0.0485,
+     "radius_top": 0.036,
+     "height": 0.42427,
+     "center": [
+      0.004,
+      -0.1565,
+      0.299
+     ],
+     "rotation": [
+      -84.07048,
+      0.0,
+      152.850318
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.064,
+      0.15,
+      0.064
+     ],
+     "center": [
+      0.024,
+      -0.114,
+      0.725
+     ],
+     "rotation": [
+      83.011891,
+      -1.974904,
+      0.242022
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.056,
+      0.15,
+      0.06
+     ],
+     "center": [
+      -0.022,
+      -0.112,
+      0.735
+     ],
+     "rotation": [
+      83.011891,
+      -1.974904,
+      0.242022
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.028,
+      0.036,
+      0.034
+     ],
+     "center": [
+      0.04,
+      -0.138,
+      0.52
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.047,
+      0.118,
+      0.05
+     ],
+     "center": [
+      -0.022,
+      -0.152,
+      0.385
+     ],
+     "rotation": [
+      84.714047,
+      2.690439,
+      -0.248826
+     ]
+    },
+    {
+     "type": "sphere",
+     "radius": 0.036,
+     "center": [
+      -0.006,
+      -0.176,
+      0.088
+     ]
+    }
+   ]
+  },
+  "sleeve_right": {
+   "type": "smooth_union",
+   "radius": 0.035,
+   "children": [
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.064,
+      0.078,
+      0.064
+     ],
+     "center": [
+      -0.012,
+      -0.186,
+      1.424
+     ],
+     "rotation": [
+      -134.73015,
+      -1.128566,
+      1.117771
+     ]
+    },
+    {
+     "type": "cone",
+     "radius_bottom": 0.054,
+     "radius_top": 0.0475,
+     "height": 0.230891,
+     "center": [
+      -0.0088,
+      -0.2612,
+      1.35
+     ],
+     "rotation": [
+      -45.258632,
+      0.0,
+      -177.743206
+     ]
+    },
+    {
+     "type": "ellipsoid",
+     "radii": [
+      0.052,
+      0.092,
+      0.049
+     ],
+     "center": [
+      -0.00816,
+      -0.27744,
+      1.3336
+     ],
+     "rotation": [
+      -134.73015,
+      -1.128566,
+      1.117771
+     ]
+    }
+   ]
+  },
+  "suit": {
+   "type": "difference",
+   "children": [
+    {
+     "type": "smooth_union",
+     "radius": 0.045,
+     "children": [
+      {
+       "type": "ref",
+       "ref": "trunk"
+      },
+      {
+       "type": "ref",
+       "ref": "sleeve_left"
+      },
+      {
+       "type": "ref",
+       "ref": "sleeve_right"
+      },
+      {
+       "type": "smooth_union",
+       "radius": 0.012,
+       "children": [
+        {
+         "type": "ref",
+         "ref": "leg_left"
+        },
+        {
+         "type": "ref",
+         "ref": "leg_right"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "intersection",
+     "children": [
+      {
+       "type": "plane",
+       "normal": [
+        -0.027719,
+        -0.703362,
+        0.710291
+       ],
+       "offset": 0.677291
+      },
+      {
+       "type": "plane",
+       "normal": [
+        0,
+        -1,
+        0
+       ],
+       "offset": -0.2
+      },
+      {
+       "type": "plane",
+       "normal": [
+        0,
+        0,
+        -1
+       ],
+       "offset": -1.1
+      }
+     ]
+    },
+    {
+     "type": "intersection",
+     "children": [
+      {
+       "type": "plane",
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "offset": 0.128
+      },
+      {
+       "type": "plane",
+       "normal": [
+        0,
+        -1,
+        0
+       ],
+       "offset": 0
+      }
+     ]
+    },
+    {
+     "type": "intersection",
+     "children": [
+      {
+       "type": "plane",
+       "normal": [
+        -0.027719,
+        0.703362,
+        0.710291
+       ],
+       "offset": 0.677291
+      },
+      {
+       "type": "plane",
+       "normal": [
+        0,
+        1,
+        0
+       ],
+       "offset": -0.2
+      },
+      {
+       "type": "plane",
+       "normal": [
+        0,
+        0,
+        -1
+       ],
+       "offset": -1.1
+      }
+     ]
+    },
+    {
+     "type": "intersection",
+     "children": [
+      {
+       "type": "plane",
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "offset": 0.128
+      },
+      {
+       "type": "plane",
+       "normal": [
+        0,
+        1,
+        0
+       ],
+       "offset": 0
+      }
+     ]
+    },
+    {
+     "type": "intersection",
+     "children": [
+      {
+       "type": "plane",
+       "normal": [
+        0.3,
+        0,
+        -1
+       ],
+       "offset": -1.488
+      },
+      {
+       "type": "box",
+       "size": [
+        0.5,
+        0.5,
+        0.4
+       ],
+       "center": [
+        0,
+        0,
+        1.66
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "head": {
+   "type": "union",
+   "children": [
+    {
+     "type": "smooth_union",
+     "radius": 0.018,
+     "children": [
+      {
+       "type": "smooth_union",
+       "radius": 0.006,
+       "children": [
+        {
+         "type": "smooth_union",
+         "radius": 0.0035,
+         "children": [
+          {
+           "type": "smooth_union",
+           "radius": 0.01,
+           "children": [
+            {
+             "type": "difference",
+             "children": [
+              {
+               "type": "sphere",
+               "radius": 60
+              },
+              {
+               "type": "smooth_union",
+               "radius": 0.012,
+               "children": [
+                {
+                 "type": "difference",
+                 "children": [
+                  {
+                   "type": "sphere",
+                   "radius": 60
+                  },
+                  {
+                   "type": "smooth_union",
+                   "radius": 0.014,
+                   "children": [
+                    {
+                     "type": "smooth_union",
+                     "radius": 0.04,
+                     "children": [
+                      {
+                       "type": "ellipsoid",
+                       "radii": [
+                        0.096,
+                        0.076,
+                        0.092
+                       ],
+                       "center": [
+                        -0.006,
+                        0,
+                        1.706
+                       ]
+                      },
+                      {
+                       "type": "ellipsoid",
+                       "radii": [
+                        0.066,
+                        0.058,
+                        0.08
+                       ],
+                       "center": [
+                        0.03,
+                        0,
+                        1.64
+                       ]
+                      },
+                      {
+                       "type": "ellipsoid",
+                       "radii": [
+                        0.034,
+                        0.02,
+                        0.036
+                       ],
+                       "center": [
+                        0.006,
+                        0.046,
+                        1.612
+                       ],
+                       "rotation": [
+                        0,
+                        20,
+                        0
+                       ]
+                      },
+                      {
+                       "type": "ellipsoid",
+                       "radii": [
+                        0.034,
+                        0.02,
+                        0.036
+                       ],
+                       "center": [
+                        0.006,
+                        -0.046,
+                        1.612
+                       ],
+                       "rotation": [
+                        0,
+                        20,
+                        0
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "type": "ellipsoid",
+                     "radii": [
+                      0.021,
+                      0.049,
+                      0.011
+                     ],
+                     "center": [
+                      0.081,
+                      0,
+                      1.6985
+                     ]
+                    },
+                    {
+                     "type": "ellipsoid",
+                     "radii": [
+                      0.022,
+                      0.02,
+                      0.015
+                     ],
+                     "center": [
+                      0.062,
+                      0.042,
+                      1.655
+                     ]
+                    },
+                    {
+                     "type": "ellipsoid",
+                     "radii": [
+                      0.022,
+                      0.02,
+                      0.015
+                     ],
+                     "center": [
+                      0.062,
+                      -0.042,
+                      1.655
+                     ]
+                    },
+                    {
+                     "type": "ellipsoid",
+                     "radii": [
+                      0.021,
+                      0.027,
+                      0.019
+                     ],
+                     "center": [
+                      0.067,
+                      0,
+                      1.58
+                     ]
+                    },
+                    {
+                     "type": "ellipsoid",
+                     "radii": [
+                      0.022,
+                      0.031,
+                      0.027
+                     ],
+                     "center": [
+                      0.074,
+                      0,
+                      1.612
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "type": "ellipsoid",
+                 "radii": [
+                  0.02,
+                  0.0175,
+                  0.0125
+                 ],
+                 "center": [
+                  0.098,
+                  0.0315,
+                  1.6815
+                 ]
+                },
+                {
+                 "type": "ellipsoid",
+                 "radii": [
+                  0.02,
+                  0.0175,
+                  0.0125
+                 ],
+                 "center": [
+                  0.098,
+                  -0.0315,
+                  1.6815
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "type": "union",
+             "children": [
+              {
+               "type": "cone",
+               "radius_bottom": 0.0065,
+               "radius_top": 0.0105,
+               "height": 0.043909,
+               "center": [
+                0.098,
+                0.0,
+                1.671
+               ],
+               "rotation": [
+                -59.931417,
+                0.0,
+                -90.0
+               ]
+              },
+              {
+               "type": "sphere",
+               "radius": 0.0065,
+               "center": [
+                0.087,
+                0,
+                1.69
+               ]
+              },
+              {
+               "type": "sphere",
+               "radius": 0.0105,
+               "center": [
+                0.109,
+                0,
+                1.652
+               ]
+              }
+             ]
+            },
+            {
+             "type": "sphere",
+             "radius": 0.0085,
+             "center": [
+              0.098,
+              0.0115,
+              1.6475
+             ]
+            },
+            {
+             "type": "sphere",
+             "radius": 0.0085,
+             "center": [
+              0.098,
+              -0.0115,
+              1.6475
+             ]
+            }
+           ]
+          },
+          {
+           "type": "sphere",
+           "radius": 0.0148,
+           "center": [
+            0.0765,
+            0.0315,
+            1.6812
+           ]
+          },
+          {
+           "type": "sphere",
+           "radius": 0.0148,
+           "center": [
+            0.0765,
+            -0.0315,
+            1.6812
+           ]
+          }
+         ]
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "ellipsoid",
+           "radii": [
+            0.018,
+            0.0085,
+            0.031
+           ],
+           "center": [
+            -0.006,
+            0.08,
+            1.668
+           ],
+           "rotation": [
+            10,
+            -12,
+            0
+           ]
+          },
+          {
+           "type": "ellipsoid",
+           "radii": [
+            0.011,
+            0.006,
+            0.021
+           ],
+           "center": [
+            -0.003,
+            0.088,
+            1.67
+           ],
+           "rotation": [
+            10,
+            -12,
+            0
+           ]
+          }
+         ]
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "ellipsoid",
+           "radii": [
+            0.018,
+            0.0085,
+            0.031
+           ],
+           "center": [
+            -0.006,
+            -0.08,
+            1.668
+           ],
+           "rotation": [
+            -10,
+            -12,
+            0
+           ]
+          },
+          {
+           "type": "ellipsoid",
+           "radii": [
+            0.011,
+            0.006,
+            0.021
+           ],
+           "center": [
+            -0.003,
+            -0.088,
+            1.67
+           ],
+           "rotation": [
+            -10,
+            -12,
+            0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "smooth_union",
+       "radius": 0.03,
+       "children": [
+        {
+         "type": "cone",
+         "radius_bottom": 0.061,
+         "radius_top": 0.047,
+         "height": 0.24566,
+         "center": [
+          -0.013,
+          0.0,
+          1.5425
+         ],
+         "rotation": [
+          85.798064,
+          0.0,
+          -90.0
+         ]
+        },
+        {
+         "type": "union",
+         "children": [
+          {
+           "type": "cone",
+           "radius_bottom": 0.015,
+           "radius_top": 0.017,
+           "height": 0.159875,
+           "center": [
+            0.001,
+            0.04,
+            1.55
+           ],
+           "rotation": [
+            69.756945,
+            0.0,
+            49.398705
+           ]
+          },
+          {
+           "type": "sphere",
+           "radius": 0.015,
+           "center": [
+            0.022,
+            0.022,
+            1.475
+           ]
+          },
+          {
+           "type": "sphere",
+           "radius": 0.017,
+           "center": [
+            -0.02,
+            0.058,
+            1.625
+           ]
+          }
+         ]
+        },
+        {
+         "type": "union",
+         "children": [
+          {
+           "type": "cone",
+           "radius_bottom": 0.015,
+           "radius_top": 0.017,
+           "height": 0.159875,
+           "center": [
+            0.001,
+            -0.04,
+            1.55
+           ],
+           "rotation": [
+            69.756945,
+            0.0,
+            130.601295
+           ]
+          },
+          {
+           "type": "sphere",
+           "radius": 0.015,
+           "center": [
+            0.022,
+            -0.022,
+            1.475
+           ]
+          },
+          {
+           "type": "sphere",
+           "radius": 0.017,
+           "center": [
+            -0.02,
+            -0.058,
+            1.625
+           ]
+          }
+         ]
+        },
+        {
+         "type": "ellipsoid",
+         "radii": [
+          0.018,
+          0.014,
+          0.02
+         ],
+         "center": [
+          0.04,
+          0,
+          1.53
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "radius": 0.014,
+     "center": [
+      0.0785,
+      0.0315,
+      1.6808
+     ]
+    },
+    {
+     "type": "sphere",
+     "radius": 0.014,
+     "center": [
+      0.0785,
+      -0.0315,
+      1.6808
+     ]
+    }
+   ]
+  },
+  "arm_left": {
+   "type": "smooth_union",
+   "radius": 0.022,
+   "children": [
+    {
+     "type": "smooth_union",
+     "radius": 0.03,
+     "children": [
+      {
+       "type": "cone",
+       "radius_bottom": 0.0425,
+       "radius_top": 0.0385,
+       "height": 0.121218,
+       "center": [
+        -0.00568,
+        0.34037,
+        1.27005
+       ],
+       "rotation": [
+        -45.258632,
+        0.0,
+        -2.256794
+       ]
+      },
+      {
+       "type": "sphere",
+       "radius": 0.0385,
+       "center": [
+        -0.004,
+        0.383,
+        1.227
+       ]
+      },
+      {
+       "type": "cone",
+       "radius_bottom": 0.0385,
+       "radius_top": 0.0265,
+       "height": 0.254216,
+       "center": [
+        0.018,
+        0.4695,
+        1.1365
+       ],
+       "rotation": [
+        -45.397198,
+        0.0,
+        -14.269785
+       ]
+      },
+      {
+       "type": "ellipsoid",
+       "radii": [
+        0.04,
+        0.082,
+        0.037
+       ],
+       "center": [
+        0.014462,
+        0.431998,
+        1.175737
+       ],
+       "rotation": [
+        -45.859251,
+        -7.187715,
+        -6.923127
+       ]
+      },
+      {
+       "type": "sphere",
+       "radius": 0.0265,
+       "center": [
+        0.04,
+        0.556,
+        1.046
+       ]
+      }
+     ]
+    },
+    {
+     "type": "transform",
+     "child": {
+      "type": "smooth_union",
+      "radius": 0.007,
+      "children": [
+       {
+        "type": "smooth_union",
+        "radius": 0.016,
+        "children": [
+         {
+          "type": "rounded_box",
+          "size": [
+           0.082,
+           0.078,
+           0.026
+          ],
+          "center": [
+           0,
+           0.05,
+           -0.003
+          ],
+          "radius": 0.0125
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.017,
+           0.036,
+           0.015
+          ],
+          "center": [
+           0.027,
+           0.034,
+           -0.013
+          ],
+          "rotation": [
+           0,
+           0,
+           -18
+          ]
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.015,
+           0.036,
+           0.013
+          ],
+          "center": [
+           -0.028,
+           0.038,
+           -0.012
+          ]
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.043,
+           0.013,
+           0.0115
+          ],
+          "center": [
+           0.0015,
+           0.088,
+           0.0
+          ]
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.03,
+           0.03,
+           0.021
+          ],
+          "center": [
+           0,
+           -0.002,
+           0
+          ]
+         }
+        ]
+       },
+       {
+        "type": "union",
+        "children": [
+         {
+          "type": "smooth_union",
+          "radius": 0.003,
+          "children": [
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.01008,
+              "radius_top": 0.00936,
+              "height": 0.043867,
+              "center": [
+               0.031,
+               0.102926,
+               -0.014492
+              ],
+              "rotation": [
+               -48.427303,
+               0.0,
+               0.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.01008,
+              "center": [
+               0.031,
+               0.088372,
+               0.001917
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.00936,
+              "center": [
+               0.031,
+               0.117481,
+               -0.030901
+              ]
+             }
+            ]
+           },
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.00936,
+              "radius_top": 0.00873,
+              "height": 0.032735,
+              "center": [
+               0.031,
+               0.107551,
+               -0.043912
+              ],
+              "rotation": [
+               -52.651618,
+               0.0,
+               -180.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.00936,
+              "center": [
+               0.031,
+               0.117481,
+               -0.030901
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.00873,
+              "center": [
+               0.031,
+               0.097622,
+               -0.056923
+              ]
+             }
+            ]
+           },
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.00873,
+              "radius_top": 0.00774,
+              "height": 0.02535,
+              "center": [
+               0.031,
+               0.085055,
+               -0.055274
+              ],
+              "rotation": [
+               7.475709,
+               0.0,
+               -180.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.00873,
+              "center": [
+               0.031,
+               0.097622,
+               -0.056923
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.00774,
+              "center": [
+               0.031,
+               0.072487,
+               -0.053625
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "smooth_union",
+          "radius": 0.003,
+          "children": [
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.010416,
+              "radius_top": 0.009672,
+              "height": 0.045699,
+              "center": [
+               0.0105,
+               0.102922,
+               -0.015701
+              ],
+              "rotation": [
+               -50.447646,
+               0.0,
+               0.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.010416,
+              "center": [
+               0.0105,
+               0.088372,
+               0.001917
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.009672,
+              "center": [
+               0.0105,
+               0.117472,
+               -0.033319
+              ]
+             }
+            ]
+           },
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.009672,
+              "radius_top": 0.009021,
+              "height": 0.034145,
+              "center": [
+               0.0105,
+               0.105814,
+               -0.045791
+              ],
+              "rotation": [
+               -46.930231,
+               0.0,
+               -180.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.009672,
+              "center": [
+               0.0105,
+               0.117472,
+               -0.033319
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.009021,
+              "center": [
+               0.0105,
+               0.094155,
+               -0.058263
+              ]
+             }
+            ]
+           },
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.009021,
+              "radius_top": 0.007998,
+              "height": 0.026497,
+              "center": [
+               0.0105,
+               0.081447,
+               -0.054517
+              ],
+              "rotation": [
+               16.425855,
+               0.0,
+               -180.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.009021,
+              "center": [
+               0.0105,
+               0.094155,
+               -0.058263
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.007998,
+              "center": [
+               0.0105,
+               0.06874,
+               -0.05077
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "smooth_union",
+          "radius": 0.003,
+          "children": [
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.009968,
+              "radius_top": 0.009256,
+              "height": 0.043867,
+              "center": [
+               -0.01,
+               0.102926,
+               -0.014492
+              ],
+              "rotation": [
+               -48.427303,
+               0.0,
+               0.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.009968,
+              "center": [
+               -0.01,
+               0.088372,
+               0.001917
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.009256,
+              "center": [
+               -0.01,
+               0.117481,
+               -0.030901
+              ]
+             }
+            ]
+           },
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.009256,
+              "radius_top": 0.008633,
+              "height": 0.032735,
+              "center": [
+               -0.01,
+               0.107551,
+               -0.043912
+              ],
+              "rotation": [
+               -52.651618,
+               0.0,
+               -180.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.009256,
+              "center": [
+               -0.01,
+               0.117481,
+               -0.030901
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.008633,
+              "center": [
+               -0.01,
+               0.097622,
+               -0.056923
+              ]
+             }
+            ]
+           },
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.008633,
+              "radius_top": 0.007654,
+              "height": 0.02535,
+              "center": [
+               -0.01,
+               0.085055,
+               -0.055274
+              ],
+              "rotation": [
+               7.475709,
+               0.0,
+               -180.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.008633,
+              "center": [
+               -0.01,
+               0.097622,
+               -0.056923
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.007654,
+              "center": [
+               -0.01,
+               0.072487,
+               -0.053625
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "smooth_union",
+          "radius": 0.003,
+          "children": [
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.008848,
+              "radius_top": 0.008216,
+              "height": 0.039214,
+              "center": [
+               -0.0292,
+               0.102559,
+               -0.011616
+              ],
+              "rotation": [
+               -43.649209,
+               0.0,
+               0.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.008848,
+              "center": [
+               -0.0292,
+               0.088372,
+               0.001917
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.008216,
+              "center": [
+               -0.0292,
+               0.116746,
+               -0.02515
+              ]
+             }
+            ]
+           },
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.008216,
+              "radius_top": 0.007663,
+              "height": 0.029243,
+              "center": [
+               -0.0292,
+               0.110855,
+               -0.038532
+              ],
+              "rotation": [
+               -66.241307,
+               0.0,
+               -180.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.008216,
+              "center": [
+               -0.0292,
+               0.116746,
+               -0.02515
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.007663,
+              "center": [
+               -0.0292,
+               0.104965,
+               -0.051915
+              ]
+             }
+            ]
+           },
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.007663,
+              "radius_top": 0.006794,
+              "height": 0.022539,
+              "center": [
+               -0.0292,
+               0.094026,
+               -0.054624
+              ],
+              "rotation": [
+               -13.910176,
+               0.0,
+               -180.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.007663,
+              "center": [
+               -0.0292,
+               0.104965,
+               -0.051915
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.006794,
+              "center": [
+               -0.0292,
+               0.083087,
+               -0.057333
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "smooth_union",
+        "radius": 0.006,
+        "children": [
+         {
+          "type": "union",
+          "children": [
+           {
+            "type": "cone",
+            "radius_bottom": 0.0135,
+            "radius_top": 0.0118,
+            "height": 0.041388,
+            "center": [
+             0.0395,
+             0.041,
+             -0.019
+            ],
+            "rotation": [
+             -19.770838,
+             0.0,
+             -29.197486
+            ]
+           },
+           {
+            "type": "sphere",
+            "radius": 0.0135,
+            "center": [
+             0.03,
+             0.024,
+             -0.012
+            ]
+           },
+           {
+            "type": "sphere",
+            "radius": 0.0118,
+            "center": [
+             0.049,
+             0.058,
+             -0.026
+            ]
+           }
+          ]
+         },
+         {
+          "type": "union",
+          "children": [
+           {
+            "type": "cone",
+            "radius_bottom": 0.0112,
+            "radius_top": 0.0102,
+            "height": 0.035171,
+            "center": [
+             0.046,
+             0.0705,
+             -0.038
+            ],
+            "rotation": [
+             -43.029918,
+             0.0,
+             13.495733
+            ]
+           },
+           {
+            "type": "sphere",
+            "radius": 0.0112,
+            "center": [
+             0.049,
+             0.058,
+             -0.026
+            ]
+           },
+           {
+            "type": "sphere",
+            "radius": 0.0102,
+            "center": [
+             0.043,
+             0.083,
+             -0.05
+            ]
+           }
+          ]
+         },
+         {
+          "type": "union",
+          "children": [
+           {
+            "type": "cone",
+            "radius_bottom": 0.01,
+            "radius_top": 0.0082,
+            "height": 0.025807,
+            "center": [
+             0.0345,
+             0.0885,
+             -0.058
+            ],
+            "rotation": [
+             -38.315215,
+             0.0,
+             57.094757
+            ]
+           },
+           {
+            "type": "sphere",
+            "radius": 0.01,
+            "center": [
+             0.043,
+             0.083,
+             -0.05
+            ]
+           },
+           {
+            "type": "sphere",
+            "radius": 0.0082,
+            "center": [
+             0.026,
+             0.094,
+             -0.066
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "translate": [
+      0.04,
+      0.556,
+      1.046
+     ],
+     "rotation": [
+      -49.124355,
+      -11.028566,
+      -9.400929
+     ]
+    }
+   ],
+   "material": 0
+  },
+  "arm_right": {
+   "type": "smooth_union",
+   "radius": 0.022,
+   "children": [
+    {
+     "type": "smooth_union",
+     "radius": 0.03,
+     "children": [
+      {
+       "type": "cone",
+       "radius_bottom": 0.0425,
+       "radius_top": 0.0385,
+       "height": 0.121218,
+       "center": [
+        -0.00568,
+        -0.34037,
+        1.27005
+       ],
+       "rotation": [
+        -45.258632,
+        0.0,
+        -177.743206
+       ]
+      },
+      {
+       "type": "sphere",
+       "radius": 0.0385,
+       "center": [
+        -0.004,
+        -0.383,
+        1.227
+       ]
+      },
+      {
+       "type": "cone",
+       "radius_bottom": 0.0385,
+       "radius_top": 0.0265,
+       "height": 0.254216,
+       "center": [
+        0.018,
+        -0.4695,
+        1.1365
+       ],
+       "rotation": [
+        -45.397198,
+        0.0,
+        -165.730215
+       ]
+      },
+      {
+       "type": "ellipsoid",
+       "radii": [
+        0.04,
+        0.082,
+        0.037
+       ],
+       "center": [
+        0.014462,
+        -0.431998,
+        1.175737
+       ],
+       "rotation": [
+        -134.140749,
+        -7.187715,
+        6.923127
+       ]
+      },
+      {
+       "type": "sphere",
+       "radius": 0.0265,
+       "center": [
+        0.04,
+        -0.556,
+        1.046
+       ]
+      }
+     ]
+    },
+    {
+     "type": "transform",
+     "child": {
+      "type": "smooth_union",
+      "radius": 0.007,
+      "children": [
+       {
+        "type": "smooth_union",
+        "radius": 0.016,
+        "children": [
+         {
+          "type": "rounded_box",
+          "size": [
+           0.082,
+           0.078,
+           0.026
+          ],
+          "center": [
+           0,
+           0.05,
+           -0.003
+          ],
+          "radius": 0.0125
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.017,
+           0.036,
+           0.015
+          ],
+          "center": [
+           -0.027,
+           0.034,
+           -0.013
+          ],
+          "rotation": [
+           0,
+           0,
+           18
+          ]
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.015,
+           0.036,
+           0.013
+          ],
+          "center": [
+           0.028,
+           0.038,
+           -0.012
+          ]
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.043,
+           0.013,
+           0.0115
+          ],
+          "center": [
+           -0.0015,
+           0.088,
+           0.0
+          ]
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.03,
+           0.03,
+           0.021
+          ],
+          "center": [
+           0,
+           -0.002,
+           0
+          ]
+         }
+        ]
+       },
+       {
+        "type": "union",
+        "children": [
+         {
+          "type": "smooth_union",
+          "radius": 0.003,
+          "children": [
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.01008,
+              "radius_top": 0.00936,
+              "height": 0.043867,
+              "center": [
+               -0.031,
+               0.102926,
+               -0.014492
+              ],
+              "rotation": [
+               -48.427303,
+               0.0,
+               0.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.01008,
+              "center": [
+               -0.031,
+               0.088372,
+               0.001917
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.00936,
+              "center": [
+               -0.031,
+               0.117481,
+               -0.030901
+              ]
+             }
+            ]
+           },
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.00936,
+              "radius_top": 0.00873,
+              "height": 0.032735,
+              "center": [
+               -0.031,
+               0.107551,
+               -0.043912
+              ],
+              "rotation": [
+               -52.651618,
+               0.0,
+               -180.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.00936,
+              "center": [
+               -0.031,
+               0.117481,
+               -0.030901
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.00873,
+              "center": [
+               -0.031,
+               0.097622,
+               -0.056923
+              ]
+             }
+            ]
+           },
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.00873,
+              "radius_top": 0.00774,
+              "height": 0.02535,
+              "center": [
+               -0.031,
+               0.085055,
+               -0.055274
+              ],
+              "rotation": [
+               7.475709,
+               0.0,
+               -180.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.00873,
+              "center": [
+               -0.031,
+               0.097622,
+               -0.056923
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.00774,
+              "center": [
+               -0.031,
+               0.072487,
+               -0.053625
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "smooth_union",
+          "radius": 0.003,
+          "children": [
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.010416,
+              "radius_top": 0.009672,
+              "height": 0.045699,
+              "center": [
+               -0.0105,
+               0.102922,
+               -0.015701
+              ],
+              "rotation": [
+               -50.447646,
+               0.0,
+               0.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.010416,
+              "center": [
+               -0.0105,
+               0.088372,
+               0.001917
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.009672,
+              "center": [
+               -0.0105,
+               0.117472,
+               -0.033319
+              ]
+             }
+            ]
+           },
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.009672,
+              "radius_top": 0.009021,
+              "height": 0.034145,
+              "center": [
+               -0.0105,
+               0.105814,
+               -0.045791
+              ],
+              "rotation": [
+               -46.930231,
+               0.0,
+               -180.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.009672,
+              "center": [
+               -0.0105,
+               0.117472,
+               -0.033319
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.009021,
+              "center": [
+               -0.0105,
+               0.094155,
+               -0.058263
+              ]
+             }
+            ]
+           },
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.009021,
+              "radius_top": 0.007998,
+              "height": 0.026497,
+              "center": [
+               -0.0105,
+               0.081447,
+               -0.054517
+              ],
+              "rotation": [
+               16.425855,
+               0.0,
+               -180.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.009021,
+              "center": [
+               -0.0105,
+               0.094155,
+               -0.058263
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.007998,
+              "center": [
+               -0.0105,
+               0.06874,
+               -0.05077
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "smooth_union",
+          "radius": 0.003,
+          "children": [
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.009968,
+              "radius_top": 0.009256,
+              "height": 0.043867,
+              "center": [
+               0.01,
+               0.102926,
+               -0.014492
+              ],
+              "rotation": [
+               -48.427303,
+               0.0,
+               0.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.009968,
+              "center": [
+               0.01,
+               0.088372,
+               0.001917
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.009256,
+              "center": [
+               0.01,
+               0.117481,
+               -0.030901
+              ]
+             }
+            ]
+           },
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.009256,
+              "radius_top": 0.008633,
+              "height": 0.032735,
+              "center": [
+               0.01,
+               0.107551,
+               -0.043912
+              ],
+              "rotation": [
+               -52.651618,
+               0.0,
+               -180.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.009256,
+              "center": [
+               0.01,
+               0.117481,
+               -0.030901
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.008633,
+              "center": [
+               0.01,
+               0.097622,
+               -0.056923
+              ]
+             }
+            ]
+           },
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.008633,
+              "radius_top": 0.007654,
+              "height": 0.02535,
+              "center": [
+               0.01,
+               0.085055,
+               -0.055274
+              ],
+              "rotation": [
+               7.475709,
+               0.0,
+               -180.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.008633,
+              "center": [
+               0.01,
+               0.097622,
+               -0.056923
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.007654,
+              "center": [
+               0.01,
+               0.072487,
+               -0.053625
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "smooth_union",
+          "radius": 0.003,
+          "children": [
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.008848,
+              "radius_top": 0.008216,
+              "height": 0.039214,
+              "center": [
+               0.0292,
+               0.102559,
+               -0.011616
+              ],
+              "rotation": [
+               -43.649209,
+               0.0,
+               0.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.008848,
+              "center": [
+               0.0292,
+               0.088372,
+               0.001917
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.008216,
+              "center": [
+               0.0292,
+               0.116746,
+               -0.02515
+              ]
+             }
+            ]
+           },
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.008216,
+              "radius_top": 0.007663,
+              "height": 0.029243,
+              "center": [
+               0.0292,
+               0.110855,
+               -0.038532
+              ],
+              "rotation": [
+               -66.241307,
+               0.0,
+               -180.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.008216,
+              "center": [
+               0.0292,
+               0.116746,
+               -0.02515
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.007663,
+              "center": [
+               0.0292,
+               0.104965,
+               -0.051915
+              ]
+             }
+            ]
+           },
+           {
+            "type": "union",
+            "children": [
+             {
+              "type": "cone",
+              "radius_bottom": 0.007663,
+              "radius_top": 0.006794,
+              "height": 0.022539,
+              "center": [
+               0.0292,
+               0.094026,
+               -0.054624
+              ],
+              "rotation": [
+               -13.910176,
+               0.0,
+               -180.0
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.007663,
+              "center": [
+               0.0292,
+               0.104965,
+               -0.051915
+              ]
+             },
+             {
+              "type": "sphere",
+              "radius": 0.006794,
+              "center": [
+               0.0292,
+               0.083087,
+               -0.057333
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "smooth_union",
+        "radius": 0.006,
+        "children": [
+         {
+          "type": "union",
+          "children": [
+           {
+            "type": "cone",
+            "radius_bottom": 0.0135,
+            "radius_top": 0.0118,
+            "height": 0.041388,
+            "center": [
+             -0.0395,
+             0.041,
+             -0.019
+            ],
+            "rotation": [
+             -19.770838,
+             0.0,
+             29.197486
+            ]
+           },
+           {
+            "type": "sphere",
+            "radius": 0.0135,
+            "center": [
+             -0.03,
+             0.024,
+             -0.012
+            ]
+           },
+           {
+            "type": "sphere",
+            "radius": 0.0118,
+            "center": [
+             -0.049,
+             0.058,
+             -0.026
+            ]
+           }
+          ]
+         },
+         {
+          "type": "union",
+          "children": [
+           {
+            "type": "cone",
+            "radius_bottom": 0.0112,
+            "radius_top": 0.0102,
+            "height": 0.035171,
+            "center": [
+             -0.046,
+             0.0705,
+             -0.038
+            ],
+            "rotation": [
+             -43.029918,
+             0.0,
+             -13.495733
+            ]
+           },
+           {
+            "type": "sphere",
+            "radius": 0.0112,
+            "center": [
+             -0.049,
+             0.058,
+             -0.026
+            ]
+           },
+           {
+            "type": "sphere",
+            "radius": 0.0102,
+            "center": [
+             -0.043,
+             0.083,
+             -0.05
+            ]
+           }
+          ]
+         },
+         {
+          "type": "union",
+          "children": [
+           {
+            "type": "cone",
+            "radius_bottom": 0.01,
+            "radius_top": 0.0082,
+            "height": 0.025807,
+            "center": [
+             -0.0345,
+             0.0885,
+             -0.058
+            ],
+            "rotation": [
+             -38.315215,
+             0.0,
+             -57.094757
+            ]
+           },
+           {
+            "type": "sphere",
+            "radius": 0.01,
+            "center": [
+             -0.043,
+             0.083,
+             -0.05
+            ]
+           },
+           {
+            "type": "sphere",
+            "radius": 0.0082,
+            "center": [
+             -0.026,
+             0.094,
+             -0.066
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "translate": [
+      0.04,
+      -0.556,
+      1.046
+     ],
+     "rotation": [
+      -49.124355,
+      11.028566,
+      -170.599071
+     ]
+    }
+   ],
+   "material": 0
+  },
+  "vest": {
+   "type": "difference",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 60
+    },
+    {
+     "type": "smooth_union",
+     "radius": 0.009,
+     "children": [
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "smooth_union",
+           "radius": 0.012,
+           "children": [
+            {
+             "type": "difference",
+             "children": [
+              {
+               "type": "sphere",
+               "radius": 60
+              },
+              {
+               "type": "smooth_union",
+               "radius": 0.068,
+               "children": [
+                {
+                 "type": "ref",
+                 "ref": "trunk"
+                },
+                {
+                 "type": "ref",
+                 "ref": "trunk"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "type": "difference",
+             "children": [
+              {
+               "type": "sphere",
+               "radius": 60
+              },
+              {
+               "type": "box",
+               "size": [
+                0.6,
+                0.6,
+                0.345
+               ],
+               "center": [
+                0,
+                0,
+                1.302
+               ]
+              }
+             ]
+            },
+            {
+             "type": "difference",
+             "children": [
+              {
+               "type": "sphere",
+               "radius": 60
+              },
+              {
+               "type": "difference",
+               "children": [
+                {
+                 "type": "sphere",
+                 "radius": 60
+                },
+                {
+                 "type": "ellipsoid",
+                 "radii": [
+                  0.105,
+                  0.092,
+                  0.11
+                 ],
+                 "center": [
+                  0.02,
+                  0,
+                  1.5
+                 ],
+                 "rotation": [
+                  0,
+                  20,
+                  0
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "type": "difference",
+             "children": [
+              {
+               "type": "sphere",
+               "radius": 60
+              },
+              {
+               "type": "difference",
+               "children": [
+                {
+                 "type": "sphere",
+                 "radius": 60
+                },
+                {
+                 "type": "ellipsoid",
+                 "radii": [
+                  0.088,
+                  0.08,
+                  0.125
+                 ],
+                 "center": [
+                  -0.01,
+                  0.215,
+                  1.4
+                 ],
+                 "rotation": [
+                  -14,
+                  0,
+                  0
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "type": "difference",
+             "children": [
+              {
+               "type": "sphere",
+               "radius": 60
+              },
+              {
+               "type": "difference",
+               "children": [
+                {
+                 "type": "sphere",
+                 "radius": 60
+                },
+                {
+                 "type": "ellipsoid",
+                 "radii": [
+                  0.088,
+                  0.08,
+                  0.125
+                 ],
+                 "center": [
+                  -0.01,
+                  -0.215,
+                  1.4
+                 ],
+                 "rotation": [
+                  14,
+                  0,
+                  0
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "intersection",
+       "children": [
+        {
+         "type": "union",
+         "children": [
+          {
+           "type": "box",
+           "size": [
+            0.6,
+            0.6,
+            0.006
+           ],
+           "center": [
+            0,
+            0,
+            1.2
+           ]
+          },
+          {
+           "type": "box",
+           "size": [
+            0.6,
+            0.6,
+            0.006
+           ],
+           "center": [
+            0,
+            0,
+            1.262
+           ]
+          },
+          {
+           "type": "box",
+           "size": [
+            0.6,
+            0.6,
+            0.006
+           ],
+           "center": [
+            0,
+            0,
+            1.324
+           ]
+          },
+          {
+           "type": "box",
+           "size": [
+            0.4,
+            0.006,
+            0.6
+           ],
+           "center": [
+            0.22,
+            0,
+            1.3
+           ]
+          }
+         ]
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "smooth_union",
+           "radius": 0.044,
+           "children": [
+            {
+             "type": "ref",
+             "ref": "trunk"
+            },
+            {
+             "type": "ref",
+             "ref": "trunk"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "belt": {
+   "type": "difference",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 60
+    },
+    {
+     "type": "smooth_union",
+     "radius": 0.012,
+     "children": [
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "smooth_union",
+         "radius": 0.068,
+         "children": [
+          {
+           "type": "ref",
+           "ref": "trunk"
+          },
+          {
+           "type": "ref",
+           "ref": "trunk"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "box",
+         "size": [
+          0.6,
+          0.6,
+          0.138
+         ],
+         "center": [
+          0,
+          0,
+          1.062
+         ],
+         "rotation": [
+          0,
+          9,
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "root": {
+  "type": "union",
+  "children": [
+   {
+    "type": "union",
+    "children": [
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "suit"
+       },
+       {
+        "type": "box",
+        "size": [
+         0.052,
+         0.12,
+         0.8
+        ],
+        "center": [
+         0.004,
+         0.196,
+         0.595
+        ],
+        "rotation": [
+         5.7,
+         0,
+         0
+        ]
+       }
+      ],
+      "material": 2
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "suit"
+       },
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "plane",
+          "normal": [
+           0.027719,
+           0.703362,
+           -0.710291
+          ],
+          "offset": -0.667291
+         },
+         {
+          "type": "plane",
+          "normal": [
+           -0.027719,
+           -0.703362,
+           0.710291
+          ],
+          "offset": 0.689291
+         },
+         {
+          "type": "plane",
+          "normal": [
+           0,
+           -1,
+           0
+          ],
+          "offset": -0.25
+         }
+        ]
+       }
+      ],
+      "material": 3
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "suit"
+       },
+       {
+        "type": "box",
+        "size": [
+         0.2,
+         0.2,
+         0.01
+        ],
+        "center": [
+         0,
+         0.17,
+         0.136
+        ]
+       }
+      ],
+      "material": 3
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "suit"
+       },
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "box",
+          "size": [
+           0.09,
+           0.1,
+           0.13
+          ],
+          "center": [
+           0.055,
+           0.138,
+           0.515
+          ]
+         },
+         {
+          "type": "plane",
+          "normal": [
+           -1,
+           0,
+           0
+          ],
+          "offset": -0.02
+         }
+        ]
+       }
+      ],
+      "material": 5
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "suit"
+       },
+       {
+        "type": "box",
+        "size": [
+         0.052,
+         0.12,
+         0.8
+        ],
+        "center": [
+         0.004,
+         -0.196,
+         0.595
+        ],
+        "rotation": [
+         -5.7,
+         0,
+         0
+        ]
+       }
+      ],
+      "material": 2
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "suit"
+       },
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "plane",
+          "normal": [
+           0.027719,
+           -0.703362,
+           -0.710291
+          ],
+          "offset": -0.667291
+         },
+         {
+          "type": "plane",
+          "normal": [
+           -0.027719,
+           0.703362,
+           0.710291
+          ],
+          "offset": 0.689291
+         },
+         {
+          "type": "plane",
+          "normal": [
+           0,
+           1,
+           0
+          ],
+          "offset": -0.25
+         }
+        ]
+       }
+      ],
+      "material": 3
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "suit"
+       },
+       {
+        "type": "box",
+        "size": [
+         0.2,
+         0.2,
+         0.01
+        ],
+        "center": [
+         0,
+         -0.17,
+         0.136
+        ]
+       }
+      ],
+      "material": 3
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "suit"
+       },
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "box",
+          "size": [
+           0.09,
+           0.1,
+           0.13
+          ],
+          "center": [
+           0.055,
+           -0.138,
+           0.515
+          ]
+         },
+         {
+          "type": "plane",
+          "normal": [
+           -1,
+           0,
+           0
+          ],
+          "offset": -0.02
+         }
+        ]
+       }
+      ],
+      "material": 5
+     },
+     {
+      "type": "ref",
+      "ref": "suit",
+      "material": 1
+     }
+    ]
+   },
+   {
+    "type": "union",
+    "children": [
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "head"
+       },
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "sphere",
+          "radius": 0.0056,
+          "center": [
+           0.0925,
+           0.031,
+           1.6806
+          ]
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.03,
+           0.0122,
+           0.0042
+          ],
+          "center": [
+           0.09,
+           0.0315,
+           1.6798
+          ]
+         }
+        ]
+       }
+      ],
+      "material": 10
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "head"
+       },
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "sphere",
+          "radius": 0.016,
+          "center": [
+           0.0785,
+           0.0315,
+           1.6808
+          ]
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.03,
+           0.0122,
+           0.0042
+          ],
+          "center": [
+           0.09,
+           0.0315,
+           1.6798
+          ]
+         }
+        ]
+       }
+      ],
+      "material": 9
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "head"
+       },
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "sphere",
+          "radius": 0.0175,
+          "center": [
+           0.0785,
+           0.0315,
+           1.6808
+          ]
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.03,
+           0.0138,
+           0.0046
+          ],
+          "center": [
+           0.09,
+           0.0315,
+           1.6812
+          ]
+         }
+        ]
+       }
+      ],
+      "material": 8
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "head"
+       },
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "sphere",
+          "radius": 0.0056,
+          "center": [
+           0.0925,
+           -0.031,
+           1.6806
+          ]
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.03,
+           0.0122,
+           0.0042
+          ],
+          "center": [
+           0.09,
+           -0.0315,
+           1.6798
+          ]
+         }
+        ]
+       }
+      ],
+      "material": 10
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "head"
+       },
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "sphere",
+          "radius": 0.016,
+          "center": [
+           0.0785,
+           -0.0315,
+           1.6808
+          ]
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.03,
+           0.0122,
+           0.0042
+          ],
+          "center": [
+           0.09,
+           -0.0315,
+           1.6798
+          ]
+         }
+        ]
+       }
+      ],
+      "material": 9
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "head"
+       },
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "sphere",
+          "radius": 0.0175,
+          "center": [
+           0.0785,
+           -0.0315,
+           1.6808
+          ]
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.03,
+           0.0138,
+           0.0046
+          ],
+          "center": [
+           0.09,
+           -0.0315,
+           1.6812
+          ]
+         }
+        ]
+       }
+      ],
+      "material": 8
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "head"
+       },
+       {
+        "type": "box",
+        "size": [
+         0.03,
+         0.044,
+         0.0012
+        ],
+        "center": [
+         0.1,
+         0,
+         1.6107
+        ]
+       }
+      ],
+      "material": 10
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "head"
+       },
+       {
+        "type": "ellipsoid",
+        "radii": [
+         0.02,
+         0.0215,
+         0.0046
+        ],
+        "center": [
+         0.0985,
+         0,
+         1.6153
+        ]
+       }
+      ],
+      "material": 11
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "head"
+       },
+       {
+        "type": "ellipsoid",
+        "radii": [
+         0.02,
+         0.019,
+         0.0052
+        ],
+        "center": [
+         0.0975,
+         0,
+         1.6058
+        ]
+       }
+      ],
+      "material": 11
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "head"
+       },
+       {
+        "type": "ellipsoid",
+        "radii": [
+         0.03,
+         0.018,
+         0.0042
+        ],
+        "center": [
+         0.088,
+         0.0335,
+         1.6975
+        ],
+        "rotation": [
+         7,
+         0,
+         0
+        ]
+       }
+      ],
+      "material": 8
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "head"
+       },
+       {
+        "type": "ellipsoid",
+        "radii": [
+         0.03,
+         0.018,
+         0.0042
+        ],
+        "center": [
+         0.088,
+         -0.0335,
+         1.6975
+        ],
+        "rotation": [
+         -7,
+         0,
+         0
+        ]
+       }
+      ],
+      "material": 8
+     },
+     {
+      "type": "ref",
+      "ref": "head",
+      "material": 0
+     }
+    ]
+   },
+   {
+    "type": "transform",
+    "child": {
+     "type": "difference",
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 60
+      },
+      {
+       "type": "smooth_union",
+       "radius": 0.012,
+       "children": [
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "smooth_union",
+           "radius": 0.008,
+           "children": [
+            {
+             "type": "smooth_union",
+             "radius": 0.022,
+             "children": [
+              {
+               "type": "ellipsoid",
+               "radii": [
+                0.103,
+                0.083,
+                0.096
+               ],
+               "center": [
+                -0.01,
+                0,
+                1.712
+               ]
+              },
+              {
+               "type": "ellipsoid",
+               "radii": [
+                0.06,
+                0.066,
+                0.034
+               ],
+               "center": [
+                0.03,
+                0,
+                1.782
+               ],
+               "rotation": [
+                0,
+                14,
+                0
+               ]
+              },
+              {
+               "type": "ellipsoid",
+               "radii": [
+                0.03,
+                0.054,
+                0.018
+               ],
+               "center": [
+                0.07,
+                -0.008,
+                1.77
+               ],
+               "rotation": [
+                0,
+                32,
+                10
+               ]
+              },
+              {
+               "type": "ellipsoid",
+               "radii": [
+                0.045,
+                0.07,
+                0.06
+               ],
+               "center": [
+                -0.066,
+                0,
+                1.69
+               ]
+              },
+              {
+               "type": "ellipsoid",
+               "radii": [
+                0.04,
+                0.03,
+                0.03
+               ],
+               "center": [
+                0.02,
+                0.048,
+                1.77
+               ]
+              },
+              {
+               "type": "ellipsoid",
+               "radii": [
+                0.04,
+                0.03,
+                0.03
+               ],
+               "center": [
+                0.012,
+                -0.05,
+                1.772
+               ]
+              }
+             ]
+            },
+            {
+             "type": "ellipsoid",
+             "radii": [
+              0.071558,
+              0.0105,
+              0.068501
+             ],
+             "center": [
+              -0.01,
+              -0.063,
+              1.712
+             ],
+             "rotation": [
+              0,
+              0,
+              -5
+             ]
+            },
+            {
+             "type": "ellipsoid",
+             "radii": [
+              0.093339,
+              0.0105,
+              0.087302
+             ],
+             "center": [
+              -0.01,
+              -0.042,
+              1.712
+             ],
+             "rotation": [
+              0,
+              0,
+              0
+             ]
+            },
+            {
+             "type": "ellipsoid",
+             "radii": [
+              0.104149,
+              0.0105,
+              0.098876
+             ],
+             "center": [
+              -0.01,
+              -0.021,
+              1.712
+             ],
+             "rotation": [
+              0,
+              0,
+              5
+             ]
+            },
+            {
+             "type": "ellipsoid",
+             "radii": [
+              0.1075,
+              0.0105,
+              0.1005
+             ],
+             "center": [
+              -0.01,
+              0.0,
+              1.712
+             ],
+             "rotation": [
+              0,
+              0,
+              -5
+             ]
+            },
+            {
+             "type": "ellipsoid",
+             "radii": [
+              0.104149,
+              0.0105,
+              0.098876
+             ],
+             "center": [
+              -0.01,
+              0.021,
+              1.712
+             ],
+             "rotation": [
+              0,
+              0,
+              0
+             ]
+            },
+            {
+             "type": "ellipsoid",
+             "radii": [
+              0.093339,
+              0.0105,
+              0.087302
+             ],
+             "center": [
+              -0.01,
+              0.042,
+              1.712
+             ],
+             "rotation": [
+              0,
+              0,
+              5
+             ]
+            },
+            {
+             "type": "ellipsoid",
+             "radii": [
+              0.071558,
+              0.0105,
+              0.068501
+             ],
+             "center": [
+              -0.01,
+              0.063,
+              1.712
+             ],
+             "rotation": [
+              0,
+              0,
+              -5
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "difference",
+           "children": [
+            {
+             "type": "sphere",
+             "radius": 60
+            },
+            {
+             "type": "union",
+             "children": [
+              {
+               "type": "ellipsoid",
+               "radii": [
+                0.1,
+                0.07,
+                0.098
+               ],
+               "center": [
+                0.118,
+                0,
+                1.662
+               ]
+              },
+              {
+               "type": "box",
+               "size": [
+                0.2,
+                0.3,
+                0.3
+               ],
+               "center": [
+                0.03,
+                0,
+                1.52
+               ],
+               "rotation": [
+                0,
+                -14,
+                0
+               ]
+              },
+              {
+               "type": "ellipsoid",
+               "radii": [
+                0.03,
+                0.05,
+                0.042
+               ],
+               "center": [
+                0.0,
+                0.092,
+                1.664
+               ]
+              },
+              {
+               "type": "ellipsoid",
+               "radii": [
+                0.03,
+                0.05,
+                0.042
+               ],
+               "center": [
+                0.0,
+                -0.092,
+                1.664
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "material": 8
+   },
+   {
+    "type": "ref",
+    "ref": "arm_left"
+   },
+   {
+    "type": "ref",
+    "ref": "arm_right"
+   },
+   {
+    "type": "intersection",
+    "children": [
+     {
+      "type": "smooth_union",
+      "radius": 0.01,
+      "children": [
+       {
+        "type": "smooth_union",
+        "radius": 0.028,
+        "children": [
+         {
+          "type": "cone",
+          "radius_bottom": 0.038,
+          "radius_top": 0.0335,
+          "height": 0.101825,
+          "center": [
+           -0.0036,
+           0.17132,
+           0.13864
+          ],
+          "rotation": [
+           -84.07048,
+           0.0,
+           27.149682
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.0335,
+          "center": [
+           -0.006,
+           0.176,
+           0.088
+          ]
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.04,
+           0.031,
+           0.036
+          ],
+          "center": [
+           -0.034,
+           0.176,
+           0.034
+          ]
+         },
+         {
+          "type": "union",
+          "children": [
+           {
+            "type": "cone",
+            "radius_bottom": 0.034,
+            "radius_top": 0.023,
+            "height": 0.109366,
+            "center": [
+             0.0635,
+             0.187,
+             0.047
+            ],
+            "rotation": [
+             -18.112374,
+             0.0,
+             -82.259659
+            ]
+           },
+           {
+            "type": "sphere",
+            "radius": 0.034,
+            "center": [
+             0.012,
+             0.18,
+             0.064
+            ]
+           },
+           {
+            "type": "sphere",
+            "radius": 0.023,
+            "center": [
+             0.115,
+             0.194,
+             0.03
+            ]
+           }
+          ]
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.052,
+           0.043,
+           0.02
+          ],
+          "center": [
+           0.122,
+           0.2,
+           0.02
+          ]
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.07,
+           0.026,
+           0.02
+          ],
+          "center": [
+           0.045,
+           0.2,
+           0.018
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.014,
+          "center": [
+           -0.008,
+           0.143,
+           0.088
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.013,
+          "center": [
+           -0.012,
+           0.208,
+           0.082
+          ]
+         }
+        ]
+       },
+       {
+        "type": "union",
+        "children": [
+         {
+          "type": "cone",
+          "radius_bottom": 0.015225,
+          "radius_top": 0.0145,
+          "height": 0.036277,
+          "center": [
+           0.176,
+           0.171,
+           0.015
+          ],
+          "rotation": [
+           -6.330509,
+           0.0,
+           -93.17983
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.015225,
+          "center": [
+           0.158,
+           0.172,
+           0.017
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.0145,
+          "center": [
+           0.194,
+           0.17,
+           0.013
+          ]
+         }
+        ]
+       },
+       {
+        "type": "union",
+        "children": [
+         {
+          "type": "cone",
+          "radius_bottom": 0.01155,
+          "radius_top": 0.011,
+          "height": 0.036235,
+          "center": [
+           0.178,
+           0.1935,
+           0.015
+          ],
+          "rotation": [
+           -6.337767,
+           0.0,
+           -88.40886
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.01155,
+          "center": [
+           0.16,
+           0.193,
+           0.017
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.011,
+          "center": [
+           0.196,
+           0.194,
+           0.013
+          ]
+         }
+        ]
+       },
+       {
+        "type": "union",
+        "children": [
+         {
+          "type": "cone",
+          "radius_bottom": 0.01071,
+          "radius_top": 0.0102,
+          "height": 0.030414,
+          "center": [
+           0.171,
+           0.2105,
+           0.015
+          ],
+          "rotation": [
+           -7.557389,
+           0.0,
+           -84.289407
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.01071,
+          "center": [
+           0.156,
+           0.209,
+           0.017
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.0102,
+          "center": [
+           0.186,
+           0.212,
+           0.013
+          ]
+         }
+        ]
+       },
+       {
+        "type": "union",
+        "children": [
+         {
+          "type": "cone",
+          "radius_bottom": 0.01008,
+          "radius_top": 0.0096,
+          "height": 0.025632,
+          "center": [
+           0.1615,
+           0.2255,
+           0.015
+          ],
+          "rotation": [
+           -8.97798,
+           0.0,
+           -80.909723
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.01008,
+          "center": [
+           0.149,
+           0.2235,
+           0.017
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.0096,
+          "center": [
+           0.174,
+           0.2275,
+           0.013
+          ]
+         }
+        ]
+       },
+       {
+        "type": "union",
+        "children": [
+         {
+          "type": "cone",
+          "radius_bottom": 0.00966,
+          "radius_top": 0.0092,
+          "height": 0.022074,
+          "center": [
+           0.1495,
+           0.23875,
+           0.015
+          ],
+          "rotation": [
+           -10.440293,
+           0.0,
+           -75.323607
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.00966,
+          "center": [
+           0.139,
+           0.236,
+           0.017
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.0092,
+          "center": [
+           0.16,
+           0.2415,
+           0.013
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "offset": 0
+     }
+    ],
+    "material": 0
+   },
+   {
+    "type": "intersection",
+    "children": [
+     {
+      "type": "smooth_union",
+      "radius": 0.01,
+      "children": [
+       {
+        "type": "smooth_union",
+        "radius": 0.028,
+        "children": [
+         {
+          "type": "cone",
+          "radius_bottom": 0.038,
+          "radius_top": 0.0335,
+          "height": 0.101825,
+          "center": [
+           -0.0036,
+           -0.17132,
+           0.13864
+          ],
+          "rotation": [
+           -84.07048,
+           0.0,
+           152.850318
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.0335,
+          "center": [
+           -0.006,
+           -0.176,
+           0.088
+          ]
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.04,
+           0.031,
+           0.036
+          ],
+          "center": [
+           -0.034,
+           -0.176,
+           0.034
+          ]
+         },
+         {
+          "type": "union",
+          "children": [
+           {
+            "type": "cone",
+            "radius_bottom": 0.034,
+            "radius_top": 0.023,
+            "height": 0.109366,
+            "center": [
+             0.0635,
+             -0.187,
+             0.047
+            ],
+            "rotation": [
+             -18.112374,
+             0.0,
+             -97.740341
+            ]
+           },
+           {
+            "type": "sphere",
+            "radius": 0.034,
+            "center": [
+             0.012,
+             -0.18,
+             0.064
+            ]
+           },
+           {
+            "type": "sphere",
+            "radius": 0.023,
+            "center": [
+             0.115,
+             -0.194,
+             0.03
+            ]
+           }
+          ]
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.052,
+           0.043,
+           0.02
+          ],
+          "center": [
+           0.122,
+           -0.2,
+           0.02
+          ]
+         },
+         {
+          "type": "ellipsoid",
+          "radii": [
+           0.07,
+           0.026,
+           0.02
+          ],
+          "center": [
+           0.045,
+           -0.2,
+           0.018
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.014,
+          "center": [
+           -0.008,
+           -0.143,
+           0.088
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.013,
+          "center": [
+           -0.012,
+           -0.208,
+           0.082
+          ]
+         }
+        ]
+       },
+       {
+        "type": "union",
+        "children": [
+         {
+          "type": "cone",
+          "radius_bottom": 0.015225,
+          "radius_top": 0.0145,
+          "height": 0.036277,
+          "center": [
+           0.176,
+           -0.171,
+           0.015
+          ],
+          "rotation": [
+           -6.330509,
+           0.0,
+           -86.82017
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.015225,
+          "center": [
+           0.158,
+           -0.172,
+           0.017
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.0145,
+          "center": [
+           0.194,
+           -0.17,
+           0.013
+          ]
+         }
+        ]
+       },
+       {
+        "type": "union",
+        "children": [
+         {
+          "type": "cone",
+          "radius_bottom": 0.01155,
+          "radius_top": 0.011,
+          "height": 0.036235,
+          "center": [
+           0.178,
+           -0.1935,
+           0.015
+          ],
+          "rotation": [
+           -6.337767,
+           0.0,
+           -91.59114
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.01155,
+          "center": [
+           0.16,
+           -0.193,
+           0.017
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.011,
+          "center": [
+           0.196,
+           -0.194,
+           0.013
+          ]
+         }
+        ]
+       },
+       {
+        "type": "union",
+        "children": [
+         {
+          "type": "cone",
+          "radius_bottom": 0.01071,
+          "radius_top": 0.0102,
+          "height": 0.030414,
+          "center": [
+           0.171,
+           -0.2105,
+           0.015
+          ],
+          "rotation": [
+           -7.557389,
+           0.0,
+           -95.710593
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.01071,
+          "center": [
+           0.156,
+           -0.209,
+           0.017
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.0102,
+          "center": [
+           0.186,
+           -0.212,
+           0.013
+          ]
+         }
+        ]
+       },
+       {
+        "type": "union",
+        "children": [
+         {
+          "type": "cone",
+          "radius_bottom": 0.01008,
+          "radius_top": 0.0096,
+          "height": 0.025632,
+          "center": [
+           0.1615,
+           -0.2255,
+           0.015
+          ],
+          "rotation": [
+           -8.97798,
+           0.0,
+           -99.090277
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.01008,
+          "center": [
+           0.149,
+           -0.2235,
+           0.017
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.0096,
+          "center": [
+           0.174,
+           -0.2275,
+           0.013
+          ]
+         }
+        ]
+       },
+       {
+        "type": "union",
+        "children": [
+         {
+          "type": "cone",
+          "radius_bottom": 0.00966,
+          "radius_top": 0.0092,
+          "height": 0.022074,
+          "center": [
+           0.1495,
+           -0.23875,
+           0.015
+          ],
+          "rotation": [
+           -10.440293,
+           0.0,
+           -104.676393
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.00966,
+          "center": [
+           0.139,
+           -0.236,
+           0.017
+          ]
+         },
+         {
+          "type": "sphere",
+          "radius": 0.0092,
+          "center": [
+           0.16,
+           -0.2415,
+           0.013
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "offset": 0
+     }
+    ],
+    "material": 0
+   },
+   {
+    "type": "union",
+    "children": [
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "vest"
+       },
+       {
+        "type": "box",
+        "size": [
+         0.3,
+         0.4,
+         0.063
+        ],
+        "center": [
+         0.2,
+         0,
+         1.293
+        ]
+       }
+      ],
+      "material": 3
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "vest"
+       },
+       {
+        "type": "union",
+        "children": [
+         {
+          "type": "box",
+          "size": [
+           0.5,
+           0.16,
+           0.6
+          ],
+          "center": [
+           0,
+           0.19,
+           1.28
+          ],
+          "rotation": [
+           -4,
+           0,
+           0
+          ]
+         },
+         {
+          "type": "box",
+          "size": [
+           0.5,
+           0.16,
+           0.6
+          ],
+          "center": [
+           0,
+           -0.19,
+           1.28
+          ],
+          "rotation": [
+           4,
+           0,
+           0
+          ]
+         }
+        ]
+       }
+      ],
+      "material": 5
+     },
+     {
+      "type": "ref",
+      "ref": "vest",
+      "material": 4
+     }
+    ]
+   },
+   {
+    "type": "union",
+    "children": [
+     {
+      "type": "union",
+      "children": [
+       {
+        "type": "rounded_box",
+        "size": [
+         0.016,
+         0.185,
+         0.052
+        ],
+        "center": [
+         0.134,
+         0,
+         1.04
+        ],
+        "material": 7,
+        "radius": 0.007
+       },
+       {
+        "type": "rounded_box",
+        "size": [
+         0.022,
+         0.04,
+         0.06
+        ],
+        "center": [
+         0.12,
+         0.108,
+         1.04
+        ],
+        "material": 5,
+        "radius": 0.008,
+        "rotation": [
+         0,
+         0,
+         32
+        ]
+       },
+       {
+        "type": "rounded_box",
+        "size": [
+         0.022,
+         0.04,
+         0.06
+        ],
+        "center": [
+         0.12,
+         -0.108,
+         1.04
+        ],
+        "material": 5,
+        "radius": 0.008,
+        "rotation": [
+         0,
+         0,
+         -32
+        ]
+       },
+       {
+        "type": "intersection",
+        "children": [
+         {
+          "type": "transform",
+          "child": {
+           "type": "torus",
+           "major_radius": 0.024,
+           "minor_radius": 0.0062
+          },
+          "translate": [
+           0.166,
+           0,
+           1.04
+          ]
+         },
+         {
+          "type": "difference",
+          "children": [
+           {
+            "type": "sphere",
+            "radius": 60
+           },
+           {
+            "type": "box",
+            "size": [
+             0.03,
+             0.06,
+             0.05
+            ],
+            "center": [
+             0.158,
+             0,
+             1.066
+            ],
+            "rotation": [
+             0,
+             30,
+             0
+            ]
+           }
+          ]
+         }
+        ],
+        "material": 7
+       },
+       {
+        "type": "cylinder",
+        "radius": 0.0062,
+        "height": 0.03,
+        "center": [
+         0.151,
+         0.0,
+         1.016
+        ],
+        "rotation": [
+         0.0,
+         0.0,
+         -90.0
+        ],
+        "material": 7
+       }
+      ]
+     },
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "belt"
+       },
+       {
+        "type": "box",
+        "size": [
+         0.6,
+         0.6,
+         0.012
+        ],
+        "center": [
+         0,
+         0,
+         1.106
+        ],
+        "rotation": [
+         0,
+         9,
+         0
+        ]
+       }
+      ],
+      "material": 3
+     },
+     {
+      "type": "ref",
+      "ref": "belt",
+      "material": 6
+     }
+    ]
+   }
+  ]
+ },
+ "assembly": {
+  "parts": [
+   {
+    "id": "wetsuit",
+    "path": "/root/children/0",
+    "role": "rider"
+   },
+   {
+    "id": "head",
+    "path": "/root/children/1",
+    "role": "rider"
+   },
+   {
+    "id": "hair",
+    "path": "/root/children/2",
+    "role": "rider"
+   },
+   {
+    "id": "arm_left",
+    "path": "/root/children/3",
+    "role": "rider"
+   },
+   {
+    "id": "arm_right",
+    "path": "/root/children/4",
+    "role": "rider"
+   },
+   {
+    "id": "foot_left",
+    "path": "/root/children/5",
+    "role": "rider"
+   },
+   {
+    "id": "foot_right",
+    "path": "/root/children/6",
+    "role": "rider"
+   },
+   {
+    "id": "vest",
+    "path": "/root/children/7",
+    "role": "rider"
+   },
+   {
+    "id": "harness",
+    "path": "/root/children/8",
+    "role": "rider"
+   }
+  ],
+  "constraints": [
+   {
+    "id": "hands_apart",
+    "type": "clearance",
+    "a": "arm_left",
+    "b": "arm_right",
+    "minimum": 0.3
+   },
+   {
+    "id": "feet_apart",
+    "type": "clearance",
+    "a": "foot_left",
+    "b": "foot_right",
+    "minimum": 0.15
+   },
+   {
+    "id": "arm_left_clear_of_foot",
+    "type": "clearance",
+    "a": "arm_left",
+    "b": "foot_left",
+    "minimum": 0.3
+   }
+  ]
+ },
+ "modeling": {
+  "features": [
+   {
+    "id": "collar_a",
+    "part": "wetsuit",
+    "type": "declared",
+    "point": [
+     -0.012,
+     0,
+     1.48
+    ]
+   },
+   {
+    "id": "collar_b",
+    "part": "head",
+    "type": "declared",
+    "point": [
+     -0.012,
+     0,
+     1.48
+    ]
+   },
+   {
+    "id": "belt_seat_a",
+    "part": "wetsuit",
+    "type": "declared",
+    "point": [
+     0,
+     0,
+     1.055
+    ]
+   },
+   {
+    "id": "belt_seat_b",
+    "part": "harness",
+    "type": "declared",
+    "point": [
+     0,
+     0,
+     1.055
+    ]
+   },
+   {
+    "id": "vest_seat_a",
+    "part": "wetsuit",
+    "type": "declared",
+    "point": [
+     0,
+     0,
+     1.302
+    ]
+   },
+   {
+    "id": "vest_seat_b",
+    "part": "vest",
+    "type": "declared",
+    "point": [
+     0,
+     0,
+     1.302
+    ]
+   },
+   {
+    "id": "cuff_left_a",
+    "part": "wetsuit",
+    "type": "declared",
+    "point": [
+     -0.00608,
+     0.33022,
+     1.2803
+    ]
+   },
+   {
+    "id": "cuff_left_b",
+    "part": "arm_left",
+    "type": "declared",
+    "point": [
+     -0.00608,
+     0.33022,
+     1.2803
+    ]
+   },
+   {
+    "id": "ankle_left_a",
+    "part": "wetsuit",
+    "type": "declared",
+    "point": [
+     -0.006,
+     0.176,
+     0.088
+    ]
+   },
+   {
+    "id": "ankle_left_b",
+    "part": "foot_left",
+    "type": "declared",
+    "point": [
+     -0.006,
+     0.176,
+     0.088
+    ]
+   },
+   {
+    "id": "cuff_right_a",
+    "part": "wetsuit",
+    "type": "declared",
+    "point": [
+     -0.00608,
+     -0.33022,
+     1.2803
+    ]
+   },
+   {
+    "id": "cuff_right_b",
+    "part": "arm_right",
+    "type": "declared",
+    "point": [
+     -0.00608,
+     -0.33022,
+     1.2803
+    ]
+   },
+   {
+    "id": "ankle_right_a",
+    "part": "wetsuit",
+    "type": "declared",
+    "point": [
+     -0.006,
+     -0.176,
+     0.088
+    ]
+   },
+   {
+    "id": "ankle_right_b",
+    "part": "foot_right",
+    "type": "declared",
+    "point": [
+     -0.006,
+     -0.176,
+     0.088
+    ]
+   }
+  ],
+  "constraints": [
+   {
+    "id": "collar",
+    "type": "coincident",
+    "a": "collar_a",
+    "b": "collar_b",
+    "tolerance": 1e-05
+   },
+   {
+    "id": "belt_seat",
+    "type": "coincident",
+    "a": "belt_seat_a",
+    "b": "belt_seat_b",
+    "tolerance": 1e-05
+   },
+   {
+    "id": "vest_seat",
+    "type": "coincident",
+    "a": "vest_seat_a",
+    "b": "vest_seat_b",
+    "tolerance": 1e-05
+   },
+   {
+    "id": "cuff_left",
+    "type": "coincident",
+    "a": "cuff_left_a",
+    "b": "cuff_left_b",
+    "tolerance": 1e-05
+   },
+   {
+    "id": "ankle_left",
+    "type": "coincident",
+    "a": "ankle_left_a",
+    "b": "ankle_left_b",
+    "tolerance": 1e-05
+   },
+   {
+    "id": "cuff_right",
+    "type": "coincident",
+    "a": "cuff_right_a",
+    "b": "cuff_right_b",
+    "tolerance": 1e-05
+   },
+   {
+    "id": "ankle_right",
+    "type": "coincident",
+    "a": "ankle_right_a",
+    "b": "ankle_right_b",
+    "tolerance": 1e-05
+   }
+  ]
+ },
+ "windsurf": {
+  "kind": "rider",
+  "skeleton": {
+   "height": 1.8,
+   "bindRotation": "identity: every bone frame is parallel to the model axes in the bind pose",
+   "bones": [
+    {
+     "name": "pelvis",
+     "parent": null,
+     "head": [
+      0,
+      0,
+      0.96
+     ],
+     "tail": [
+      0,
+      0,
+      1.08
+     ]
+    },
+    {
+     "name": "spine",
+     "parent": "pelvis",
+     "head": [
+      0,
+      0,
+      1.08
+     ],
+     "tail": [
+      0,
+      0,
+      1.25
+     ]
+    },
+    {
+     "name": "chest",
+     "parent": "spine",
+     "head": [
+      0,
+      0,
+      1.25
+     ],
+     "tail": [
+      -0.012,
+      0,
+      1.47
+     ]
+    },
+    {
+     "name": "neck",
+     "parent": "chest",
+     "head": [
+      -0.012,
+      0,
+      1.47
+     ],
+     "tail": [
+      0,
+      0,
+      1.59
+     ]
+    },
+    {
+     "name": "head",
+     "parent": "neck",
+     "head": [
+      0,
+      0,
+      1.59
+     ],
+     "tail": [
+      0,
+      0,
+      1.8
+     ]
+    },
+    {
+     "name": "upperArmL",
+     "parent": "chest",
+     "head": [
+      -0.012,
+      0.18,
+      1.432
+     ],
+     "tail": [
+      -0.004,
+      0.383,
+      1.227
+     ]
+    },
+    {
+     "name": "lowerArmL",
+     "parent": "upperArmL",
+     "head": [
+      -0.004,
+      0.383,
+      1.227
+     ],
+     "tail": [
+      0.04,
+      0.556,
+      1.046
+     ]
+    },
+    {
+     "name": "handL",
+     "parent": "lowerArmL",
+     "head": [
+      0.04,
+      0.556,
+      1.046
+     ],
+     "tail": [
+      0.06496,
+      0.6182,
+      0.971783
+     ]
+    },
+    {
+     "name": "upperLegL",
+     "parent": "pelvis",
+     "head": [
+      0.0,
+      0.092,
+      0.93
+     ],
+     "tail": [
+      0.014,
+      0.137,
+      0.51
+     ]
+    },
+    {
+     "name": "lowerLegL",
+     "parent": "upperLegL",
+     "head": [
+      0.014,
+      0.137,
+      0.51
+     ],
+     "tail": [
+      -0.006,
+      0.176,
+      0.088
+     ]
+    },
+    {
+     "name": "footL",
+     "parent": "lowerLegL",
+     "head": [
+      -0.006,
+      0.176,
+      0.088
+     ],
+     "tail": [
+      0.165,
+      0.205,
+      0.02
+     ]
+    },
+    {
+     "name": "upperArmR",
+     "parent": "chest",
+     "head": [
+      -0.012,
+      -0.18,
+      1.432
+     ],
+     "tail": [
+      -0.004,
+      -0.383,
+      1.227
+     ]
+    },
+    {
+     "name": "lowerArmR",
+     "parent": "upperArmR",
+     "head": [
+      -0.004,
+      -0.383,
+      1.227
+     ],
+     "tail": [
+      0.04,
+      -0.556,
+      1.046
+     ]
+    },
+    {
+     "name": "handR",
+     "parent": "lowerArmR",
+     "head": [
+      0.04,
+      -0.556,
+      1.046
+     ],
+     "tail": [
+      0.06496,
+      -0.6182,
+      0.971783
+     ]
+    },
+    {
+     "name": "upperLegR",
+     "parent": "pelvis",
+     "head": [
+      0.0,
+      -0.092,
+      0.93
+     ],
+     "tail": [
+      0.014,
+      -0.137,
+      0.51
+     ]
+    },
+    {
+     "name": "lowerLegR",
+     "parent": "upperLegR",
+     "head": [
+      0.014,
+      -0.137,
+      0.51
+     ],
+     "tail": [
+      -0.006,
+      -0.176,
+      0.088
+     ]
+    },
+    {
+     "name": "footR",
+     "parent": "lowerLegR",
+     "head": [
+      -0.006,
+      -0.176,
+      0.088
+     ],
+     "tail": [
+      0.165,
+      -0.205,
+      0.02
+     ]
+    }
+   ],
+   "grip": {
+    "L": {
+     "bone": "handL",
+     "center": [
+      0.061465,
+      0.584967,
+      0.961619
+     ],
+     "axis": [
+      0.968349,
+      -0.160325,
+      0.191298
+     ],
+     "palm": [
+      0.0,
+      -0.766425,
+      -0.642334
+     ],
+     "tubeRadius": 0.0155
+    },
+    "R": {
+     "bone": "handR",
+     "center": [
+      0.061465,
+      -0.584967,
+      0.961619
+     ],
+     "axis": [
+      0.968349,
+      0.160325,
+      0.191298
+     ],
+     "palm": [
+      0.0,
+      0.766425,
+      -0.642334
+     ],
+     "tubeRadius": 0.0155
+    }
+   },
+   "hook": [
+    0.186,
+    0,
+    1.04
+   ],
+   "soleZ": 0.0,
+   "skin": {
+    "radius": {
+     "upperArmL": 0.052,
+     "lowerArmL": 0.044,
+     "handL": 0.09,
+     "upperLegL": 0.085,
+     "lowerLegL": 0.058,
+     "footL": 0.05,
+     "upperArmR": 0.052,
+     "lowerArmR": 0.044,
+     "handR": 0.09,
+     "upperLegR": 0.085,
+     "lowerLegR": 0.058,
+     "footR": 0.05
+    },
+    "blend": {
+     "spine": 0.075,
+     "chest": 0.085,
+     "neck": 0.045,
+     "head": 0.035,
+     "arm": 0.06,
+     "leg": 0.075,
+     "lowerArmL": 0.04,
+     "handL": 0.02,
+     "lowerLegL": 0.055,
+     "footL": 0.03,
+     "lowerArmR": 0.04,
+     "handR": 0.02,
+     "lowerLegR": 0.055,
+     "footR": 0.03
+    }
+   }
+  }
+ },
+ "bake": {
+  "parts": [
+   {
+    "name": "wetsuit",
+    "geometry": "suit",
+    "cell": 0.0075,
+    "triangles": [
+     9000,
+     2400
+    ],
+    "occlusion": 0.06,
+    "tolerance": 6e-05
+   },
+   {
+    "name": "head",
+    "geometry": "head",
+    "cell": 0.0024,
+    "triangles": [
+     7000,
+     800
+    ],
+    "occlusion": 0.025,
+    "detail": [
+     {
+      "center": [
+       0.085,
+       0,
+       1.655
+      ],
+      "radius": 0.055,
+      "weight": 3
+     }
+    ],
+    "tolerance": 4e-05
+   },
+   {
+    "name": "hair",
+    "cell": 0.005,
+    "triangles": [
+     1500,
+     300
+    ],
+    "occlusion": 0.03,
+    "tolerance": 6e-05
+   },
+   {
+    "name": "arm_left",
+    "cell": 0.003,
+    "triangles": [
+     3800,
+     500
+    ],
+    "occlusion": 0.025,
+    "tolerance": 6e-05
+   },
+   {
+    "name": "arm_right",
+    "cell": 0.003,
+    "triangles": [
+     3800,
+     500
+    ],
+    "occlusion": 0.025,
+    "tolerance": 6e-05
+   },
+   {
+    "name": "foot_left",
+    "cell": 0.0035,
+    "triangles": [
+     1500,
+     260
+    ],
+    "occlusion": 0.025,
+    "tolerance": 6e-05
+   },
+   {
+    "name": "foot_right",
+    "cell": 0.0035,
+    "triangles": [
+     1500,
+     260
+    ],
+    "occlusion": 0.025,
+    "tolerance": 6e-05
+   },
+   {
+    "name": "vest",
+    "geometry": "vest",
+    "cell": 0.0045,
+    "triangles": [
+     3400,
+     600
+    ],
+    "occlusion": 0.04,
+    "tolerance": 6e-05,
+    "hidden_by": {
+     "child": 0,
+     "geometry": "suit",
+     "depth": 0.004
+    }
+   },
+   {
+    "name": "harness",
+    "cell": 0.004,
+    "triangles": [
+     3000,
+     500
+    ],
+    "occlusion": 0.04,
+    "tolerance": 6e-05,
+    "hidden_by": {
+     "child": 0,
+     "geometry": "suit",
+     "depth": 0.004
+    }
+   }
+  ]
+ }
+}

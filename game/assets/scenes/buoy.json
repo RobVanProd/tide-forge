@@ -1,0 +1,395 @@
+{
+ "version": 1,
+ "name": "Slalom mark",
+ "bounds": [
+  [
+   -0.8,
+   -0.8,
+   -0.65
+  ],
+  [
+   0.8,
+   0.8,
+   1.5
+  ]
+ ],
+ "materials": [
+  {
+   "name": "Mark",
+   "color": [
+    0.949,
+    0.3922,
+    0.1137
+   ],
+   "roughness": 0.42,
+   "metallic": 0.0
+  },
+  {
+   "name": "Band",
+   "color": [
+    0.9569,
+    0.9529,
+    0.9333
+   ],
+   "roughness": 0.45,
+   "metallic": 0.0
+  },
+  {
+   "name": "Webbing",
+   "color": [
+    0.1137,
+    0.1255,
+    0.1412
+   ],
+   "roughness": 0.85,
+   "metallic": 0.0
+  }
+ ],
+ "camera": {
+  "position": [
+   3.4,
+   -3.0,
+   1.6
+  ],
+  "target": [
+   0,
+   0,
+   0.5
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "projection": "perspective",
+  "fov_y_degrees": 34
+ },
+ "objects": {
+  "body": {
+   "type": "union",
+   "children": [
+    {
+     "type": "difference",
+     "children": [
+      {
+       "type": "sphere",
+       "radius": 60
+      },
+      {
+       "type": "smooth_union",
+       "radius": 0.24,
+       "children": [
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "cylinder",
+           "radius": 0.62,
+           "height": 1.62,
+           "rotation": [
+            90,
+            0,
+            0
+           ],
+           "center": [
+            0,
+            0,
+            0.56
+           ]
+          }
+         ]
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "sphere",
+           "radius": 1.02,
+           "center": [
+            0,
+            0,
+            0.54
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "torus",
+     "major_radius": 0.592,
+     "minor_radius": 0.022,
+     "center": [
+      0,
+      0,
+      0.06
+     ],
+     "rotation": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "torus",
+     "major_radius": 0.592,
+     "minor_radius": 0.022,
+     "center": [
+      0,
+      0,
+      1.04
+     ],
+     "rotation": [
+      90,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ "root": {
+  "type": "union",
+  "children": [
+   {
+    "type": "union",
+    "children": [
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "body"
+       },
+       {
+        "type": "box",
+        "size": [
+         2,
+         2,
+         0.3
+        ],
+        "center": [
+         0,
+         0,
+         0.55
+        ]
+       }
+      ],
+      "material": 1
+     },
+     {
+      "type": "ref",
+      "ref": "body",
+      "material": 0
+     }
+    ]
+   },
+   {
+    "type": "union",
+    "children": [
+     {
+      "type": "transform",
+      "child": {
+       "type": "transform",
+       "child": {
+        "type": "torus",
+        "major_radius": 0.075,
+        "minor_radius": 0.011,
+        "scale": [
+         1,
+         1.8,
+         1
+        ]
+       },
+       "translate": [
+        0.605,
+        0,
+        0.86
+       ],
+       "rotation": [
+        0,
+        90,
+        0
+       ]
+      },
+      "material": 2,
+      "rotation": [
+       0,
+       0,
+       30
+      ]
+     },
+     {
+      "type": "transform",
+      "child": {
+       "type": "transform",
+       "child": {
+        "type": "torus",
+        "major_radius": 0.075,
+        "minor_radius": 0.011,
+        "scale": [
+         1,
+         1.8,
+         1
+        ]
+       },
+       "translate": [
+        0.605,
+        0,
+        0.86
+       ],
+       "rotation": [
+        0,
+        90,
+        0
+       ]
+      },
+      "material": 2,
+      "rotation": [
+       0,
+       0,
+       150
+      ]
+     },
+     {
+      "type": "transform",
+      "child": {
+       "type": "transform",
+       "child": {
+        "type": "torus",
+        "major_radius": 0.075,
+        "minor_radius": 0.011,
+        "scale": [
+         1,
+         1.8,
+         1
+        ]
+       },
+       "translate": [
+        0.605,
+        0,
+        0.86
+       ],
+       "rotation": [
+        0,
+        90,
+        0
+       ]
+      },
+      "material": 2,
+      "rotation": [
+       0,
+       0,
+       270
+      ]
+     }
+    ]
+   },
+   {
+    "type": "union",
+    "children": [
+     {
+      "type": "torus",
+      "major_radius": 0.055,
+      "minor_radius": 0.014,
+      "center": [
+       0,
+       0,
+       -0.5
+      ],
+      "material": 2
+     },
+     {
+      "type": "cylinder",
+      "radius": 0.02,
+      "height": 0.14,
+      "center": [
+       0.0,
+       0.0,
+       -0.37
+      ],
+      "rotation": [
+       90.0,
+       0.0,
+       0.0
+      ],
+      "material": 2
+     }
+    ]
+   }
+  ]
+ },
+ "assembly": {
+  "parts": [
+   {
+    "id": "body",
+    "path": "/root/children/0",
+    "role": "scenery"
+   },
+   {
+    "id": "handles",
+    "path": "/root/children/1",
+    "role": "scenery"
+   },
+   {
+    "id": "mooring",
+    "path": "/root/children/2",
+    "role": "scenery"
+   }
+  ],
+  "constraints": []
+ },
+ "modeling": {
+  "features": [],
+  "constraints": []
+ },
+ "windsurf": {
+  "kind": "scenery",
+  "origin": "centre, still waterline"
+ },
+ "bake": {
+  "parts": [
+   {
+    "name": "body",
+    "cell": 0.022,
+    "triangles": [
+     4200,
+     700
+    ],
+    "tolerance": 0.0003,
+    "occlusion": 0.1,
+    "geometry": "body"
+   },
+   {
+    "name": "handles",
+    "cell": 0.0075,
+    "triangles": [
+     1200,
+     200
+    ],
+    "tolerance": 0.0002,
+    "occlusion": 0.04
+   },
+   {
+    "name": "mooring",
+    "cell": 0.0085,
+    "triangles": [
+     500,
+     100
+    ],
+    "tolerance": 0.0002,
+    "occlusion": 0.04
+   }
+  ]
+ }
+}

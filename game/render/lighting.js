@@ -35,7 +35,7 @@ vec3 ambientRadiance(vec3 d) {
 vec3 shadeSurface(vec3 albedo, float rough, float metal, vec3 n, vec3 v, vec3 rel) {
   float nv = clamp(dot(n, v), 0.02, 1.0), nl = max(dot(n, uSunDir), 0.0);
   vec3 h = normalize(v + uSunDir);
-  float nh = max(dot(n, h), 0.0), vh = max(dot(v, h), 0.0);
+  float nh = max(dot(n, h), 0.0), vh = clamp(dot(v, h), 0.0, 1.0);
   float a = max(rough * rough, 0.004), a2 = a * a;
   float d = a2 / (3.14159265 * pow(nh * nh * (a2 - 1.0) + 1.0, 2.0));
   float k = a * 0.5, g = 1.0 / ((nv * (1.0 - k) + k) * (nl * (1.0 - k) + k));

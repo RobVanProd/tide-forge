@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Windsurf simulator</title>
+<meta name="claude:search" content="A 3D windsurfing game in the browser. You steer a board, open and close the sail, pump, gybe, tack and jump on a sea with moving waves and gusts. Pick a lagoon, a bay or a reef, set the wind from 8 to 35 knots and choose board and sail. Modes: free sail, first lesson, speed run, slalom against a ghost, wave session. Sailing simulator, watersports, physics game; keyboard, gamepad and touch.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A windsurfing simulator with real board, sail and wave forces.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23074650'/%3E%3Cpath d='M12 4c9 5 12 12 12 18l-11 1z' fill='%23f23a16'/%3E%3Cpath d='M4 26c6 2 16 2 24-1' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="load">
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-force" viewBox="0 0 24 24"><path d="M5 19 18 6M10 5h9v9M5 11v8h8"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.1-1.5 2.3M12 18.4v.2"/></symbol>
+</svg>
+
+<canvas id="view" tabindex="-1" aria-label="The sea, the board and the rider"></canvas>
+
+<div id="hud" hidden>
+  <div id="labels" data-h="labels" aria-hidden="true"></div>
+  <section class="plate" id="pace" aria-label="Speed">
+    <p class="big"><b data-h="speed">0.0</b> <span data-h="unit">kn</span></p>
+    <p class="state" data-h="state">Stopped</p>
+    <dl><div><dt>Best 2 s</dt><dd data-h="best2">–</dd></div><div><dt>Best 500 m</dt><dd data-h="best500">–</dd></div></dl>
+  </section>
+
+  <section class="plate" id="wind" aria-label="Wind dial. The bow points up.">
+    <svg viewBox="-70 -70 140 140" aria-hidden="true">
+      <circle r="58" class="ring"/>
+      <g data-h="nogo"><path class="nogo" d="M0 0 L-41.01 -41.01 A58 58 0 0 1 41.01 -41.01 Z"/></g>
+      <g data-h="course"><path class="course" d="M0 -24V-57"/></g>
+      <path class="hull" d="M0 -27C7 -17 9 -4 8 10L6 24H-6L-8 10C-9 -4 -7 -17 0 -27Z"/>
+      <g data-h="appWind"><path class="app" d="M0 -40l-8 -19h16z"/></g>
+      <g data-h="trueWind"><path class="true" d="M0 -43l-9 -24h18z"/></g>
+      <g data-h="mark" hidden><circle class="mark" cy="-62" r="6.5"/></g>
+    </svg>
+    <dl>
+      <div><dt><svg viewBox="0 0 14 14" aria-hidden="true"><path class="true" d="M7 13L2 1h10z"/></svg>Wind</dt><dd data-h="tws">0</dd></div>
+      <div><dt><svg viewBox="0 0 14 14" aria-hidden="true"><path class="app" d="M7 12L2.5 2h9z"/></svg>Felt</dt><dd data-h="aws">0</dd></div>
+      <div><dt>To wind</dt><dd data-h="twa">0°</dd></div>
+    </dl>
+  </section>
+
+  <div id="col">
+    <section class="plate" id="task" data-h="task" hidden aria-label="Task">
+      <p data-h="taskTitle"></p>
+      <p class="main" data-h="taskMain"></p>
+      <p data-h="taskSub"></p>
+      <div class="bar" data-h="taskBar" hidden><i></i></div>
+    </section>
+
+    <p id="msg" data-h="msg" role="status" aria-live="polite" hidden></p>
+
+    <section class="plate" id="gauges" aria-label="Sail, pull and fin">
+      <div class="g sail" data-h="sail"><span>Sail</span><div class="scale"><i></i></div><b data-h="sailWord">Luffing</b></div>
+      <div class="g hold" data-h="hold"><span>Pull</span><div class="scale"><i></i></div><b data-h="holdWord">0%</b></div>
+      <div class="g fin" data-h="fin"><span>Fin</span><div class="scale"><i></i></div><b data-h="finWord">Grips</b></div>
+    </section>
+  </div>
+
+  <nav id="bar" aria-label="Game">
+    <button type="button" data-act="pause" aria-label="Pause" title="Pause (P)"><svg><use href="#i-pause"/></svg></button>
+    <button type="button" data-act="camera" aria-label="Change camera" title="Camera (C)"><svg><use href="#i-camera"/></svg></button>
+    <button type="button" data-act="arrows" aria-label="Show forces" aria-pressed="false" title="Forces (F)"><svg><use href="#i-force"/></svg></button>
+    <button type="button" data-act="help" aria-label="Controls" title="Controls (H)"><svg><use href="#i-help"/></svg></button>
+  </nav>
+
+  <div id="touch" aria-label="Touch controls">
+    <div id="t-stick"><i class="base"></i><i class="knob"></i><span>Steer</span></div>
+    <div id="t-keys">
+      <button type="button" id="t-tack">Tack</button>
+      <button type="button" id="t-gybe">Gybe</button>
+      <button type="button" id="t-pump">Jump<small>or pump</small></button>
+    </div>
+    <div id="t-sheet"><i></i><span>Open</span></div>
+  </div>
+</div>
+
+<main id="setup" class="panel" hidden>
+  <form id="form">
+    <header><h1>Windsurf simulator</h1><p>Wind, waves, board and sail push on each other. You move the rider.</p><p id="notice" hidden></p></header>
+    <fieldset id="modes" class="tabs"><legend>Mode</legend></fieldset>
+    <fieldset id="venues" class="tabs"><legend>Place</legend></fieldset>
+    <div class="field"><label for="f-windKn">Wind</label><output id="o-windKn" for="f-windKn"></output><input type="range" id="f-windKn" min="8" max="35" step="1"></div>
+    <div class="two">
+      <div class="field"><label for="f-board">Board</label><select id="f-board"></select></div>
+      <div class="field"><label for="f-sail">Sail</label><select id="f-sail"></select></div>
+    </div>
+    <details id="more">
+      <summary>Rider and conditions <span id="moreline"></span></summary>
+      <div>
+        <div class="field"><label for="f-rider">Rider weight</label><output id="o-rider" for="f-rider"></output><input type="range" id="f-rider" min="45" max="110" step="1"></div>
+        <div class="field"><label for="f-gust">Gusts</label><output id="o-gust" for="f-gust"></output><input type="range" id="f-gust" min="0" max="1.5" step="0.25"></div>
+        <div class="field" id="swellfield"><label for="f-swellHs">Swell at the reef</label><output id="o-swellHs" for="f-swellHs"></output><input type="range" id="f-swellHs" min="0.5" max="4" step="0.1"></div>
+        <div class="field" id="timefield"><label for="f-time">Time of day</label><select id="f-time"></select></div>
+      </div>
+    </details>
+    <details id="prefsbox">
+      <summary>Settings</summary>
+      <div id="prefs">
+        <div class="two">
+          <div class="field"><label for="f-quality">Picture quality</label><select id="f-quality"><option value="auto">Automatic</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
+          <div class="field"><label for="f-unit">Speed in</label><select id="f-unit"><option value="kn">Knots</option><option value="kmh">km/h</option></select></div>
+        </div>
+        <div class="two sound"><label class="check" for="f-sound"><input type="checkbox" id="f-sound"> Sound</label>
+          <input type="range" id="f-volume" min="0" max="1" step="0.05" aria-label="Volume"></div>
+        <label class="check" for="f-calm"><input type="checkbox" id="f-calm"> Steady camera, no shake or zoom</label>
+        <label class="check" for="f-balance"><input type="checkbox" id="f-balance"> <span>Balance help<small>A hidden hand steadies board, sail and rider. It is not real physics. Changes at the next start.</small></span></label>
+        <label class="check" for="f-expert"><input type="checkbox" id="f-expert"> <span>Expert controls<small>You move rig, feet and sheet yourself. The rider stops helping.</small></span></label>
+      </div>
+    </details>
+    <div class="go"><button type="submit" id="start" class="primary">Start sailing</button><button type="button" data-act="help" class="plain">Controls</button></div>
+  </form>
+</main>
+
+<div id="veil" hidden></div>
+<section id="pause" class="panel dialog" role="dialog" aria-modal="true" aria-labelledby="h-pause" hidden>
+  <h2 id="h-pause">Paused</h2>
+  <div class="row"><button type="button" class="primary" data-act="resume">Resume</button><button type="button" data-act="restart">Restart</button><button type="button" data-act="setup">Change setup</button></div>
+  <div id="prefslot"></div>
+  <div class="row"><button type="button" class="plain" data-act="help">Controls</button><button type="button" class="plain" data-act="fullscreen" id="fs">Full screen</button></div>
+</section>
+
+<section id="result" class="panel dialog" role="dialog" aria-modal="true" aria-labelledby="h-result" tabindex="-1" hidden>
+  <h2 id="h-result"></h2>
+  <p class="score" id="r-main"></p>
+  <p id="r-text"></p>
+  <dl id="r-rows"></dl>
+  <div class="row"><button type="button" class="primary" data-act="restart">Go again</button><button type="button" data-act="keep" id="r-keep">Keep sailing</button><button type="button" data-act="setup">Change setup</button></div>
+</section>
+
+<section id="help" class="panel dialog" role="dialog" aria-modal="true" aria-labelledby="h-help" hidden>
+  <h2 id="h-help">Controls</h2>
+  <p>The sail is trimmed for you. Steer across the wind, open the sail when a gust pulls too hard, and keep out of the red zone on the dial: a board cannot sail straight into the wind.</p>
+  <table>
+    <thead><tr><th>Do this</th><th>Keys</th><th>Gamepad</th></tr></thead>
+    <tbody id="keys"></tbody>
+  </table>
+  <p class="note" id="touchnote">On a touch screen, drag your left thumb to steer. Pull the right slider down to open the sail.</p>
+  <div class="row"><button type="button" class="primary" data-act="closehelp">Close</button></div>
+</section>
+
+<section id="load" class="panel dialog" aria-live="polite">
+  <h2>Windsurf simulator</h2>
+  <p id="loadtext">Loading the sea</p>
+  <div class="bar" id="loadbar"><i></i></div>
+</section>
+
+<section id="fault" class="panel dialog" role="alert" hidden>
+  <h2 id="h-fault">The simulator cannot start</h2>
+  <p id="faulttext"></p>
+  <pre id="faultmore" hidden></pre>
+  <div class="row"><button type="button" class="primary" data-act="reload">Try again</button></div>
+</section>
+<noscript><section class="panel dialog"><h2>The simulator needs JavaScript</h2><p>Turn it on for this page and reload.</p></section></noscript>
+
+<script>
+// Runs even when a module fails to load, so a missing file is never a blank page.
+{
+  const $ = (id) => document.getElementById(id);
+  window.showFault = (text, more) => {
+    if (document.body.dataset.screen === 'fault') return;
+    document.body.dataset.screen = 'fault';
+    for (const id of ['load', 'setup', 'pause', 'result', 'help', 'hud']) $(id).hidden = true;
+    $('faulttext').textContent = text; $('faultmore').textContent = more || ''; $('faultmore').hidden = !more; $('fault').hidden = false;
+  };
+  addEventListener('error', (e) => { if (document.body.dataset.screen === 'load' && e.message) showFault('The simulator could not start.', e.message); });
+  document.querySelector('#fault button').addEventListener('click', () => location.reload());
+}
+</script>
+<script type="module" src="app/main.js" onerror="showFault('A file of the simulator did not load.', 'app/main.js')"></script>
+</body>
+</html>

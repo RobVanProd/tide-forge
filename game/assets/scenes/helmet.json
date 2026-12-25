@@ -1,0 +1,1096 @@
+{
+ "version": 1,
+ "name": "Helmet",
+ "bounds": [
+  [
+   -0.17,
+   -0.14,
+   1.5
+  ],
+  [
+   0.16,
+   0.14,
+   1.86
+  ]
+ ],
+ "materials": [
+  {
+   "name": "Shell",
+   "color": [
+    0.9529,
+    0.9608,
+    0.9569
+   ],
+   "roughness": 0.3,
+   "metallic": 0.0
+  },
+  {
+   "name": "Stripe",
+   "color": [
+    0.8863,
+    0.2745,
+    0.1843
+   ],
+   "roughness": 0.35,
+   "metallic": 0.0
+  },
+  {
+   "name": "Webbing",
+   "color": [
+    0.1098,
+    0.1216,
+    0.1373
+   ],
+   "roughness": 0.85,
+   "metallic": 0.0
+  }
+ ],
+ "camera": {
+  "position": [
+   0.9,
+   -0.6,
+   1.85
+  ],
+  "target": [
+   0,
+   0,
+   1.68
+  ],
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "projection": "perspective",
+  "fov_y_degrees": 34
+ },
+ "objects": {
+  "skin": {
+   "type": "union",
+   "children": [
+    {
+     "type": "smooth_union",
+     "radius": 0.018,
+     "children": [
+      {
+       "type": "smooth_union",
+       "radius": 0.006,
+       "children": [
+        {
+         "type": "smooth_union",
+         "radius": 0.0035,
+         "children": [
+          {
+           "type": "smooth_union",
+           "radius": 0.01,
+           "children": [
+            {
+             "type": "difference",
+             "children": [
+              {
+               "type": "sphere",
+               "radius": 60
+              },
+              {
+               "type": "smooth_union",
+               "radius": 0.012,
+               "children": [
+                {
+                 "type": "difference",
+                 "children": [
+                  {
+                   "type": "sphere",
+                   "radius": 60
+                  },
+                  {
+                   "type": "smooth_union",
+                   "radius": 0.014,
+                   "children": [
+                    {
+                     "type": "smooth_union",
+                     "radius": 0.04,
+                     "children": [
+                      {
+                       "type": "ellipsoid",
+                       "radii": [
+                        0.096,
+                        0.076,
+                        0.092
+                       ],
+                       "center": [
+                        -0.006,
+                        0,
+                        1.706
+                       ]
+                      },
+                      {
+                       "type": "ellipsoid",
+                       "radii": [
+                        0.066,
+                        0.058,
+                        0.08
+                       ],
+                       "center": [
+                        0.03,
+                        0,
+                        1.64
+                       ]
+                      },
+                      {
+                       "type": "ellipsoid",
+                       "radii": [
+                        0.034,
+                        0.02,
+                        0.036
+                       ],
+                       "center": [
+                        0.006,
+                        0.046,
+                        1.612
+                       ],
+                       "rotation": [
+                        0,
+                        20,
+                        0
+                       ]
+                      },
+                      {
+                       "type": "ellipsoid",
+                       "radii": [
+                        0.034,
+                        0.02,
+                        0.036
+                       ],
+                       "center": [
+                        0.006,
+                        -0.046,
+                        1.612
+                       ],
+                       "rotation": [
+                        0,
+                        20,
+                        0
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "type": "ellipsoid",
+                     "radii": [
+                      0.021,
+                      0.049,
+                      0.011
+                     ],
+                     "center": [
+                      0.081,
+                      0,
+                      1.6985
+                     ]
+                    },
+                    {
+                     "type": "ellipsoid",
+                     "radii": [
+                      0.022,
+                      0.02,
+                      0.015
+                     ],
+                     "center": [
+                      0.062,
+                      0.042,
+                      1.655
+                     ]
+                    },
+                    {
+                     "type": "ellipsoid",
+                     "radii": [
+                      0.022,
+                      0.02,
+                      0.015
+                     ],
+                     "center": [
+                      0.062,
+                      -0.042,
+                      1.655
+                     ]
+                    },
+                    {
+                     "type": "ellipsoid",
+                     "radii": [
+                      0.021,
+                      0.027,
+                      0.019
+                     ],
+                     "center": [
+                      0.067,
+                      0,
+                      1.58
+                     ]
+                    },
+                    {
+                     "type": "ellipsoid",
+                     "radii": [
+                      0.022,
+                      0.031,
+                      0.027
+                     ],
+                     "center": [
+                      0.074,
+                      0,
+                      1.612
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "type": "ellipsoid",
+                 "radii": [
+                  0.02,
+                  0.0175,
+                  0.0125
+                 ],
+                 "center": [
+                  0.098,
+                  0.0315,
+                  1.6815
+                 ]
+                },
+                {
+                 "type": "ellipsoid",
+                 "radii": [
+                  0.02,
+                  0.0175,
+                  0.0125
+                 ],
+                 "center": [
+                  0.098,
+                  -0.0315,
+                  1.6815
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "type": "union",
+             "children": [
+              {
+               "type": "cone",
+               "radius_bottom": 0.0065,
+               "radius_top": 0.0105,
+               "height": 0.043909,
+               "center": [
+                0.098,
+                0.0,
+                1.671
+               ],
+               "rotation": [
+                -59.931417,
+                0.0,
+                -90.0
+               ]
+              },
+              {
+               "type": "sphere",
+               "radius": 0.0065,
+               "center": [
+                0.087,
+                0,
+                1.69
+               ]
+              },
+              {
+               "type": "sphere",
+               "radius": 0.0105,
+               "center": [
+                0.109,
+                0,
+                1.652
+               ]
+              }
+             ]
+            },
+            {
+             "type": "sphere",
+             "radius": 0.0085,
+             "center": [
+              0.098,
+              0.0115,
+              1.6475
+             ]
+            },
+            {
+             "type": "sphere",
+             "radius": 0.0085,
+             "center": [
+              0.098,
+              -0.0115,
+              1.6475
+             ]
+            }
+           ]
+          },
+          {
+           "type": "sphere",
+           "radius": 0.0148,
+           "center": [
+            0.0765,
+            0.0315,
+            1.6812
+           ]
+          },
+          {
+           "type": "sphere",
+           "radius": 0.0148,
+           "center": [
+            0.0765,
+            -0.0315,
+            1.6812
+           ]
+          }
+         ]
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "ellipsoid",
+           "radii": [
+            0.018,
+            0.0085,
+            0.031
+           ],
+           "center": [
+            -0.006,
+            0.08,
+            1.668
+           ],
+           "rotation": [
+            10,
+            -12,
+            0
+           ]
+          },
+          {
+           "type": "ellipsoid",
+           "radii": [
+            0.011,
+            0.006,
+            0.021
+           ],
+           "center": [
+            -0.003,
+            0.088,
+            1.67
+           ],
+           "rotation": [
+            10,
+            -12,
+            0
+           ]
+          }
+         ]
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "ellipsoid",
+           "radii": [
+            0.018,
+            0.0085,
+            0.031
+           ],
+           "center": [
+            -0.006,
+            -0.08,
+            1.668
+           ],
+           "rotation": [
+            -10,
+            -12,
+            0
+           ]
+          },
+          {
+           "type": "ellipsoid",
+           "radii": [
+            0.011,
+            0.006,
+            0.021
+           ],
+           "center": [
+            -0.003,
+            -0.088,
+            1.67
+           ],
+           "rotation": [
+            -10,
+            -12,
+            0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "smooth_union",
+       "radius": 0.03,
+       "children": [
+        {
+         "type": "cone",
+         "radius_bottom": 0.061,
+         "radius_top": 0.047,
+         "height": 0.24566,
+         "center": [
+          -0.013,
+          0.0,
+          1.5425
+         ],
+         "rotation": [
+          85.798064,
+          0.0,
+          -90.0
+         ]
+        },
+        {
+         "type": "union",
+         "children": [
+          {
+           "type": "cone",
+           "radius_bottom": 0.015,
+           "radius_top": 0.017,
+           "height": 0.159875,
+           "center": [
+            0.001,
+            0.04,
+            1.55
+           ],
+           "rotation": [
+            69.756945,
+            0.0,
+            49.398705
+           ]
+          },
+          {
+           "type": "sphere",
+           "radius": 0.015,
+           "center": [
+            0.022,
+            0.022,
+            1.475
+           ]
+          },
+          {
+           "type": "sphere",
+           "radius": 0.017,
+           "center": [
+            -0.02,
+            0.058,
+            1.625
+           ]
+          }
+         ]
+        },
+        {
+         "type": "union",
+         "children": [
+          {
+           "type": "cone",
+           "radius_bottom": 0.015,
+           "radius_top": 0.017,
+           "height": 0.159875,
+           "center": [
+            0.001,
+            -0.04,
+            1.55
+           ],
+           "rotation": [
+            69.756945,
+            0.0,
+            130.601295
+           ]
+          },
+          {
+           "type": "sphere",
+           "radius": 0.015,
+           "center": [
+            0.022,
+            -0.022,
+            1.475
+           ]
+          },
+          {
+           "type": "sphere",
+           "radius": 0.017,
+           "center": [
+            -0.02,
+            -0.058,
+            1.625
+           ]
+          }
+         ]
+        },
+        {
+         "type": "ellipsoid",
+         "radii": [
+          0.018,
+          0.014,
+          0.02
+         ],
+         "center": [
+          0.04,
+          0,
+          1.53
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "radius": 0.014,
+     "center": [
+      0.0785,
+      0.0315,
+      1.6808
+     ]
+    },
+    {
+     "type": "sphere",
+     "radius": 0.014,
+     "center": [
+      0.0785,
+      -0.0315,
+      1.6808
+     ]
+    }
+   ]
+  },
+  "shell": {
+   "type": "difference",
+   "children": [
+    {
+     "type": "sphere",
+     "radius": 60
+    },
+    {
+     "type": "smooth_union",
+     "radius": 0.005,
+     "children": [
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "ellipsoid",
+         "radii": [
+          0.137,
+          0.114,
+          0.127
+         ],
+         "center": [
+          -0.002,
+          0,
+          1.724
+         ]
+        }
+       ]
+      },
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "ellipsoid",
+           "radii": [
+            0.128,
+            0.105,
+            0.118
+           ],
+           "center": [
+            -0.002,
+            0,
+            1.724
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "smooth_union",
+           "radius": 0.03,
+           "children": [
+            {
+             "type": "plane",
+             "normal": [
+              -0.287348,
+              0,
+              0.957826
+             ],
+             "offset": 1.628304
+            },
+            {
+             "type": "ellipsoid",
+             "radii": [
+              0.04,
+              0.06,
+              0.05
+             ],
+             "center": [
+              -0.008,
+              0.115,
+              1.668
+             ]
+            },
+            {
+             "type": "ellipsoid",
+             "radii": [
+              0.04,
+              0.06,
+              0.05
+             ],
+             "center": [
+              -0.008,
+              -0.115,
+              1.668
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "ellipsoid",
+           "radii": [
+            0.027,
+            0.007,
+            0.017
+           ],
+           "center": [
+            -0.047,
+            -0.036,
+            1.83305
+           ],
+           "rotation": [
+            0,
+            -17,
+            0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "ellipsoid",
+           "radii": [
+            0.027,
+            0.007,
+            0.017
+           ],
+           "center": [
+            -0.047,
+            0,
+            1.839953
+           ],
+           "rotation": [
+            0,
+            -17,
+            0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "ellipsoid",
+           "radii": [
+            0.027,
+            0.007,
+            0.017
+           ],
+           "center": [
+            -0.047,
+            0.036,
+            1.83305
+           ],
+           "rotation": [
+            0,
+            -17,
+            0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "ellipsoid",
+           "radii": [
+            0.027,
+            0.007,
+            0.017
+           ],
+           "center": [
+            0.043,
+            -0.036,
+            1.83305
+           ],
+           "rotation": [
+            0,
+            17,
+            0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "ellipsoid",
+           "radii": [
+            0.027,
+            0.007,
+            0.017
+           ],
+           "center": [
+            0.043,
+            0,
+            1.839953
+           ],
+           "rotation": [
+            0,
+            17,
+            0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "difference",
+         "children": [
+          {
+           "type": "sphere",
+           "radius": 60
+          },
+          {
+           "type": "ellipsoid",
+           "radii": [
+            0.027,
+            0.007,
+            0.017
+           ],
+           "center": [
+            0.043,
+            0.036,
+            1.83305
+           ],
+           "rotation": [
+            0,
+            17,
+            0
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "root": {
+  "type": "union",
+  "children": [
+   {
+    "type": "union",
+    "children": [
+     {
+      "type": "intersection",
+      "children": [
+       {
+        "type": "ref",
+        "ref": "shell"
+       },
+       {
+        "type": "ellipsoid",
+        "radii": [
+         0.4,
+         0.013,
+         0.4
+        ],
+        "center": [
+         0,
+         0,
+         1.7
+        ]
+       }
+      ],
+      "material": 1
+     },
+     {
+      "type": "ref",
+      "ref": "shell",
+      "material": 0
+     }
+    ]
+   },
+   {
+    "type": "transform",
+    "child": {
+     "type": "intersection",
+     "children": [
+      {
+       "type": "smooth_union",
+       "radius": 0.016,
+       "children": [
+        {
+         "type": "ref",
+         "ref": "skin"
+        },
+        {
+         "type": "ref",
+         "ref": "skin"
+        }
+       ]
+      },
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "smooth_union",
+         "radius": 0.006,
+         "children": [
+          {
+           "type": "ref",
+           "ref": "skin"
+          },
+          {
+           "type": "ref",
+           "ref": "skin"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.016,
+        0.3,
+        0.32
+       ],
+       "center": [
+        0.027,
+        0,
+        1.633
+       ],
+       "rotation": [
+        0,
+        -22,
+        0
+       ]
+      },
+      {
+       "type": "plane",
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "offset": 1.712
+      },
+      {
+       "type": "difference",
+       "children": [
+        {
+         "type": "sphere",
+         "radius": 60
+        },
+        {
+         "type": "plane",
+         "normal": [
+          0.526935,
+          0,
+          0.849898
+         ],
+         "offset": 1.347088
+        }
+       ]
+      }
+     ]
+    },
+    "material": 2
+   }
+  ]
+ },
+ "assembly": {
+  "parts": [
+   {
+    "id": "shell",
+    "path": "/root/children/0",
+    "role": "fitting"
+   },
+   {
+    "id": "chin_strap",
+    "path": "/root/children/1",
+    "role": "fitting"
+   }
+  ],
+  "constraints": []
+ },
+ "modeling": {
+  "features": [],
+  "constraints": []
+ },
+ "windsurf": {
+  "kind": "fitting",
+  "bone": "head",
+  "origin": "rider model origin: draw with the head bone's matrix, bind pose coordinates"
+ },
+ "bake": {
+  "parts": [
+   {
+    "name": "shell",
+    "cell": 0.0034,
+    "triangles": [
+     2600,
+     500
+    ],
+    "tolerance": 5e-05,
+    "occlusion": 0.04,
+    "geometry": "shell"
+   },
+   {
+    "name": "chin_strap",
+    "cell": 0.0016,
+    "triangles": [
+     900,
+     200
+    ],
+    "tolerance": 5e-05,
+    "occlusion": 0.04
+   }
+  ]
+ }
+}
