@@ -5,6 +5,7 @@ as the game does, and compare them with the native scenes.
 """
 import copy
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -131,8 +132,10 @@ class Baked(unittest.TestCase):
         self.assertFalse(closed(welded(a["position"], T)[1]))
 
     def test_small_asset_rebakes_to_the_same_bytes(self):
+        # A process of its own: the script fixes the BLAS kernel before numpy loads.
         with tempfile.TemporaryDirectory() as folder:
-            tools.bake(tools.load_scene("fin_slalom"), "fin_slalom", Path(folder))
+            subprocess.run([sys.executable, str(ROOT / "scripts" / "build_windsurf_assets.py"), "--only", "fin_slalom", "--out", folder],
+                           check=True, stdout=subprocess.DEVNULL)
             for suffix in ("json", "bin"):
                 name = f"fin_slalom.{suffix}"
                 self.assertEqual((Path(folder) / name).read_bytes(), (tools.BAKED / name).read_bytes())

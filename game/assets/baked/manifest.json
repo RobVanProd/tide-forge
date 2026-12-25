@@ -1,146 +1,146 @@
 {
  "format": 1,
- "bytes": 4915304,
+ "bytes": 4909077,
  "assets": [
   {
    "id": "boom_150",
    "kind": "boom",
    "name": "Boom 1.50 m",
-   "triangles": 7282,
-   "bytes": 171876
+   "triangles": 7368,
+   "bytes": 173292
   },
   {
    "id": "boom_190",
    "kind": "boom",
    "name": "Boom 1.90 m",
-   "triangles": 7302,
-   "bytes": 172524
+   "triangles": 7298,
+   "bytes": 172584
   },
   {
    "id": "boom_230",
    "kind": "boom",
    "name": "Boom 2.30 m",
-   "triangles": 7280,
-   "bytes": 171792
+   "triangles": 7290,
+   "bytes": 172512
   },
   {
    "id": "buoy",
    "kind": "scenery",
    "name": "Slalom mark",
-   "triangles": 5352,
-   "bytes": 127560
+   "triangles": 5324,
+   "bytes": 126528
   },
   {
    "id": "fin_freeride",
    "kind": "fin",
    "name": "Freeride fin 40 cm",
-   "triangles": 2316,
-   "bytes": 67872
+   "triangles": 2328,
+   "bytes": 68064
   },
   {
    "id": "fin_rsx",
    "kind": "fin",
    "name": "RS:X fin 65.5 cm",
-   "triangles": 2312,
-   "bytes": 67800
+   "triangles": 2296,
+   "bytes": 67584
   },
   {
    "id": "fin_slalom",
    "kind": "fin",
    "name": "Slalom fin 42 cm",
-   "triangles": 1844,
-   "bytes": 57060
+   "triangles": 1830,
+   "bytes": 56784
   },
   {
    "id": "fin_wave",
    "kind": "fin",
    "name": "Wave fin 29 cm",
-   "triangles": 2482,
-   "bytes": 73572
+   "triangles": 2484,
+   "bytes": 73620
   },
   {
    "id": "freeride115",
    "kind": "board",
    "name": "Freeride board 115 L",
-   "triangles": 16115,
-   "bytes": 408462
+   "triangles": 16105,
+   "bytes": 407814
   },
   {
    "id": "helmet",
    "kind": "fitting",
    "name": "Helmet",
    "triangles": 3500,
-   "bytes": 91128
+   "bytes": 91104
   },
   {
    "id": "mast_base",
    "kind": "fitting",
    "name": "Mast base",
-   "triangles": 2552,
-   "bytes": 67548
+   "triangles": 2560,
+   "bytes": 67380
   },
   {
    "id": "mast_foot",
    "kind": "fitting",
    "name": "Mast foot",
    "triangles": 3124,
-   "bytes": 88752
+   "bytes": 88380
   },
   {
    "id": "palm_lean",
    "kind": "scenery",
    "name": "Palm, leaning",
    "triangles": 6530,
-   "bytes": 308568
+   "bytes": 306912
   },
   {
    "id": "palm_tall",
    "kind": "scenery",
    "name": "Palm, tall",
    "triangles": 7470,
-   "bytes": 358080
+   "bytes": 356256
   },
   {
    "id": "rib",
    "kind": "scenery",
    "name": "Safety boat",
-   "triangles": 6882,
-   "bytes": 183672
+   "triangles": 6892,
+   "bytes": 183564
   },
   {
    "id": "rider",
    "kind": "rider",
    "name": "Rider",
-   "triangles": 33535,
-   "bytes": 956936
+   "triangles": 33464,
+   "bytes": 956262
   },
   {
    "id": "rsx",
    "kind": "board",
    "name": "RS:X class board",
-   "triangles": 16232,
-   "bytes": 414240
+   "triangles": 16230,
+   "bytes": 414456
   },
   {
    "id": "slalom125",
    "kind": "board",
    "name": "Slalom board 125 L",
-   "triangles": 16144,
-   "bytes": 413652
+   "triangles": 16118,
+   "bytes": 413136
   },
   {
    "id": "tower",
    "kind": "scenery",
    "name": "Lifeguard tower",
-   "triangles": 6032,
-   "bytes": 205284
+   "triangles": 6006,
+   "bytes": 204120
   },
   {
    "id": "wave85",
    "kind": "board",
    "name": "Wave board 85 L",
-   "triangles": 16082,
-   "bytes": 409818
+   "triangles": 16014,
+   "bytes": 409614
   }
  ]
 }

@@ -17,6 +17,12 @@ because every kernel node is 1-Lipschitz; dual contouring then places vertices
 on creases, material borders are cut into the triangles, and quadric edge
 collapse brings the count down. Normals are field gradients, split at creases.
 
+Simplification compares collapse costs, so a last-digit difference in a matrix
+product picks other edges and gives another mesh. OpenBLAS rounds differently per
+processor; run as a script, this file therefore fixes one of its kernels. The same
+scene then gives the same bytes on x86-64 processors with AVX2. Other processors
+give an equivalent mesh with other bytes.
+
 Binary layout: interleaved little-endian vertices, then the indices. Offsets,
 types and stride are listed under ``mesh.attributes`` in the JSON.
 """
@@ -25,8 +31,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
+
+if __name__ == "__main__":  # read once, when numpy loads
+    os.environ["OPENBLAS_CORETYPE"] = "Haswell"
 
 import numpy as np
 from scipy import sparse

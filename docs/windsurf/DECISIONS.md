@@ -50,3 +50,10 @@ They come from the native scenes in `game/assets/scenes` and `scripts/build_wind
 
 **7. Work is committed before it is finished,** because this machine can be taken away at any time.
 Commits that hold unfinished physics say so. The first gate run is made on a later, named commit.
+
+**8. The bake fixes one BLAS kernel, and all 20 assets were baked again.** CI passed and failed on the
+same commit, because its machines round matrix products differently and the mesh simplifier then
+collapses other edges. The byte test stays as strict as it was. The new files have the same station
+tables, volumes, masses, part volumes and dimensions, digit for digit; only the drawn triangles differ
+(board surfaces by at most 7 mm, an upper bound that includes 4 mm of sampling distance). No gate
+input changed. Limit: same bytes on x86-64 with AVX2 only. Reverse: take the older files from `c7b64cf`.
