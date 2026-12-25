@@ -80,3 +80,12 @@ toward the rider's own plan. With it the same runs give 29 falls. It is on for p
 help" on the setup page, and can be switched off. It is **off** by default in the simulation, so tests and
 gates never sail with it; with `aid` 0 the runs are identical to those before it existed (position
 hashes of two runs compared). Reverse: remove `help()` and `AID`.
+
+**12. The thrown lip on the reef wave is a look, not a result.** The swell (2 m, 11.5 s) meets a bottom that
+rises about 1 in 37 where it breaks. That gives an Iribarren number of 0.027 / sqrt(2 / 206) = 0.27, and
+below about 0.5 the textbook wave spills: white water runs down the front and hardly any lip is thrown.
+The drawn sheet (`game/render/breakers.js`, `surf.js`) starts where the wave model says that breaking begins, but its
+throw is chosen by eye and the board does not feel it: physics still sees the smooth height field. Kept
+because it reads as a reef wave. The honest alternative is a steeper reef edge (1 in 20 or more would
+plunge), which changes the sea itself and would need the surf-zone checks again. Reverse: do not add
+`surf.js` to the renderer.
