@@ -157,3 +157,57 @@ export const mat4 = {
       p[0], p[1], p[2], 1]);
   },
 };
+
+/** What this device can render to and filter. Half floats are enough everywhere: RGBA16F is
+ *  filterable in core WebGL2 and renderable with either colour-buffer extension. Without both,
+ *  HDR targets fall back to RGBA8 and highlights clip. */
+export function capabilities(gl) {
+  const full = !!gl.getExtension('EXT_color_buffer_float'), half = full || !!gl.getExtension('EXT_color_buffer_half_float');
+  const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+  const hdr = half ? { internal: gl.RGBA16F, format: gl.RGBA, type: gl.HALF_FLOAT } : { internal: gl.RGBA8, format: gl.RGBA, type: gl.UNSIGNED_BYTE };
+  const samples = gl.getInternalformatParameter(gl.RENDERBUFFER, hdr.internal, gl.SAMPLES);
+  return {
+    hdr, half, full, maxSamples: samples?.length ? Math.max(...samples) : 0,
+    aniso: aniso ? { ext: aniso, max: gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT) } : null,
+  };
+}
+export function anisotropy(gl, caps, amount, target = gl.TEXTURE_2D) {
+  if (caps.aniso) gl.texParameterf(target, caps.aniso.ext.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(amount, caps.aniso.max));
+}
+
+/** One triangle that covers the target; `vUv` runs 0..1. No attributes, but WebGL needs a bound VAO. */
+export const FULLSCREEN_VS = /* glsl */`
+out vec2 vUv;
+void main() { vec2 p = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0); vUv = p * 0.5 + 0.5; gl_Position = vec4(p, 1.0, 1.0); }`;
+const blanks = new WeakMap();
+/** Triangles made from gl_VertexID alone. */
+export function drawArrays(gl, count) {
+  if (!blanks.has(gl)) blanks.set(gl, gl.createVertexArray());
+  gl.bindVertexArray(blanks.get(gl));
+  gl.drawArrays(gl.TRIANGLES, 0, count);
+}
+export const drawFullscreen = (gl) => drawArrays(gl, 3);
+/** Forget per-context objects after the context was lost. */
+export function forgetContext(gl) { blanks.delete(gl); }
+
+/** Array texture with a full or no mip chain. */
+export function textureArray(gl, size, layers, opts) {
+  const t = gl.createTexture(), T = gl.TEXTURE_2D_ARRAY;
+  gl.bindTexture(T, t);
+  gl.texStorage3D(T, opts.mips ? Math.floor(Math.log2(size)) + 1 : 1, opts.internal, size, size, layers);
+  gl.texParameteri(T, gl.TEXTURE_MIN_FILTER, opts.mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+  gl.texParameteri(T, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(T, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(T, gl.TEXTURE_WRAP_T, gl.REPEAT);
+  return t;
+}
+/** Framebuffer on one or more layers of array textures: list of [texture, layer]. */
+export function layerFramebuffer(gl, list) {
+  const f = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+  list.forEach(([t, layer], i) => gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, t, 0, layer));
+  gl.drawBuffers(list.map((_, i) => gl.COLOR_ATTACHMENT0 + i));
+  const status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  if (status !== gl.FRAMEBUFFER_COMPLETE && !gl.isContextLost()) throw new Error(`layer framebuffer incomplete 0x${status.toString(16)}`);
+  return f;
+}
